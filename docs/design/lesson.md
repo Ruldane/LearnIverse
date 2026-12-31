@@ -21,6 +21,12 @@ confirms.
 Touching a piece chooses it, a button confirms. With two pieces, a touch by accident would be a mistake that the child did not
 make. The three choices are ordinary radio buttons: arrows, space and enter work, and a screen reader says them.
 
+## Teacher
+
+The drawing that the child chose stays at the end of the title, with "You chose Pico.", from the first question to the end. Its
+tip is written between the slip and the strips, because it speaks about the strips. A bubble that opens was rejected: one more
+gesture, and something that covers the pieces. Before a choice, the place stays empty and nothing is asked.
+
 ## States
 
 | State | What the child sees |
@@ -45,6 +51,7 @@ make. The three choices are ordinary radio buttons: arrows, space and enter work
 - The page draws what the server observed. It does not compare the numbers itself.
 - Asking for help is never described as a mistake, and its price is written before the touch.
 - What a child says is never called right or wrong. The four answers look the same, and the page says that they are kept.
+- The tip of a teacher comes with the strips and never before: the answer would no longer be found without help.
 - After a gesture, the keyboard continues on the slip of paper that says what happened.
 - A pizza is compared as a strip, and the page says so.
 

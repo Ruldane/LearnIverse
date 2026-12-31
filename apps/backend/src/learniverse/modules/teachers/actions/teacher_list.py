@@ -23,6 +23,10 @@ class ListedTeacher(Contract):
     name: str
     about: str = Field(description="What the character is.")
     opening: str = Field(description="How this teacher helps to start any problem, word for word.")
+    looking: str = Field(
+        description="How this teacher looks at the two strips of a lesson. "
+        "It helps: say it with the strips only, never before."
+    )
     chosen: bool = Field(description="True for the one that the child chose. None before a choice.")
 
 
@@ -45,6 +49,7 @@ def teacher_list(teachers: Teachers, chosen: ChosenTeachers) -> Action[TeacherLi
                     name=one.name,
                     about=one.about,
                     opening=one.opening,
+                    looking=one.looking,
                     chosen=one.id == theirs,
                 )
                 for one in teachers.all(asked.locale)

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Lesson as At } from '../api/lesson'
@@ -8,8 +8,8 @@ import { Explaining } from './Explaining'
 import { Seeing } from './Seeing'
 import { Slip } from './Slip'
 
-/** For a child. The server judges: this only draws what it says. */
-export function Lesson() {
+/** For a child. The server judges: this only draws what it says. The tip is shown with the strips, never before. */
+export function Lesson({ tip }: { tip?: ReactNode }) {
   const { locale, texts } = useI18n()
   const { lesson: words } = texts
   const { place, failed, sending, start, answer, help, explain, goOn } = useLesson(locale)
@@ -57,6 +57,7 @@ export function Lesson() {
           key={`${turn} ${at.question.help}`}
           lesson={at}
           follow={touched}
+          tip={tip}
           sending={sending}
           answer={(choice) => after(() => answer(at, choice))()}
           help={after(() => help(at))}

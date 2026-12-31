@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from 'react'
+import { useId, useState, type FormEvent, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Choice, Lesson, Question } from '../api/lesson'
@@ -9,6 +9,7 @@ import { withNumbers } from './words'
 interface Props {
   lesson: Lesson & { question: Question }
   follow: boolean
+  tip: ReactNode
   sending: boolean
   answer: (choice: Choice) => void
   help: () => void
@@ -22,7 +23,7 @@ function reasonOf({ question, last, explanation }: Props['lesson']) {
 }
 
 /** Touching a piece only chooses it: a touch by accident is not an answer. */
-export function Asking({ lesson, follow, sending, answer, help }: Props) {
+export function Asking({ lesson, follow, tip, sending, answer, help }: Props) {
   const { question, turn } = lesson
   const texts = useI18n().texts.lesson
   const [chosen, setChosen] = useState<Choice>()
@@ -54,6 +55,7 @@ export function Asking({ lesson, follow, sending, answer, help }: Props) {
         </p>
         {cut && question.scene === 'pizzas' && <p>{texts.asStrips}</p>}
       </Slip>
+      {cut && tip}
       <div
         className={cut ? 'pieces strips' : `pieces ${question.scene}`}
         role="radiogroup"

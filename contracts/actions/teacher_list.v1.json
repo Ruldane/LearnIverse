@@ -49,6 +49,11 @@
               "title": "Opening",
               "type": "string"
             },
+            "looking": {
+              "description": "How this teacher looks at the two strips of a lesson. It helps: say it with the strips only, never before.",
+              "title": "Looking",
+              "type": "string"
+            },
             "chosen": {
               "description": "True for the one that the child chose. None before a choice.",
               "title": "Chosen",
@@ -60,6 +65,7 @@
             "name",
             "about",
             "opening",
+            "looking",
             "chosen"
           ],
           "title": "ListedTeacher",

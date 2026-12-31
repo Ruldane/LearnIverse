@@ -41,6 +41,10 @@
 .teacher svg {
   width: 6rem;
   height: 6rem;
+}
+
+.teacher svg,
+.companion svg {
   fill: none;
   stroke: var(--pen);
   stroke-linecap: round;
@@ -48,11 +52,13 @@
   stroke-width: 2.5;
 }
 
-.teacher svg .full {
+.teacher svg .full,
+.companion svg .full {
   fill: var(--rule-soft);
 }
 
-.teacher svg .red {
+.teacher svg .red,
+.companion svg .red {
   stroke: var(--red);
 }
 

@@ -1,4 +1,5 @@
 import { Lesson } from '../../features/lesson/public'
+import { Companion, Tip, useChosenTeacher } from '../../features/teacher/public'
 import { useI18n } from '../../shared/i18n/I18n'
 import { LanguageLinks } from '../../shared/i18n/LanguageLinks'
 
@@ -6,6 +7,7 @@ import { LanguageLinks } from '../../shared/i18n/LanguageLinks'
 export function LearnPage() {
   const { locale, texts } = useI18n()
   const { lesson } = texts
+  const teacher = useChosenTeacher(locale)
   return (
     <div className="desk bench">
       <header>
@@ -15,8 +17,11 @@ export function LearnPage() {
         <LanguageLinks />
       </header>
       <main>
-        <h1>{lesson.title}</h1>
-        <Lesson />
+        <div className="lesson-head">
+          <h1>{lesson.title}</h1>
+          {teacher && <Companion teacher={teacher} />}
+        </div>
+        <Lesson tip={teacher && <Tip teacher={teacher} />} />
       </main>
       <footer>{lesson.trouble}</footer>
     </div>

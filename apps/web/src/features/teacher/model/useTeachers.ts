@@ -36,3 +36,7 @@ export function useTeachers(locale: Locale) {
 
   return { teachers, failed, choose }
 }
+
+/** Undefined before a choice, and when nobody knows: what a child does goes on without a teacher. */
+export const useChosenTeacher = (locale: Locale) =>
+  useTeachers(locale).teachers?.find((teacher) => teacher.chosen)

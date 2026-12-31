@@ -25,5 +25,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0019](0019-the-place-in-a-lesson-is-computed.md) | The place of a child in a lesson is computed from judged answers | Accepted |
 | [0020](0020-help-that-was-asked-is-kept-with-the-lesson.md) | Help that a child asked for is kept with the lesson | Accepted |
 | [0021](0021-what-a-child-says-is-kept-as-their-word.md) | What a child says about a wrong answer is kept as their word | Accepted |
+| [0022](0022-a-teacher-gives-a-tip-with-the-strips-only.md) | A teacher gives a tip with the strips only, and is not kept with the lesson | Accepted |
 
 Template: [0000-template.md](0000-template.md).

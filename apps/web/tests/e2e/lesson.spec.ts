@@ -25,6 +25,15 @@ async function answerRight(page: Page) {
   await goOn(page).click()
 }
 
+/** Chooses a teacher on the start page, then opens the lesson. */
+async function openWith(page: Page, teacher: string) {
+  const teachers = page.getByRole('region', { name: 'Who helps to start?' })
+  await teachers.getByRole('button', { name: teacher }).click()
+  await expect(teachers.getByRole('button', { pressed: true })).toContainText(teacher)
+  await page.getByRole('link', { name: 'Open the lesson' }).click()
+  await expect(page.getByText(`You chose ${teacher}.`)).toBeVisible()
+}
+
 /** The lesson of a former run may be open: it is finished, then a new one starts. */
 async function startAgain(page: Page) {
   await expect(answer(page).or(again(page))).toBeVisible()
@@ -57,9 +66,10 @@ test('a child does a whole lesson', { tag: '@up' }, async ({ page }) => {
   await openSpace(page)
   await haveChildren(page, 'Maya')
   await who(page).getByRole('button', { name: 'Open Maya', exact: true }).click()
-  await page.getByRole('link', { name: 'Open the lesson' }).click()
+  await openWith(page, 'Pico')
   await startAgain(page)
 
+  await expect(page.getByText(/Pico’s tip/)).toHaveCount(0)
   await expect(page.locator('.taken')).toHaveCount(0)
   await fits(page)
   await (await sides(page)).wrong.check({ force: true })
@@ -69,6 +79,7 @@ test('a child does a whole lesson', { tag: '@up' }, async ({ page }) => {
   await fits(page)
   await page.getByRole('button', { name: /is bigger than/ }).click()
   await expect(page.getByText(/^It is true that/)).toBeVisible()
+  await expect(page.getByText(/Pico’s tip/)).toBeVisible()
   await fits(page)
   const [first = 0, second = 0] = await widths(page, '.strip')
   expect(first).toBeGreaterThan(200)
@@ -81,6 +92,7 @@ test('a child does a whole lesson', { tag: '@up' }, async ({ page }) => {
   await expect(page.getByText(/^It is true that/)).toBeVisible()
   await page.getByRole('link', { name: 'Français' }).click()
   await expect(page.getByText(/^C’est vrai que/)).toBeVisible()
+  await expect(page.getByText(/Le conseil de Pico/)).toBeVisible()
   await page.getByRole('link', { name: 'English' }).click()
 
   await (await sides(page)).right.check({ force: true })
@@ -92,7 +104,9 @@ test('a child does a whole lesson', { tag: '@up' }, async ({ page }) => {
   // Help before an answer: the strips are still there after a new visit.
   await page.getByRole('button', { name: 'Help me first' }).click()
   await expect(page.getByText(/^Here are the strips/)).toBeVisible()
-  await page.reload()
+  await page.getByRole('link', { name: 'Back to my sheet' }).click()
+  await openWith(page, 'Lina')
+  await expect(page.getByText(/Lina’s tip/)).toBeVisible()
   await expect(page.getByText(/^Here are the strips/)).toBeVisible()
   await fits(page)
   await (await sides(page)).right.check({ force: true })

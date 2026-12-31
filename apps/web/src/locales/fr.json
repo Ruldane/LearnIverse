@@ -121,7 +121,9 @@
     "again": "Tu peux commencer ton problème sans eux. Pour réessayer, recharge la page.",
     "choose": "Choisis qui t’aide.",
     "chosen": "{name} t’aide.",
-    "detail": "Ce sont des dessins, pas des personnes. Chacun a une phrase pour t’aider à commencer. Tu peux changer quand tu veux.",
+    "withYou": "Tu as choisi {name}.",
+    "tip": "Le conseil de {name} :",
+    "detail": "Ce sont des dessins, pas des personnes. Chacun a une phrase pour t’aider à commencer, et un conseil pour la leçon. Tu peux changer quand tu veux.",
     "failed": "Il n’y a pas eu de réponse claire. Voici qui est choisi maintenant. Réessaie si besoin."
   },
   "activity": {

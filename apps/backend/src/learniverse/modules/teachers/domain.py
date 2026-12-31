@@ -14,3 +14,5 @@ class Teacher:
     about: str
     # True for every problem: a teacher does not know which one the child received.
     opening: str
+    # True for every pair of strips, and it never says which piece is longer.
+    looking: str

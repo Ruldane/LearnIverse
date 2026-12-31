@@ -7,6 +7,8 @@ export interface Teacher {
   name: string
   about: string
   opening: string
+  /** Helps to compare two strips: never shown before them. */
+  looking: string
   chosen: boolean
 }
 
@@ -27,7 +29,7 @@ export const chooseTeacher = (teacher: string, limit: () => AbortSignal): Promis
   change('teacher_choose', { teacher }, limit)
 
 const isTeacher = (value: unknown): value is Teacher =>
-  (['id', 'name', 'about', 'opening'] as const).every(
+  (['id', 'name', 'about', 'opening', 'looking'] as const).every(
     (word) => has(value, word) && typeof value[word] === 'string',
   ) &&
   has(value, 'chosen') &&

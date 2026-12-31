@@ -241,3 +241,38 @@
 .ways .quiet {
   border-style: dashed;
 }
+
+/* The place of the teacher is kept, so that a drawing that comes late moves nothing. */
+.bench .lesson-head {
+  display: flex;
+  min-height: 6rem;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.lesson-head h1 {
+  flex: 1;
+  min-width: 0;
+}
+
+.companion {
+  display: grid;
+  flex: none;
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  justify-items: center;
+}
+
+.companion svg {
+  width: 4rem;
+  height: 4rem;
+}
+
+/* Next to the strips that it speaks about, on the mat and not on the slip of the lesson. */
+.bench .tip {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 4px solid var(--red);
+}

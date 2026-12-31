@@ -18,6 +18,7 @@ function teachers(chosen: string | null) {
       name: id.toUpperCase(),
       about: `${id} is a thing.`,
       opening: `${id} says how to start.`,
+      looking: `${id} says where to look.`,
       chosen: id === chosen,
     })),
   }

@@ -121,7 +121,9 @@
     "again": "You can start your problem without them. To try again, load the page again.",
     "choose": "Choose who helps you.",
     "chosen": "{name} helps you.",
-    "detail": "They are drawings, not people. Each one has one sentence to help you start. You can change at any time.",
+    "withYou": "You chose {name}.",
+    "tip": "{name}’s tip:",
+    "detail": "They are drawings, not people. Each one has a sentence to help you start, and a tip for the lesson. You can change at any time.",
     "failed": "There was no clear answer. Here is who is chosen now. Try again if needed."
   },
   "activity": {

@@ -1,6 +1,7 @@
 """`teacher_list` alone: who can help a child to start, and who was chosen."""
 
 import asyncio
+import re
 from typing import Any
 from uuid import UUID
 
@@ -34,7 +35,7 @@ def refusal(asked: dict[str, object], scope: str = "teacher:read") -> str:
 def test_each_teacher_is_somebody_else_with_all_their_words(locale: str) -> None:
     teachers = ask(None, {"locale": locale})
     assert len(teachers) == 3
-    for word in ("id", "name", "about", "opening"):
+    for word in ("id", "name", "about", "opening", "looking"):
         assert len({teacher[word].strip() for teacher in teachers} - {""}) == 3, word
 
 
@@ -44,6 +45,14 @@ def test_a_teacher_is_the_same_one_in_both_languages() -> None:
         assert (one["id"], one["name"]) == (same["id"], same["name"])
         assert one["about"] != same["about"]
         assert one["opening"] != same["opening"]
+        assert one["looking"] != same["looking"]
+
+
+@pytest.mark.parametrize("locale", ["en", "fr"])
+def test_a_tip_gives_no_number_and_no_side(locale: str) -> None:
+    # It is written next to any question: what fits one of them only would be wrong for the others.
+    for teacher in ask(None, {"locale": locale}):
+        assert not re.search(r"\d|first|second|premi|deuxi", teacher["looking"].lower()), teacher["id"]
 
 
 @pytest.mark.parametrize("name", ["bo", "lina", "pico"])

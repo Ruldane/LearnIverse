@@ -1,14 +1,17 @@
 {
   "bo": {
     "about": "An eraser. Not afraid of mistakes.",
-    "opening": "Try an answer, then check it. If it does not work, rub it out and try another one."
+    "opening": "Try an answer, then check it. If it does not work, rub it out and try another one.",
+    "looking": "In your head, rub out the white parts. Two coloured pieces are left. Compare them."
   },
   "lina": {
     "about": "A ruler. Puts things in order.",
-    "opening": "On one line, write what you know. On the next line, write what you are looking for."
+    "opening": "On one line, write what you know. On the next line, write what you are looking for.",
+    "looking": "Both strips start on the same line. Look where each coloured piece stops."
   },
   "pico": {
     "about": "A pencil. Draws before counting.",
-    "opening": "Before you count, draw what the problem tells you. A quick drawing is enough."
+    "opening": "Before you count, draw what the problem tells you. A quick drawing is enough.",
+    "looking": "Follow each coloured piece with your finger, from its start to its end. Compare the two paths."
   }
 }

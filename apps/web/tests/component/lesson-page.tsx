@@ -43,6 +43,18 @@ export const says =
   (body: unknown, status = 200): Reply =>
   () =>
     Response.json(body, { status })
+/** The three teachers, and the one that the child chose. */
+export const chose = (chosen: string | null) =>
+  says({
+    teachers: ['Bo', 'Lina', 'Pico'].map((name) => ({
+      id: name.toLowerCase(),
+      name,
+      about: `${name} is a thing.`,
+      opening: `${name} says how to start.`,
+      looking: `${name} says where to look.`,
+      chosen: name === chosen,
+    })),
+  })
 export const cut: Reply = () => Promise.reject(new TypeError('network'))
 
 /** Each list is played in order, and its last reply stays. */
@@ -52,6 +64,7 @@ export function open(replies: {
   submit?: Reply[]
   help?: Reply[]
   explain?: Reply[]
+  teachers?: Reply[]
 }) {
   window.history.replaceState(null, '', '/learn')
   const lists: Record<string, Reply[]> = {
@@ -60,6 +73,7 @@ export function open(replies: {
     '/api/v1/actions/attempt_submit': replies.submit ?? [],
     '/api/v1/actions/hint_request': replies.help ?? [],
     '/api/v1/actions/explanation_submit': replies.explain ?? [],
+    '/api/v1/actions/teacher_list': replies.teachers ?? [chose(null)],
   }
   const fetch = vi.fn<typeof globalThis.fetch>(async (address) => {
     const list = lists[address as string]

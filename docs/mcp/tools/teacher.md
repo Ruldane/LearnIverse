@@ -12,7 +12,8 @@ Who can help a child to start, and who the child chose. Contract: `contracts/act
 | Channels | `POST /api/v1/actions/teacher_list`, and the MCP tool of the same name. The tutor comes later |
 | Scope | `teacher:read` |
 | Input | `locale`: `en` or `fr`. Any other field is refused |
-| Result | `teachers`: for each one `id`, `name`, `about`, `opening`, `chosen`. Before a choice, no one is `chosen` |
+| Result | `teachers`: for each one `id`, `name`, `about`, `opening`, `looking`, `chosen`. Before a choice, no one is `chosen` |
+| `looking` | A way to look at the two strips of a [lesson](lesson.md). It helps: say it when `help` is `strips`, never before. See [ADR 0022](../../adr/0022-a-teacher-gives-a-tip-with-the-strips-only.md) |
 | Effect, cost, consent | Reads only, costs nothing, sends nothing outside |
 
 Refusals: the same four as [`profile_get`](profile.md), with `teacher:read` for `missing_scope`.
@@ -36,5 +37,5 @@ the identifier already served for another teacher. After `unavailable`, send the
 
 ## Add a teacher
 
-Add the name in `domain.py`, the sentences in each file of `content/`, and a drawing in `features/teacher/ui/Drawing.tsx`. The
-sentence must be true for every problem. A missing sentence stops the process when it starts.
+Add the name in `domain.py`, the sentences in each file of `content/`, and a drawing in `features/teacher/ui/Drawing.tsx`. `opening`
+must be true for every problem, `looking` for every pair of strips, without a number and without the answer. A missing sentence stops the process when it starts.
