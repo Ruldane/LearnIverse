@@ -1,7 +1,7 @@
 # MCP scope
 
-State: the process `mcp` offers seven tools, [`profile_get`](tools/profile.md),
-[`first_activity_get`, `lesson_start`, `lesson_get`, `attempt_submit`](tools/lesson.md),
+State: the process `mcp` offers ten tools, [`profile_get`](tools/profile.md),
+[`first_activity_get`, `worksheet_get`, `lesson_start`, `lesson_get`, `hint_request`, `attempt_submit`, `explanation_submit`](tools/lesson.md),
 [`teacher_list` and `teacher_choose`](tools/teacher.md), to an adult's own client.
 How to connect one: [connect](connect.md).
 Source: blueprint card [s08b](../../references/blueprint/v1/s08b.md).
@@ -24,6 +24,7 @@ A client sees only the tools whose rights its token has. The dispatcher checks t
 | Obtain a shell, a file system path or a database query | Not an educational action |
 | Call development agents or repository tools | Different team, different trust boundary |
 | Read or write what an adult says about how a child learns | It can sound like a label, and it leaves this computer with an application. [ADR 0013](../adr/0013-a-brief-is-closed-choices.md) |
+| Read the answer key of a worksheet | An assistant acts for a child, and the key is for an adult. [ADR 0026](../adr/0026-a-file-is-kept-for-its-document.md) |
 | Follow a job (`job_get`, `job_cancel`) | Nobody can ask for a job yet. Both come with the first one. [ADR 0018](../adr/0018-the-history-of-a-job.md) |
 
 An action that exists in the product and is not callable by the tutor is added here with its reason.

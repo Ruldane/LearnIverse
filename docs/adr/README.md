@@ -29,5 +29,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0023](0023-an-adult-reads-facts-and-the-child-knows.md) | An adult of the family reads facts about a lesson, and the child knows it | Accepted |
 | [0024](0024-a-worksheet-and-its-key-are-two-answers.md) | A worksheet and its answer key are two answers of the server, printed by the browser | Accepted |
 | [0025](0025-the-renderer-prints-our-own-page.md) | The renderer prints our own page with the document that it receives | Accepted |
+| [0026](0026-a-file-is-kept-for-its-document.md) | A file is kept for its document, not for its person | Accepted |
 
 Template: [0000-template.md](0000-template.md).

@@ -6,8 +6,8 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 
 | | |
 |---|---|
-| Active lot | T07, worksheet and answer key |
-| Next eligible ticket | T07-c: a file that is made is kept and used again, and an application can ask for it. Its sheet is to be written |
+| Active lot | T07 is complete. T08 follows |
+| Next eligible ticket | T08-a: the first part of the import of a document. Its sheet is to be written, from the T08 row of the [roadmap](tickets/roadmap.md) |
 | Handoff | [T07](handoffs/T07.md) |
 | Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code. `/print` gives one worksheet to print or to download as a PDF, and its answer key to an adult only |
 
@@ -45,12 +45,13 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | [T06-f](tickets/T06/T06-f.md) | done | An adult reads the last five lessons of one child as facts, and the child is told. 32 rules removed: 29 noticed at once, two after two tests were completed, one is not and the sheet says why. No family has tried it |
 | [T07-a](tickets/T07/T07-a.md) | done | A worksheet on A4 or Letter, and its answer key for an adult only. In a real browser, a child received none of the six solutions. 33 rules removed, all noticed after two tests were completed. Not printed on a real printer, no teacher has read it |
 | [T07-b](tickets/T07/T07-b.md) | done | The server makes the PDF, in a process without a way out. Another program read the file of the child and found none of the six solutions. 36 rules removed, all noticed after two tests were completed. Two files at the same time, not for a class yet |
+| [T07-c](tickets/T07/T07-c.md) | done | A file is made once and kept for a day. PostgreSQL hides a kept answer key from a child. An application reads the exercises without a solution, through MCP. 28 rules removed, all noticed after two new tests |
 
-Rest of T07 and T08 to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
+T08 to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 
-None of these blocks T07. The full list is in [risks](architecture/risks.md).
+None of these blocks T08. The full list is in [risks](architecture/risks.md).
 
 | Decision | Needed before |
 |---|---|

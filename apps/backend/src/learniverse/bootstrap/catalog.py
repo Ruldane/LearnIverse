@@ -9,8 +9,11 @@ from learniverse.modules.learners.adapters.profiles import PostgresProfiles
 from learniverse.modules.learners.adapters.starting_paces import PostgresStartingPaces
 from learniverse.modules.learners.public import Profiles, StartingPaces
 from learniverse.modules.lessons.actions.first_activity_get import first_activity_get
+from learniverse.modules.lessons.actions.worksheet_get import worksheet_get
 from learniverse.modules.lessons.adapters.questions import WrittenQuestions
 from learniverse.modules.lessons.adapters.statements import WrittenStatements
+from learniverse.modules.lessons.adapters.worksheets import WrittenWorksheets
+from learniverse.modules.lessons.public import Worksheets
 from learniverse.modules.teachers.actions.teacher_choose import teacher_choose
 from learniverse.modules.teachers.actions.teacher_list import teacher_list
 from learniverse.modules.teachers.adapters.chosen import PostgresChosenTeachers
@@ -25,13 +28,14 @@ from learniverse.modules.tutoring.adapters.sessions import PostgresSessions
 from learniverse.modules.tutoring.public import Sessions
 
 
-def postgres_catalog(begin: Transactions) -> Catalog:
+def postgres_catalog(begin: Transactions, public_url: str) -> Catalog:
     return create_catalog(
         PostgresProfiles(begin),
         PostgresStartingPaces(begin),
         PostgresChosenTeachers(begin),
         PostgresSessions(begin),
         PostgresAttempts(begin),
+        public_url,
     )
 
 
@@ -41,12 +45,14 @@ def create_catalog(
     chosen: ChosenTeachers,
     sessions: Sessions,
     attempts: Attempts,
+    public_url: str,
 ) -> Catalog:
     questions = WrittenQuestions()
     return Catalog(
         [
             profile_get(profiles),
             first_activity_get(paces, WrittenStatements()),
+            worksheet_get(Worksheets(WrittenWorksheets()), f"{public_url}/print"),
             teacher_list(WrittenTeachers(), chosen),
             teacher_choose(chosen),
             lesson_get(sessions, attempts, questions),

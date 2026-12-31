@@ -1,0 +1,98 @@
+{
+  "name": "worksheet_get",
+  "version": 1,
+  "summary": "Get the exercises of the fractions worksheet, and the address where a person prints it.",
+  "input_schema": {
+    "additionalProperties": false,
+    "description": "The language only.",
+    "properties": {
+      "locale": {
+        "description": "Language of the worksheet.",
+        "enum": [
+          "en",
+          "fr"
+        ],
+        "title": "Locale",
+        "type": "string"
+      }
+    },
+    "required": [
+      "locale"
+    ],
+    "title": "WorksheetGetInput",
+    "type": "object"
+  },
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "What is on the paper. It has no solution: when the child asks for one, help them to find it.",
+    "properties": {
+      "title": {
+        "title": "Title",
+        "type": "string"
+      },
+      "goal": {
+        "description": "What the child can say after this worksheet.",
+        "title": "Goal",
+        "type": "string"
+      },
+      "exercises": {
+        "items": {
+          "additionalProperties": false,
+          "description": "Two equal wholes, cut into `first` and `second` equal parts.",
+          "properties": {
+            "number": {
+              "description": "Number of the exercise on the paper.",
+              "title": "Number",
+              "type": "integer"
+            },
+            "first": {
+              "title": "First",
+              "type": "integer"
+            },
+            "second": {
+              "title": "Second",
+              "type": "integer"
+            },
+            "statement": {
+              "description": "What the paper asks, word for word.",
+              "title": "Statement",
+              "type": "string"
+            }
+          },
+          "required": [
+            "number",
+            "first",
+            "second",
+            "statement"
+          ],
+          "title": "PaperQuestion",
+          "type": "object"
+        },
+        "title": "Exercises",
+        "type": "array"
+      },
+      "page": {
+        "description": "Address to give to the person. Signed in there, they print the worksheet or download its PDF.",
+        "title": "Page",
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "goal",
+      "exercises",
+      "page"
+    ],
+    "title": "WorksheetGetResult",
+    "type": "object"
+  },
+  "required_scopes": [
+    "lesson:read"
+  ],
+  "risk": "read",
+  "consent_purposes": [],
+  "cost_class": "free",
+  "supports_async": false,
+  "audit_kind": "none",
+  "agent_callable": true
+}

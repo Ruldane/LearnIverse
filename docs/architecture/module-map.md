@@ -17,7 +17,7 @@ Only the owner writes to its tables. Others use `public.py`, a typed port or an 
 | assessment | Items, answers, rubrics, mastery | Observation and next action | T06 |
 | labs | Activities and evaluators | Versioned capability catalog | T06, T20 |
 | media | Audio, illustrations, transcripts | Validated asset and retention | T16 |
-| exports | Printing and downloads | Port to the renderer, later identified, authorized export | T07 |
+| exports | Printing and downloads | A file made once and kept for a day, through a port to the renderer | T07 |
 | classrooms | Groups, review, assignment | Frozen copy per recipient | T19 |
 | operations | Refused calls, quotas, jobs, audit, cost | Available budget, trace identifiers | T03, T05 |
 | marketplace | Public catalog and licenses | Publication manifest without private data | T24 |

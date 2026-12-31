@@ -48,6 +48,14 @@ before you commit it.
 docker compose run --rm --build -v ./apps/web/tests/e2e/references:/repo/apps/web/tests/e2e/references e2e worksheet-pdf --update-snapshots
 ```
 
+## See a new drawing in the PDF
+
+A file that was made is given for one day. To make it again now, with the application running:
+
+```bash
+docker compose exec postgres psql --dbname learniverse --command "TRUNCATE exports.files"
+```
+
 ## Not checked
 
 A real printer, Firefox, Safari, a child, a teacher, a larger font chosen by the person, right to left.

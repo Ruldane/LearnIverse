@@ -6,6 +6,7 @@ from learniverse.modules.learners.public import Profiles, StartingPaces
 from learniverse.modules.teachers.public import ChosenTeachers
 from tests.fakes.chosen import SameTeacher
 from tests.fakes.lesson import OneAttemptList, OneSession
+from tests.fakes.oidc import PUBLIC
 from tests.fakes.profiles import EveryProfile
 from tests.fakes.starts import SameStart
 
@@ -19,4 +20,5 @@ def fake_catalog(
         chosen or SameTeacher(),
         OneSession(),
         OneAttemptList(),
+        PUBLIC,
     )

@@ -30,7 +30,7 @@ def build(
     tokens = OidcAssistantTokens(issuer, f"{issuer.public_url}{PATH}", transport)
     access = AssistantAccess(tokens, PostgresAssistants(begin))
     app = create_server(
-        postgres_catalog(begin),
+        postgres_catalog(begin, issuer.public_url),
         PostgresRefusals(begin),
         PostgresReceipts(begin),
         access.recognise,

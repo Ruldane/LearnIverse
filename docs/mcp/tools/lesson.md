@@ -21,6 +21,21 @@ The first maths problem of the child who is learning. Contract: `contracts/actio
 The server chooses from what an adult said for maths. The caller cannot choose, and is not told.
 Refusals: the same four as [`profile_get`](profile.md), with `lesson:read` for `missing_scope`.
 
+## `worksheet_get`, version 1
+
+The worksheet that the child does on paper. Contract: `contracts/actions/worksheet_get.v1.json`.
+
+| | |
+|---|---|
+| Channels | `POST /api/v1/actions/worksheet_get`, and the MCP tool of the same name |
+| Scope | `lesson:read` |
+| Input | `locale`: `en` or `fr` |
+| Result | `title`, `goal`, `exercises` with their `number`, the two numbers of parts and the `statement`, and `page`: the address where a person who is signed in prints it or downloads the PDF |
+| Effect, cost, consent | Reads only, costs nothing, sends nothing outside |
+
+No solution, and no way to the answer key: [ADR 0026](../../adr/0026-a-file-is-kept-for-its-document.md).
+Refusals: the same four as [`profile_get`](profile.md), with `lesson:read` for `missing_scope`.
+
 ## `lesson_start`, `lesson_get`, `hint_request`, `attempt_submit` and `explanation_submit`, version 1
 
 A lesson where the child compares one part of two equal wholes. Code: `modules/tutoring/actions/`. Contracts: the file of each

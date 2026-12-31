@@ -104,6 +104,21 @@ def test_both_channels_give_the_same_first_problem(
     )
 
 
+def test_both_channels_give_the_same_worksheet(
+    browser: TestClient, provider: FakeProvider, migrated: str, family: str
+) -> None:
+    name = "worksheet_get"
+    token, weak = provider.assistant_token(), provider.assistant_token(scope="practice:use")
+    given = {
+        locale: call(assistant(migrated, provider), token, name, {"locale": locale})
+        for locale in ("en", "fr", "de")
+    }
+    assert call(assistant(migrated, provider), weak, name, {"locale": "en"})["code"] == "missing_scope"
+    give_the_browser_to_leo(browser, family)
+    assert {locale: by_page(browser, name, {"locale": locale}) for locale in given} == given
+    assert (len(given["en"]["exercises"]), given["de"]["code"]) == (6, "invalid_input")
+
+
 def test_both_channels_list_the_same_teachers(
     browser: TestClient, provider: FakeProvider, migrated: str, family: str
 ) -> None:

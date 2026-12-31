@@ -33,6 +33,7 @@ async function readAboutLeo(client: Client) {
     'profile_get',
     'teacher_choose',
     'teacher_list',
+    'worksheet_get',
   ])
   const answer = await client.callTool({ name: 'profile_get', arguments: {} })
   expect(answer.structuredContent).toEqual({ alias: 'Leo' })
@@ -41,6 +42,17 @@ async function readAboutLeo(client: Client) {
     arguments: { locale: 'fr' },
   })
   expect(Object.keys(problem.structuredContent ?? {})).toEqual(['statement'])
+}
+
+/** The application gives an address. The person opens it where they are signed in. */
+async function openTheWorksheet(client: Client, page: Page) {
+  const sheet = await client.callTool({ name: 'worksheet_get', arguments: { locale: 'fr' } })
+  const given = sheet.structuredContent as { title: string; page: string; exercises: unknown[] }
+  expect(given.exercises).toHaveLength(6)
+  await page.goto(given.page)
+  await expect(page.getByRole('heading', { level: 1, name: given.title })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Télécharger le PDF' })).toBeVisible()
+  await page.close()
 }
 
 /** Pico, then Bo, then the first request again: Bo stays. */
@@ -107,6 +119,7 @@ test.describe('an assistant of the family', { tag: '@up' }, () => {
     await readAboutLeo(client)
     await chooseTwice(client)
     await answerOnce(client)
+    await openTheWorksheet(client, await context.newPage())
     const refused = await client.callTool({ name: 'profile_get', arguments: { profile: 'Mia' } })
     expect(refused.isError).toBe(true)
     expect(JSON.stringify(refused.content)).toContain('invalid_input')

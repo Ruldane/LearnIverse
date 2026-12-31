@@ -14,7 +14,7 @@ from learniverse.bootstrap.catalog import postgres_catalog
 from learniverse.kernel.access import Actor
 from learniverse.modules.operations.adapters.refusals import PostgresRefusals
 from tests.fakes.assistant import call
-from tests.fakes.oidc import FakeProvider
+from tests.fakes.oidc import PUBLIC, FakeProvider
 from tests.fakes.visitor import LOGOUT, sign_in
 from tests.integration.conftest import connect
 from tests.integration.test_changes import Home
@@ -179,7 +179,7 @@ def at_once(home: Home, *calls: tuple[Actor, str, dict[str, Any]]) -> list[Any]:
     """All at the same moment, on several connections."""
 
     async def story(begin: Any, receipts: Any) -> list[Any]:
-        dispatcher = Dispatcher(postgres_catalog(begin), PostgresRefusals(begin), receipts)
+        dispatcher = Dispatcher(postgres_catalog(begin, PUBLIC), PostgresRefusals(begin), receipts)
 
         async def one(actor: Actor, name: str, asked: dict[str, Any]) -> Any:
             try:
