@@ -42,6 +42,10 @@ class Lesson:
         asked = {"session_id": at["session_id"], "turn": at["turn"], "locale": "en"}
         return self.ask("hint_request", **asked | {"request_id": str(uuid4())} | more)
 
+    def explain(self, at: dict[str, Any], explanation: str, **more: Any) -> dict[str, Any]:
+        asked = {"session_id": at["session_id"], "turn": at["turn"], "explanation": explanation}
+        return self.ask("explanation_submit", **asked | {"locale": "en", "request_id": str(uuid4())} | more)
+
     def refusal(self, *asked: Any, **more: Any) -> str:
         with pytest.raises(ActionRefused) as refused:
             self.answer(*asked, **more)
@@ -106,6 +110,7 @@ def test_a_mistake_after_help_shows_the_strips_once_more() -> None:
     after = lesson.answer(lesson.help(at), "second")
     assert after["last"] == "incorrect"
     assert after["question"] == {**at["question"], "help": "strips"}
+    assert after["explanation"] == "waiting"
     assert lesson.help(after) == after
     assert lesson.answer(after, "first")["question"]["help"] == "none"
 
@@ -126,10 +131,68 @@ def test_help_is_for_the_question_that_waits() -> None:
 
 def test_an_answer_that_was_kept_by_the_previous_release_can_be_given_again() -> None:
     said = Lesson().start()
-    del said["question"]["help_asked"]
+    del said["question"]["help_asked"], said["explanation"]
     kept = LessonState.model_validate_json(json.dumps(said))
     assert kept.question
     assert kept.question.help_asked is False
+    assert kept.explanation == "none"
+
+
+@pytest.mark.parametrize("said", ["bigger_number", "guess", "slip", "other"])
+def test_an_explanation_changes_nothing_else(said: str) -> None:
+    lesson = Lesson()
+    at = lesson.answer(lesson.start(), "second")
+    assert at["explanation"] == "waiting"
+    explained = lesson.explain(at, said)
+    assert explained == {**at, "explanation": said}
+    assert lesson.ask("lesson_get", locale="en") == {"session": explained}
+    assert lesson.help(at) == explained
+    with pytest.raises(ActionRefused, match="question_changed"):
+        lesson.explain(at, "guess")
+    silent = Lesson()
+    other = silent.answer(silent.answer(silent.start(), "second"), "first")
+    after = lesson.answer(explained, "first")
+    assert after == {**other, "session_id": at["session_id"]}
+    assert after["explanation"] == "none"
+
+
+def test_only_a_wrong_answer_that_comes_back_is_explained() -> None:
+    lesson = Lesson()
+    states = [lesson.start()]
+    # Did not know, wrong again with the strips, help asked for the next one, right with it, right alone.
+    states.append(lesson.answer(states[-1], "unsure"))
+    states.append(lesson.answer(states[-1], "second"))
+    states.append(lesson.help(states[-1]))
+    states.append(lesson.answer(states[-1], "second"))
+    states.append(lesson.answer(states[-1], "second"))
+    assert [state["last"] for state in states] == [
+        None,
+        "not_observed",
+        "incorrect",
+        "incorrect",
+        "assisted_correct",
+        "independent_correct",
+    ]
+    for state in states:
+        assert state["explanation"] == "none"
+    with pytest.raises(ActionRefused, match="question_changed"):
+        lesson.explain(states[-1], "guess")
+    fresh = Lesson()
+    for at in (first := fresh.start(), fresh.answer(first, "unsure")):
+        with pytest.raises(ActionRefused, match="question_changed"):
+            fresh.explain(at, "guess")
+
+
+def test_an_explanation_is_one_of_four_words_for_one_answer() -> None:
+    lesson = Lesson()
+    at = lesson.answer(lesson.start(), "second")
+    for wrong in ("waiting", "none", "", "Leo is bad at maths"):
+        with pytest.raises(ActionRefused, match="invalid_input"):
+            lesson.explain(at, wrong)
+    for more in ({"turn": 1}, {"turn": 3}, {"session_id": str(uuid4())}):
+        with pytest.raises(ActionRefused, match="question_changed"):
+            lesson.explain(at, "guess", **more)
+    assert lesson.start() == at
 
 
 def test_starting_twice_stays_in_the_same_session() -> None:
@@ -168,7 +231,7 @@ def test_nobody_says_that_they_were_right(wrong: dict[str, object]) -> None:
 
 def test_nothing_says_which_answer_is_right() -> None:
     at = Lesson().start()
-    assert set(at) == {"session_id", "lesson", "turn", "state", "last", "question"}
+    assert set(at) == {"session_id", "lesson", "turn", "state", "last", "question", "explanation"}
     assert set(at["question"]) == {"scene", "first", "second", "statement", "help", "help_asked"}
 
 
@@ -188,6 +251,6 @@ def test_both_languages_ask_the_same_question() -> None:
 
 @pytest.mark.parametrize("scope", ["lesson:read", "teacher:write"])
 def test_an_older_right_does_not_open_a_lesson(scope: str) -> None:
-    for name in ("lesson_get", "lesson_start", "attempt_submit", "hint_request"):
+    for name in ("lesson_get", "lesson_start", "attempt_submit", "hint_request", "explanation_submit"):
         with pytest.raises(ActionRefused, match="missing_scope"):
             Lesson().ask(name, scope)

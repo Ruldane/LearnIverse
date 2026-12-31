@@ -8,6 +8,10 @@ export type Choice = Side | 'unsure'
 const OBSERVED = ['independent_correct', 'assisted_correct', 'incorrect', 'not_observed'] as const
 export type Observed = (typeof OBSERVED)[number]
 
+/** What a child may say about a wrong answer, in the order of the page. */
+export const EXPLANATIONS = ['bigger_number', 'guess', 'slip', 'other'] as const
+export type Explanation = (typeof EXPLANATIONS)[number]
+
 export interface Question {
   scene: 'strips' | 'pizzas'
   first: number
@@ -22,6 +26,8 @@ interface Place {
   session_id: string
   turn: number
   last: Observed | null
+  /** `waiting`: the child may say how they chose, or say nothing. */
+  explanation: 'none' | 'waiting' | Explanation
 }
 
 export type Lesson = Place &
@@ -61,12 +67,22 @@ export const requestHelp = async (
   limit: () => AbortSignal,
 ) => lessonIn(await act('hint_request', { session_id, turn, locale }, limit))
 
+/** Null when it is not certain that it was kept. */
+export const submitExplanation = async (
+  { session_id, turn }: Lesson,
+  explanation: Explanation,
+  locale: Locale,
+  limit: () => AbortSignal,
+) => lessonIn(await act('explanation_submit', { session_id, turn, explanation, locale }, limit))
+
 const lessonIn = (body: unknown) => (isLesson(body) ? body : null)
 
 function isLesson(value: unknown): value is Lesson {
   if (!has(value, 'session_id') || typeof value.session_id !== 'string') return false
   if (!has(value, 'turn') || typeof value.turn !== 'number') return false
   if (!has(value, 'last') || !(value.last === null || isOneOf(OBSERVED, value.last))) return false
+  if (!has(value, 'explanation')) return false
+  if (!isOneOf(['none', 'waiting', ...EXPLANATIONS], value.explanation)) return false
   if (!has(value, 'state') || !has(value, 'question')) return false
   return value.state === 'asking'
     ? isQuestion(value.question)

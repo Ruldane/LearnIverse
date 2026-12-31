@@ -29,7 +29,8 @@ make. The three choices are ordinary radio buttons: arrows, space and enter work
 | Question | The words, two whole strips or two whole pizzas, "I don't know", "This is my answer", and "Help me first" with what it changes |
 | Help asked before an answer | "Here are the strips", the same question and the same number. What was chosen is cleared |
 | Nothing chosen | "Choose one first." |
-| Wrong answer | "Not this one.", the same question, the strips cut and one part coloured |
+| Wrong answer | "Not this one. How did you choose?", four answers of the child, and "Go on without saying". No strip yet |
+| After it | One sentence that answers what the child said, or "Not this one.", the same question, the strips cut and one part coloured |
 | "I don't know" | "That's fine.", then the same help |
 | Between two questions | The two pieces of the question that was just answered, for as long as the child wants |
 | End, found without help | "Finished. You found the last ones without help." |
@@ -43,11 +44,13 @@ make. The three choices are ordinary radio buttons: arrows, space and enter work
 - Two strips have the same length and start at the same place. The width of a part comes from the number, never from a style.
 - The page draws what the server observed. It does not compare the numbers itself.
 - Asking for help is never described as a mistake, and its price is written before the touch.
+- What a child says is never called right or wrong. The four answers look the same, and the page says that they are kept.
 - After a gesture, the keyboard continues on the slip of paper that says what happened.
 - A pizza is compared as a strip, and the page says so.
 
 ## Known limits
 
+- After "Go on without saying", a new visit asks how they chose once more.
 - Touching "Go on" twice too fast skips the pieces, never a question.
 - The help is a drawing. Its text gives the number of parts, not which piece is longer.
 - "Something looks wrong" sends the child to an adult. Nothing is sent to anybody.

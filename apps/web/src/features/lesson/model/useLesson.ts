@@ -6,7 +6,9 @@ import {
   requestHelp,
   startLesson,
   submitAnswer,
+  submitExplanation,
   type Choice,
+  type Explanation,
   type Lesson,
   type Observed,
   type Question,
@@ -67,7 +69,9 @@ export function useLesson(locale: Locale) {
       (after) => placeAfter(lesson.question, after),
     )
   const help = (lesson: Lesson) => send(() => requestHelp(lesson, locale, soon), placeOf)
+  const explain = (lesson: Lesson, explanation: Explanation) =>
+    send(() => submitExplanation(lesson, explanation, locale, soon), placeOf)
   const goOn = (then: Lesson) => setPlace(placeOf(then))
 
-  return { place, failed, sending, start, answer, help, goOn }
+  return { place, failed, sending, start, answer, help, explain, goOn }
 }

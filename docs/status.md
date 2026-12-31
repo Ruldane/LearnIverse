@@ -7,7 +7,7 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T06, first fractions session |
-| Next eligible ticket | T06-d: a question about the reasoning after a wrong answer. Then the teacher in the lesson, and what the adult sees. Its sheet is to be written |
+| Next eligible ticket | T06-e: the teacher whom the child chose is in the lesson. Then what the adult sees. Its sheet is to be written |
 | Handoff | [T06](handoffs/T06.md) |
 | Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code |
 
@@ -40,6 +40,7 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | [T06-a](tickets/T06/T06-a.md) | done | A lesson that compares two unit fractions, judged by code, found again after a new sign-in, on the page address and through MCP. 35 protections removed: two were noticed only after two more checks. Chance alone succeeds 9 times in 100, after a first path where it did 44. No teacher has read the path |
 | [T06-b](tickets/T06/T06-b.md) | done | A child does the whole lesson in a real browser, with the keyboard alone too. 31 protections removed: two were noticed only after a test was corrected. No child and no teacher has tried it |
 | [T06-c](tickets/T06/T06-c.md) | done | A child asks for the strips before answering, on the page and through MCP. The answer then counts as helped. 31 protections removed, all noticed after three tests were completed. The previous release cannot read these lessons: the way back is in the sheet |
+| [T06-d](tickets/T06/T06-d.md) | done | After a wrong answer, the child says how they chose, or nothing, and the help answers. 37 protections removed, all noticed after three tests were completed. No teacher has read the sentences |
 
 T07 to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
 

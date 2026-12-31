@@ -4,7 +4,7 @@ from dataclasses import replace
 from uuid import UUID, uuid4
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.assessment.public import Attempt, Observation
+from learniverse.modules.assessment.public import Answers, Attempt, Explanation
 from learniverse.modules.tutoring.public import Session
 
 
@@ -37,9 +37,14 @@ class OneSession:
 class OneAttemptList:
     def __init__(self) -> None:
         self.kept: list[Attempt] = []
+        self.said: dict[tuple[UUID, int], Explanation] = {}
 
-    async def of(self, actor: Actor, session: UUID) -> list[Observation]:
-        return [attempt.observation for attempt in self.kept if attempt.session == session]
+    async def of(self, actor: Actor, session: UUID) -> Answers:
+        observed = [attempt.observation for attempt in self.kept if attempt.session == session]
+        return Answers(observed, self.said.get((session, len(observed))))
 
     async def add(self, actor: Actor, attempt: Attempt) -> None:
         self.kept.append(attempt)
+
+    async def explain(self, actor: Actor, session: UUID, turn: int, explanation: Explanation) -> None:
+        self.said[session, turn] = explanation

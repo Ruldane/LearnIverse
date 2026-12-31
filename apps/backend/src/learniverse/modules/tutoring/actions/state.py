@@ -1,6 +1,5 @@
 """What the actions of a lesson say about it."""
 
-from collections.abc import Sequence
 from typing import Literal
 from uuid import UUID
 
@@ -8,7 +7,7 @@ from pydantic import Field
 
 from learniverse.actions.catalog import Contract
 from learniverse.kernel.language import Language
-from learniverse.modules.assessment.public import Observation
+from learniverse.modules.assessment.public import Answers, Explanation, Observation
 from learniverse.modules.lessons.public import UNIT_FRACTIONS, QuestionTexts, Scene
 from learniverse.modules.tutoring.application import place_after
 from learniverse.modules.tutoring.ports import Session
@@ -46,11 +45,16 @@ class LessonState(Contract):
         description="What was observed in the last answer. `not_observed`: the child did not know."
     )
     question: AskedQuestion | None = Field(description="None when the lesson has ended.")
+    # A default for the answers that the previous release kept, see ADR 0017.
+    explanation: Literal["none", "waiting"] | Explanation = Field(
+        default="none",
+        description="`waiting`: after this wrong answer, the child may say how they chose, or say nothing. "
+        "Then what they said. It is their own word, never a conclusion about them.",
+    )
 
 
-def describe(
-    session: Session, observed: Sequence[Observation], texts: QuestionTexts, language: Language
-) -> LessonState:
+def describe(session: Session, answers: Answers, texts: QuestionTexts, language: Language) -> LessonState:
+    observed = answers.observed
     place = place_after(UNIT_FRACTIONS, observed, session.help_turn)
     asked = None
     if question := place.question:
@@ -62,11 +66,15 @@ def describe(
             help="strips" if place.helped else "none",
             help_asked=place.help_asked,
         )
+    last = observed[-1] if observed else None
+    # Only when the same question comes back: not when the next one has help that was asked.
+    explained = last == "incorrect" and place.helped and not place.help_asked
     return LessonState(
         session_id=session.id,
         lesson="unit_fractions",
         turn=len(observed) + 1,
         state="asking" if asked else "done" if place.reached else "to_see_again",
-        last=observed[-1] if observed else None,
+        last=last,
         question=asked,
+        explanation=(answers.explanation or "waiting") if explained else "none",
     )

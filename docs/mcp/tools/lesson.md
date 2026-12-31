@@ -3,7 +3,8 @@
 Code: `apps/backend/src/learniverse/modules/lessons/actions/`. Why it is built this way:
 [ADR 0014](../../adr/0014-the-server-applies-a-brief-without-showing-it.md) for the first problem,
 [ADR 0019](../../adr/0019-the-place-in-a-lesson-is-computed.md) for the lesson,
-[ADR 0020](../../adr/0020-help-that-was-asked-is-kept-with-the-lesson.md) for the help.
+[ADR 0020](../../adr/0020-help-that-was-asked-is-kept-with-the-lesson.md) for the help,
+[ADR 0021](../../adr/0021-what-a-child-says-is-kept-as-their-word.md) for what the child says.
 
 ## `first_activity_get`, version 1
 
@@ -20,7 +21,7 @@ The first maths problem of the child who is learning. Contract: `contracts/actio
 The server chooses from what an adult said for maths. The caller cannot choose, and is not told.
 Refusals: the same four as [`profile_get`](profile.md), with `lesson:read` for `missing_scope`.
 
-## `lesson_start`, `lesson_get`, `hint_request` and `attempt_submit`, version 1
+## `lesson_start`, `lesson_get`, `hint_request`, `attempt_submit` and `explanation_submit`, version 1
 
 A lesson where the child compares one part of two equal wholes. Code: `modules/tutoring/actions/`. Contracts: the file of each
 name in `contracts/actions/`.
@@ -33,9 +34,10 @@ name in `contracts/actions/`.
 | `lesson_get` | `locale`. Gives `session`: the lesson that is open or the last one, null before the first, or when the last one was ended by another release |
 | `attempt_submit` | `session_id` and `turn` as given with the question, `answer`: `first`, `second` or `unsure`, `locale`, `request_id` |
 | `hint_request` | `session_id`, `turn`, `locale`, `request_id`. Shows the strips for the question that waits. The number stays the same |
-| Effect, cost, consent | All but `lesson_get` keep something: a lesson, a request for help, an answer. Costs nothing, sends nothing outside |
+| `explanation_submit` | `session_id`, `turn`, `explanation`: `bigger_number`, `guess`, `slip` or `other`, `locale`, `request_id`. What the child said, never your own idea |
+| Effect, cost, consent | All but `lesson_get` keep something: a lesson, a request for help, an answer, what the child said. Costs nothing, sends nothing outside |
 
-All four describe the lesson with the same words:
+All five describe the lesson with the same words:
 
 | Field | Meaning |
 |---|---|
@@ -43,6 +45,7 @@ All four describe the lesson with the same words:
 | `state` | `asking`, `done` (found without help), `to_see_again` (the lesson ended before that) |
 | `last` | `independent_correct`, `assisted_correct`, `incorrect`, or `not_observed` when the child did not know |
 | `question` | `scene` (`strips` or `pizzas`), the number of equal parts of the `first` and the `second`, the `statement`, `help` and `help_asked`. Null at the end |
+| `explanation` | `none`. `waiting`: after this wrong answer, ask the child how they chose, once. They may say nothing. Then what they said |
 
 With `help` at `strips`, show two strips of the same length, cut into these parts, one above the other. No field says which answer
 is right. `help_asked` is true when the child asked before answering: do not tell them that they were wrong. Ask for help only when

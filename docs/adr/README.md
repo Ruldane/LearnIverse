@@ -24,5 +24,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0018](0018-the-history-of-a-job.md) | The database writes the history of a job, and a reader comes back by number | Accepted |
 | [0019](0019-the-place-in-a-lesson-is-computed.md) | The place of a child in a lesson is computed from judged answers | Accepted |
 | [0020](0020-help-that-was-asked-is-kept-with-the-lesson.md) | Help that a child asked for is kept with the lesson | Accepted |
+| [0021](0021-what-a-child-says-is-kept-as-their-word.md) | What a child says about a wrong answer is kept as their word | Accepted |
 
 Template: [0000-template.md](0000-template.md).

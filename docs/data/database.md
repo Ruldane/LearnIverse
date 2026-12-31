@@ -33,6 +33,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `learn.profiles` | learners | `api`, `mcp` | See [identity](identity.md#profiles) |
 | `tutor.sessions` | tutoring | `api`, `mcp`, for the child of the session only | With the profile |
 | `assessment.attempts` | assessment | `api`, `mcp`, for the child of the session only. Added, never changed | With the profile |
+| `assessment.explanations` | assessment | `api`, `mcp`, for the child of the session only. Added, never changed | With the profile |
 
 ## Add a migration
 

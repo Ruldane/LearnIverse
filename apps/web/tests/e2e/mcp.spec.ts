@@ -25,6 +25,7 @@ type Client = Awaited<ReturnType<Assistant['connect']>>
 async function readAboutLeo(client: Client) {
   expect((await client.listTools()).tools.map(({ name }) => name)).toEqual([
     'attempt_submit',
+    'explanation_submit',
     'first_activity_get',
     'hint_request',
     'lesson_get',

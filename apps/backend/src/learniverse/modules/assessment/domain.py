@@ -1,5 +1,6 @@
 """What a child answered, and what was observed. A fact about one answer, never about the child."""
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal
 from uuid import UUID
@@ -7,6 +8,8 @@ from uuid import UUID
 # Not `type` statements: they would become references in the public contract.
 Answer = Literal["first", "second", "unsure"]
 Observation = Literal["independent_correct", "assisted_correct", "incorrect", "not_observed"]
+# What the child said about a wrong answer, in their own view. Never a conclusion about them.
+Explanation = Literal["bigger_number", "guess", "slip", "other"]
 
 
 def observe(answer: Answer, right: Answer, *, helped: bool) -> Observation:
@@ -30,3 +33,12 @@ class Attempt:
     helped: bool
     answer: Answer
     observation: Observation
+
+
+@dataclass(frozen=True)
+class Answers:
+    """What was observed in a lesson, in the order of the answers."""
+
+    observed: Sequence[Observation] = ()
+    # About the last answer only.
+    explanation: Explanation | None = None

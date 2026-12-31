@@ -158,7 +158,22 @@
     "chooseFirst": "Choose one first.",
     "helpFirst": "Help me first",
     "helpFirstDetail": "The strips are cut for you. It counts as an answer with help, not as a mistake.",
+    "explaining": {
+      "question": "Not this one. How did you choose?",
+      "detail": "There is no bad answer here. What you say is kept with your lesson, and the help answers it.",
+      "ways": {
+        "bigger_number": "{bigger} is bigger than {smaller}",
+        "guess": "I guessed",
+        "slip": "I touched the wrong one",
+        "other": "Another idea"
+      },
+      "nothing": "Go on without saying"
+    },
     "help": {
+      "bigger_number": "It is true that {bigger} is bigger than {smaller}. Here, these numbers say how many equal parts there are. Look at the size of one part in each strip, then choose again.",
+      "guess": "Thank you for saying it. This time, no need to guess: here are the strips, cut into equal parts. Look at the coloured pieces, then choose again.",
+      "slip": "That happens. Here are the strips, cut into equal parts. Take your time, then choose again.",
+      "other": "Thank you. Compare your idea with the strips, cut into equal parts. Look at the coloured pieces, then choose again.",
       "asked": "Here are the strips, cut into equal parts. Look at the coloured pieces, then choose.",
       "incorrect": "Not this one. Here are the strips, cut into equal parts. Look at the coloured pieces, then choose again.",
       "not_observed": "That’s fine. Here are the strips, cut into equal parts. Look at the coloured pieces, then choose again."

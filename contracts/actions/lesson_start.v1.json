@@ -144,6 +144,29 @@
           }
         ],
         "description": "None when the lesson has ended."
+      },
+      "explanation": {
+        "anyOf": [
+          {
+            "enum": [
+              "none",
+              "waiting"
+            ],
+            "type": "string"
+          },
+          {
+            "enum": [
+              "bigger_number",
+              "guess",
+              "slip",
+              "other"
+            ],
+            "type": "string"
+          }
+        ],
+        "default": "none",
+        "description": "`waiting`: after this wrong answer, the child may say how they chose, or say nothing. Then what they said. It is their own word, never a conclusion about them.",
+        "title": "Explanation"
       }
     },
     "required": [

@@ -4,6 +4,7 @@ import { useI18n } from '../../../shared/i18n/I18n'
 import type { Lesson as At } from '../api/lesson'
 import { useLesson } from '../model/useLesson'
 import { Asking } from './Asking'
+import { Explaining } from './Explaining'
 import { Seeing } from './Seeing'
 import { Slip } from './Slip'
 
@@ -11,9 +12,11 @@ import { Slip } from './Slip'
 export function Lesson() {
   const { locale, texts } = useI18n()
   const { lesson: words } = texts
-  const { place, failed, sending, start, answer, help, goOn } = useLesson(locale)
+  const { place, failed, sending, start, answer, help, explain, goOn } = useLesson(locale)
   // On arrival the page is read from its top. After a gesture, what follows it is read.
   const [touched, setTouched] = useState(false)
+  // The answer about which the child said nothing. The page asks again after a new visit.
+  const [silent, setSilent] = useState<string>()
   const after = (gesture: () => unknown) => () => {
     setTouched(true)
     void gesture()
@@ -33,6 +36,7 @@ export function Lesson() {
     return <Seeing {...place} goOn={() => goOn(place.then)} />
   }
   const at = step === 'at' ? place.lesson : null
+  const turn = `${at?.session_id} ${at?.turn}`
   return (
     <>
       {failed && (
@@ -40,9 +44,17 @@ export function Lesson() {
           {words.failed}
         </p>
       )}
-      {at?.question ? (
+      {at?.question && at.explanation === 'waiting' && silent !== turn ? (
+        <Explaining
+          key={turn}
+          question={at.question}
+          follow={touched}
+          explain={(explanation) => after(() => explain(at, explanation))()}
+          sayNothing={after(() => setSilent(turn))}
+        />
+      ) : at?.question ? (
         <Asking
-          key={`${at.session_id} ${at.turn} ${at.question.help}`}
+          key={`${turn} ${at.question.help}`}
           lesson={at}
           follow={touched}
           sending={sending}

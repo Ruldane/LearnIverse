@@ -158,7 +158,22 @@
     "chooseFirst": "Choisis d’abord.",
     "helpFirst": "Aide-moi d’abord",
     "helpFirstDetail": "Les bandes sont coupées pour toi. Ta réponse compte comme une réponse avec aide, pas comme une erreur.",
+    "explaining": {
+      "question": "Pas celui-là. Comment as-tu choisi ?",
+      "detail": "Il n’y a pas de mauvaise réponse ici. Ce que tu dis est gardé avec ta leçon, et l’aide te répond.",
+      "ways": {
+        "bigger_number": "{bigger} est plus grand que {smaller}",
+        "guess": "J’ai deviné",
+        "slip": "J’ai touché le mauvais",
+        "other": "Une autre idée"
+      },
+      "nothing": "Continuer sans le dire"
+    },
     "help": {
+      "bigger_number": "C’est vrai que {bigger} est plus grand que {smaller}. Ici, ces nombres disent combien il y a de parts égales. Regarde la taille d’une part dans chaque bande, puis choisis à nouveau.",
+      "guess": "Merci de le dire. Cette fois, pas besoin de deviner : voici les bandes, coupées en parts égales. Regarde les morceaux en couleur, puis choisis à nouveau.",
+      "slip": "Ça arrive. Voici les bandes, coupées en parts égales. Prends ton temps, puis choisis à nouveau.",
+      "other": "Merci. Compare ton idée avec les bandes, coupées en parts égales. Regarde les morceaux en couleur, puis choisis à nouveau.",
       "asked": "Voici les bandes, coupées en parts égales. Regarde les morceaux en couleur, puis choisis.",
       "incorrect": "Pas celui-là. Voici les bandes, coupées en parts égales. Regarde les morceaux en couleur, puis choisis à nouveau.",
       "not_observed": "Ce n’est pas grave. Voici les bandes, coupées en parts égales. Regarde les morceaux en couleur, puis choisis à nouveau."

@@ -8,7 +8,7 @@ from learniverse.actions.catalog import Action, Change
 from learniverse.actions.dispatcher import ActionRefused
 from learniverse.kernel.access import Actor
 from learniverse.kernel.language import Language
-from learniverse.modules.assessment.public import Answer, Attempt, Attempts, observe
+from learniverse.modules.assessment.public import Answer, Answers, Attempt, Attempts, observe
 from learniverse.modules.labs.public import longer_part
 from learniverse.modules.lessons.public import UNIT_FRACTIONS, QuestionTexts
 from learniverse.modules.tutoring.actions.state import LessonState, describe
@@ -35,7 +35,7 @@ def attempt_submit(
         session = await sessions.hold(actor, asked.session_id)
         if session is None:
             raise ActionRefused("question_changed")
-        observed = await attempts.of(actor, session.id)
+        observed = (await attempts.of(actor, session.id)).observed
         place = place_after(UNIT_FRACTIONS, observed, session.help_turn)
         question = place.question
         if question is None or asked.turn != len(observed) + 1:
@@ -55,7 +55,7 @@ def attempt_submit(
                 observation,
             ),
         )
-        state = describe(session, [*observed, observation], texts, asked.locale)
+        state = describe(session, Answers([*observed, observation]), texts, asked.locale)
         if state.state != "asking":
             await sessions.end(actor, session.id)
         return state

@@ -223,3 +223,21 @@
 .help-first span {
   max-width: 34rem;
 }
+
+/* What the child may say: one under the other, so no answer looks like the right one. */
+.ways {
+  display: grid;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  gap: 0.75rem;
+  justify-items: start;
+  list-style: none;
+}
+
+.ways button {
+  margin-top: 0;
+}
+
+.ways .quiet {
+  border-style: dashed;
+}

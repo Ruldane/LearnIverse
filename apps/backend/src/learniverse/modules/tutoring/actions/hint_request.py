@@ -31,13 +31,13 @@ def hint_request(
         session = await sessions.hold(actor, asked.session_id)
         if session is None:
             raise ActionRefused("question_changed")
-        observed = await attempts.of(actor, session.id)
-        place = place_after(UNIT_FRACTIONS, observed, session.help_turn)
-        if place.question is None or asked.turn != len(observed) + 1:
+        answers = await attempts.of(actor, session.id)
+        place = place_after(UNIT_FRACTIONS, answers.observed, session.help_turn)
+        if place.question is None or asked.turn != len(answers.observed) + 1:
             raise ActionRefused("question_changed")
         # Asked again, or after a difficulty: the strips are there already, and nothing changes.
         helped = await sessions.show_help(actor, session.id, asked.turn)
-        return describe(helped, observed, texts, asked.locale)
+        return describe(helped, answers, texts, asked.locale)
 
     return Action(
         name="hint_request",

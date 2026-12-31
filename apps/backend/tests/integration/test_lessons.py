@@ -175,53 +175,55 @@ def test_both_channels_follow_the_same_lesson(
     assert rows(migrated, "SELECT by_assistant FROM assessment.attempts ORDER BY turn") == [False, True]
 
 
+def at_once(home: Home, *calls: tuple[Actor, str, dict[str, Any]]) -> list[Any]:
+    """All at the same moment, on several connections."""
+
+    async def story(begin: Any, receipts: Any) -> list[Any]:
+        dispatcher = Dispatcher(postgres_catalog(begin), PostgresRefusals(begin), receipts)
+
+        async def one(actor: Actor, name: str, asked: dict[str, Any]) -> Any:
+            try:
+                caller = Caller(actor, frozenset({"practice:use"}), "http")
+                return (await dispatcher.invoke(caller, name, asked)).model_dump(mode="json")
+            except ActionRefused as refused:
+                return refused.code
+
+        return list(await asyncio.gather(*(one(*each) for each in calls)))
+
+    return home.use(story)
+
+
+def begin_lesson(home: Home, actor: Actor) -> dict[str, Any]:
+    asked = {"lesson": "unit_fractions", "locale": "en", "request_id": str(uuid4())}
+    [at] = at_once(home, (actor, "lesson_start", asked))
+    started: dict[str, Any] = at
+    return started
+
+
 class TestTheDatabaseAlone:
     @pytest.fixture
     def home(self, migrated: str) -> Home:
         return Home(migrated)
-
-    def ask(self, home: Home, *calls: tuple[Actor, str, dict[str, Any]]) -> list[Any]:
-        """All at the same moment, on several connections."""
-
-        async def story(begin: Any, receipts: Any) -> list[Any]:
-            dispatcher = Dispatcher(postgres_catalog(begin), PostgresRefusals(begin), receipts)
-
-            async def one(actor: Actor, name: str, asked: dict[str, Any]) -> Any:
-                try:
-                    caller = Caller(actor, frozenset({"practice:use"}), "http")
-                    return (await dispatcher.invoke(caller, name, asked)).model_dump(mode="json")
-                except ActionRefused as refused:
-                    return refused.code
-
-            return list(await asyncio.gather(*(one(*each) for each in calls)))
-
-        return home.use(story)
-
-    def begin(self, home: Home, actor: Actor) -> dict[str, Any]:
-        asked = {"lesson": "unit_fractions", "locale": "en", "request_id": str(uuid4())}
-        [at] = self.ask(home, (actor, "lesson_start", asked))
-        started: dict[str, Any] = at
-        return started
 
     def test_two_starts_at_the_same_moment_open_one_session(self, home: Home) -> None:
         def begin() -> tuple[Actor, str, dict[str, Any]]:
             asked = {"lesson": "unit_fractions", "locale": "en", "request_id": str(uuid4())}
             return home.leo, "lesson_start", asked
 
-        at, *others = self.ask(home, *(begin() for _ in range(5)))
+        at, *others = at_once(home, *(begin() for _ in range(5)))
         assert others == [at] * 4
         assert len(home.families.admin("SELECT id FROM tutor.sessions")) == 1
 
     def test_one_question_receives_one_answer(self, home: Home) -> None:
-        at = self.begin(home, home.leo)
-        said = self.ask(home, *((home.leo, "attempt_submit", reply(at, "first")) for _ in range(5)))
+        at = begin_lesson(home, home.leo)
+        said = at_once(home, *((home.leo, "attempt_submit", reply(at, "first")) for _ in range(5)))
         assert said.count("question_changed") == 4
         assert home.families.admin(KEPT) == ["independent_correct"]
 
     def test_help_and_an_answer_at_the_same_moment(self, home: Home) -> None:
         """Whoever is first: the answer says whether the strips were there before it."""
-        at = self.begin(home, home.leo)
-        helped, answered = self.ask(
+        at = begin_lesson(home, home.leo)
+        helped, answered = at_once(
             home, (home.leo, "hint_request", ask_help(at)), (home.leo, "attempt_submit", reply(at, "first"))
         )
         expected = "independent_correct" if helped == "question_changed" else "assisted_correct"
@@ -229,14 +231,14 @@ class TestTheDatabaseAlone:
         assert home.families.admin(KEPT) == [expected]
 
     def test_help_is_kept_for_one_lesson(self, home: Home) -> None:
-        self.begin(home, home.leo)
+        begin_lesson(home, home.leo)
         home.families.admin("UPDATE tutor.sessions SET ended_at = now()")
-        self.ask(home, (home.leo, "hint_request", ask_help(self.begin(home, home.leo))))
+        at_once(home, (home.leo, "hint_request", ask_help(begin_lesson(home, home.leo))))
         assert home.families.admin("SELECT help_turn FROM tutor.sessions ORDER BY id") == [None, 1]
 
     def test_the_rows_of_others_do_not_exist(self, home: Home) -> None:
-        at = self.begin(home, home.leo)
-        self.ask(home, (home.leo, "attempt_submit", reply(at, "first")))
+        at = begin_lesson(home, home.leo)
+        at_once(home, (home.leo, "attempt_submit", reply(at, "first")))
         found = home.families
         nobody = [(), (found.ana, found.anas), (found.ben, found.bens, home.zoe.profile_id)]
         siblings = [
@@ -250,7 +252,7 @@ class TestTheDatabaseAlone:
                 assert api.execute(text("UPDATE tutor.sessions SET ended_at = now()")).rowcount == 0
 
     def test_an_answer_cannot_join_the_lesson_of_somebody_else(self, home: Home) -> None:
-        session, found = self.begin(home, home.leo)["session_id"], home.families
+        session, found = begin_lesson(home, home.leo)["session_id"], home.families
         add_one = """
             INSERT INTO assessment.attempts (workspace_id, profile_id, session_id, turn, scene, first_parts,
                 second_parts, helped, answer, observation, by_assistant)
@@ -269,20 +271,20 @@ class TestTheDatabaseAlone:
 
     def test_an_ended_lesson_takes_no_answer(self, home: Home) -> None:
         """Even when its answers do not lead to an end, as after a change of the questions."""
-        at = self.begin(home, home.leo)
+        at = begin_lesson(home, home.leo)
         home.families.admin("UPDATE tutor.sessions SET ended_at = now()")
-        assert self.ask(home, (home.leo, "attempt_submit", reply(at, "first"))) == ["question_changed"]
+        assert at_once(home, (home.leo, "attempt_submit", reply(at, "first"))) == ["question_changed"]
         assert home.families.admin(KEPT) == []
 
     def test_an_ended_lesson_never_keeps_the_child(self, home: Home) -> None:
         """Another release may read its answers in another way. The child can always start again."""
-        at = self.begin(home, home.leo)
+        at = begin_lesson(home, home.leo)
         home.families.admin("UPDATE tutor.sessions SET ended_at = now()")
-        assert self.ask(home, (home.leo, "lesson_get", {"locale": "en"})) == [{"session": None}]
-        assert self.begin(home, home.leo)["session_id"] != at["session_id"]
+        assert at_once(home, (home.leo, "lesson_get", {"locale": "en"})) == [{"session": None}]
+        assert begin_lesson(home, home.leo)["session_id"] != at["session_id"]
 
     def test_an_answer_that_was_given_does_not_change(self, home: Home) -> None:
-        self.ask(home, (home.leo, "attempt_submit", reply(self.begin(home, home.leo), "second")))
+        at_once(home, (home.leo, "attempt_submit", reply(begin_lesson(home, home.leo), "second")))
         found = home.families
         for change in ("UPDATE assessment.attempts SET answer = 'first'", "DELETE FROM assessment.attempts"):
             with (
@@ -292,6 +294,6 @@ class TestTheDatabaseAlone:
                 leo.execute(text(change))
 
     def test_everything_goes_with_the_child(self, home: Home) -> None:
-        self.ask(home, (home.leo, "attempt_submit", reply(self.begin(home, home.leo), "second")))
+        at_once(home, (home.leo, "attempt_submit", reply(begin_lesson(home, home.leo), "second")))
         home.families.admin("DELETE FROM learn.profiles WHERE alias = 'Leo'")
         assert home.families.admin(KEPT) == home.families.admin("SELECT id FROM tutor.sessions") == []

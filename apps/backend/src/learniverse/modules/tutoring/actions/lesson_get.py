@@ -35,8 +35,8 @@ def lesson_get(
             raise ActionRefused("no_active_profile") from None
         if session is None:
             return LessonGetResult(session=None)
-        observed = await attempts.of(actor, session.id)
-        state = describe(session, observed, texts, asked.locale)
+        answers = await attempts.of(actor, session.id)
+        state = describe(session, answers, texts, asked.locale)
         if session.ended and state.state == "asking":
             # Another release ended it. It takes no answer, so the child would stay in front of it.
             return LessonGetResult(session=None)

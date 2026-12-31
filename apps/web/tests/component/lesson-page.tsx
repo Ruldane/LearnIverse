@@ -1,0 +1,83 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { vi } from 'vitest'
+
+import { App } from '../../src/app/App'
+
+export type Last = 'independent_correct' | 'assisted_correct' | 'incorrect' | 'not_observed' | null
+
+export const SESSION = '019b0000-0000-7000-8000-00000000000b'
+export const question = (
+  first: number,
+  second: number,
+  help = 'none',
+  scene = 'strips',
+  help_asked = false,
+) => ({
+  scene,
+  first,
+  second,
+  statement: `Compare 1/${first} and 1/${second}.`,
+  help,
+  help_asked,
+})
+export const at = (
+  turn: number,
+  last: Last,
+  asked: ReturnType<typeof question> | null,
+  state?: string,
+  explanation = 'none',
+) => ({
+  session_id: SESSION,
+  lesson: 'unit_fractions',
+  turn,
+  state: state ?? 'asking',
+  last,
+  question: asked,
+  explanation,
+})
+export const FIRST = at(1, null, question(3, 6))
+
+export type Reply = () => Response | Promise<Response>
+export const says =
+  (body: unknown, status = 200): Reply =>
+  () =>
+    Response.json(body, { status })
+export const cut: Reply = () => Promise.reject(new TypeError('network'))
+
+/** Each list is played in order, and its last reply stays. */
+export function open(replies: {
+  get?: Reply[]
+  start?: Reply[]
+  submit?: Reply[]
+  help?: Reply[]
+  explain?: Reply[]
+}) {
+  window.history.replaceState(null, '', '/learn')
+  const lists: Record<string, Reply[]> = {
+    '/api/v1/actions/lesson_get': replies.get ?? [says({ session: FIRST })],
+    '/api/v1/actions/lesson_start': replies.start ?? [],
+    '/api/v1/actions/attempt_submit': replies.submit ?? [],
+    '/api/v1/actions/hint_request': replies.help ?? [],
+    '/api/v1/actions/explanation_submit': replies.explain ?? [],
+  }
+  const fetch = vi.fn<typeof globalThis.fetch>(async (address) => {
+    const list = lists[address as string]
+    const reply = list && list.length > 1 ? list.shift() : list?.[0]
+    return reply ? reply() : new Response('', { status: 500 })
+  })
+  vi.stubGlobal('fetch', fetch)
+  const page = render(<App locale="en" />)
+  const sent = (action: string) =>
+    fetch.mock.calls
+      .filter(([address]) => address === `/api/v1/actions/${action}`)
+      .map(([, init]) => JSON.parse(init?.body as string) as Record<string, unknown>)
+  return { sent, page: page.container }
+}
+
+export const choices = () => within(screen.getByRole('radiogroup'))
+export const pick = async (name: RegExp) =>
+  userEvent.click(await screen.findByRole('radio', { name }))
+export const confirm = () =>
+  userEvent.click(screen.getByRole('button', { name: 'This is my answer' }))
+export const cuts = (page: HTMLElement) => page.querySelectorAll('.strip .taken').length

@@ -4,6 +4,7 @@ import { useI18n } from '../../../shared/i18n/I18n'
 import type { Choice, Lesson, Question } from '../api/lesson'
 import { Piece, Words } from './Pieces'
 import { Slip } from './Slip'
+import { withNumbers } from './words'
 
 interface Props {
   lesson: Lesson & { question: Question }
@@ -13,15 +14,21 @@ interface Props {
   help: () => void
 }
 
+/** Why the strips are cut, for the words that come with them. */
+function reasonOf({ question, last, explanation }: Props['lesson']) {
+  if (question.help_asked) return 'asked'
+  if (explanation !== 'none' && explanation !== 'waiting') return explanation
+  return last === 'not_observed' ? last : 'incorrect'
+}
+
 /** Touching a piece only chooses it: a touch by accident is not an answer. */
 export function Asking({ lesson, follow, sending, answer, help }: Props) {
-  const { question, last, turn } = lesson
+  const { question, turn } = lesson
   const texts = useI18n().texts.lesson
   const [chosen, setChosen] = useState<Choice>()
   const [forgotten, setForgotten] = useState(false)
   const statement = useId()
   const cut = question.help === 'strips'
-  const reason = question.help_asked ? 'asked' : last === 'not_observed' ? last : 'incorrect'
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
@@ -41,7 +48,7 @@ export function Asking({ lesson, follow, sending, answer, help }: Props) {
   return (
     <form onSubmit={submit}>
       <Slip follow={follow}>
-        {cut && <p>{texts.help[reason]}</p>}
+        {cut && <p>{withNumbers(texts.help[reasonOf(lesson)], question)}</p>}
         <p className="statement" id={statement}>
           {question.statement}
         </p>
