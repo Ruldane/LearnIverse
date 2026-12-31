@@ -8,9 +8,9 @@ from typing import Any
 
 import pytest
 
-from learniverse.actions.catalog import Catalog, InvalidAction
+from learniverse.actions.catalog import Action, Catalog, InvalidAction
 from learniverse.bootstrap.catalog import create_catalog
-from tests.fakes.actions import ECHO
+from tests.fakes.actions import CHANGE, ECHO
 from tests.fakes.chosen import SameTeacher
 from tests.fakes.profiles import EveryProfile
 from tests.fakes.starts import SameStart
@@ -21,7 +21,6 @@ CONTRACTS = Path("/contracts/actions")
 @pytest.mark.parametrize(
     "change",
     [
-        {"risk": "write"},
         {"risk": "sensitive"},
         {"consent_purposes": frozenset({"cloud"})},
         {"cost_class": "tokens"},
@@ -54,6 +53,13 @@ def test_an_action_without_a_clear_identity_or_right_is_refused(change: dict[str
         Catalog([replace(ECHO, **change)])
 
 
+@pytest.mark.parametrize("action", [replace(CHANGE, risk="read"), replace(ECHO, risk="write")], ids=str)
+def test_an_action_writes_if_and_only_if_its_requests_have_an_identifier(action: Action[Any, Any]) -> None:
+    with pytest.raises(InvalidAction, match="request_id"):
+        Catalog([action])
+    assert list(Catalog([CHANGE, ECHO])) == [CHANGE, ECHO]
+
+
 def test_two_actions_never_share_a_name() -> None:
     with pytest.raises(InvalidAction, match="twice"):
         Catalog([ECHO, replace(ECHO, version=2)])
@@ -67,6 +73,11 @@ def test_actions_are_listed_in_the_same_order_whatever_the_registration() -> Non
 def test_no_contract_sends_the_reader_to_another_place() -> None:
     for action in create_catalog(EveryProfile(), SameStart(), SameTeacher()):
         assert not {"$ref", "$defs"} & set(re.findall(r"\$\w+", json.dumps(action.contract())))
+
+
+def test_a_contract_keeps_the_words_written_beside_a_shared_part() -> None:
+    [choose] = [a for a in create_catalog(EveryProfile(), SameStart(), SameTeacher()) if a.risk == "write"]
+    assert "teacher_list" in choose.contract()["input_schema"]["properties"]["teacher"]["description"]
 
 
 def test_every_contract_is_the_recorded_one() -> None:

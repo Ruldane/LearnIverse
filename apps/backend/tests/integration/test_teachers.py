@@ -2,7 +2,7 @@
 
 import asyncio
 from contextlib import suppress
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
@@ -20,11 +20,12 @@ from tests.integration.conftest import connect, url
 from tests.integration.families import Families
 from tests.integration.test_profiles import SAME_ORIGIN, add, enter, open_family
 
-TEACHER = "/api/v1/teacher"
+TEACHER = "/api/v1/actions/teacher_choose"
 
 
 def choose(browser: TestClient, teacher: object, **headers: str) -> tuple[int, str]:
-    answer = browser.put(TEACHER, json={"teacher": teacher}, headers=headers or SAME_ORIGIN)
+    asked = {"teacher": teacher, "request_id": str(uuid4())}
+    answer = browser.post(TEACHER, json=asked, headers=headers or SAME_ORIGIN)
     return answer.status_code, "" if answer.is_success else answer.json()["code"]
 
 
@@ -50,12 +51,12 @@ def test_a_child_finds_their_teacher_again_and_can_change(
     leo = add(browser, family, "Leo")
     enter(browser, family, leo)
     assert chosen(browser) == []
-    assert choose(browser, "pico") == (204, "")
-    assert choose(browser, "pico") == (204, "")
+    assert choose(browser, "pico") == (200, "")
+    assert choose(browser, "pico") == (200, "")
     back_to_the_adult(browser, provider)
     enter(browser, family, leo)
     assert chosen(browser) == ["pico"]
-    assert choose(browser, "bo") == (204, "")
+    assert choose(browser, "bo") == (200, "")
     assert chosen(browser) == ["bo"]
 
 
@@ -64,7 +65,7 @@ def test_two_children_have_two_teachers(browser: TestClient, provider: FakeProvi
     for child, teacher in ((leo, "pico"), (mia, "lina")):
         enter(browser, family, child)
         assert chosen(browser) == []
-        assert choose(browser, teacher) == (204, "")
+        assert choose(browser, teacher) == (200, "")
         back_to_the_adult(browser, provider)
     enter(browser, family, leo)
     assert chosen(browser) == ["pico"]
@@ -88,7 +89,8 @@ def test_nobody_chooses_in_the_place_of_a_child(browser: TestClient, family: str
 def test_only_a_teacher_of_the_list_can_be_chosen(browser: TestClient, family: str, wrong: object) -> None:
     enter(browser, family, add(browser, family, "Leo"))
     assert choose(browser, wrong)[0] == 422
-    more = browser.put(TEACHER, json={"teacher": "bo", "profile_id": "1"}, headers=SAME_ORIGIN)
+    asked = {"teacher": "bo", "request_id": str(uuid4()), "profile_id": "1"}
+    more = browser.post(TEACHER, json=asked, headers=SAME_ORIGIN)
     assert more.status_code == 422
     assert chosen(browser) == []
 
@@ -99,7 +101,7 @@ def test_a_teacher_that_is_gone_counts_as_no_choice(browser: TestClient, family:
     with connect("postgres", migrated).begin() as admin:
         admin.execute(text("UPDATE learn.chosen_teachers SET teacher = 'gone'"))
     assert chosen(browser) == []
-    assert choose(browser, "lina") == (204, "")
+    assert choose(browser, "lina") == (200, "")
     assert chosen(browser) == ["lina"]
 
 

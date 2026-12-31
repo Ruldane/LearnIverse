@@ -4,7 +4,8 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 [ADR 0008](../adr/0008-workspaces-refused-by-the-database.md) for the workspaces,
 [ADR 0009](../adr/0009-one-session-one-child.md) for the children, [ADR 0012](../adr/0012-refusals-are-counted.md) for the refusals,
 [ADR 0013](../adr/0013-a-brief-is-closed-choices.md) for what adults say,
-[ADR 0016](../adr/0016-a-job-is-finished-by-its-last-claim.md) for the jobs.
+[ADR 0016](../adr/0016-a-job-is-finished-by-its-last-claim.md) for the jobs, [ADR 0017](../adr/0017-one-request-one-effect.md) for
+the receipts.
 
 | Database | Owner | Holds |
 |---|---|---|
@@ -23,6 +24,7 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 | `ops.alembic_version` | operations | `api`, for `/health/ready` | One row, no personal data |
 | `ops.refusals` | operations | The operator. `api` and `mcp` can only add | 30 days, or the account. See [identity](identity.md) |
 | `ops.jobs` | operations | The operator. The application has five functions and no right on the table | With the child, the account or the space. No other end yet |
+| `ops.receipts` | operations | `api`, `mcp`, for the child of the session only | One day, then erased at the next change of the same child. With the child or the account |
 | `iam.users`, `iam.sessions`, `iam.workspaces`, `iam.memberships`, `iam.assistants` | identity | `api`, `mcp` | See [identity](identity.md) |
 | `learn.briefs` | learners | `api`, for adults only. `api` and `mcp` learn where the child of the session starts from `learn.starting_pace` | With the profile, or when an adult erases it. See [identity](identity.md#profiles) |
 | `learn.chosen_teachers` | teachers | `api`, `mcp`, for the child of the session only | With the profile |

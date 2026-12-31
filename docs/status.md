@@ -6,8 +6,8 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 
 | | |
 |---|---|
-| Active lot | T05, jobs that survive a stop. T05-a is finished |
-| Next eligible ticket | T05-b, the same request sent twice has one effect and one answer, on the page and through MCP. Its sheet is to be written. |
+| Active lot | T05, jobs that survive a stop. T05-a and T05-b are finished |
+| Next eligible ticket | T05-c, somebody follows a long work, and finds it again after a cut. Its sheet is to be written. |
 | Handoff | [T05](handoffs/T05.md) |
 | Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects the problem |
 
@@ -35,6 +35,7 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | [T04-b](tickets/T04/T04-b.md) | done | Two children of one family get two different first problems, on the page and through MCP. They never receive the reason. 20 protections removed, all noticed. No teacher has read the problems |
 | [T04-c](tickets/T04/T04-c.md) | done | A child chooses one of three written teachers and finds it again. Neither the adult nor a brother or sister reads or changes the choice. 21 protections removed, all noticed after three new tests. One sentence for each teacher, no conversation |
 | [T05-a](tickets/T05/T05-a.md) | done | Real worker processes killed, paused and woken up: the effect exists once. 45 protections removed, all noticed or held by a second one, after three new tests. No job of a person exists yet, no worker is started |
+| [T05-b](tickets/T05/T05-b.md) | done | The same request sent twice, at the same moment, or on the page then by an assistant, has one effect and one answer. First action that writes: choosing a teacher. 33 protections removed, all noticed after one new test. The routes of the adult are not covered |
 
 T05 to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
 

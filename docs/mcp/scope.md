@@ -1,7 +1,7 @@
 # MCP scope
 
-State: the process `mcp` offers three tools, [`profile_get`](tools/profile.md),
-[`first_activity_get`](tools/lesson.md) and [`teacher_list`](tools/teacher.md), to an adult's own client.
+State: the process `mcp` offers four tools, [`profile_get`](tools/profile.md),
+[`first_activity_get`](tools/lesson.md), [`teacher_list` and `teacher_choose`](tools/teacher.md), to an adult's own client.
 How to connect one: [connect](connect.md).
 Source: blueprint card [s08b](../../references/blueprint/v1/s08b.md).
 
@@ -23,7 +23,6 @@ A client sees only the tools whose rights its token has. The dispatcher checks t
 | Obtain a shell, a file system path or a database query | Not an educational action |
 | Call development agents or repository tools | Different team, different trust boundary |
 | Read or write what an adult says about how a child learns | It can sound like a label, and it leaves this computer with an application. [ADR 0013](../adr/0013-a-brief-is-closed-choices.md) |
-| Choose the teacher of a child | The child does it on the page. No action can write until a change is protected, [ADR 0015](../adr/0015-a-child-chooses-a-written-teacher.md) |
 
 An action that exists in the product and is not callable by the tutor is added here with its reason.
 
@@ -32,9 +31,11 @@ An action that exists in the product and is not callable by the tutor is added h
 1. Declare it in `modules/<module>/actions/<name>.py` and add it to `bootstrap/catalog.py`.
 2. If it needs a consent, a budget, an approval, a job or a trace of its successes, the process refuses to start: write that protection
    first, then widen `ENFORCED` in `actions/catalog.py`.
-3. Run `backend-checks`. The failing test shows the contract to record in `contracts/actions/`. Once others use it, a
+3. If it writes, its input is a `Change`: the dispatcher then makes each request once. It touches our database only, its answer
+   holds no words of a child, and it never waits for a model. See [ADR 0017](../adr/0017-one-request-one-effect.md).
+4. Run `backend-checks`. The failing test shows the contract to record in `contracts/actions/`. Once others use it, a
    change that breaks them needs a new version, and the old file stays.
-4. Describe it in `tools/<family>.md`. The text under an input or a result class is public.
-5. Give both channels the same questions in `tests/integration/test_parity.py`: one success, one refusal, one wrong input.
-6. A new scope is added in `infra/identity/apply.sh`, `infra/identity/assistant.json` and `SESSION_SCOPES`. Decide first what
+5. Describe it in `tools/<family>.md`. The text under an input or a result class is public.
+6. Give both channels the same questions in `tests/integration/test_parity.py`: one success, one refusal, one wrong input.
+7. A new scope is added in `infra/identity/apply.sh`, `infra/identity/assistant.json` and `SESSION_SCOPES`. Decide first what
    may leave this computer: an assistant is an application that Learniverse does not control.

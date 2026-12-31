@@ -1,12 +1,21 @@
-"""An action and a trace that only exist for the tests of the catalog, the dispatcher and the channels."""
+"""Actions, a trace and receipts for the tests of the catalog, the dispatcher and the channels."""
 
+from collections.abc import Awaitable, Callable
+from dataclasses import replace
+from typing import Any
 from uuid import UUID
 
-from learniverse.actions.catalog import Action, Contract
+from learniverse.actions.catalog import Action, Change, Contract
 from learniverse.kernel.access import Actor
+from learniverse.kernel.errors import RequestReused
 
 
 class EchoInput(Contract):
+    lesson: UUID
+    minutes: int = 5
+
+
+class ChangeInput(Change):
     lesson: UUID
     minutes: int = 5
 
@@ -29,7 +38,25 @@ class Trace:
         self.kept.append((actor, channel, action, code))
 
 
-async def _echo(_: Actor, asked: EchoInput) -> EchoResult:
+class Receipts:
+    """Kept in memory, without any of the guarantees of the real ones."""
+
+    def __init__(self) -> None:
+        self.kept: dict[tuple[Actor, str, UUID], tuple[str, str]] = {}
+
+    async def once(
+        self, actor: Actor, action: str, request_id: UUID, asked: str, act: Callable[[], Awaitable[str]]
+    ) -> str:
+        key = (actor, action, request_id)
+        if key not in self.kept:
+            self.kept[key] = (asked, await act())
+        before, answer = self.kept[key]
+        if before != asked:
+            raise RequestReused
+        return answer
+
+
+async def _echo(_: Actor, asked: EchoInput | ChangeInput) -> EchoResult:
     return EchoResult(lesson=asked.lesson, minutes=asked.minutes)
 
 
@@ -48,3 +75,5 @@ ECHO = Action(
     agent_callable=False,
     handler=_echo,
 )
+_WRITES: dict[str, Any] = {"name": "change", "input_model": ChangeInput, "risk": "write"}
+CHANGE = replace(ECHO, **_WRITES)

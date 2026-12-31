@@ -20,6 +20,18 @@ async function signInAgain(page: Page, address: string) {
   await expect(page.getByText('Go back to the application.')).toBeVisible()
 }
 
+/** Pico, then Bo, then the first request again: Bo stays. */
+async function chooseTwice(client: Awaited<ReturnType<Assistant['connect']>>) {
+  const pico = { teacher: 'pico', request_id: crypto.randomUUID() }
+  for (const wish of [pico, { teacher: 'bo', request_id: crypto.randomUUID() }, pico]) {
+    const kept = await client.callTool({ name: 'teacher_choose', arguments: wish })
+    expect(kept.structuredContent).toEqual({ teacher: wish.teacher })
+  }
+  const listed = await client.callTool({ name: 'teacher_list', arguments: { locale: 'fr' } })
+  const { teachers } = listed.structuredContent as { teachers: { id: string; chosen: boolean }[] }
+  expect(teachers.filter(({ chosen }) => chosen).map(({ id }) => id)).toEqual(['bo'])
+}
+
 test.describe('an assistant of the family', { tag: '@up' }, () => {
   test('signs in from the address alone, reads one child, and loses the access', async ({
     page,
@@ -47,6 +59,7 @@ test.describe('an assistant of the family', { tag: '@up' }, () => {
     expect((await client.listTools()).tools.map(({ name }) => name)).toEqual([
       'first_activity_get',
       'profile_get',
+      'teacher_choose',
       'teacher_list',
     ])
     const answer = await client.callTool({ name: 'profile_get', arguments: {} })
@@ -56,8 +69,7 @@ test.describe('an assistant of the family', { tag: '@up' }, () => {
       arguments: { locale: 'fr' },
     })
     expect(Object.keys(problem.structuredContent ?? {})).toEqual(['statement'])
-    const teachers = await client.callTool({ name: 'teacher_list', arguments: { locale: 'fr' } })
-    expect(JSON.stringify(teachers.structuredContent)).toContain('Pico')
+    await chooseTwice(client)
     const refused = await client.callTool({ name: 'profile_get', arguments: { profile: 'Mia' } })
     expect(refused.isError).toBe(true)
     expect(JSON.stringify(refused.content)).toContain('invalid_input')

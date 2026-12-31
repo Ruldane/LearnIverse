@@ -2,6 +2,7 @@
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from contextvars import ContextVar
 from dataclasses import asdict
 
 from sqlalchemy import text
@@ -18,6 +19,9 @@ ACT_AS = text("""
            set_config('app.profile_id', :profile_id, true)
 """)
 
+# The transaction that a change shares with its receipt. Each request has its own context, so its own value.
+SHARED: ContextVar[tuple[object, Actor, AsyncConnection] | None] = ContextVar("shared", default=None)
+
 
 class Transactions:
     def __init__(self, engine: AsyncEngine) -> None:
@@ -25,6 +29,12 @@ class Transactions:
 
     @asynccontextmanager
     async def __call__(self, actor: Actor | None = None) -> AsyncIterator[AsyncConnection]:
+        shared = SHARED.get()
+        if shared and shared[0] is self:
+            if shared[1] != actor:
+                raise RuntimeError("somebody else inside the transaction of a change")
+            yield shared[2]
+            return
         try:
             async with self._engine.begin() as connection:
                 if actor:
@@ -33,3 +43,13 @@ class Transactions:
                 yield connection
         except (OperationalError, InterfaceError, PoolTimeout, OSError) as error:
             raise Unavailable(f"database: {type(error).__name__}") from None
+
+    @asynccontextmanager
+    async def together(self, actor: Actor) -> AsyncIterator[AsyncConnection]:
+        """Everything opened for this person until the end joins one transaction, kept whole or not at all."""
+        async with self(actor) as connection:
+            before = SHARED.set((self, actor, connection))
+            try:
+                yield connection
+            finally:
+                SHARED.reset(before)

@@ -12,7 +12,7 @@ from learniverse.kernel.access import Actor
 from learniverse.kernel.errors import Unavailable
 from learniverse.modules.identity.public import Refused
 from learniverse.transports.mcp.server import create_server
-from tests.fakes.actions import ECHO, EchoInput, EchoResult, Trace
+from tests.fakes.actions import CHANGE, ECHO, EchoInput, EchoResult, Receipts, Trace
 from tests.fakes.assistant import call, post, talk
 from tests.fakes.oidc import ISSUER, PUBLIC
 
@@ -39,7 +39,7 @@ async def ready() -> bool:
 
 
 def server(*actions: Action[Any, Any]) -> Starlette:
-    return create_server(Catalog(actions), Trace(), recognise, ready, PUBLIC, ISSUER)
+    return create_server(Catalog(actions), Trace(), Receipts(), recognise, ready, PUBLIC, ISSUER)
 
 
 def failing(error: Exception) -> Action[Any, Any]:
@@ -64,6 +64,16 @@ def test_a_tool_without_its_right_is_hidden_and_still_refused() -> None:
     seen = talk(server(ECHO_CALLABLE), "weak", listed)
     assert (seen.tools, seen.cache_scope, seen.ttl_ms) == ([], "private", 0)
     assert call(server(ECHO_CALLABLE), "weak", "echo", LESSON)["code"] == "missing_scope"
+
+
+def test_a_tool_that_writes_says_so_and_asks_for_an_identifier() -> None:
+    async def listed(client: Any) -> Any:
+        return (await client.list_tools()).tools
+
+    writes, reads = talk(server(replace(CHANGE, agent_callable=True), ECHO_CALLABLE), "child", listed)
+    assert (reads.annotations.read_only_hint, writes.annotations.read_only_hint) == (True, False)
+    assert writes.annotations.idempotent_hint is True
+    assert "request_id" in writes.input_schema["required"]
 
 
 def test_a_token_that_no_child_is_open_to_can_do_nothing() -> None:

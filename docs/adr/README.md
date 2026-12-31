@@ -20,5 +20,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0014](0014-the-server-applies-a-brief-without-showing-it.md) | The server applies a brief without showing it | Accepted |
 | [0015](0015-a-child-chooses-a-written-teacher.md) | A child chooses a written teacher | Accepted |
 | [0016](0016-a-job-is-finished-by-its-last-claim.md) | A job is finished by its last claim, in the transaction that writes its effect | Accepted |
+| [0017](0017-one-request-one-effect.md) | A change and its receipt are one transaction, for every channel | Accepted |
 
 Template: [0000-template.md](0000-template.md).

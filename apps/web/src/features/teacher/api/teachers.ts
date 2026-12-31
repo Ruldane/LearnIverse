@@ -1,4 +1,5 @@
 import { ask, has } from '../../../shared/api/ask'
+import { change } from '../../../shared/api/change'
 import type { Locale } from '../../../shared/i18n/locale'
 
 export interface Teacher {
@@ -22,19 +23,8 @@ export async function readTeachers(locale: Locale, signal: AbortSignal): Promise
   return teachers.length > 0 && teachers.every(isTeacher) ? teachers : null
 }
 
-export async function chooseTeacher(teacher: string, signal: AbortSignal): Promise<boolean> {
-  try {
-    const response = await fetch('/api/v1/teacher', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ teacher }),
-      signal,
-    })
-    return response.ok
-  } catch {
-    return false
-  }
-}
+export const chooseTeacher = (teacher: string, limit: () => AbortSignal): Promise<boolean> =>
+  change('teacher_choose', { teacher }, limit)
 
 const isTeacher = (value: unknown): value is Teacher =>
   (['id', 'name', 'about', 'opening'] as const).every(

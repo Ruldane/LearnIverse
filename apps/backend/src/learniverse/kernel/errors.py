@@ -7,3 +7,7 @@ class Unavailable(Exception):
 
 class NoActiveProfile(Exception):
     """No child is learning in this session, or their profile is out of reach."""
+
+
+class RequestReused(Exception):
+    """This request identifier already served for something else."""

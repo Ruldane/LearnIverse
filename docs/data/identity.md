@@ -37,6 +37,7 @@ this computer. Copy it without showing it:
 | `iam.assistants.*` | Know which child the assistants of an adult act for, and since when | With the choice, the profile or the account |
 | `ops.refusals.*` | See an application that insists: hour, channel, action, code, adult, count. No child, nothing of what was sent | At the first refusal after 30 days, or with the account |
 | `ops.jobs.*` | Finish long work once: who asked, for which child, kind, an identifier, state, times. No content | With the child, the account or the space |
+| `ops.receipts.*` | Make a change once: child, adult, action, identifier, a digest of the request, the answer in codes, time | One day, then at the next change of the same child. With the child or the account |
 | Database `identity` | User name and password hash, managed by Keycloak | With the account |
 
 | Exit | What leaves |
@@ -75,7 +76,7 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 | `GET P/{profile_id}/briefs` | How a lesson starts, one for each subject that has answers. 403 `adult_only`, 404 `no_such_profile` |
 | `PUT P/{profile_id}/briefs/{subject}` with `after`, `pace`, `first_help`, `minutes` | The answers and their new `version`. `after` is the version that was read, or null. 409 `brief_changed` |
 | `DELETE P/{profile_id}/briefs/{subject}` | 204, even when there was nothing |
-| `PUT /api/v1/teacher` with `teacher` | 204. For a child, in their own profile. 409 `no_active_profile` for an adult, 422 for a name that is not in the list |
+| `POST /api/v1/actions/teacher_choose` | For a child, in their own profile. See [the action](../mcp/tools/teacher.md) |
 | `POST P/{profile_id}/enter` | For a form: back to the page as this child, or with `profile=unavailable` in the address |
 
 To leave a profile, sign in again: `GET /api/v1/auth/login` always asks for the password. Nobody can rename or delete a

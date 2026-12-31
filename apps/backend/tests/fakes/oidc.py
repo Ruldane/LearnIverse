@@ -46,7 +46,7 @@ class FakeProvider:
         claims: dict[str, Any] = {"iss": ISSUER, "aud": f"{PUBLIC}/mcp", "azp": ASSISTANT, "typ": "Bearer"}
         claims |= {
             "sub": subject,
-            "scope": "lesson:read profile:read teacher:read",
+            "scope": "lesson:read profile:read teacher:read teacher:write",
             "iat": now,
             "auth_time": now,
             "exp": now + 60,

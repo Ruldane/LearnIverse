@@ -17,7 +17,22 @@ Who can help a child to start, and who the child chose. Contract: `contracts/act
 
 Refusals: the same four as [`profile_get`](profile.md), with `teacher:read` for `missing_scope`.
 
-Choosing is not a tool. The child does it on the page, with `PUT /api/v1/teacher`, see [identity](../../data/identity.md#profiles).
+## `teacher_choose`, version 1
+
+Change who helps the child of the session. Contract: `contracts/actions/teacher_choose.v1.json`. Why a repeat is safe:
+[ADR 0017](../../adr/0017-one-request-one-effect.md).
+
+| | |
+|---|---|
+| Channels | `POST /api/v1/actions/teacher_choose`, and the MCP tool of the same name |
+| Scope | `teacher:write` |
+| Input | `teacher`: an `id` of the list. `request_id`: a new random UUID for each wish, the same one only to send the same request again |
+| Result | `teacher`: what this request chose. A later request can have chosen another one, `teacher_list` says who is chosen now |
+| Effect, cost, consent | Replaces the choice of this child. Costs nothing, sends nothing outside |
+
+Refusals: the same four as [`profile_get`](profile.md), with `teacher:write` for `missing_scope`, and `request_reused`, 409, when
+the identifier already served for another teacher. After `unavailable`, send the same request again with the same
+`request_id`.
 
 ## Add a teacher
 

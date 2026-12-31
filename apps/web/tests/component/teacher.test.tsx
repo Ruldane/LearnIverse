@@ -1,11 +1,11 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 
 import { App } from '../../src/app/App'
 
 const LIST = '/api/v1/actions/teacher_list'
-const CHOICE = '/api/v1/teacher'
+const CHOICE = '/api/v1/actions/teacher_choose'
 const child = { id: '019b0000-0000-7000-8000-00000000000a', alias: 'Léo' }
 const learner = { acting_as: 'learner', workspaces: [], profile: child }
 const adult = { acting_as: 'adult', workspaces: [], profile: null }
@@ -23,8 +23,12 @@ function teachers(chosen: string | null) {
   }
 }
 
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
+const sent = (calls: Parameters<typeof globalThis.fetch>[]) =>
+  calls.map(([, init]) => JSON.parse(init?.body as string) as unknown)
+
 type Reply = () => Response | Promise<Response>
-const kept: Reply = () => new Response(null, { status: 204 })
+const kept: Reply = () => Response.json({ teacher: 'any' })
 
 function open(options: { me?: unknown; chosen?: string; list?: Reply; keep?: Reply } = {}) {
   let chosen = options.chosen ?? null
@@ -65,7 +69,11 @@ test('keeps the choice, and the keyboard stays on it', async () => {
   expect(await who.findByText('pico says how to start.')).toBeVisible()
   expect(who.getByRole('button', { pressed: true })).toBe(pico)
   expect(pico).toHaveFocus()
-  expect(calls(CHOICE)[0]?.[1]).toMatchObject({ method: 'PUT', body: '{"teacher":"pico"}' })
+  expect(calls(CHOICE)).toHaveLength(1)
+  expect(calls(CHOICE)[0]?.[1]?.method).toBe('POST')
+  expect(sent(calls(CHOICE))).toEqual([
+    { teacher: 'pico', request_id: expect.stringMatching(UUID) },
+  ])
 })
 
 test('finds the teacher again, and can change', async () => {
@@ -88,13 +96,44 @@ test.each<[string, Reply]>([
   expect(who.getByRole('button', { pressed: true })).toHaveAccessibleName(/BO/)
 })
 
+test('sends a lost choice again, as the same request', async () => {
+  const replies: Reply[] = [() => Promise.reject(new TypeError('network')), kept]
+  const { who, calls } = open({ chosen: 'bo', keep: () => (replies.shift() ?? kept)() })
+  await userEvent.click(await who.findByRole('button', { name: /PICO/ }))
+  expect(await who.findByText('pico says how to start.')).toBeVisible()
+  expect(who.queryByText(/no clear answer/)).toBeNull()
+  const [first, second] = sent(calls(CHOICE))
+  expect(second).toEqual(first)
+  expect(replies).toHaveLength(0)
+})
+
+test('gives each new wish its own identifier', async () => {
+  const { who, calls } = open()
+  for (const name of [/PICO/, /BO/, /PICO/]) {
+    await userEvent.click(await who.findByRole('button', { name }))
+    await waitFor(() =>
+      expect(who.getByRole('button', { pressed: true })).toHaveAccessibleName(name),
+    )
+  }
+  const wishes = sent(calls(CHOICE)) as { request_id: string }[]
+  expect(new Set(wishes.map((wish) => wish.request_id)).size).toBe(3)
+})
+
+test('does not insist when the choice is refused', async () => {
+  const keep = () => Response.json({ code: 'no_active_profile' }, { status: 409 })
+  const { who, calls } = open({ chosen: 'bo', keep })
+  await userEvent.click(await who.findByRole('button', { name: /PICO/ }))
+  expect(await who.findByText(/no clear answer/)).toBeVisible()
+  expect(calls(CHOICE)).toHaveLength(1)
+})
+
 test('sends one choice at a time', async () => {
   let answer: (response: Response) => void = () => undefined
   const slow = new Promise<Response>((resolve) => (answer = resolve))
   const { who, calls } = open({ keep: () => slow })
   await userEvent.click(await who.findByRole('button', { name: /PICO/ }))
   await userEvent.click(who.getByRole('button', { name: /LINA/ }))
-  answer(new Response(null, { status: 204 }))
+  answer(Response.json({ teacher: 'any' }))
   expect(await who.findByText('pico says how to start.')).toBeVisible()
   expect(calls(CHOICE)).toHaveLength(1)
 })

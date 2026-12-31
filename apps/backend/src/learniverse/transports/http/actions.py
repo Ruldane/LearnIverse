@@ -11,7 +11,7 @@ from learniverse.transports.http.access import anybody
 from learniverse.transports.http.errors import ApiError
 
 # What the browser of a family can do. A new right is a decision, so it is not taken from the catalog.
-SESSION_SCOPES = frozenset({"lesson:read", "profile:read", "teacher:read"})
+SESSION_SCOPES = frozenset({"lesson:read", "profile:read", "teacher:read", "teacher:write"})
 STATUS = {"unknown_action": 404, "missing_scope": 403, "invalid_input": 422}
 
 

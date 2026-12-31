@@ -25,8 +25,8 @@ export function useTeachers(locale: Locale) {
       if (busy.current) return
       busy.current = true
       setFailed(false)
-      const kept = await chooseTeacher(id, soon())
-      // The choice may be kept although the answer was lost, so the server says who is chosen.
+      const kept = await chooseTeacher(id, soon)
+      // The choice may be kept although both answers were lost, so the server says who is chosen.
       setTeachers(await readTeachers(locale, soon()))
       setFailed(!kept)
       busy.current = false

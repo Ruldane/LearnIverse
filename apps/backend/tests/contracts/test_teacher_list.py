@@ -9,7 +9,7 @@ import pytest
 from learniverse.actions.dispatcher import ActionRefused, Caller, Dispatcher
 from learniverse.bootstrap.catalog import create_catalog
 from learniverse.kernel.access import Actor
-from tests.fakes.actions import Trace
+from tests.fakes.actions import Receipts, Trace
 from tests.fakes.chosen import SameTeacher
 from tests.fakes.profiles import LEO, EveryProfile
 from tests.fakes.starts import SameStart
@@ -20,7 +20,7 @@ CHILD = Actor(UUID(int=8), UUID(int=9), LEO.id)
 def ask(chosen: str | None, asked: dict[str, object], scope: str = "teacher:read") -> list[dict[str, Any]]:
     catalog = create_catalog(EveryProfile(), SameStart(), SameTeacher(chosen))
     caller = Caller(CHILD, frozenset({scope}), "http")
-    result = asyncio.run(Dispatcher(catalog, Trace()).invoke(caller, "teacher_list", asked))
+    result = asyncio.run(Dispatcher(catalog, Trace(), Receipts()).invoke(caller, "teacher_list", asked))
     found: list[dict[str, Any]] = result.model_dump()["teachers"]
     return found
 

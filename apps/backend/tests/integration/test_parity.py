@@ -1,6 +1,7 @@
 """The page and an assistant ask the same action, on the same tables. They must be told the same thing."""
 
 from typing import Any
+from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
@@ -111,7 +112,8 @@ def test_both_channels_list_the_same_teachers(
 ) -> None:
     name = "teacher_list"
     give_the_browser_to_leo(browser, family)
-    assert browser.put("/api/v1/teacher", json={"teacher": "lina"}, headers=SAME_ORIGIN).status_code == 204
+    chosen = by_page(browser, "teacher_choose", {"teacher": "lina", "request_id": str(uuid4())})
+    assert chosen == {"teacher": "lina"}
     for locale in ("en", "fr", "de"):
         asked = {"locale": locale}
         given = call(assistant(migrated, provider), provider.assistant_token(), name, asked)
@@ -120,6 +122,30 @@ def test_both_channels_list_the_same_teachers(
             assert [teacher["id"] for teacher in given["teachers"] if teacher["chosen"]] == ["lina"]
     old = provider.assistant_token(scope="lesson:read profile:read")
     assert call(assistant(migrated, provider), old, name, {"locale": "en"})["code"] == "missing_scope"
+
+
+def test_one_change_sent_on_both_channels_is_made_once(
+    browser: TestClient, provider: FakeProvider, migrated: str, family: str
+) -> None:
+    name, app = "teacher_choose", assistant(migrated, provider)
+    first, second = ({"teacher": teacher, "request_id": str(uuid4())} for teacher in ("pico", "bo"))
+    give_the_browser_to_leo(browser, family)
+    assert by_page(browser, name, first) == {"teacher": "pico"}
+    assert by_page(browser, name, second) == {"teacher": "bo"}
+    token = provider.assistant_token()
+    assert call(app, token, name, first) == {"teacher": "pico"}
+    listed = by_page(browser, "teacher_list", {"locale": "en"})["teachers"]
+    assert [teacher["id"] for teacher in listed if teacher["chosen"]] == ["bo"]
+    for wrong, code in (
+        (first | {"teacher": "lina"}, "request_reused"),
+        ({"teacher": "bo"}, "invalid_input"),
+        (first | {"teacher": "nobody"}, "invalid_input"),
+    ):
+        refused = call(assistant(migrated, provider), token, name, wrong)
+        assert by_page(browser, name, wrong) == refused
+        assert refused["code"] == code
+    weak = provider.assistant_token(scope="teacher:read")
+    assert call(assistant(migrated, provider), weak, name, first)["code"] == "missing_scope"
 
 
 def test_both_channels_refuse_an_unknown_action(

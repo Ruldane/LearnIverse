@@ -31,7 +31,7 @@ from starlette.routing import Route
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from learniverse.actions.catalog import Action, Catalog
-from learniverse.actions.dispatcher import ActionRefused, Caller, Dispatcher, FieldError, Refusals
+from learniverse.actions.dispatcher import ActionRefused, Caller, Dispatcher, FieldError, Receipts, Refusals
 from learniverse.kernel.access import Actor
 from learniverse.kernel.errors import Unavailable
 from learniverse.modules.identity.public import Refused
@@ -81,6 +81,7 @@ class SayUnavailable:
 def create_server(
     catalog: Catalog,
     refusals: Refusals,
+    receipts: Receipts,
     recognise: Recognise,
     is_ready: Callable[[], Awaitable[bool]],
     public_url: str,
@@ -88,7 +89,7 @@ def create_server(
 ) -> Starlette:
     # Others do not exist on this channel, even for somebody who knows their name.
     actions = {action.name: action for action in catalog if action.agent_callable}
-    dispatcher = Dispatcher(Catalog(actions.values()), refusals)
+    dispatcher = Dispatcher(Catalog(actions.values()), refusals, receipts)
 
     async def list_tools(context: Context, _: PaginatedRequestParams | None) -> ListToolsResult:
         tools = [_tool(action) for action in dispatcher.visible(_caller(context))]
@@ -134,12 +135,13 @@ def _caller(context: Context) -> Caller:
 
 def _tool(action: Action[Any, Any]) -> Tool:
     said = action.contract()
+    reads = action.risk == "read"
     return Tool(
         name=action.name,
         description=action.summary,
         input_schema=said["input_schema"],
         output_schema=said["output_schema"],
-        annotations=ToolAnnotations(read_only_hint=action.risk == "read"),
+        annotations=ToolAnnotations(read_only_hint=reads, idempotent_hint=None if reads else True),
     )
 
 

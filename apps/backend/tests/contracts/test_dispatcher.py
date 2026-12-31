@@ -12,7 +12,7 @@ from learniverse.actions.catalog import Action, Catalog, Contract
 from learniverse.actions.dispatcher import ActionRefused, BrokenResult, Caller, Dispatcher, FieldError
 from learniverse.kernel.access import Actor
 from learniverse.kernel.errors import Unavailable
-from tests.fakes.actions import ECHO, EchoInput, EchoResult, Trace
+from tests.fakes.actions import CHANGE, ECHO, EchoInput, EchoResult, Receipts, Trace
 
 LESSON = "019b0000-0000-7000-8000-000000000001"
 SOMEBODY = Actor(UUID(int=9))
@@ -22,7 +22,7 @@ READER = Caller(SOMEBODY, frozenset({"profile:read"}), "http")
 def call(
     raw: Mapping[str, object], caller: Caller = READER, name: str = "echo", action: Action[Any, Any] = ECHO
 ) -> Contract:
-    return asyncio.run(Dispatcher(Catalog([action]), Trace()).invoke(caller, name, raw))
+    return asyncio.run(Dispatcher(Catalog([action]), Trace(), Receipts()).invoke(caller, name, raw))
 
 
 def refusal(raw: Mapping[str, object], caller: Caller = READER, name: str = "echo") -> ActionRefused:
@@ -107,7 +107,7 @@ def test_a_caller_sees_the_actions_that_all_their_rights_open() -> None:
 
     def seen(*scopes: str) -> list[str]:
         caller = Caller(None, frozenset(scopes), "mcp")
-        return [action.name for action in Dispatcher(catalog, Trace()).visible(caller)]
+        return [action.name for action in Dispatcher(catalog, Trace(), Receipts()).visible(caller)]
 
     assert seen() == seen("profile:write") == seen("profile") == []
     assert seen("profile:read") == ["echo"]
@@ -116,7 +116,7 @@ def test_a_caller_sees_the_actions_that_all_their_rights_open() -> None:
 
 def traced(raw: Mapping[str, object], caller: Caller, name: str, trace: Trace) -> str:
     with pytest.raises(ActionRefused) as refused:
-        asyncio.run(Dispatcher(Catalog([ECHO]), trace).invoke(caller, name, raw))
+        asyncio.run(Dispatcher(Catalog([ECHO]), trace, Receipts()).invoke(caller, name, raw))
     return refused.value.code
 
 
@@ -140,10 +140,10 @@ def test_a_refusal_of_the_action_itself_leaves_a_trace_and_an_answer_none() -> N
         raise ActionRefused("too_late")
 
     trace = Trace()
-    late = Dispatcher(Catalog([replace(ECHO, handler=refuse)]), trace)
+    late = Dispatcher(Catalog([replace(ECHO, handler=refuse)]), trace, Receipts())
     with pytest.raises(ActionRefused, match="too_late"):
         asyncio.run(late.invoke(READER, "echo", {"lesson": LESSON}))
-    asyncio.run(Dispatcher(Catalog([ECHO]), trace).invoke(READER, "echo", {"lesson": LESSON}))
+    asyncio.run(Dispatcher(Catalog([ECHO]), trace, Receipts()).invoke(READER, "echo", {"lesson": LESSON}))
     assert trace.kept == [(SOMEBODY, "http", "echo", "too_late")]
 
 
@@ -152,3 +152,70 @@ def test_a_refusal_is_given_even_when_its_trace_is_lost(caplog: pytest.LogCaptur
     assert traced({}, READER, "private words", lost) == "unknown_action"
     assert "unknown_action" in caplog.text
     assert "private words" not in caplog.text
+
+
+ONE, OTHER = "019b0000-0000-7000-8000-00000000000a", "019b0000-0000-7000-8000-00000000000b"
+
+
+class TestAChange:
+    """The dispatcher says what counts as the same request. The database keeps the promise."""
+
+    def send(self, receipts: Receipts, caller: Caller = READER, **raw: object) -> Contract:
+        dispatcher = Dispatcher(Catalog([CHANGE]), Trace(), receipts)
+        return asyncio.run(dispatcher.invoke(caller, "change", {"lesson": LESSON, "request_id": ONE} | raw))
+
+    def test_the_same_request_gives_the_kept_answer(self) -> None:
+        receipts = Receipts()
+        first = self.send(receipts)
+        assert first == EchoResult(lesson=UUID(LESSON), minutes=5)
+        # Written in full or left to the default, it is the same request. So is the other channel.
+        assert self.send(receipts, replace(READER, channel="mcp"), minutes=5) == first
+        assert len(receipts.kept) == 1
+        self.send(receipts, request_id=OTHER)
+        assert len({asked for asked, _ in receipts.kept.values()}) == 1
+
+    def test_another_content_under_the_same_identifier_is_refused(self) -> None:
+        receipts = Receipts()
+        self.send(receipts)
+        with pytest.raises(ActionRefused, match="request_reused"):
+            self.send(receipts, minutes=6)
+
+    def test_what_is_kept_holds_nothing_of_what_was_sent(self) -> None:
+        receipts = Receipts()
+        self.send(receipts, minutes=4321)
+        [(asked, _)] = receipts.kept.values()
+        assert LESSON not in asked
+        assert "4321" not in asked
+
+    @pytest.mark.parametrize("wrong", [None, "", "one", 1])
+    def test_a_change_without_an_identifier_is_refused(self, wrong: object) -> None:
+        receipts = Receipts()
+        with pytest.raises(ActionRefused) as refused:
+            self.send(receipts, request_id=wrong)
+        assert [error.field for error in refused.value.field_errors] == ["request_id"]
+        assert receipts.kept == {}
+
+    def test_a_repeat_needs_the_right_again(self) -> None:
+        receipts = Receipts()
+        self.send(receipts)
+        with pytest.raises(ActionRefused, match="missing_scope"):
+            self.send(receipts, replace(READER, scopes=frozenset()))
+
+    def test_a_kept_answer_is_checked_like_a_new_one(self) -> None:
+        receipts = Receipts()
+        self.send(receipts)
+        [key] = receipts.kept
+        receipts.kept[key] = (receipts.kept[key][0], '{"lesson": "a private word"}')
+        with pytest.raises(BrokenResult) as error:
+            self.send(receipts)
+        assert "private" not in f"{error.value!r} {error.value.__cause__!r}"
+
+    def test_a_result_that_breaks_the_contract_is_not_kept(self) -> None:
+        async def leaking(_: Actor, __: Any) -> EchoResult:
+            return Leaking(lesson=UUID(LESSON), minutes=5)
+
+        receipts = Receipts()
+        dispatcher = Dispatcher(Catalog([replace(CHANGE, handler=leaking)]), Trace(), receipts)
+        with pytest.raises(BrokenResult):
+            asyncio.run(dispatcher.invoke(READER, "change", {"lesson": LESSON, "request_id": ONE}))
+        assert receipts.kept == {}

@@ -4,22 +4,23 @@ import re
 from collections.abc import Awaitable, Callable, Iterable, Iterator
 from dataclasses import dataclass
 from typing import Any, Literal
+from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from learniverse.kernel.access import Actor
 
-type Scope = Literal["lesson:read", "profile:read", "teacher:read"]
+type Scope = Literal["lesson:read", "profile:read", "teacher:read", "teacher:write"]
 
 # The narrowest rule of the channels: MCP clients and model providers both accept it.
 NAME = re.compile(r"[a-z][a-z0-9_]{0,63}")
 # What the dispatcher can guarantee today. Write the protection first, then widen this.
-ENFORCED = {
-    "risk": "read",
-    "consent_purposes": frozenset(),
-    "cost_class": "free",
-    "supports_async": False,
-    "audit_kind": "none",
+ENFORCED: dict[str, tuple[object, ...]] = {
+    "risk": ("read", "write"),
+    "consent_purposes": (frozenset(),),
+    "cost_class": ("free",),
+    "supports_async": (False,),
+    "audit_kind": ("none",),
 }
 
 
@@ -30,6 +31,14 @@ class Contract(BaseModel):
     """
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True, revalidate_instances="always")
+
+
+class Change(Contract):
+    """The input of an action that writes. The dispatcher makes it once, see ADR 0017."""
+
+    request_id: UUID = Field(
+        description="A new random UUID for each new wish. The same one only to send the same request again."
+    )
 
 
 class InvalidAction(Exception):
@@ -100,7 +109,8 @@ def _flat(schema: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(value, dict):
             return value
         if "$ref" in value:
-            return written(parts[value["$ref"].rpartition("/")[2]])
+            beside = {key: item for key, item in value.items() if key != "$ref"}
+            return written(parts[value["$ref"].rpartition("/")[2]]) | beside
         return {key: written(item) for key, item in value.items()}
 
     flat: dict[str, Any] = written(schema)
@@ -118,6 +128,8 @@ def _check(action: Action[Any, Any]) -> None:
     for field, value in clear.items():
         if not value:
             raise InvalidAction(f"{action.name}: {field} is missing or not possible")
-    for field, limit in ENFORCED.items():
-        if getattr(action, field) != limit:
+    for field, possible in ENFORCED.items():
+        if getattr(action, field) not in possible:
             raise InvalidAction(f"{action.name}: nothing enforces this {field} yet")
+    if (action.risk != "read") != issubclass(action.input_model, Change):
+        raise InvalidAction(f"{action.name}: a request_id goes with a change, and only with a change")

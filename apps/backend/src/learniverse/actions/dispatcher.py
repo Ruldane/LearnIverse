@@ -1,15 +1,18 @@
 """The only way to an action, whatever the channel. A rule written anywhere else would not hold everywhere."""
 
+import hashlib
 import json
 import logging
-from collections.abc import Mapping
+from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
 from typing import Any, Literal, Protocol
+from uuid import UUID
 
 from pydantic import ValidationError
 
-from learniverse.actions.catalog import Action, Catalog, Contract
+from learniverse.actions.catalog import Action, Catalog, Change, Contract
 from learniverse.kernel.access import Actor
+from learniverse.kernel.errors import NoActiveProfile, RequestReused
 
 log = logging.getLogger(__name__)
 
@@ -51,9 +54,20 @@ class Refusals(Protocol):
         ...
 
 
+class Receipts(Protocol):
+    async def once(
+        self, actor: Actor, action: str, request_id: UUID, asked: str, act: Callable[[], Awaitable[str]]
+    ) -> str:
+        """Keep the answer of `act` with its effect, both or none. A repeat gets the kept answer.
+
+        Raise `RequestReused` when `asked` is another request, `NoActiveProfile` without a child.
+        """
+        ...
+
+
 class Dispatcher:
-    def __init__(self, catalog: Catalog, refusals: Refusals) -> None:
-        self._catalog, self._refusals = catalog, refusals
+    def __init__(self, catalog: Catalog, refusals: Refusals, receipts: Receipts) -> None:
+        self._catalog, self._refusals, self._receipts = catalog, refusals, receipts
 
     def visible(self, caller: Caller) -> list[Action[Any, Any]]:
         """What this caller has the right to ask for. Hiding protects nothing: `invoke` checks again."""
@@ -83,7 +97,35 @@ class Dispatcher:
         asked = _read(action.input_model, raw)
         if caller.actor is None:
             raise ActionRefused("no_active_profile")
+        if isinstance(asked, Change):
+            return await self._once(action, caller.actor, asked)
         return _checked(action.name, action.output_model, await action.handler(caller.actor, asked))
+
+    async def _once(self, action: Action[Any, Any], actor: Actor, asked: Change) -> Contract:
+        async def act() -> str:
+            result = _checked(action.name, action.output_model, await action.handler(actor, asked))
+            return result.model_dump_json()
+
+        try:
+            kept = await self._receipts.once(
+                actor, action.name, asked.request_id, _digest(action, asked), act
+            )
+        except RequestReused:
+            raise ActionRefused("request_reused") from None
+        except NoActiveProfile:
+            raise ActionRefused("no_active_profile") from None
+        try:
+            answer: Contract = action.output_model.model_validate_json(kept)
+        except ValidationError as error:
+            raise BrokenResult(f"{action.name}: {error.error_count()} problems in a kept answer") from None
+        return answer
+
+
+def _digest(action: Action[Any, Any], asked: Change) -> str:
+    """The same for two requests that ask the same thing. What was asked cannot be read in it."""
+    said = asked.model_dump(mode="json", exclude={"request_id"})
+    whole = json.dumps([action.version, said], sort_keys=True)
+    return hashlib.sha256(whole.encode()).hexdigest()
 
 
 def _read(model: type[Contract], raw: Mapping[str, object]) -> Contract:
