@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>A child photographs a worksheet. A teacher they chose explains it, proposes an activity, watches the answer and adapts.</b>
+  <b>The goal: a child photographs a worksheet. A teacher they chose explains it,<br>proposes an activity, watches the answer and adapts.</b>
 </p>
 
 <p align="center">
@@ -92,17 +92,7 @@ Port 8080 busy? Change `EDGE_PORT` in `.env`, then start again. Any other proble
 
 This is what runs today. One door is open, on your computer only.
 
-```mermaid
-flowchart LR
-    You(["Your browser"]) -->|"127.0.0.1:8080"| Edge["edge<br/>the only open port"]
-    Edge --> Web["web<br/>React page"]
-    Edge --> API["api<br/>FastAPI"]
-    Edge -->|"sign-in pages only"| ID["identity<br/>Keycloak"]
-    API --> ID
-    API --> DB[("PostgreSQL<br/>no way out")]
-    ID --> DB
-    Migrate["migrate<br/>runs once"] --> DB
-```
+<img src="docs/images/architecture.webp" width="100%" alt="The browser reaches edge, the only open port. Edge leads to web, api and identity. Api and identity use PostgreSQL, which has no way out. Api calls identity. Migrate runs once on PostgreSQL.">
 
 - **One application, clear modules.** A module reaches another one through its public file only. A test refuses the rest.
 - **One catalog of actions.** The website, the tutor and MCP clients will all go through the same door, with the same rights.
@@ -160,16 +150,9 @@ docker compose run --rm --build e2e --grep @up
 
 ## The road ahead
 
-```mermaid
-flowchart LR
-    A["Foundations<br/>T00 to T02"] --> B["First lesson on fractions<br/>and its worksheet<br/>T03 to T07"]
-    B --> C["Lessons from your own<br/>documents, with AI<br/>T08 to T13"]
-    C --> D["Voice, family space,<br/>classroom<br/>T14 to T22"]
-    D --> E["Pilot, then marketplace<br/>T23 and T24"]
-    style A fill:#bfe3d3,stroke:#23306b,color:#23306b
-```
+<img src="docs/images/road.webp" width="100%" alt="Five steps. 1, foundations, T00 to T02, we are here. 2, first lesson on fractions, T03 to T07. 3, your documents and lessons with AI, T08 to T13. 4, voice, family and classroom, T14 to T22. 5, pilot then marketplace, T23 and T24.">
 
-We are in the first box. The first lesson will work without any AI key. There is no date: a step ends when it is proven.
+We are in the first step. The first lesson will work without any AI key. There is no date: a step ends when it is proven.
 The full order is in the [roadmap](docs/tickets/roadmap.md).
 
 ## Find your way
