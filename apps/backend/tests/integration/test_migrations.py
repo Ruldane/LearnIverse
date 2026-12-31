@@ -13,7 +13,7 @@ from tests.integration.conftest import connect
 
 READ_REVISION = text("SELECT version_num FROM ops.alembic_version")
 
-BROKEN = '''
+BROKEN = """
 from alembic import op
 
 revision = "0999"
@@ -23,7 +23,7 @@ down_revision = "{previous}"
 def upgrade() -> None:
     op.execute("CREATE TABLE ops.half_done (id int)")
     op.execute("SELECT 1 / 0")
-'''
+"""
 
 
 def with_extra_revision(folder: Path, body: str) -> Path:
