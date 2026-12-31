@@ -1,29 +1,37 @@
 """One child with one session at a time, in memory."""
 
+from dataclasses import replace
 from uuid import UUID, uuid4
 
 from learniverse.kernel.access import Actor
 from learniverse.modules.assessment.public import Attempt, Observation
+from learniverse.modules.tutoring.public import Session
 
 
 class OneSession:
     def __init__(self) -> None:
-        self.last: UUID | None = None
+        self.last: Session | None = None
         self.is_open = False
 
-    async def open(self, actor: Actor) -> UUID:
+    async def open(self, actor: Actor) -> Session:
         if self.last is None or not self.is_open:
-            self.last, self.is_open = uuid4(), True
+            self.last, self.is_open = Session(uuid4()), True
         return self.last
 
-    async def latest(self, actor: Actor) -> UUID | None:
+    async def latest(self, actor: Actor) -> Session | None:
         return self.last
 
-    async def hold(self, actor: Actor, session: UUID) -> bool:
-        return self.is_open and session == self.last
+    async def hold(self, actor: Actor, session: UUID) -> Session | None:
+        return self.last if self.is_open and self.last and self.last.id == session else None
+
+    async def show_help(self, actor: Actor, session: UUID, turn: int) -> Session:
+        self.last = Session(session, turn)
+        return self.last
 
     async def end(self, actor: Actor, session: UUID) -> None:
         self.is_open = False
+        if self.last:
+            self.last = replace(self.last, ended=True)
 
 
 class OneAttemptList:

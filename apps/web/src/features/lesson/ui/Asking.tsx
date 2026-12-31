@@ -10,15 +10,18 @@ interface Props {
   follow: boolean
   sending: boolean
   answer: (choice: Choice) => void
+  help: () => void
 }
 
 /** Touching a piece only chooses it: a touch by accident is not an answer. */
-export function Asking({ lesson: { question, last, turn }, follow, sending, answer }: Props) {
+export function Asking({ lesson, follow, sending, answer, help }: Props) {
+  const { question, last, turn } = lesson
   const texts = useI18n().texts.lesson
   const [chosen, setChosen] = useState<Choice>()
   const [forgotten, setForgotten] = useState(false)
   const statement = useId()
   const cut = question.help === 'strips'
+  const reason = question.help_asked ? 'asked' : last === 'not_observed' ? last : 'incorrect'
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
@@ -38,7 +41,7 @@ export function Asking({ lesson: { question, last, turn }, follow, sending, answ
   return (
     <form onSubmit={submit}>
       <Slip follow={follow}>
-        {cut && <p>{texts.help[last === 'not_observed' ? last : 'incorrect']}</p>}
+        {cut && <p>{texts.help[reason]}</p>}
         <p className="statement" id={statement}>
           {question.statement}
         </p>
@@ -67,6 +70,14 @@ export function Asking({ lesson: { question, last, turn }, follow, sending, answ
         </p>
       )}
       <button type="submit">{sending ? texts.sending : texts.confirm}</button>
+      {!cut && (
+        <div className="help-first">
+          <button type="button" onClick={help}>
+            {texts.helpFirst}
+          </button>
+          <span>{texts.helpFirstDetail}</span>
+        </div>
+      )}
       <p>{texts.turn.replace('{turn}', String(turn))}</p>
     </form>
   )

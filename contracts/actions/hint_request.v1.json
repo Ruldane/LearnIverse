@@ -1,0 +1,177 @@
+{
+  "name": "hint_request",
+  "version": 1,
+  "summary": "Show the child of this session help for the question that waits, when they ask for it.",
+  "input_schema": {
+    "additionalProperties": false,
+    "description": "The question that waits. Never why the child wants help.",
+    "properties": {
+      "request_id": {
+        "description": "A new random UUID for each new wish. The same one only to send the same request again.",
+        "format": "uuid",
+        "title": "Request Id",
+        "type": "string"
+      },
+      "session_id": {
+        "description": "As given by `lesson_start` or `lesson_get`.",
+        "format": "uuid",
+        "title": "Session Id",
+        "type": "string"
+      },
+      "turn": {
+        "description": "As given with the question.",
+        "maximum": 20,
+        "minimum": 1,
+        "title": "Turn",
+        "type": "integer"
+      },
+      "locale": {
+        "description": "Language of the question.",
+        "enum": [
+          "en",
+          "fr"
+        ],
+        "title": "Locale",
+        "type": "string"
+      }
+    },
+    "required": [
+      "request_id",
+      "session_id",
+      "turn",
+      "locale"
+    ],
+    "title": "HintRequestInput",
+    "type": "object"
+  },
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "Where the child is. The same words as the page.",
+    "properties": {
+      "session_id": {
+        "format": "uuid",
+        "title": "Session Id",
+        "type": "string"
+      },
+      "lesson": {
+        "const": "unit_fractions",
+        "title": "Lesson",
+        "type": "string"
+      },
+      "turn": {
+        "description": "Number of the answer that is expected.",
+        "title": "Turn",
+        "type": "integer"
+      },
+      "state": {
+        "description": "`done`: found without help. `to_see_again`: the lesson ended before that.",
+        "enum": [
+          "asking",
+          "done",
+          "to_see_again"
+        ],
+        "title": "State",
+        "type": "string"
+      },
+      "last": {
+        "anyOf": [
+          {
+            "enum": [
+              "independent_correct",
+              "assisted_correct",
+              "incorrect",
+              "not_observed"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "What was observed in the last answer. `not_observed`: the child did not know.",
+        "title": "Last"
+      },
+      "question": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "description": "Two equal wholes, each one cut into equal parts. It never says which answer is right.",
+            "properties": {
+              "scene": {
+                "description": "What is cut.",
+                "enum": [
+                  "strips",
+                  "pizzas"
+                ],
+                "title": "Scene",
+                "type": "string"
+              },
+              "first": {
+                "description": "Number of equal parts of the first one.",
+                "title": "First",
+                "type": "integer"
+              },
+              "second": {
+                "description": "Number of equal parts of the second one.",
+                "title": "Second",
+                "type": "integer"
+              },
+              "statement": {
+                "description": "What to ask the child, word for word.",
+                "title": "Statement",
+                "type": "string"
+              },
+              "help": {
+                "description": "`strips`: show two strips of the same length, cut into these parts, one above the other.",
+                "enum": [
+                  "none",
+                  "strips"
+                ],
+                "title": "Help",
+                "type": "string"
+              },
+              "help_asked": {
+                "default": false,
+                "description": "`true`: the child asked for it before answering. `false`: it follows a difficulty.",
+                "title": "Help Asked",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "scene",
+              "first",
+              "second",
+              "statement",
+              "help"
+            ],
+            "title": "AskedQuestion",
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "None when the lesson has ended."
+      }
+    },
+    "required": [
+      "session_id",
+      "lesson",
+      "turn",
+      "state",
+      "last",
+      "question"
+    ],
+    "title": "LessonState",
+    "type": "object"
+  },
+  "required_scopes": [
+    "practice:use"
+  ],
+  "risk": "write",
+  "consent_purposes": [],
+  "cost_class": "free",
+  "supports_async": false,
+  "audit_kind": "none",
+  "agent_callable": true
+}

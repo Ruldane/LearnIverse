@@ -7,12 +7,19 @@ import { App } from '../../src/app/App'
 type Last = 'independent_correct' | 'assisted_correct' | 'incorrect' | 'not_observed' | null
 
 const SESSION = '019b0000-0000-7000-8000-00000000000b'
-const question = (first: number, second: number, help = 'none', scene = 'strips') => ({
+const question = (
+  first: number,
+  second: number,
+  help = 'none',
+  scene = 'strips',
+  help_asked = false,
+) => ({
   scene,
   first,
   second,
   statement: `Compare 1/${first} and 1/${second}.`,
   help,
+  help_asked,
 })
 const at = (
   turn: number,
@@ -37,12 +44,13 @@ const says =
 const cut: Reply = () => Promise.reject(new TypeError('network'))
 
 /** Each list is played in order, and its last reply stays. */
-function open(replies: { get?: Reply[]; start?: Reply[]; submit?: Reply[] }) {
+function open(replies: { get?: Reply[]; start?: Reply[]; submit?: Reply[]; help?: Reply[] }) {
   window.history.replaceState(null, '', '/learn')
   const lists: Record<string, Reply[]> = {
     '/api/v1/actions/lesson_get': replies.get ?? [says({ session: FIRST })],
     '/api/v1/actions/lesson_start': replies.start ?? [],
     '/api/v1/actions/attempt_submit': replies.submit ?? [],
+    '/api/v1/actions/hint_request': replies.help ?? [],
   }
   const fetch = vi.fn<typeof globalThis.fetch>(async (address) => {
     const list = lists[address as string]
@@ -128,6 +136,41 @@ test.each<[string, RegExp, Last, RegExp, string]>([
   for (const choice of choices().getAllByRole('radio')) expect(choice).not.toBeChecked()
 })
 
+const askHelp = () => userEvent.click(screen.getByRole('button', { name: 'Help me first' }))
+
+test.each<[string, Last]>([
+  ['before the first answer', null],
+  ['after a mistake in the question before', 'incorrect'],
+])('shows the strips when the child asks, %s', async (_case, last) => {
+  const { page, sent } = open({
+    get: [says({ session: at(3, last, question(3, 6)) })],
+    help: [says(at(3, last, question(3, 6, 'strips', 'strips', true)))],
+  })
+  await pick(/second strip/)
+  expect(screen.getByText(/counts as an answer with help/)).toBeVisible()
+  await askHelp()
+  const words = await screen.findByText(/^Here are the strips/)
+  expect(screen.queryByText(/Not this one|That’s fine/)).toBeNull()
+  await waitFor(() => expect(words.parentElement).toHaveFocus())
+  expect(cuts(page)).toBe(2)
+  expect(screen.getByText(/^Answer 3\./)).toBeVisible()
+  for (const choice of choices().getAllByRole('radio')) expect(choice).not.toBeChecked()
+  expect(screen.queryByRole('button', { name: 'Help me first' })).toBeNull()
+  expect(sent('attempt_submit')).toHaveLength(0)
+  expect(sent('hint_request')).toEqual([
+    { session_id: SESSION, turn: 3, locale: 'en', request_id: expect.any(String) },
+  ])
+})
+
+test('says where the lesson is when the help does not come', async () => {
+  open({ help: [cut] })
+  await screen.findByRole('radiogroup')
+  await askHelp()
+  expect(await screen.findByText(/no clear answer/)).toBeVisible()
+  expect(screen.getByRole('button', { name: 'Help me first' })).toBeVisible()
+  expect(screen.queryByText('Choose one first.')).toBeNull()
+})
+
 test('a pizza is drawn whole, then compared as a strip', async () => {
   const { page } = open({
     get: [says({ session: at(4, null, question(6, 4, 'none', 'pizzas')) })],
@@ -211,6 +254,10 @@ test.each<[string, Reply]>([
   ['an adult is there', says({ code: 'no_active_profile' }, 409)],
   ['the network is cut', cut],
   ['the answer has another shape', says({ session: { turn: 1 } })],
+  [
+    'nobody knows why the strips are cut',
+    says({ session: at(1, null, { ...question(3, 6), help_asked: 'yes' as never }) }),
+  ],
   ['a strip cannot be drawn', says({ session: at(1, null, question(0, 6)) })],
 ])('shows no lesson and a way back when %s', async (_case, get) => {
   open({ get: [get] })

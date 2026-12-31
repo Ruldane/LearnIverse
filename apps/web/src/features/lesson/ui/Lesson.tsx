@@ -11,7 +11,7 @@ import { Slip } from './Slip'
 export function Lesson() {
   const { locale, texts } = useI18n()
   const { lesson: words } = texts
-  const { place, failed, sending, start, answer, goOn } = useLesson(locale)
+  const { place, failed, sending, start, answer, help, goOn } = useLesson(locale)
   // On arrival the page is read from its top. After a gesture, what follows it is read.
   const [touched, setTouched] = useState(false)
   const after = (gesture: () => unknown) => () => {
@@ -42,11 +42,12 @@ export function Lesson() {
       )}
       {at?.question ? (
         <Asking
-          key={`${at.session_id} ${at.turn}`}
+          key={`${at.session_id} ${at.turn} ${at.question.help}`}
           lesson={at}
           follow={touched}
           sending={sending}
           answer={(choice) => after(() => answer(at, choice))()}
+          help={after(() => help(at))}
         />
       ) : (
         <>

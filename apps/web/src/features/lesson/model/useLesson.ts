@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Locale } from '../../../shared/i18n/locale'
 import {
   readLesson,
+  requestHelp,
   startLesson,
   submitAnswer,
   type Choice,
@@ -65,7 +66,8 @@ export function useLesson(locale: Locale) {
       () => submitAnswer(lesson, choice, locale, soon),
       (after) => placeAfter(lesson.question, after),
     )
+  const help = (lesson: Lesson) => send(() => requestHelp(lesson, locale, soon), placeOf)
   const goOn = (then: Lesson) => setPlace(placeOf(then))
 
-  return { place, failed, sending, start, answer, goOn }
+  return { place, failed, sending, start, answer, help, goOn }
 }

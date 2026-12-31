@@ -14,6 +14,8 @@ export interface Question {
   second: number
   statement: string
   help: 'none' | 'strips'
+  /** The child asked before answering. Otherwise help comes after a difficulty. */
+  help_asked: boolean
 }
 
 interface Place {
@@ -52,6 +54,13 @@ export const submitAnswer = async (
   limit: () => AbortSignal,
 ) => lessonIn(await act('attempt_submit', { session_id, turn, answer, locale }, limit))
 
+/** Null when it is not certain that the help is there. It costs no answer. */
+export const requestHelp = async (
+  { session_id, turn }: Lesson,
+  locale: Locale,
+  limit: () => AbortSignal,
+) => lessonIn(await act('hint_request', { session_id, turn, locale }, limit))
+
 const lessonIn = (body: unknown) => (isLesson(body) ? body : null)
 
 function isLesson(value: unknown): value is Lesson {
@@ -69,6 +78,8 @@ const isQuestion = (value: unknown): value is Question =>
   isOneOf(['strips', 'pizzas'], value.scene) &&
   has(value, 'help') &&
   isOneOf(['none', 'strips'], value.help) &&
+  has(value, 'help_asked') &&
+  typeof value.help_asked === 'boolean' &&
   has(value, 'statement') &&
   typeof value.statement === 'string' &&
   has(value, 'first') &&

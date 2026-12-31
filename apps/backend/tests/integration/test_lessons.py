@@ -43,6 +43,11 @@ def answer(browser: TestClient, at: dict[str, Any], side: str) -> dict[str, Any]
     return by_page(browser, "attempt_submit", reply(at, side))
 
 
+def ask_help(at: dict[str, Any]) -> dict[str, Any]:
+    asked = {"session_id": at["session_id"], "turn": at["turn"], "locale": "en"}
+    return asked | {"request_id": str(uuid4())}
+
+
 def another_visit(browser: TestClient, provider: FakeProvider, family: str, child: str) -> None:
     browser.post(LOGOUT, headers=SAME_ORIGIN)
     browser.cookies.clear()
@@ -78,6 +83,28 @@ def test_a_child_finds_the_same_question_after_a_new_sign_in(
     again = start(browser)
     assert (again["turn"], now(browser)) == (1, again)
     assert len(rows(migrated, "SELECT id FROM tutor.sessions")) == 2
+
+
+def test_help_that_was_asked_is_found_again(
+    browser: TestClient, provider: FakeProvider, family: str, migrated: str
+) -> None:
+    leo, mia = add(browser, family, "Leo"), add(browser, family, "Mia")
+    enter(browser, family, leo)
+    at = start(browser)
+    helped = by_page(browser, "hint_request", ask_help(at))
+    assert (helped["turn"], helped["last"], helped["question"]["help"]) == (1, None, "strips")
+    another_visit(browser, provider, family, mia)
+    start(browser)
+    assert by_page(browser, "hint_request", ask_help(at))["code"] == "question_changed"
+    assert now(browser)["question"]["help"] == "none"
+    another_visit(browser, provider, family, leo)
+    assert now(browser) == start(browser) == helped
+    assert answer(browser, helped, "first")["last"] == "assisted_correct"
+    assert rows(migrated, "SELECT helped FROM assessment.attempts") == [True]
+    browser.post(LOGOUT, headers=SAME_ORIGIN)
+    browser.cookies.clear()
+    sign_in(browser, provider)
+    assert by_page(browser, "hint_request", ask_help(at))["code"] == "no_active_profile"
 
 
 def test_two_children_each_have_their_own_lesson(
@@ -136,8 +163,14 @@ def test_both_channels_follow_the_same_lesson(
         refused = ask("attempt_submit", wrong)
         assert by_page(browser, "attempt_submit", wrong) == refused
         assert refused["code"] == code
-    assert ask("attempt_submit", reply(after, "second"))["last"] == "independent_correct"
-    for name in ("lesson_get", "lesson_start", "attempt_submit"):
+    wish = ask_help(after)
+    helped = ask("hint_request", wish)
+    assert by_page(browser, "hint_request", wish) == helped == now(browser)
+    assert helped["question"]["help_asked"]
+    assert by_page(browser, "hint_request", ask_help(at)) == ask("hint_request", ask_help(at))
+    assert ask("hint_request", ask_help(at))["code"] == "question_changed"
+    assert ask("attempt_submit", reply(after, "second"))["last"] == "assisted_correct"
+    for name in ("lesson_get", "lesson_start", "attempt_submit", "hint_request"):
         assert ask(name, {}, old)["code"] == "missing_scope"
     assert rows(migrated, "SELECT by_assistant FROM assessment.attempts ORDER BY turn") == [False, True]
 
@@ -185,6 +218,22 @@ class TestTheDatabaseAlone:
         assert said.count("question_changed") == 4
         assert home.families.admin(KEPT) == ["independent_correct"]
 
+    def test_help_and_an_answer_at_the_same_moment(self, home: Home) -> None:
+        """Whoever is first: the answer says whether the strips were there before it."""
+        at = self.begin(home, home.leo)
+        helped, answered = self.ask(
+            home, (home.leo, "hint_request", ask_help(at)), (home.leo, "attempt_submit", reply(at, "first"))
+        )
+        expected = "independent_correct" if helped == "question_changed" else "assisted_correct"
+        assert answered["last"] == expected
+        assert home.families.admin(KEPT) == [expected]
+
+    def test_help_is_kept_for_one_lesson(self, home: Home) -> None:
+        self.begin(home, home.leo)
+        home.families.admin("UPDATE tutor.sessions SET ended_at = now()")
+        self.ask(home, (home.leo, "hint_request", ask_help(self.begin(home, home.leo))))
+        assert home.families.admin("SELECT help_turn FROM tutor.sessions ORDER BY id") == [None, 1]
+
     def test_the_rows_of_others_do_not_exist(self, home: Home) -> None:
         at = self.begin(home, home.leo)
         self.ask(home, (home.leo, "attempt_submit", reply(at, "first")))
@@ -224,6 +273,13 @@ class TestTheDatabaseAlone:
         home.families.admin("UPDATE tutor.sessions SET ended_at = now()")
         assert self.ask(home, (home.leo, "attempt_submit", reply(at, "first"))) == ["question_changed"]
         assert home.families.admin(KEPT) == []
+
+    def test_an_ended_lesson_never_keeps_the_child(self, home: Home) -> None:
+        """Another release may read its answers in another way. The child can always start again."""
+        at = self.begin(home, home.leo)
+        home.families.admin("UPDATE tutor.sessions SET ended_at = now()")
+        assert self.ask(home, (home.leo, "lesson_get", {"locale": "en"})) == [{"session": None}]
+        assert self.begin(home, home.leo)["session_id"] != at["session_id"]
 
     def test_an_answer_that_was_given_does_not_change(self, home: Home) -> None:
         self.ask(home, (home.leo, "attempt_submit", reply(self.begin(home, home.leo), "second")))

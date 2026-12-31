@@ -17,6 +17,7 @@ from learniverse.modules.teachers.adapters.chosen import PostgresChosenTeachers
 from learniverse.modules.teachers.adapters.written import WrittenTeachers
 from learniverse.modules.teachers.public import ChosenTeachers
 from learniverse.modules.tutoring.actions.attempt_submit import attempt_submit
+from learniverse.modules.tutoring.actions.hint_request import hint_request
 from learniverse.modules.tutoring.actions.lesson_get import lesson_get
 from learniverse.modules.tutoring.actions.lesson_start import lesson_start
 from learniverse.modules.tutoring.adapters.sessions import PostgresSessions
@@ -49,6 +50,7 @@ def create_catalog(
             teacher_choose(chosen),
             lesson_get(sessions, attempts, questions),
             lesson_start(sessions, attempts, questions),
+            hint_request(sessions, attempts, questions),
             attempt_submit(sessions, attempts, questions),
         ]
     )

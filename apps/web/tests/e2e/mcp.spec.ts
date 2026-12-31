@@ -26,6 +26,7 @@ async function readAboutLeo(client: Client) {
   expect((await client.listTools()).tools.map(({ name }) => name)).toEqual([
     'attempt_submit',
     'first_activity_get',
+    'hint_request',
     'lesson_get',
     'lesson_start',
     'profile_get',
@@ -57,6 +58,7 @@ interface Lesson {
   session_id: string
   turn: number
   last: string | null
+  question: { help: string }
 }
 
 /** The lesson of a former run may be open, so the test says "I don't know" and looks at what follows. */
@@ -67,6 +69,9 @@ async function answerOnce(client: Client) {
   }
   const wish = { lesson: 'unit_fractions', request_id: crypto.randomUUID() }
   const { session_id, turn } = (await ask('lesson_start', wish)) as unknown as Lesson
+  const help = { session_id, turn, request_id: crypto.randomUUID() }
+  const helped = (await ask('hint_request', help)) as unknown as Lesson
+  expect([helped.turn, helped.question.help]).toEqual([turn, 'strips'])
   const answer = { session_id, turn, answer: 'unsure', request_id: crypto.randomUUID() }
   const after = (await ask('attempt_submit', answer)) as unknown as Lesson
   expect([after.turn, after.last]).toEqual([turn + 1, 'not_observed'])

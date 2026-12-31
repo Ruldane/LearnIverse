@@ -1,4 +1,4 @@
-"""What the three actions of a lesson say about it."""
+"""What the actions of a lesson say about it."""
 
 from collections.abc import Sequence
 from typing import Literal
@@ -11,6 +11,7 @@ from learniverse.kernel.language import Language
 from learniverse.modules.assessment.public import Observation
 from learniverse.modules.lessons.public import UNIT_FRACTIONS, QuestionTexts, Scene
 from learniverse.modules.tutoring.application import place_after
+from learniverse.modules.tutoring.ports import Session
 
 LessonName = Literal["unit_fractions"]
 
@@ -24,6 +25,11 @@ class AskedQuestion(Contract):
     statement: str = Field(description="What to ask the child, word for word.")
     help: Literal["none", "strips"] = Field(
         description="`strips`: show two strips of the same length, cut into these parts, one above the other."
+    )
+    # A default for the answers that the previous release kept, see ADR 0017.
+    help_asked: bool = Field(
+        default=False,
+        description="`true`: the child asked for it before answering. `false`: it follows a difficulty.",
     )
 
 
@@ -43,9 +49,9 @@ class LessonState(Contract):
 
 
 def describe(
-    session: UUID, observed: Sequence[Observation], texts: QuestionTexts, language: Language
+    session: Session, observed: Sequence[Observation], texts: QuestionTexts, language: Language
 ) -> LessonState:
-    place = place_after(UNIT_FRACTIONS, observed)
+    place = place_after(UNIT_FRACTIONS, observed, session.help_turn)
     asked = None
     if question := place.question:
         asked = AskedQuestion(
@@ -54,9 +60,10 @@ def describe(
             second=question.second,
             statement=texts.of(question, language),
             help="strips" if place.helped else "none",
+            help_asked=place.help_asked,
         )
     return LessonState(
-        session_id=session,
+        session_id=session.id,
         lesson="unit_fractions",
         turn=len(observed) + 1,
         state="asking" if asked else "done" if place.reached else "to_see_again",

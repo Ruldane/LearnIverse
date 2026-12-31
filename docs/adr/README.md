@@ -23,5 +23,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0017](0017-one-request-one-effect.md) | A change and its receipt are one transaction, for every channel | Accepted |
 | [0018](0018-the-history-of-a-job.md) | The database writes the history of a job, and a reader comes back by number | Accepted |
 | [0019](0019-the-place-in-a-lesson-is-computed.md) | The place of a child in a lesson is computed from judged answers | Accepted |
+| [0020](0020-help-that-was-asked-is-kept-with-the-lesson.md) | Help that a child asked for is kept with the lesson | Accepted |
 
 Template: [0000-template.md](0000-template.md).

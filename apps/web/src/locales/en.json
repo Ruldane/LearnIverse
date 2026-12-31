@@ -156,7 +156,10 @@
     "confirm": "This is my answer",
     "sending": "Checking…",
     "chooseFirst": "Choose one first.",
+    "helpFirst": "Help me first",
+    "helpFirstDetail": "The strips are cut for you. It counts as an answer with help, not as a mistake.",
     "help": {
+      "asked": "Here are the strips, cut into equal parts. Look at the coloured pieces, then choose.",
       "incorrect": "Not this one. Here are the strips, cut into equal parts. Look at the coloured pieces, then choose again.",
       "not_observed": "That’s fine. Here are the strips, cut into equal parts. Look at the coloured pieces, then choose again."
     },

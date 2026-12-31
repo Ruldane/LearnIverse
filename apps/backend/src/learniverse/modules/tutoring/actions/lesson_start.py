@@ -28,7 +28,7 @@ def lesson_start(
             session = await sessions.open(actor)
         except NoActiveProfile:
             raise ActionRefused("no_active_profile") from None
-        return describe(session, await attempts.of(actor, session), texts, asked.locale)
+        return describe(session, await attempts.of(actor, session.id), texts, asked.locale)
 
     return Action(
         name="lesson_start",

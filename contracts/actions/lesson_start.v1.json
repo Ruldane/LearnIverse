@@ -121,6 +121,12 @@
                 ],
                 "title": "Help",
                 "type": "string"
+              },
+              "help_asked": {
+                "default": false,
+                "description": "`true`: the child asked for it before answering. `false`: it follows a difficulty.",
+                "title": "Help Asked",
+                "type": "boolean"
               }
             },
             "required": [

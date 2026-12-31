@@ -62,7 +62,7 @@ This is the goal. The next section is the truth.
 | An adult says how a lesson should start for each child, and only adults can read it | ✅ Works |
 | Two children get two different first maths problems, chosen from what the adult said | ✅ Works, three problems, no correction |
 | A child chooses one of three written teachers, drawn like things of a pencil case | ✅ Works, one sentence each, no conversation |
-| A child compares unit fractions, gets paper strips after a difficulty, stops and finds the lesson again | ✅ Works, eight questions, no teacher has reviewed them |
+| A child compares unit fractions, gets paper strips after a difficulty or when they ask, stops and finds the lesson again | ✅ Works, eight questions, no teacher has reviewed them |
 | Other lessons, worksheets, photos, any AI | ⬜ Not written |
 
 [docs/status.md](docs/status.md) is the only place that says "done", always with evidence that can be replayed.

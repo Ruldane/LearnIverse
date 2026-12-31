@@ -94,6 +94,35 @@ def test_chance_alone_rarely_succeeds() -> None:
     assert 0 < success([]) < Fraction(1, 10)
 
 
+@pytest.mark.parametrize("before", [[], ["independent_correct"], ["incorrect", "assisted_correct"]])
+def test_help_that_was_asked_is_for_one_question(before: list[Observation]) -> None:
+    turn = len(before) + 1
+    alone = place_after(UNIT_FRACTIONS, before)
+    asked = place_after(UNIT_FRACTIONS, before, help_turn=turn)
+    assert (asked.question, asked.helped, asked.help_asked) == (alone.question, True, True)
+    after = place_after(UNIT_FRACTIONS, [*before, "assisted_correct"], help_turn=turn)
+    assert after.question not in (alone.question, None)
+    assert (after.helped, after.help_asked) == (False, False)
+    for difficulty in ("incorrect", "not_observed"):
+        again = place_after(UNIT_FRACTIONS, [*before, difficulty], help_turn=turn)
+        assert (again.question, again.helped, again.help_asked) == (alone.question, True, False)
+
+
+def test_asking_for_help_each_time_is_never_a_success_and_ends() -> None:
+    observed: list[Observation] = []
+    while place_after(UNIT_FRACTIONS, observed, help_turn=len(observed) + 1).question:
+        observed.append("assisted_correct")
+        assert len(observed) <= 16
+    assert not place_after(UNIT_FRACTIONS, observed).reached
+
+
+def test_help_breaks_a_row_of_right_answers() -> None:
+    alone: list[Observation] = ["independent_correct"] * 2
+    place = place_after(UNIT_FRACTIONS, [*alone, "assisted_correct"], help_turn=3)
+    assert place.question
+    assert place.question.scene == "strips"
+
+
 def test_right_answers_must_follow_each_other() -> None:
     alone: list[Observation] = ["independent_correct"] * 2
     place = place_after(UNIT_FRACTIONS, [*alone, "incorrect", "assisted_correct", "independent_correct"])
@@ -103,7 +132,7 @@ def test_right_answers_must_follow_each_other() -> None:
 
 def test_the_end_does_not_move() -> None:
     done: list[Observation] = ["independent_correct"] * 5
-    assert place_after(UNIT_FRACTIONS, done) == Place(None, False, True)
+    assert place_after(UNIT_FRACTIONS, done) == Place(None, reached=True)
 
 
 def test_every_question_can_be_judged_and_none_comes_twice() -> None:

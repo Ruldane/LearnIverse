@@ -85,6 +85,18 @@ test('a child does a whole lesson', { tag: '@up' }, async ({ page }) => {
   await fits(page)
   await goOn(page).click()
 
+  // Help before an answer: the strips are still there after a new visit.
+  await page.getByRole('button', { name: 'Help me first' }).click()
+  await expect(page.getByText(/^Here are the strips/)).toBeVisible()
+  await page.reload()
+  await expect(page.getByText(/^Here are the strips/)).toBeVisible()
+  await fits(page)
+  await (await sides(page)).right.check({ force: true })
+  await answer(page).click()
+  await expect(page.getByText(/The strips helped/)).toBeVisible()
+  await goOn(page).click()
+  await expect(page.locator('.taken')).toHaveCount(0)
+
   // From here, the keyboard alone.
   await page.getByRole('radio').first().focus()
   while (!(await again(page).isVisible())) {

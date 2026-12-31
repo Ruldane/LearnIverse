@@ -156,7 +156,10 @@
     "confirm": "C’est ma réponse",
     "sending": "Vérification…",
     "chooseFirst": "Choisis d’abord.",
+    "helpFirst": "Aide-moi d’abord",
+    "helpFirstDetail": "Les bandes sont coupées pour toi. Ta réponse compte comme une réponse avec aide, pas comme une erreur.",
     "help": {
+      "asked": "Voici les bandes, coupées en parts égales. Regarde les morceaux en couleur, puis choisis.",
       "incorrect": "Pas celui-là. Voici les bandes, coupées en parts égales. Regarde les morceaux en couleur, puis choisis à nouveau.",
       "not_observed": "Ce n’est pas grave. Voici les bandes, coupées en parts égales. Regarde les morceaux en couleur, puis choisis à nouveau."
     },

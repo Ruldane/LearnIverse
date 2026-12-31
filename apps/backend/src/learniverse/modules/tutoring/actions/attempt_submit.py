@@ -31,12 +31,12 @@ def attempt_submit(
     sessions: Sessions, attempts: Attempts, texts: QuestionTexts
 ) -> Action[AttemptSubmitInput, LessonState]:
     async def handler(actor: Actor, asked: AttemptSubmitInput) -> LessonState:
-        session = asked.session_id
         # Held until the answer is kept: two answers to one question never both count.
-        if not await sessions.hold(actor, session):
+        session = await sessions.hold(actor, asked.session_id)
+        if session is None:
             raise ActionRefused("question_changed")
-        observed = await attempts.of(actor, session)
-        place = place_after(UNIT_FRACTIONS, observed)
+        observed = await attempts.of(actor, session.id)
+        place = place_after(UNIT_FRACTIONS, observed, session.help_turn)
         question = place.question
         if question is None or asked.turn != len(observed) + 1:
             raise ActionRefused("question_changed")
@@ -45,7 +45,7 @@ def attempt_submit(
         await attempts.add(
             actor,
             Attempt(
-                session,
+                session.id,
                 asked.turn,
                 question.scene,
                 question.first,
@@ -57,7 +57,7 @@ def attempt_submit(
         )
         state = describe(session, [*observed, observation], texts, asked.locale)
         if state.state != "asking":
-            await sessions.end(actor, session)
+            await sessions.end(actor, session.id)
         return state
 
     return Action(

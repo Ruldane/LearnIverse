@@ -26,7 +26,8 @@ make. The three choices are ordinary radio buttons: arrows, space and enter work
 | State | What the child sees |
 |---|---|
 | Before the first lesson | What it is, and "Start" |
-| Question | The words, two whole strips or two whole pizzas, "I don't know", and "This is my answer" |
+| Question | The words, two whole strips or two whole pizzas, "I don't know", "This is my answer", and "Help me first" with what it changes |
+| Help asked before an answer | "Here are the strips", the same question and the same number. What was chosen is cleared |
 | Nothing chosen | "Choose one first." |
 | Wrong answer | "Not this one.", the same question, the strips cut and one part coloured |
 | "I don't know" | "That's fine.", then the same help |
@@ -41,6 +42,7 @@ make. The three choices are ordinary radio buttons: arrows, space and enter work
 - Before a difficulty, no strip and no pizza is cut: the drawing would be the answer.
 - Two strips have the same length and start at the same place. The width of a part comes from the number, never from a style.
 - The page draws what the server observed. It does not compare the numbers itself.
+- Asking for help is never described as a mistake, and its price is written before the touch.
 - After a gesture, the keyboard continues on the slip of paper that says what happened.
 - A pizza is compared as a strip, and the page says so.
 
