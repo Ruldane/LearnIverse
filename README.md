@@ -22,6 +22,8 @@ docker compose build checks
 docker compose run --rm checks all
 docker compose run --rm --build backend-checks
 docker compose run --rm --build web-checks
+docker compose -f infra/compose/integration.yaml up --build --exit-code-from integration
+docker compose -f infra/compose/integration.yaml down
 docker compose up --detach --wait --build
 ```
 

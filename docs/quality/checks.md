@@ -24,6 +24,15 @@ Three files written by a package manager are exempt from `lines`, by exact path,
 `docker compose run --rm --build backend-checks` runs the types and tests of `apps/backend`, offline, with the locked
 dependencies. Keep `--build`: the image holds a copy of the code, so without it an old copy is tested.
 
+```bash
+docker compose -f infra/compose/integration.yaml up --build --exit-code-from integration
+docker compose -f infra/compose/integration.yaml down
+```
+
+`integration` tests roles, migrations and readiness on a real PostgreSQL, prepared by the same `infra/db/roles.sql` as the
+application. This database lives in memory, has no network and synthetic passwords. It never touches the data of the
+application. It runs `roles.sql` twice, because an operator can do so.
+
 ## Web
 
 ```bash
@@ -39,7 +48,7 @@ docker compose start api
 through the proxy. It plays the role of the `smoke` check of the blueprint. Always choose `@up` or `@down`: each group
 needs the API in that state, and the other group would fail.
 
-Checks named in the blueprint and not built yet: `integration` (T02), `mcp-parity` (T03).
+Checks named in the blueprint and not built yet: `mcp-parity` (T03).
 
 ## Change a version
 

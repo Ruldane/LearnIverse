@@ -19,6 +19,7 @@ ENV MYPY_CACHE_DIR=/tmp/mypy
 COPY --from=dev-dependencies /app/.venv .venv
 COPY pyproject.toml ./
 COPY src src
+COPY migrations migrations
 COPY tests tests
 USER app
 CMD ["sh", "-c", "mypy && pytest"]
@@ -26,4 +27,5 @@ CMD ["sh", "-c", "mypy && pytest"]
 FROM base AS runtime
 COPY --from=dependencies /app/.venv .venv
 COPY src src
+COPY migrations migrations
 USER app

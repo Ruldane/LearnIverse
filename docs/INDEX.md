@@ -20,7 +20,7 @@ Open the row that matches your question. Do not read the whole table of contents
 | How does the AI decide? | [ai/INDEX.md](ai/INDEX.md) |
 | What is exposed over MCP, what is excluded? | [mcp/scope.md](mcp/scope.md) |
 | Where is the original specification? | [../references/INDEX.md](../references/INDEX.md) |
-| Which tables exist, who reads them? | `docs/data/`, planned by T02-a |
+| Which roles and tables exist, who reads them? | [data/database.md](data/database.md) |
 | Which routes and errors exist? | `docs/api/`, planned by T03-b |
 | How does the start page behave? | [design/start-page.md](design/start-page.md) |
 | How does a learner screen or block behave? | `docs/design/`, planned by T04 |

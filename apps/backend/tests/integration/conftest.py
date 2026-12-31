@@ -1,0 +1,39 @@
+"""Real PostgreSQL, prepared by the script of the application. Started by infra/compose/integration.yaml."""
+
+from collections.abc import Iterator
+from pathlib import Path
+from uuid import uuid4
+
+import pytest
+from sqlalchemy import Engine, create_engine, text
+from sqlalchemy.engine import URL
+from sqlalchemy.pool import NullPool
+
+SECRETS = Path("/run/secrets")
+PASSWORD_FILES = {
+    "postgres": "postgres_admin_password",
+    "learniverse_owner": "postgres_owner_password",
+    "learniverse_app": "postgres_app_password",
+    "learniverse_identity": "postgres_identity_password",
+}
+
+
+def url(role: str, database: str = "learniverse") -> URL:
+    password = (SECRETS / PASSWORD_FILES[role]).read_text(encoding="utf-8").strip()
+    return URL.create("postgresql+psycopg", role, password, "127.0.0.1", 5432, database)
+
+
+def connect(role: str, database: str = "learniverse") -> Engine:
+    return create_engine(url(role, database), poolclass=NullPool)
+
+
+@pytest.fixture
+def database() -> Iterator[str]:
+    """An empty base, copied from the one that `roles.sql` prepared. Never migrate `learniverse` itself."""
+    name = f"test_{uuid4().hex}"
+    admin = connect("postgres", "postgres").execution_options(isolation_level="AUTOCOMMIT")
+    with admin.connect() as connection:
+        connection.execute(text(f"CREATE DATABASE {name} TEMPLATE learniverse OWNER learniverse_owner"))
+    yield name
+    with admin.connect() as connection:
+        connection.execute(text(f"DROP DATABASE {name} WITH (FORCE)"))

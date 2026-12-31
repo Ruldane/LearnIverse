@@ -2,7 +2,7 @@
 name = "learniverse-backend"
 version = "0.0.0"
 requires-python = "==3.13.*"
-dependencies = ["fastapi", "uvicorn"]
+dependencies = ["alembic", "fastapi", "psycopg[binary]", "sqlalchemy[asyncio]", "uvicorn"]
 
 [dependency-groups]
 dev = ["httpx2", "mypy", "pytest"]
@@ -12,13 +12,14 @@ dev = ["httpx2", "mypy", "pytest"]
 package = false
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
+# tests/integration needs a database: infra/compose/integration.yaml starts one.
+testpaths = ["tests/unit"]
+pythonpath = ["src", "."]
 addopts = "-q -p no:cacheprovider"
 filterwarnings = ["error"]
 
 [tool.mypy]
 strict = true
 mypy_path = "src"
-files = ["src", "tests"]
+files = ["src", "tests", "migrations"]
 explicit_package_bases = true

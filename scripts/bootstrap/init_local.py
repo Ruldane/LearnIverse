@@ -7,6 +7,7 @@ from pathlib import Path
 # Passwords of local services only. Provider keys are typed by the operator, never generated.
 LOCAL_SECRETS = (
     "postgres_admin_password",
+    "postgres_owner_password",
     "postgres_app_password",
     "postgres_identity_password",
     "identity_admin_password",
