@@ -1,0 +1,26 @@
+# Application services arrive with T01. Today this file only holds the repository tooling.
+name: learniverse
+
+x-checks: &checks
+  build:
+    context: ./infra/checks
+  image: learniverse-checks
+  profiles: [tools]
+  network_mode: none
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  # Reads the repository, writes nothing.
+  checks:
+    <<: *checks
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - .:/repo:ro
+
+  # The only tooling service allowed to write in the working tree.
+  tools:
+    <<: *checks
+    volumes:
+      - .:/repo
