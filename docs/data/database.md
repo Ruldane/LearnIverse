@@ -23,11 +23,12 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 | `ops.refusals` | operations | The operator. `api` and `mcp` can only add | 30 days, or the account. See [identity](identity.md) |
 | `iam.users`, `iam.sessions`, `iam.workspaces`, `iam.memberships`, `iam.assistants` | identity | `api`, `mcp` | See [identity](identity.md) |
 | `learn.briefs` | learners | `api`, for adults only. `api` and `mcp` learn where the child of the session starts from `learn.starting_pace` | With the profile, or when an adult erases it. See [identity](identity.md#profiles) |
+| `learn.chosen_teachers` | teachers | `api`, `mcp`, for the child of the session only | With the profile |
 | `learn.profiles` | learners | `api`, `mcp` | See [identity](identity.md#profiles) |
 
 ## Add a migration
 
-1. Add `apps/backend/migrations/versions/r0009_<what>.py` with `revision = "0009"` and `down_revision = "0008"`.
+1. Add `apps/backend/migrations/versions/r0010_<what>.py` with `revision = "0010"` and `down_revision = "0009"`.
 2. Create a schema when the first table needs it. Grant each right to `learniverse_app` by name: nothing is granted by default.
 3. Keep the previous release working. Never edit a migration that was shared.
 4. The step from each previous revision is tested on an empty schema. When a table holds rows, add a test with rows.

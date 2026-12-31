@@ -112,6 +112,18 @@
       "failed": "There was no clear answer. Your choices are still here. Try again."
     }
   },
+  "teacher": {
+    "question": "Who helps to start?",
+    "adult": "Each child chooses.",
+    "adultDetail": "Three teachers wait in each profile. They are drawings with written sentences, not people, and no AI answers yet.",
+    "checking": "Checking…",
+    "unknown": "Your teachers cannot be shown.",
+    "again": "You can start your problem without them. To try again, load the page again.",
+    "choose": "Choose who helps you.",
+    "chosen": "{name} helps you.",
+    "detail": "They are drawings, not people. Each one has one sentence to help you start. You can change at any time.",
+    "failed": "There was no clear answer. Here is who is chosen now. Try again if needed."
+  },
   "activity": {
     "title": "A first maths problem.",
     "checking": "Checking…",
@@ -128,7 +140,6 @@
     "question": "What comes next, in this order?",
     "empty": "not written yet",
     "steps": {
-      "teacher": "Choose a teacher and a way to learn",
       "session": "Do a first session on fractions",
       "print": "Print a worksheet and its answer key",
       "photo": "Photograph a worksheet from school"

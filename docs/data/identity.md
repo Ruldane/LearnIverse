@@ -33,6 +33,7 @@ this computer. Copy it without showing it:
 | `learn.profiles.created_at` | Keep the list in the same order | Same |
 | `learn.briefs.subject`, `pace`, `first_help`, `minutes` | Start a lesson at the right place. Today only `pace` in maths is used. Choices from closed lists, no text | When an adult erases it, or with the profile |
 | `learn.briefs.version` | Refuse a change made on an old page | Same |
+| `learn.chosen_teachers.teacher` | Show the child the teacher that they chose. A name from a closed list | With the profile |
 | `iam.assistants.*` | Know which child the assistants of an adult act for, and since when | With the choice, the profile or the account |
 | `ops.refusals.*` | See an application that insists: hour, channel, action, code, adult, count. No child, nothing of what was sent | At the first refusal after 30 days, or with the account |
 | Database `identity` | User name and password hash, managed by Keycloak | With the account |
@@ -42,7 +43,7 @@ this computer. Copy it without showing it:
 | Browser | Two random cookies, out of reach of scripts. The ID token passes once in an address at sign-out |
 | API log | The kind of a failure. No access log, because an address can hold a one-time code |
 | Keycloak log | No sign-in event: a person can type a password in the field of the name |
-| Application connected by an adult | What its actions read: today the nickname of the child who is open, and the text of their first problem. It may send it to its own provider |
+| Application connected by an adult | What its actions read: today the nickname of the child who is open, the text of their first problem and the teacher that they chose. It may send it to its own provider |
 | Outside this computer | Nothing else |
 
 Consequence: a failed sign-in leaves no trace. Ten failures in a row still block the account for a while.
@@ -73,6 +74,7 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 | `GET P/{profile_id}/briefs` | How a lesson starts, one for each subject that has answers. 403 `adult_only`, 404 `no_such_profile` |
 | `PUT P/{profile_id}/briefs/{subject}` with `after`, `pace`, `first_help`, `minutes` | The answers and their new `version`. `after` is the version that was read, or null. 409 `brief_changed` |
 | `DELETE P/{profile_id}/briefs/{subject}` | 204, even when there was nothing |
+| `PUT /api/v1/teacher` with `teacher` | 204. For a child, in their own profile. 409 `no_active_profile` for an adult, 422 for a name that is not in the list |
 | `POST P/{profile_id}/enter` | For a form: back to the page as this child, or with `profile=unavailable` in the address |
 
 To leave a profile, sign in again: `GET /api/v1/auth/login` always asks for the password. Nobody can rename or delete a

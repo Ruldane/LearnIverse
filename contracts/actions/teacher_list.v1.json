@@ -1,0 +1,87 @@
+{
+  "name": "teacher_list",
+  "version": 1,
+  "summary": "List the teachers, and say which one the child of this session chose.",
+  "input_schema": {
+    "additionalProperties": false,
+    "description": "The language only: the session says which child.",
+    "properties": {
+      "locale": {
+        "description": "Language of the sentences.",
+        "enum": [
+          "en",
+          "fr"
+        ],
+        "title": "Locale",
+        "type": "string"
+      }
+    },
+    "required": [
+      "locale"
+    ],
+    "title": "TeacherListInput",
+    "type": "object"
+  },
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "Every teacher, always in the same order.",
+    "properties": {
+      "teachers": {
+        "items": {
+          "additionalProperties": false,
+          "description": "A drawn character with written sentences. Not a person.",
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "about": {
+              "description": "What the character is.",
+              "title": "About",
+              "type": "string"
+            },
+            "opening": {
+              "description": "How this teacher helps to start any problem, word for word.",
+              "title": "Opening",
+              "type": "string"
+            },
+            "chosen": {
+              "description": "True for the one that the child chose. None before a choice.",
+              "title": "Chosen",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "about",
+            "opening",
+            "chosen"
+          ],
+          "title": "ListedTeacher",
+          "type": "object"
+        },
+        "title": "Teachers",
+        "type": "array"
+      }
+    },
+    "required": [
+      "teachers"
+    ],
+    "title": "TeacherListResult",
+    "type": "object"
+  },
+  "required_scopes": [
+    "teacher:read"
+  ],
+  "risk": "read",
+  "consent_purposes": [],
+  "cost_class": "free",
+  "supports_async": false,
+  "audit_kind": "none",
+  "agent_callable": true
+}

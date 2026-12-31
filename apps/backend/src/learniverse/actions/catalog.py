@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict
 
 from learniverse.kernel.access import Actor
 
-type Scope = Literal["lesson:read", "profile:read"]
+type Scope = Literal["lesson:read", "profile:read", "teacher:read"]
 
 # The narrowest rule of the channels: MCP clients and model providers both accept it.
 NAME = re.compile(r"[a-z][a-z0-9_]{0,63}")
@@ -60,8 +60,8 @@ class Action[Asked: Contract, Given: Contract]:
             "name": self.name,
             "version": self.version,
             "summary": self.summary,
-            "input_schema": self.input_model.model_json_schema(mode="validation"),
-            "output_schema": self.output_model.model_json_schema(mode="serialization"),
+            "input_schema": _flat(self.input_model.model_json_schema(mode="validation")),
+            "output_schema": _flat(self.output_model.model_json_schema(mode="serialization")),
             "required_scopes": sorted(self.required_scopes),
             "risk": self.risk,
             "consent_purposes": sorted(self.consent_purposes),
@@ -88,6 +88,23 @@ class Catalog:
 
     def find(self, name: str) -> Action[Any, Any] | None:
         return self._actions.get(name)
+
+
+def _flat(schema: dict[str, Any]) -> dict[str, Any]:
+    """Each part written where it is used: some clients cannot follow a reference."""
+    parts = schema.pop("$defs", {})
+
+    def written(value: Any) -> Any:
+        if isinstance(value, list):
+            return [written(item) for item in value]
+        if not isinstance(value, dict):
+            return value
+        if "$ref" in value:
+            return written(parts[value["$ref"].rpartition("/")[2]])
+        return {key: written(item) for key, item in value.items()}
+
+    flat: dict[str, Any] = written(schema)
+    return flat
 
 
 def _check(action: Action[Any, Any]) -> None:

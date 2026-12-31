@@ -20,6 +20,9 @@ This is the entry of the product, not one of its learning universes. Those are d
 The answers of an adult about a child are a sentence to complete, one child and one subject at a time. A table of all children
 and all subjects was rejected: it compares children, and it does not fit a phone.
 
+The teachers stay in place after the choice, so that changing is the same gesture as choosing. A window that opens to choose
+was rejected: it hides the problem. The characters are things of a pencil case, because a face of a person would lie.
+
 ## States
 
 | State | What the person sees |
@@ -41,6 +44,10 @@ and all subjects was rejected: it compares children, and it does not fit a phone
 | How a lesson starts, for adults | A sentence to complete under the children: child, subject, then three choices. "Nothing written yet", "Not written down yet" or "Written down" |
 | Changed somewhere else | One sentence with a red line, and what is written now |
 | In a child's profile | Their nickname only, and the way back to the adult, with the password |
+| Teacher, for a child | "Choose who helps you." and three characters side by side. After it, "Pico helps you.", a circle in pen, and the sentence of this teacher under them |
+| Teacher, for an adult | "Each child chooses." |
+| Choice without a clear answer | One sentence with a red line, and who is chosen now |
+| Teachers out of reach | "Your teachers cannot be shown." in red. The problem stays |
 | First problem, for a child | "A first maths problem." in pen, then the problem in large print, and where to solve it. Never why this one |
 | Problem out of reach | "Your problem cannot be shown." in red, and what to do |
 | Profile out of reach | "This profile is closed." in red, and the way back |

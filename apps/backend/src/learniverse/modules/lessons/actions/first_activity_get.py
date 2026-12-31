@@ -5,9 +5,10 @@ from pydantic import Field
 from learniverse.actions.catalog import Action, Contract
 from learniverse.actions.dispatcher import ActionRefused
 from learniverse.kernel.access import Actor
-from learniverse.modules.learners.public import NoActiveProfile, StartingPaces
+from learniverse.kernel.errors import NoActiveProfile
+from learniverse.kernel.language import Language
+from learniverse.modules.learners.public import StartingPaces
 from learniverse.modules.lessons.application import first_in_maths
-from learniverse.modules.lessons.domain import Language
 from learniverse.modules.lessons.ports import Statements
 
 

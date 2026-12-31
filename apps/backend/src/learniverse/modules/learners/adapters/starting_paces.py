@@ -3,8 +3,9 @@
 from sqlalchemy import text
 
 from learniverse.kernel.access import Actor
+from learniverse.kernel.errors import NoActiveProfile
 from learniverse.modules.learners.adapters.transactions import Begin
-from learniverse.modules.learners.domain import NoActiveProfile, Pace, Subject
+from learniverse.modules.learners.domain import Pace, Subject
 
 # No row for an adult, or for a profile that is out of reach.
 START = text("""

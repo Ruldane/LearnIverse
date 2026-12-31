@@ -11,8 +11,9 @@ from sqlalchemy import text
 from learniverse.adapters.postgres.connection import async_engine
 from learniverse.adapters.postgres.transactions import Transactions
 from learniverse.kernel.access import Actor
+from learniverse.kernel.errors import NoActiveProfile
 from learniverse.modules.learners.adapters.starting_paces import PostgresStartingPaces
-from learniverse.modules.learners.public import NoActiveProfile, Pace
+from learniverse.modules.learners.public import Pace
 from tests.fakes.oidc import FakeProvider
 from tests.fakes.visitor import LOGOUT, sign_in
 from tests.integration.conftest import connect, url

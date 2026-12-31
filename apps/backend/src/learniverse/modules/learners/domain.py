@@ -26,10 +26,6 @@ class NoSuchSpace(Exception):
     """This person cannot add a profile there. Never say whether the space exists."""
 
 
-class NoActiveProfile(Exception):
-    """No child is learning in this session, or their profile is out of reach."""
-
-
 class BriefChanged(Exception):
     """Somebody wrote or erased these answers since they were read."""
 

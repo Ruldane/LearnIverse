@@ -2,7 +2,8 @@
 
 from typing import Protocol
 
-from learniverse.modules.lessons.domain import ActivityName, Language
+from learniverse.kernel.language import Language
+from learniverse.modules.lessons.domain import ActivityName
 
 
 class Statements(Protocol):

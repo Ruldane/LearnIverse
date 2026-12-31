@@ -13,6 +13,7 @@ from learniverse.adapters.oidc.settings import IssuerSettings
 from learniverse.bootstrap.catalog import create_catalog
 from learniverse.entrypoints.mcp import build
 from tests.fakes.assistant import call, talk
+from tests.fakes.chosen import SameTeacher
 from tests.fakes.oidc import INTERNAL, ISSUER, PUBLIC, FakeProvider
 from tests.fakes.profiles import EveryProfile
 from tests.fakes.starts import SameStart
@@ -105,6 +106,22 @@ def test_both_channels_give_the_same_first_problem(
     )
 
 
+def test_both_channels_list_the_same_teachers(
+    browser: TestClient, provider: FakeProvider, migrated: str, family: str
+) -> None:
+    name = "teacher_list"
+    give_the_browser_to_leo(browser, family)
+    assert browser.put("/api/v1/teacher", json={"teacher": "lina"}, headers=SAME_ORIGIN).status_code == 204
+    for locale in ("en", "fr", "de"):
+        asked = {"locale": locale}
+        given = call(assistant(migrated, provider), provider.assistant_token(), name, asked)
+        assert by_page(browser, name, asked) == given
+        if locale != "de":
+            assert [teacher["id"] for teacher in given["teachers"] if teacher["chosen"]] == ["lina"]
+    old = provider.assistant_token(scope="lesson:read profile:read")
+    assert call(assistant(migrated, provider), old, name, {"locale": "en"})["code"] == "missing_scope"
+
+
 def test_both_channels_refuse_an_unknown_action(
     browser: TestClient, provider: FakeProvider, migrated: str, family: str
 ) -> None:
@@ -143,7 +160,9 @@ def test_the_tools_are_the_actions_that_the_tutor_can_call_with_these_rights(
     assert talk(assistant(migrated, provider), provider.assistant_token(scope="openid"), all_pages) == []
     tools = talk(assistant(migrated, provider), provider.assistant_token(), all_pages)
     expected = [
-        action.contract() for action in create_catalog(EveryProfile(), SameStart()) if action.agent_callable
+        action.contract()
+        for action in create_catalog(EveryProfile(), SameStart(), SameTeacher())
+        if action.agent_callable
     ]
     assert expected
     assert [(t.name, t.description, t.input_schema, t.output_schema) for t in tools] == [

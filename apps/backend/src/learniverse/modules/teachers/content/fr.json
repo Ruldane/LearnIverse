@@ -1,0 +1,14 @@
+{
+  "bo": {
+    "about": "Une gomme. N’a pas peur des erreurs.",
+    "opening": "Essaie une réponse, puis vérifie-la. Si elle ne marche pas, efface et essaies-en une autre."
+  },
+  "lina": {
+    "about": "Une règle. Met les choses en ordre.",
+    "opening": "Sur une ligne, écris ce que tu sais. Sur la ligne suivante, écris ce que tu cherches."
+  },
+  "pico": {
+    "about": "Un crayon. Dessine avant de compter.",
+    "opening": "Avant de compter, dessine ce que raconte le problème. Un dessin rapide suffit."
+  }
+}

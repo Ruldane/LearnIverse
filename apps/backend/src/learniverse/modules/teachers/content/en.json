@@ -1,0 +1,14 @@
+{
+  "bo": {
+    "about": "An eraser. Not afraid of mistakes.",
+    "opening": "Try an answer, then check it. If it does not work, rub it out and try another one."
+  },
+  "lina": {
+    "about": "A ruler. Puts things in order.",
+    "opening": "On one line, write what you know. On the next line, write what you are looking for."
+  },
+  "pico": {
+    "about": "A pencil. Draws before counting.",
+    "opening": "Before you count, draw what the problem tells you. A quick drawing is enough."
+  }
+}

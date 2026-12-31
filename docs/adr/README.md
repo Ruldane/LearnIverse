@@ -18,5 +18,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0012](0012-refusals-are-counted.md) | A refused call is counted, without a child and without what was sent | Accepted |
 | [0013](0013-a-brief-is-closed-choices.md) | What an adult says about a child is a set of closed choices | Accepted |
 | [0014](0014-the-server-applies-a-brief-without-showing-it.md) | The server applies a brief without showing it | Accepted |
+| [0015](0015-a-child-chooses-a-written-teacher.md) | A child chooses a written teacher | Accepted |
 
 Template: [0000-template.md](0000-template.md).

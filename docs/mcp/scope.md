@@ -1,7 +1,7 @@
 # MCP scope
 
-State: the process `mcp` offers two tools, [`profile_get`](tools/profile.md) and
-[`first_activity_get`](tools/lesson.md), to an adult's own client.
+State: the process `mcp` offers three tools, [`profile_get`](tools/profile.md),
+[`first_activity_get`](tools/lesson.md) and [`teacher_list`](tools/teacher.md), to an adult's own client.
 How to connect one: [connect](connect.md).
 Source: blueprint card [s08b](../../references/blueprint/v1/s08b.md).
 
@@ -23,6 +23,7 @@ A client sees only the tools whose rights its token has. The dispatcher checks t
 | Obtain a shell, a file system path or a database query | Not an educational action |
 | Call development agents or repository tools | Different team, different trust boundary |
 | Read or write what an adult says about how a child learns | It can sound like a label, and it leaves this computer with an application. [ADR 0013](../adr/0013-a-brief-is-closed-choices.md) |
+| Choose the teacher of a child | The child does it on the page. No action can write until a change is protected, [ADR 0015](../adr/0015-a-child-chooses-a-written-teacher.md) |
 
 An action that exists in the product and is not callable by the tutor is added here with its reason.
 

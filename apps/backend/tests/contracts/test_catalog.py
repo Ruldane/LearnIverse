@@ -1,6 +1,7 @@
 """What an action must declare before it can be called, and the contracts that others rely on."""
 
 import json
+import re
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -10,6 +11,7 @@ import pytest
 from learniverse.actions.catalog import Catalog, InvalidAction
 from learniverse.bootstrap.catalog import create_catalog
 from tests.fakes.actions import ECHO
+from tests.fakes.chosen import SameTeacher
 from tests.fakes.profiles import EveryProfile
 from tests.fakes.starts import SameStart
 
@@ -62,11 +64,16 @@ def test_actions_are_listed_in_the_same_order_whatever_the_registration() -> Non
     assert [action.name for action in Catalog([ECHO, other])] == ["another", "echo"]
 
 
+def test_no_contract_sends_the_reader_to_another_place() -> None:
+    for action in create_catalog(EveryProfile(), SameStart(), SameTeacher()):
+        assert not {"$ref", "$defs"} & set(re.findall(r"\$\w+", json.dumps(action.contract())))
+
+
 def test_every_contract_is_the_recorded_one() -> None:
     """A change that others can keep using: record it. Any other: raise the version, keep the old file."""
     written = {
         f"{action.name}.v{action.version}.json": action.contract()
-        for action in create_catalog(EveryProfile(), SameStart())
+        for action in create_catalog(EveryProfile(), SameStart(), SameTeacher())
     }
     recorded = {path.name: json.loads(path.read_text(encoding="utf-8")) for path in CONTRACTS.glob("*.json")}
 

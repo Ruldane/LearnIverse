@@ -61,7 +61,8 @@ This is the goal. The next section is the truth.
 | A profile per child: the database refuses the work of a brother or a sister | ✅ Works, still empty |
 | An adult says how a lesson should start for each child, and only adults can read it | ✅ Works |
 | Two children get two different first maths problems, chosen from what the adult said | ✅ Works, three problems, no correction |
-| Teachers, lessons, worksheets, photos, any AI | ⬜ Not written |
+| A child chooses one of three written teachers, drawn like things of a pencil case | ✅ Works, one sentence each, no conversation |
+| Lessons, worksheets, photos, any AI | ⬜ Not written |
 
 [docs/status.md](docs/status.md) is the only place that says "done", always with evidence that can be replayed.
 

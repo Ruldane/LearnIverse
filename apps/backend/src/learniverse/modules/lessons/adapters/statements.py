@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 from typing import get_args
 
-from learniverse.modules.lessons.domain import ActivityName, Language
+from learniverse.kernel.language import Language
+from learniverse.modules.lessons.domain import ActivityName
 
 CONTENT = Path(__file__).parent.parent / "content"
 

@@ -12,6 +12,7 @@ from learniverse.bootstrap.catalog import create_catalog
 from learniverse.kernel.access import Actor
 from learniverse.modules.learners.public import Pace
 from tests.fakes.actions import Trace
+from tests.fakes.chosen import SameTeacher
 from tests.fakes.profiles import LEO, EveryProfile
 from tests.fakes.starts import SameStart
 
@@ -20,7 +21,7 @@ PACES: tuple[Pace, ...] = get_args(Pace.__value__)
 
 
 def ask(said: Pace | None, asked: dict[str, object], scope: str = "lesson:read") -> dict[str, str]:
-    dispatcher = Dispatcher(create_catalog(EveryProfile(), SameStart(said)), Trace())
+    dispatcher = Dispatcher(create_catalog(EveryProfile(), SameStart(said), SameTeacher()), Trace())
     caller = Caller(CHILD, frozenset({scope}), "http")
     return asyncio.run(dispatcher.invoke(caller, "first_activity_get", asked)).model_dump()
 

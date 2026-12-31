@@ -5,6 +5,7 @@ import { FamilySpace, useFamily, type FamilyState } from '../../features/family-
 import { FirstActivity } from '../../features/first-activity/public'
 import { FamilyProfiles, LearnerProfile } from '../../features/profiles/public'
 import { ServerStatus } from '../../features/server-status/public'
+import { Teacher } from '../../features/teacher/public'
 import { useI18n } from '../../shared/i18n/I18n'
 import { LanguageLinks } from '../../shared/i18n/LanguageLinks'
 
@@ -47,7 +48,17 @@ export function StartPage() {
               <SignInFirst state={session} />
             )}
           </Exercise>
-          <Exercise number={5} question={texts.today.question}>
+          <Exercise number={5} question={texts.teacher.question}>
+            {session === 'signedIn' && family.state.step === 'learner' ? (
+              <Teacher />
+            ) : (
+              <>
+                <Answer>{texts.teacher.adult}</Answer>
+                <p className="note">{texts.teacher.adultDetail}</p>
+              </>
+            )}
+          </Exercise>
+          <Exercise number={6} question={texts.today.question}>
             {session === 'signedIn' && family.state.step === 'learner' ? (
               <FirstActivity />
             ) : (
@@ -57,7 +68,7 @@ export function StartPage() {
               </>
             )}
           </Exercise>
-          <Exercise number={6} question={texts.next.question}>
+          <Exercise number={7} question={texts.next.question}>
             <ol className="blanks">
               {Object.entries(texts.next.steps).map(([key, step]) => (
                 <li key={key}>

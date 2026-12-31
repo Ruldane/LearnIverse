@@ -112,6 +112,18 @@
       "failed": "Il n’y a pas eu de réponse claire. Vos choix sont toujours là. Réessayez."
     }
   },
+  "teacher": {
+    "question": "Qui aide à commencer ?",
+    "adult": "Chaque enfant choisit.",
+    "adultDetail": "Trois professeurs attendent dans chaque profil. Ce sont des dessins avec des phrases écrites, pas des personnes, et aucune IA ne répond encore.",
+    "checking": "Vérification…",
+    "unknown": "Tes professeurs ne peuvent pas être affichés.",
+    "again": "Tu peux commencer ton problème sans eux. Pour réessayer, recharge la page.",
+    "choose": "Choisis qui t’aide.",
+    "chosen": "{name} t’aide.",
+    "detail": "Ce sont des dessins, pas des personnes. Chacun a une phrase pour t’aider à commencer. Tu peux changer quand tu veux.",
+    "failed": "Il n’y a pas eu de réponse claire. Voici qui est choisi maintenant. Réessaie si besoin."
+  },
   "activity": {
     "title": "Un premier problème de maths.",
     "checking": "Vérification…",
@@ -128,7 +140,6 @@
     "question": "Qu’est-ce qui vient ensuite, dans cet ordre ?",
     "empty": "pas encore écrit",
     "steps": {
-      "teacher": "Choisir un professeur et une façon d’apprendre",
       "session": "Faire une première séance sur les fractions",
       "print": "Imprimer une fiche et son corrigé",
       "photo": "Photographier une fiche de l’école"

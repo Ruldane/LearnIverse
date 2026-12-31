@@ -6,10 +6,10 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 
 | | |
 |---|---|
-| Active lot | T04, learning brief and minimal teacher |
-| Next eligible ticket | T04-c, a minimal teacher that an adult chooses for a child. Its sheet is to be written. |
+| Active lot | T05, jobs that survive a stop. T04 is finished |
+| Next eligible ticket | T05-a, a job kept in the database and finished exactly once by a worker, even when the worker is stopped. Its sheet is to be written. |
 | Handoff | [T04](handoffs/T04.md) |
-| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said. Nothing corrects it |
+| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects the problem |
 
 ## Tickets
 
@@ -33,12 +33,13 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | [T03-c](tickets/T03/T03-c.md) | done | A client sees only the tools of its rights. Refusals are counted the same way on both channels, without a child or what was sent. 24 protections removed, all noticed |
 | [T04-a](tickets/T04/T04-a.md) | done | An adult says where a lesson starts for each child and subject. The child and the assistants never receive it. 31 protections removed, all noticed. |
 | [T04-b](tickets/T04/T04-b.md) | done | Two children of one family get two different first problems, on the page and through MCP. They never receive the reason. 20 protections removed, all noticed. No teacher has read the problems |
+| [T04-c](tickets/T04/T04-c.md) | done | A child chooses one of three written teachers and finds it again. Neither the adult nor a brother or sister reads or changes the choice. 21 protections removed, all noticed after three new tests. One sentence for each teacher, no conversation |
 
-T04-c to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
+T05 to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 
-None of these blocks T04. The full list is in [risks](architecture/risks.md).
+None of these blocks T05. The full list is in [risks](architecture/risks.md).
 
 | Decision | Needed before |
 |---|---|

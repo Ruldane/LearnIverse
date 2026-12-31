@@ -21,7 +21,7 @@ The access ends after 12 hours, when another child is opened, or with "Stop my a
 |---|---|---|
 | The client asks to sign in again | The access has ended | Sign in again. The child who is open now applies |
 | `no_active_profile` | No child is open to assistants | Step 2 |
-| A tool is missing, or `missing_scope` | The client did not ask for `lesson:read` or `profile:read`, or it signed in before the tool existed | Add these scopes in its settings, then sign in again |
+| A tool is missing, or `missing_scope` | The client did not ask for `lesson:read`, `profile:read` or `teacher:read`, or it signed in before the tool existed | Add these scopes in its settings, then sign in again |
 | `Client not found` in the browser | The client made up its own identifier | Give it the client ID |
 | `Invalid parameter: redirect_uri` | The client comes back to a web site | Not supported yet, see the ADR |
 

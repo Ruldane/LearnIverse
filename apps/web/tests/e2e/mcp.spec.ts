@@ -47,6 +47,7 @@ test.describe('an assistant of the family', { tag: '@up' }, () => {
     expect((await client.listTools()).tools.map(({ name }) => name)).toEqual([
       'first_activity_get',
       'profile_get',
+      'teacher_list',
     ])
     const answer = await client.callTool({ name: 'profile_get', arguments: {} })
     expect(answer.structuredContent).toEqual({ alias: 'Leo' })
@@ -55,6 +56,8 @@ test.describe('an assistant of the family', { tag: '@up' }, () => {
       arguments: { locale: 'fr' },
     })
     expect(Object.keys(problem.structuredContent ?? {})).toEqual(['statement'])
+    const teachers = await client.callTool({ name: 'teacher_list', arguments: { locale: 'fr' } })
+    expect(JSON.stringify(teachers.structuredContent)).toContain('Pico')
     const refused = await client.callTool({ name: 'profile_get', arguments: { profile: 'Mia' } })
     expect(refused.isError).toBe(true)
     expect(JSON.stringify(refused.content)).toContain('invalid_input')
