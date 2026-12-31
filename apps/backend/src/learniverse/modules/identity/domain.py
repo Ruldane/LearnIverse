@@ -6,6 +6,7 @@ import hmac
 import secrets
 from dataclasses import dataclass
 from typing import Self
+from uuid import UUID
 
 
 class Refused(Exception):
@@ -17,6 +18,15 @@ class SignedIn:
     issuer: str
     subject: str
     id_token: str
+
+
+@dataclass(frozen=True)
+class Workspace:
+    """One space, as one of its members sees it."""
+
+    id: UUID
+    kind: str
+    role: str
 
 
 @dataclass(frozen=True)

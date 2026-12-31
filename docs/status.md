@@ -7,9 +7,9 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T02, database, sign-in and workspaces |
-| Next eligible ticket | T02-c, access between workspaces. Its sheet is to be written. |
+| Next eligible ticket | T02-d, profiles, and two children of one family who cannot read each other. Its sheet is to be written. |
 | Handoff | [T02](handoffs/T02.md) |
-| Application | A start page on `127.0.0.1:8080` where a fictional person signs in and out. Nothing to learn yet |
+| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens an empty family space and signs out. Nothing to learn yet |
 
 ## Tickets
 
@@ -26,8 +26,9 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | [T01-d](tickets/T01/T01-d.md) | done | Every push is checked on GitHub. One real [green run](https://github.com/Ruldane/LearnIverse/actions/runs/52975263872), one real [red run](https://github.com/Ruldane/LearnIverse/actions/runs/52975314069) |
 | [T02-a](tickets/T02/T02-a.md) | done | 35 tests on a real PostgreSQL. Stop, restart and change of a password tried on the real stack |
 | [T02-b](tickets/T02/T02-b.md) | done | 45 tests on sign-in and sessions, real journey with Keycloak in Chromium. Safari and Firefox not tried |
+| [T02-c](tickets/T02/T02-c.md) | done | 40 tests on spaces, real journey with two accounts. 21 protections removed one at a time, all noticed. Separates families, not yet two children |
 
-T02-c to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
+T02-d to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 

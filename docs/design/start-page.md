@@ -28,6 +28,10 @@ This is the entry of the product, not one of its learning universes. Those are d
 | Signed out | "Not yet." and the link to sign in |
 | Signed in | "Yes, you are." and the button to sign out |
 | Session unknown | "Impossible to say." in red, and no action |
+| Family space, signed out | "Sign in first." and no action |
+| Family space, not opened | "Not opened yet." and the button. After it, the keyboard continues on the answer |
+| Family space, open | "Yes, it is open." and who can enter |
+| Opening without a clear answer | One sentence with a red line. Trying again never makes two spaces |
 | Sign-in failed, service down, sign-out incomplete | One sentence with a red line, with what to do |
 
 The answer about the server is announced to screen readers. Color is never the only sign.

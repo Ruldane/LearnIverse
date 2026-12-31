@@ -25,16 +25,31 @@
       "sign_out_incomplete": "You are signed out here, but the sign-in service does not answer. On a shared computer, close the browser."
     }
   },
+  "family": {
+    "question": "Do you have a family space?",
+    "session": {
+      "checking": "Checking…",
+      "signedOut": "Sign in first.",
+      "unknown": "Impossible to say."
+    },
+    "checking": "Checking…",
+    "none": "Not opened yet.",
+    "open": "Yes, it is open.",
+    "unknown": "Impossible to say.",
+    "detail": "It is still empty. No other account can enter it: the database itself refuses.",
+    "openIt": "Open my family space",
+    "failed": "There was no clear answer. Try again: you will never get two spaces."
+  },
   "today": {
     "question": "What can you do here today?",
-    "answer": "Sign in, sign out.",
+    "answer": "Open an empty space.",
     "detail": "There is nothing to learn here yet. The accounts belong to fictional people: never enter real information about anyone."
   },
   "next": {
     "question": "What comes next, in this order?",
     "empty": "not written yet",
     "steps": {
-      "space": "Keep your work in a private space",
+      "profile": "Give each child a profile",
       "teacher": "Choose a teacher and a way to learn",
       "session": "Do a first session on fractions",
       "print": "Print a worksheet and its answer key",

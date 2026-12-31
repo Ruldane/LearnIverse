@@ -1,11 +1,10 @@
 import { Answer } from '../../../design/sheet/Answer'
 import { useI18n } from '../../../shared/i18n/I18n'
 import { readProblem } from '../model/problem'
-import { useSession } from '../model/useSession'
+import type { SessionState } from '../model/useSession'
 
 /** A link and a form, not a script: the browser itself goes to the sign-in service and back. */
-export function Account() {
-  const state = useSession()
+export function Account({ state }: { state: SessionState }) {
   const { locale, texts } = useI18n()
   const { account } = texts
   const problem = readProblem(location.search)

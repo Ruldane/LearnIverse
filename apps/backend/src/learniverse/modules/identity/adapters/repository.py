@@ -1,15 +1,10 @@
 """Users and sessions in PostgreSQL. Its clock decides alone when a session ends."""
 
-from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
 from uuid import UUID
 
 from sqlalchemy import text
-from sqlalchemy.exc import InterfaceError, OperationalError
-from sqlalchemy.exc import TimeoutError as PoolTimeout
-from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
-from learniverse.kernel.errors import Unavailable
+from learniverse.modules.identity.adapters.transactions import Begin
 from learniverse.modules.identity.domain import Refused, SignedIn
 
 ALIVE = "expires_at > now() AND last_seen_at > now() - interval '2 hours'"
@@ -31,11 +26,11 @@ CLOSE = text("DELETE FROM iam.sessions WHERE token_hash = :hash RETURNING id_tok
 
 
 class PostgresSessions:
-    def __init__(self, engine: AsyncEngine) -> None:
-        self._engine = engine
+    def __init__(self, begin: Begin) -> None:
+        self._begin = begin
 
     async def open(self, token_hash: bytes, person: SignedIn, replaces: bytes | None) -> None:
-        async with self._transaction() as connection:
+        async with self._begin() as connection:
             await connection.execute(PURGE)
             if replaces:
                 await connection.execute(CLOSE, {"hash": replaces})
@@ -48,7 +43,7 @@ class PostgresSessions:
             await connection.execute(OPEN, session)
 
     async def user_of(self, token_hash: bytes) -> UUID | None:
-        async with self._transaction() as connection:
+        async with self._begin() as connection:
             session = (await connection.execute(RECOGNISE, {"hash": token_hash})).one_or_none()
             if session is None:
                 return None
@@ -59,13 +54,5 @@ class PostgresSessions:
             return user_id
 
     async def close(self, token_hash: bytes) -> str | None:
-        async with self._transaction() as connection:
+        async with self._begin() as connection:
             return (await connection.execute(CLOSE, {"hash": token_hash})).scalar_one_or_none()
-
-    @asynccontextmanager
-    async def _transaction(self) -> AsyncIterator[AsyncConnection]:
-        try:
-            async with self._engine.begin() as connection:
-                yield connection
-        except (OperationalError, InterfaceError, PoolTimeout, OSError) as error:
-            raise Unavailable(f"database: {type(error).__name__}") from None

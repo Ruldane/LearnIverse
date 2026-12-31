@@ -1,4 +1,4 @@
-"""Sign-in, sign-out and "who am I". The browser gets two cookies and no token."""
+"""Sign-in and sign-out. The browser gets two cookies and no token."""
 
 import logging
 from typing import Annotated
@@ -9,7 +9,7 @@ from fastapi.responses import RedirectResponse
 
 from learniverse.kernel.errors import Unavailable
 from learniverse.modules.identity.public import Refused, SignIn
-from learniverse.transports.http.errors import NO_STORE, ApiError
+from learniverse.transports.http.errors import NO_STORE
 
 SESSION, ATTEMPT = "learniverse_session", "learniverse_sign_in"
 # Narrow paths: the sign-in service shares our address and must not receive our session.
@@ -86,13 +86,6 @@ def _add_session(router: APIRouter, sign_in: SignIn) -> None:
     async def session_state(session: SessionCookie = "") -> dict[str, bool]:
         """For the page: being signed out is not an error."""
         return {"signed_in": await sign_in.user_of(session) is not None}
-
-    @router.get("/me")
-    async def me(session: SessionCookie = "") -> dict[str, str]:
-        user_id = await sign_in.user_of(session)
-        if user_id is None:
-            raise ApiError(401, "not_signed_in")
-        return {"id": str(user_id)}
 
 
 def _known(language: str) -> str:

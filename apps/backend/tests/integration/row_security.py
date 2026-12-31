@@ -1,0 +1,38 @@
+"""Which tables of a base would show the rows of one workspace to another? Used by the tests of isolation."""
+
+from sqlalchemy import Connection, text
+
+# Read before anybody is known, or without any personal data.
+NOT_IN_A_WORKSPACE = ["ops.alembic_version", "iam.users", "iam.sessions"]
+# These two say who belongs where, so their rules are their own. The tests attack them directly.
+OWN_RULES = ["iam.workspaces", "iam.memberships"]
+
+UNPROTECTED = text("""
+    WITH relation AS (
+        SELECT c.oid, n.nspname || '.' || c.relname AS name,
+               c.relrowsecurity AND c.relforcerowsecurity AS forced
+        FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+        WHERE c.relkind IN ('r', 'p', 'v', 'm', 'f')
+          AND n.nspname NOT LIKE 'pg\\_%' AND n.nspname <> 'information_schema'
+    )
+    SELECT name FROM relation
+    WHERE name <> ALL (:not_in_a_workspace)
+      AND NOT (forced AND (name = ANY (:own_rules) OR (
+        (SELECT a.attname FROM pg_index i
+         JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = i.indkey[0]
+         WHERE i.indrelid = relation.oid AND i.indisprimary) IS NOT DISTINCT FROM 'workspace_id'
+        AND EXISTS (SELECT FROM pg_policy p WHERE p.polrelid = relation.oid)
+        AND NOT EXISTS (
+            SELECT FROM pg_policy p WHERE p.polrelid = relation.oid AND p.polpermissive AND (
+                coalesce(pg_get_expr(p.polqual, p.polrelid), 'allowed_workspace')
+                    NOT LIKE '%allowed_workspace%'
+                OR coalesce(pg_get_expr(p.polwithcheck, p.polrelid), 'allowed_workspace')
+                    NOT LIKE '%allowed_workspace%'))
+      )))
+    ORDER BY name
+""")
+
+
+def unprotected(connection: Connection) -> list[str]:
+    names = {"not_in_a_workspace": NOT_IN_A_WORKSPACE, "own_rules": OWN_RULES}
+    return list(connection.execute(UNPROTECTED, names).scalars())

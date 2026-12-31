@@ -25,16 +25,31 @@
       "sign_out_incomplete": "Vous êtes déconnecté ici, mais le service de connexion ne répond pas. Sur un ordinateur partagé, fermez le navigateur."
     }
   },
+  "family": {
+    "question": "Avez-vous un espace famille ?",
+    "session": {
+      "checking": "Vérification…",
+      "signedOut": "Connectez-vous d’abord.",
+      "unknown": "Impossible à dire."
+    },
+    "checking": "Vérification…",
+    "none": "Pas encore ouvert.",
+    "open": "Oui, il est ouvert.",
+    "unknown": "Impossible à dire.",
+    "detail": "Il est encore vide. Aucun autre compte ne peut y entrer : la base de données elle-même refuse.",
+    "openIt": "Ouvrir mon espace famille",
+    "failed": "Il n’y a pas eu de réponse claire. Réessayez : vous n’aurez jamais deux espaces."
+  },
   "today": {
     "question": "Que peut-on faire ici aujourd’hui ?",
-    "answer": "Entrer et sortir.",
+    "answer": "Ouvrir un espace encore vide.",
     "detail": "Il n’y a encore rien à apprendre ici. Les comptes sont ceux de personnes fictives : n’entrez jamais de vraies informations sur quelqu’un."
   },
   "next": {
     "question": "Qu’est-ce qui vient ensuite, dans cet ordre ?",
     "empty": "pas encore écrit",
     "steps": {
-      "space": "Garder son travail dans un espace privé",
+      "profile": "Donner un profil à chaque enfant",
       "teacher": "Choisir un professeur et une façon d’apprendre",
       "session": "Faire une première séance sur les fractions",
       "print": "Imprimer une fiche et son corrigé",

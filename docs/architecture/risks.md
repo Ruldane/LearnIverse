@@ -23,6 +23,7 @@ Reviewed on 2026-12-31 against blueprint edition 1.0. A row leaves the table onl
 | R10 | Medium | Five Compose networks per stack can exhaust the default Docker address pools on a busy machine. 33 networks were present on the first one | Handled since T01-c: small declared ranges, started next to the other projects ([ADR 0005](../adr/0005-one-local-entry.md)). Each new network needs a declared range |
 | R11 | Low | GitHub checks every push since T01-d, but it reports after the push. Nothing prevents a red change from reaching `main` | Read the result after a push. Owner: a rule that protects `main`, when several people contribute |
 | R12 | Medium | No security contact and no software license are defined | Owner. Urgent: the repository is public since 2026-12-31. The README says that no permission to reuse is given |
+| R14 | Medium | The database separates families, not two children of one family. It also trusts the API about who acts ([ADR 0008](../adr/0008-workspaces-refused-by-the-database.md)) | T02-d: two profiles of one family, before any content of a child is stored |
 | R13 | High | Restoring a backup is planned in T23, but real accounts can exist from T02-b. A lost volume would lose them | Before the first real family uses the application: a backup and one tested restore. Synthetic accounts only until then, said on the start page |
 
 ## Decisions of the plan that were changed

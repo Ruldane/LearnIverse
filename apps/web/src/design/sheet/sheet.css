@@ -1,5 +1,7 @@
 /* A cutting mat under a school sheet. */
 .desk {
+  /* The tilted sheet behind sticks out further when the page is longer. */
+  overflow-x: clip;
   isolation: isolate;
   min-height: 100vh;
   padding-block: clamp(0.75rem, 5vw, 4rem);

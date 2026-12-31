@@ -28,7 +28,7 @@
 
 > [!IMPORTANT]
 > **There is nothing to learn here yet.** The foundations are built: you can start the application, sign in with a
-> fictional account and sign out. No AI model is connected. Never enter real information about anyone.
+> fictional account and open a family space, still empty. No AI model is connected. Never enter real information about anyone.
 
 ## The idea
 
@@ -56,8 +56,9 @@ This is the goal. The next section is the truth.
 | Start page in English and French, usable with a keyboard and on a small phone | ✅ Works |
 | Sign in and sign out, with fictional accounts | ✅ Works |
 | Database with one restricted role per process, and migrations | ✅ Works |
-| Private spaces that cannot see each other | ⬜ Next |
-| Profiles, teachers, lessons, worksheets, photos, any AI | ⬜ Not written |
+| Private family spaces: the database itself refuses the rows of another family | ✅ Works, still empty |
+| Profiles, and two children of one family who cannot read each other | ⬜ Next |
+| Teachers, lessons, worksheets, photos, any AI | ⬜ Not written |
 
 [docs/status.md](docs/status.md) is the only place that says "done", always with evidence that can be replayed.
 
@@ -108,10 +109,10 @@ Learniverse is designed for children too, so protection comes before features.
 
 | Already enforced | Comes with the feature that needs it |
 |---|---|
-| Sign-in keeps an opaque identifier, no name and no email | Rights checked again by the database, row by row |
-| No token is stored in the browser, and scripts cannot read the session | Answer keys never sent to a learner |
-| Every process reads its own passwords only | Provider keys readable by one process only |
-| The database has no way out to the Internet | Documents and web pages treated as data, never as orders |
+| The database checks who belongs to a family before it shows a row | A child cannot read the work of a brother or a sister |
+| Sign-in keeps an opaque identifier, no name and no email | Answer keys never sent to a learner |
+| No token is stored in the browser, and scripts cannot read the session | Provider keys readable by one process only |
+| Every process reads its own passwords only, and the database has no way out to the Internet | Documents and web pages treated as data, never as orders |
 
 One question is still open on purpose: what the tutor must do when a child reveals distress or danger. It has to be answered
 before a real model speaks to anyone. It is the first line of the [open risks](docs/architecture/risks.md).

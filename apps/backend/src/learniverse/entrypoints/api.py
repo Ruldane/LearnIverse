@@ -12,9 +12,11 @@ from learniverse.adapters.oidc.provider import OidcProvider
 from learniverse.adapters.oidc.settings import OidcSettings, oidc_settings
 from learniverse.adapters.postgres.connection import async_engine, database_url
 from learniverse.adapters.postgres.readiness import schema_is_ready
+from learniverse.adapters.postgres.transactions import Transactions
 from learniverse.modules.identity.adapters.repository import PostgresSessions
+from learniverse.modules.identity.adapters.workspaces import PostgresWorkspaces
 from learniverse.modules.identity.public import SignIn
-from learniverse.transports.http import auth, errors, health
+from learniverse.transports.http import auth, errors, health, workspaces
 
 
 def create_app(is_ready: health.Probe) -> FastAPI:
@@ -39,7 +41,10 @@ def build(database: URL, oidc: OidcSettings, transport: httpx2.AsyncBaseTranspor
     app = create_app(lambda: schema_is_ready(engine))
     app.router.lifespan_context = lifespan
     business = APIRouter(prefix="/api/v1", dependencies=[Depends(errors.business_rules(oidc.public_url))])
-    business.include_router(auth.create_router(SignIn(provider, PostgresSessions(engine)), oidc.public_url))
+    begin = Transactions(engine)
+    sign_in = SignIn(provider, PostgresSessions(begin))
+    business.include_router(auth.create_router(sign_in, oidc.public_url))
+    business.include_router(workspaces.create_router(sign_in, PostgresWorkspaces(begin)))
     app.include_router(business)
     return app
 

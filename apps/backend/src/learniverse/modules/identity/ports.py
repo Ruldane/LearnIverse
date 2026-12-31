@@ -1,9 +1,9 @@
-"""What sign-in needs from outside. Every method can raise `Unavailable`."""
+"""What identity needs from outside. Every method can raise `Unavailable`."""
 
 from typing import Protocol
 from uuid import UUID
 
-from learniverse.modules.identity.domain import Attempt, SignedIn
+from learniverse.modules.identity.domain import Attempt, SignedIn, Workspace
 
 
 class Provider(Protocol):
@@ -27,4 +27,14 @@ class Sessions(Protocol):
 
     async def close(self, token_hash: bytes) -> str | None:
         """Return the ID token of the session that ended, if there was one."""
+        ...
+
+
+class Workspaces(Protocol):
+    async def of(self, user_id: UUID) -> list[Workspace]:
+        """The spaces that this person can enter now, the oldest membership first."""
+        ...
+
+    async def open_family(self, user_id: UUID) -> None:
+        """Open the one family space that this person can open. Change nothing when it was opened before."""
         ...
