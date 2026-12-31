@@ -11,7 +11,7 @@ Design: [ADR 0004](../adr/0004-checks-container.md).
 | `boundaries` | A forbidden import, a vendor SDK outside its adapter, an import cycle, a catch-all file name | Dynamic imports, React imports: see Web below |
 | `format`, `lint` | Badly formatted or suspicious Python, tooling and backend | |
 | `types` | Untyped tooling code | Backend types: see below |
-| `unit` | A regression of the checks themselves | |
+| `unit` | A regression of the checks themselves, a GitHub workflow that differs from the documents | That GitHub ran it: see the page Actions |
 | `all` | Any of the above | That the application works |
 
 Three files written by a package manager are exempt from `lines`, by exact path, in `scripts/checks/file_size.py`:
@@ -53,6 +53,19 @@ through the proxy. It plays the role of the `smoke` check of the blueprint. It s
 accounts, at the address of `PUBLIC_URL`. Always choose one group: `@up`, `@down` (API stopped) or `@identity-down`.
 
 Checks named in the blueprint and not built yet: `mcp-parity` (T03).
+
+## On GitHub
+
+Every push and every pull request runs the commands of the [runbook](../runbooks/fresh-clone.md) and of this page on new
+machines, in five groups side by side: `.github/workflows/checks.yml`. A group that fails does not hide the others. No
+check exists only there: the check `unit` refuses a command that the documents do not have, and the opposite. It also
+refuses an action without its commit, a right to write, and a secret.
+
+When the application does not start, its last messages are shown, as on your computer:
+
+```bash
+docker compose logs --tail 200
+```
 
 ## Change a version
 

@@ -1,0 +1,80 @@
+# Runs the documented commands on a new clone. scripts/tests/test_ci_workflow.py compares both lists.
+# To change a command, change it in docs/runbooks/fresh-clone.md or docs/quality/checks.md as well.
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  repository:
+    name: Repository rules
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - &clone
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The user of this machine is not 1000. The runbook asks for this on Linux.
+      - &user
+        run: echo "LOCAL_UID=$(id -u)" >> "$GITHUB_ENV" && echo "LOCAL_GID=$(id -g)" >> "$GITHUB_ENV"
+      # Passwords made here, used here, and deleted with the machine.
+      - &bootstrap
+        run: docker compose -f infra/compose/bootstrap.yaml run --rm bootstrap init
+      - run: docker compose version
+      - run: docker compose build checks
+      - run: docker compose run --rm checks all
+
+  backend:
+    name: Backend
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - *clone
+      - *user
+      - *bootstrap
+      - run: docker compose run --rm --build backend-checks
+
+  integration:
+    name: Real database
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - *clone
+      - *user
+      - *bootstrap
+      - run: docker compose -f infra/compose/integration.yaml up --build --exit-code-from integration
+      - run: docker compose -f infra/compose/integration.yaml down
+
+  web:
+    name: Web
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - *clone
+      - *user
+      - *bootstrap
+      - run: docker compose run --rm --build web-checks
+
+  browser:
+    name: Whole application in a browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - *clone
+      - *user
+      - *bootstrap
+      - run: docker compose up --detach --wait --build
+      - run: docker compose run --rm --build e2e --grep @up
+      - run: docker compose stop api
+      - run: docker compose run --rm e2e --grep @down
+      - run: docker compose start api
+      - run: docker compose stop identity
+      - run: docker compose run --rm e2e --grep @identity-down
+      - run: docker compose start identity
+      - if: failure()
+        run: docker compose logs --tail 200
