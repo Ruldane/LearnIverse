@@ -36,7 +36,8 @@ An agent with write tools is told in its mission: "review only, write nothing".
 5. **MCP.** Compute the difference between `agent_callable` actions and exposed tools. Look for skipped parity tests,
    hand-written tool lists, and schemas that differ.
 6. **Database.** For each table with `workspace_id`: row level security enabled, forced, policy with `USING` and
-   `WITH CHECK`, runtime role without bypass. Apply all migrations to an empty base. Read the plan of the main queries.
+   `WITH CHECK`, runtime role without bypass. Security that is enabled but not forced is High. PostgreSQL applies `USING`
+   to writes when `WITH CHECK` is absent: prove a leak before reporting it. Apply all migrations to an empty base. Read the plan of the main queries.
 7. **Frontend.** Compare two learner experiences in grayscale at 360 and 1440 px: layout, gesture, navigation, progress.
    Keyboard only path. States for error, offline and revoked access.
 8. **Security.** Search the code, the Compose files, the build context and the Git history for secrets. For each service,

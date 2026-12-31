@@ -19,7 +19,7 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | [T00-b](tickets/T00/T00-b.md) | done | Tests pass. A 401 line file and a forbidden import were refused on this repository |
 | T00-b2 | done | 28 cards and an index, content identical to the source |
 | [T00-c](tickets/T00/T00-c.md) | done | An agent refused a fictional ticket that broke a privacy rule. Not tested in a real Copilot session |
-| [T00-d](tickets/T00/T00-d.md) | in progress | Shape checked. [Audit skill evaluation](quality/audit-skill-evaluation.md) not finished |
+| [T00-d](tickets/T00/T00-d.md) | done | Shape checked. [Audit skill](quality/audit-skill-evaluation.md) compared in five runs. The other skills and the agents are not measured |
 | [T01-a](tickets/T01/T01-a.md) | done | Run twice for real on Windows, digests identical |
 | [T01-b](tickets/T01/T01-b.md) | done | 4 tests. Real container healthy, read-only, non root, no published port |
 | [T01-c](tickets/T01/T01-c.md) | not started | |

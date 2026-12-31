@@ -13,7 +13,7 @@ records, then fixes one verified defect at a time. Report to the owner in French
 
 - `AGENTS.md`, `docs/status.md`, `docs/tickets/roadmap.md`, `docs/architecture/`, `docs/adr/`.
 - The blueprint cards listed for each area in [references/areas.md](references/areas.md). Open a card when you audit its
-  area, not before. A card or template that is missing is one finding, and its area is marked "partly". Audit it against
+  area, not before. Missing cards and templates make one finding together, and their areas are marked "partly". Audit it against
   the rules you can read, and never reconstruct the missing text.
 - Arguments: an area or path narrows the audit. `report-only` stops after step 5.
 
@@ -33,7 +33,7 @@ For each lot in the status, compare the claim with evidence you can replay.
 |---|---|
 | Claimed done or in progress | Audited. A missing piece is a finding |
 | Not started | **Not a finding.** One line in the coverage table: "not started, lot Txx" |
-| Claimed done, or evidence quoted, that cannot be replayed | One finding of kind `drift` for each lot. The status goes back to "in progress", or "not started" when nothing exists |
+| Claimed done, or evidence quoted, that cannot be replayed | One finding of kind `drift` for each lot. The status goes back to "in progress", or "not started" when nothing exists. That closes the finding: the missing work belongs to its lot, not to an audit ticket |
 
 ### 3. Review the 15 areas
 
@@ -70,7 +70,7 @@ Rule: blueprint s08b, parity
 Evidence: `command` and the decisive line of its output
 Effect: what a person experiences
 Fix: smallest change
-Ticket: docs/tickets/audit-<date>/A03.md, or fixed in <commit>
+Ticket: docs/tickets/audit-<date>/A03.md, or "to fix now", replaced by the commit in step 7
 ```
 
 Each finding that stays open gets its own ticket file, in the format of `docs/tickets/README.md`, that someone can take
@@ -80,11 +80,14 @@ without reading the others. State real dependencies only.
 
 Take confirmed findings from Critical to Low. Fix one now when all four are true: the change is local, it alters no public
 contract or product behavior that the plan does not already require, a regression test can prove it, and rollback is a single
-revert. When the suite cannot run the real system, a test that reads the SQL or Compose file is accepted: call it `static`
-in the evidence and name the runtime proof still missing. A move of modules, a new service, a split of a large file or an unclear intent becomes a ticket.
+revert. A move of modules, a new service, a split of a large file or an unclear intent becomes a ticket.
 
-Commit the audit record and the tickets first. For each fix, in this order: regression test that fails, smallest change, that test passes, all checks and tests, **one commit
-holding this finding only**. A last commit adds the evidence and the fix commits to the audit file. If another test breaks, revert and open a ticket.
+When the suite cannot run the real system, a test that reads the SQL or Compose file is accepted. Call it `static` in the
+evidence and name the runtime proof still missing.
+
+Commit the audit record and the tickets first. For each fix, in this order: regression test that fails, smallest change,
+that test passes, all checks and tests, **one commit holding this finding only**. If another test breaks, revert and open a
+ticket. A last commit adds the evidence and the fix commits to the audit file.
 
 ### 7. Close
 
@@ -104,5 +107,6 @@ The report in French, in this order:
 
 ## Failure scenario
 
-The checks cannot run (no Docker, no network). Continue by reading, mark every finding that needed execution as
-`unconfirmed`, fix nothing, and say so in the first sentence of the report.
+- One check cannot run: name it in the report and continue with the others.
+- No check can run (no Docker, no network): continue by reading, mark every finding that needed execution as `unconfirmed`,
+  fix nothing, and say so in the first sentence of the report.
