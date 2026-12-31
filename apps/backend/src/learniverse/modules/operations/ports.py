@@ -1,0 +1,20 @@
+"""What a worker needs from the place that keeps the jobs."""
+
+from collections.abc import Sequence
+from typing import Protocol
+
+from learniverse.modules.operations.domain import Job
+
+
+class JobQueue[Effect](Protocol):
+    async def claim(self, kinds: Sequence[str], lease: float, /) -> Job | None:
+        """The next job of these kinds. Nobody else gets it for `lease` seconds."""
+
+    async def hold(self, job: Job, lease: float, /) -> bool:
+        """Keep the job longer. False when another worker has it or when the person lost access."""
+
+    async def finish(self, job: Job, effect: Effect, /) -> bool:
+        """Write the effect and complete the job, both or none. False means that nothing was written."""
+
+    async def give_up(self, job: Job, failure: str, retry_in: float | None, /) -> None:
+        """End the attempt. Nothing happens when another worker has the job."""

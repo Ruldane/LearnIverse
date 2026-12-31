@@ -3,7 +3,8 @@
 Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.md) for the roles,
 [ADR 0008](../adr/0008-workspaces-refused-by-the-database.md) for the workspaces,
 [ADR 0009](../adr/0009-one-session-one-child.md) for the children, [ADR 0012](../adr/0012-refusals-are-counted.md) for the refusals,
-[ADR 0013](../adr/0013-a-brief-is-closed-choices.md) for what adults say.
+[ADR 0013](../adr/0013-a-brief-is-closed-choices.md) for what adults say,
+[ADR 0016](../adr/0016-a-job-is-finished-by-its-last-claim.md) for the jobs.
 
 | Database | Owner | Holds |
 |---|---|---|
@@ -21,6 +22,7 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 |---|---|---|---|
 | `ops.alembic_version` | operations | `api`, for `/health/ready` | One row, no personal data |
 | `ops.refusals` | operations | The operator. `api` and `mcp` can only add | 30 days, or the account. See [identity](identity.md) |
+| `ops.jobs` | operations | The operator. The application has five functions and no right on the table | With the child, the account or the space. No other end yet |
 | `iam.users`, `iam.sessions`, `iam.workspaces`, `iam.memberships`, `iam.assistants` | identity | `api`, `mcp` | See [identity](identity.md) |
 | `learn.briefs` | learners | `api`, for adults only. `api` and `mcp` learn where the child of the session starts from `learn.starting_pace` | With the profile, or when an adult erases it. See [identity](identity.md#profiles) |
 | `learn.chosen_teachers` | teachers | `api`, `mcp`, for the child of the session only | With the profile |
@@ -80,6 +82,20 @@ docker compose exec postgres psql --dbname learniverse --command "TABLE ops.refu
 
 `missing_scope` many times: an application insists on what it was not given. `unknown_action`: it uses a name that does not
 exist. The meaning of each code is with [its action](../mcp/tools/profile.md).
+
+## Read the jobs
+
+How many jobs are in each state, and since when the oldest one waits. `failure` is a code, never a sentence:
+
+```bash
+docker compose exec postgres psql --dbname learniverse --command "SELECT kind, state, failure, count(*), min(due_at) FROM ops.jobs GROUP BY 1, 2, 3 ORDER BY 1, 2"
+```
+
+`access_ended`: the person was removed. `unavailable`: something did not answer three times. `worker_lost`: the worker stopped
+three times on this job. `broken`: a defect, the log of the worker has the same identifier.
+
+A module that asks for a job calls `ops.ask_job(kind, target)` in the transaction that writes what the job is about. The target
+is the identifier of that row.
 
 ## Repair a role or change a password
 
