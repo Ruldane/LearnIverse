@@ -26,7 +26,7 @@ name in `contracts/actions/`.
 
 | | |
 |---|---|
-| Channels | `POST /api/v1/actions/<name>`, and the MCP tools of the same names. No page uses them yet, T06-b |
+| Channels | `POST /api/v1/actions/<name>`, and the MCP tools of the same names. The [lesson page](../../design/lesson.md) uses them |
 | Scope | `practice:use` |
 | `lesson_start` | `lesson`: `unit_fractions`. `locale`. `request_id`. Starts a lesson, or gives the one that is open |
 | `lesson_get` | `locale`. Gives `session`: the lesson that is open or the last one, null before the first |

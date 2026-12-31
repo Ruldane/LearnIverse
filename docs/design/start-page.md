@@ -49,6 +49,8 @@ was rejected: it hides the problem. The characters are things of a pencil case, 
 | Choice without a clear answer | One sentence with a red line, and who is chosen now |
 | Teachers out of reach | "Your teachers cannot be shown." in red. The problem stays |
 | First problem, for a child | "A first maths problem." in pen, then the problem in large print, and where to solve it. Never why this one |
+| Lesson, for a child | "A lesson on fractions." and the link to the [lesson page](lesson.md) |
+| Lesson, for an adult | "A lesson waits in each profile.", what it does, and that no teacher has reviewed it |
 | Problem out of reach | "Your problem cannot be shown." in red, and what to do |
 | Profile out of reach | "This profile is closed." in red, and the way back |
 | Opening without a clear answer | One sentence with a red line. Trying again never makes two spaces |

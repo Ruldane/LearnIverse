@@ -65,7 +65,7 @@
       "unknown": "Impossible de dire ce que vos assistants peuvent lire.",
       "address": "Adresse à ajouter dans l’application",
       "client": "Identifiant client à donner",
-      "detail": "L’application demande ensuite votre mot de passe, et reçoit ce qu’elle lit sur cet enfant : surnom, professeur, problèmes, réponses dans une leçon. Elle peut aussi changer de professeur et répondre à la place de l’enfant. Ouvrir un autre enfant, ou fermer, met fin aux accès donnés avant.",
+      "detail": "L’application demande ensuite votre mot de passe, et reçoit ce qu’elle lit sur cet enfant : surnom, professeur, problèmes, réponses dans une leçon. Elle peut aussi changer de professeur et répondre à la place de l’enfant. Ouvrir un autre enfant, ou fermer, met fin aux accès donnés avant.",
       "failed": "Il n’y a pas eu de réponse claire. Regardez ce qui est écrit ici, puis réessayez si besoin."
     },
     "problems": {
@@ -136,11 +136,61 @@
     "answer": "Ouvrir un profil par enfant.",
     "detail": "Un premier problème de maths attend dans chaque profil. Il n’est pas encore corrigé. Les comptes sont ceux de personnes fictives : n’entrez jamais de vraies informations sur quelqu’un."
   },
+  "lesson": {
+    "title": "Compare deux morceaux",
+    "about": "Compare deux morceaux, une question à la fois. Arrête-toi quand tu veux : ta place est gardée.",
+    "start": "Commencer",
+    "again": "Recommencer",
+    "back": "Retour à ma feuille",
+    "turn": "Réponse {turn}. Si tu t’arrêtes ici, ta place est gardée.",
+    "strips": {
+      "first": "1/{parts} de la première bande",
+      "second": "1/{parts} de la deuxième bande"
+    },
+    "pizzas": {
+      "first": "Première pizza, {parts} amis",
+      "second": "Deuxième pizza, {parts} amis"
+    },
+    "cut": "La bande est coupée en {parts} parts égales.",
+    "unsure": "Je ne sais pas",
+    "confirm": "C’est ma réponse",
+    "sending": "Vérification…",
+    "chooseFirst": "Choisis d’abord.",
+    "help": {
+      "incorrect": "Pas celui-là. Voici les bandes, coupées en parts égales. Regarde les morceaux en couleur, puis choisis à nouveau.",
+      "not_observed": "Ce n’est pas grave. Voici les bandes, coupées en parts égales. Regarde les morceaux en couleur, puis choisis à nouveau."
+    },
+    "asStrips": "Chaque bande remplace une pizza, et chaque part de bande une part de pizza.",
+    "result": {
+      "independent_correct": "Oui, c’est ça.",
+      "assisted_correct": "Oui, c’est ça. Les bandes ont aidé.",
+      "incorrect": "Pas celui-là. Compare encore une fois les morceaux en couleur.",
+      "not_observed": "Ce n’est pas grave. Compare encore une fois les morceaux en couleur."
+    },
+    "look": "Regarde les deux morceaux en couleur. Prends ton temps avant de continuer.",
+    "next": "Continuer",
+    "done": "Terminé. Tu as trouvé les derniers sans aide.",
+    "doneDetail": "Un autre jour, réessaie pour voir si c’est resté.",
+    "toSeeAgain": "Ça suffit pour cette fois.",
+    "toSeeAgainDetail": "Celle-ci demande du temps. Réessaie un autre jour, ou fais-la avec quelqu’un.",
+    "checking": "Vérification…",
+    "unknown": "Ta leçon ne peut pas être affichée.",
+    "unknownDetail": "Retourne à ta feuille et vérifie que ton profil est ouvert. Si rien ne change, préviens un adulte.",
+    "failed": "Il n’y a pas eu de réponse claire. Voici où en est ta leçon maintenant.",
+    "trouble": "Quelque chose semble faux sur cette page ? Montre-la à un adulte.",
+    "door": {
+      "question": "Quel morceau est le plus long ?",
+      "learner": "Une leçon sur les fractions.",
+      "learnerDetail": "Tu compares deux morceaux, et chaque réponse est vérifiée. Aucune IA n’est utilisée.",
+      "open": "Ouvrir la leçon",
+      "adult": "Une leçon attend dans chaque profil.",
+      "adultDetail": "L’enfant compare deux morceaux, par exemple 1/3 et 1/6. Chaque réponse est vérifiée par l’application, sans IA. Aucun enseignant n’a encore relu les questions."
+    }
+  },
   "next": {
     "question": "Qu’est-ce qui vient ensuite, dans cet ordre ?",
     "empty": "pas encore écrit",
     "steps": {
-      "session": "Faire une première séance sur les fractions",
       "print": "Imprimer une fiche et son corrigé",
       "photo": "Photographier une fiche de l’école"
     }

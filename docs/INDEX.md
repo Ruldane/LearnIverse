@@ -26,4 +26,4 @@ Open the row that matches your question. Do not read the whole table of contents
 | Who can sign in, what is kept about them and the children? | [data/identity.md](data/identity.md) |
 | Which routes and errors exist? | [data/identity.md](data/identity.md), and [mcp/tools/](mcp/tools/profile.md) for the actions |
 | How does the start page behave? | [design/start-page.md](design/start-page.md) |
-| How does a learner screen or block behave? | `docs/design/`, planned by T04 |
+| How does the lesson page behave? | [design/lesson.md](design/lesson.md) |

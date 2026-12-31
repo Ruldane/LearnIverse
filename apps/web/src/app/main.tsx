@@ -5,6 +5,7 @@ import '../design/fonts.css'
 import '../design/base.css'
 import '../design/sheet/sheet.css'
 import '../design/sheet/teachers.css'
+import '../design/bench/bench.css'
 import { chooseLocale } from '../shared/i18n/locale'
 import { App } from './App'
 

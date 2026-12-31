@@ -1,0 +1,206 @@
+/* The cutting mat of the start page, without the sheet: strips of paper to compare, one question at a time. */
+.bench {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(0.5rem, 2vw, 1.5rem) 2rem;
+  padding-inline: clamp(0.75rem, 4vw, 3rem);
+}
+
+.bench > * {
+  width: 100%;
+  max-width: 60rem;
+}
+
+.bench header {
+  align-items: center;
+}
+
+.bench .leave {
+  display: grid;
+  min-height: 3rem;
+  align-items: center;
+  color: var(--ink);
+}
+
+.bench h1 {
+  margin-block: 0.5rem 1rem;
+  background: none;
+  font: 700 clamp(1.5rem, 5vw, 2.25rem) / 1.2 var(--print);
+}
+
+.bench footer {
+  margin-top: 2.5rem;
+}
+
+/* A slip of paper, held by a piece of tape. */
+.slip {
+  position: relative;
+  padding: 1.25rem clamp(1rem, 3vw, 1.75rem) 1rem;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(35 48 107 / 25%);
+}
+
+.slip::before {
+  position: absolute;
+  top: -0.5rem;
+  inset-inline-start: 1.5rem;
+  width: 4rem;
+  height: 1rem;
+  background: rgb(255 226 138 / 85%);
+  content: '';
+  rotate: -3deg;
+}
+
+.slip p {
+  max-width: 42rem;
+}
+
+.slip .statement {
+  margin-block: 0.25rem;
+}
+
+.pieces {
+  display: grid;
+  margin-top: 1.25rem;
+  gap: 0.75rem;
+}
+
+/* The same width for both: the eye compares lengths only when the starts are aligned. */
+.choice,
+.seen {
+  display: grid;
+  min-height: 3rem;
+  align-items: center;
+  padding: 0.75rem;
+  border: 2px solid transparent;
+  border-radius: 0.375rem;
+  gap: 0.25rem 0.75rem;
+  grid-template-columns: auto 1fr;
+}
+
+.seen {
+  display: block;
+}
+
+.choice {
+  cursor: pointer;
+}
+
+.choice input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--pen);
+}
+
+.cut-into {
+  display: block;
+  grid-column: 2;
+}
+
+.choice svg {
+  grid-column: 1 / -1;
+}
+
+.choice:hover {
+  border-color: var(--ink-soft);
+}
+
+/* Not by the colour alone: the strip is on a sheet of paper, with a thick edge, and the point is filled. */
+.choice:has(:checked) {
+  border-color: var(--pen);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--pen);
+}
+
+.choice:has(:focus-visible) {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.choice input:focus-visible {
+  outline: none;
+}
+
+.unsure {
+  justify-self: start;
+  padding-inline-end: 1.5rem;
+}
+
+.strip {
+  display: block;
+  width: 100%;
+  height: clamp(3rem, 9vw, 4.5rem);
+  margin-top: 0.25rem;
+}
+
+.strip * {
+  stroke: var(--ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.strip .paper {
+  fill: var(--paper);
+}
+
+.strip .taken {
+  fill: #ffd15c;
+}
+
+.strip .cut {
+  stroke-dasharray: 5 4;
+}
+
+.pieces.pizzas {
+  grid-template-columns: 1fr 1fr;
+}
+
+.pizzas .choice {
+  align-items: start;
+}
+
+.pizzas .unsure {
+  grid-column: 1 / -1;
+}
+
+.pizza {
+  width: 100%;
+  max-width: 13rem;
+  height: auto;
+  justify-self: center;
+}
+
+.pizza .crust {
+  fill: #e8a552;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.pizza .sauce {
+  fill: #ffd98a;
+}
+
+.pizza .leaf {
+  fill: #3f8f5f;
+}
+
+.pizza .olive {
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-width: 6;
+}
+
+.bench .problem {
+  padding-block: 0.5rem;
+  background: var(--paper);
+}
+
+.pieces + .problem {
+  margin-block: 1rem 0;
+}
+
+.bench button + p {
+  margin-top: 0.75rem;
+}

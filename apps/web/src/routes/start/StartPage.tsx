@@ -3,6 +3,7 @@ import { Exercise } from '../../design/sheet/Exercise'
 import { Account, useSession, type SessionState } from '../../features/account/public'
 import { FamilySpace, useFamily, type FamilyState } from '../../features/family-space/public'
 import { FirstActivity } from '../../features/first-activity/public'
+import { LessonDoor } from '../../features/lesson/public'
 import { FamilyProfiles, LearnerProfile } from '../../features/profiles/public'
 import { ServerStatus } from '../../features/server-status/public'
 import { Teacher } from '../../features/teacher/public'
@@ -68,7 +69,10 @@ export function StartPage() {
               </>
             )}
           </Exercise>
-          <Exercise number={7} question={texts.next.question}>
+          <Exercise number={7} question={texts.lesson.door.question}>
+            <LessonDoor learner={session === 'signedIn' && family.state.step === 'learner'} />
+          </Exercise>
+          <Exercise number={8} question={texts.next.question}>
             <ol className="blanks">
               {Object.entries(texts.next.steps).map(([key, step]) => (
                 <li key={key}>

@@ -2,6 +2,6 @@
   "biscuits": "Quatre personnes se partagent 12 biscuits en parts égales. Dessine la part d’une personne. Écris ensuite comment tu as trouvé.",
   "chocolate": "Une recette pour 4 personnes utilise 100 g de chocolat. Combien de chocolat faut-il pour 6 personnes ? Explique comment tu as trouvé.",
   "flour": "Une recette pour 4 personnes utilise 300 g de farine. Tu as 675 g de farine. Pour combien de personnes peux-tu cuisiner ? Explique à ta façon.",
-  "strips": "Deux bandes ont la même longueur. Tu prends 1/{first} de la première et 1/{second} de la deuxième. Quel morceau est le plus long ?",
-  "pizzas": "Deux pizzas ont la même taille. {first} amis se partagent la première en parts égales, {second} amis se partagent la deuxième en parts égales. Avec quelle pizza chaque part est-elle la plus grande ?"
+  "strips": "Deux bandes ont la même longueur. Tu prends 1/{first} de la première et 1/{second} de la deuxième. Quel morceau est le plus long ?",
+  "pizzas": "Deux pizzas ont la même taille. {first} amis se partagent la première en parts égales, {second} amis se partagent la deuxième en parts égales. Avec quelle pizza chaque part est-elle la plus grande ?"
 }

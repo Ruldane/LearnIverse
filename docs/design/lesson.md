@@ -1,0 +1,55 @@
+# Lesson page
+
+Route `/learn`. Code: `apps/web/src/features/lesson/`, `apps/web/src/design/bench/`. What the server says:
+[lesson actions](../mcp/tools/lesson.md).
+
+## Idea
+
+The start page is a sheet on a cutting mat. Here the sheet is put away: two strips of paper lie on the mat, and the child
+compares them. After a difficulty, they are cut. In the first ten seconds the child reads one question, touches a strip, and
+confirms.
+
+## Structures compared
+
+| Structure | Verdict |
+|---|---|
+| One more question at the bottom of the start sheet | Rejected: far down a long page, next to text for adults |
+| The mat, with one question at a time, on its own address | Chosen: one gesture, and the strips use the whole width |
+
+## Gesture
+
+Touching a piece chooses it, a button confirms. With two pieces, a touch by accident would be a mistake that the child did not
+make. The three choices are ordinary radio buttons: arrows, space and enter work, and a screen reader says them.
+
+## States
+
+| State | What the child sees |
+|---|---|
+| Before the first lesson | What it is, and "Start" |
+| Question | The words, two whole strips or two whole pizzas, "I don't know", and "This is my answer" |
+| Nothing chosen | "Choose one first." |
+| Wrong answer | "Not this one.", the same question, the strips cut and one part coloured |
+| "I don't know" | "That's fine.", then the same help |
+| Between two questions | The two pieces of the question that was just answered, for as long as the child wants |
+| End, found without help | "Finished. You found the last ones without help." |
+| End, too hard | "That's enough for this time." Nothing says failed |
+| Without a clear answer | One sentence with a red line, and where the lesson is now |
+| Nobody, or an adult, or the server stopped | "Your lesson cannot be shown." and the way back |
+
+## Rules to keep
+
+- Before a difficulty, no strip and no pizza is cut: the drawing would be the answer.
+- Two strips have the same length and start at the same place. The width of a part comes from the number, never from a style.
+- The page draws what the server observed. It does not compare the numbers itself.
+- After a gesture, the keyboard continues on the slip of paper that says what happened.
+- A pizza is compared as a strip, and the page says so.
+
+## Known limits
+
+- Touching "Go on" twice too fast skips the pieces, never a question.
+- The help is a drawing. Its text gives the number of parts, not which piece is longer.
+- "Something looks wrong" sends the child to an adult. Nothing is sent to anybody.
+
+## Not checked
+
+A child, a teacher, a real screen reader, a real phone, zoom at 200 percent, print, right to left.

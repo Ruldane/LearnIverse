@@ -1,0 +1,82 @@
+import { ask, has } from '../../../shared/api/ask'
+import { act } from '../../../shared/api/change'
+import type { Locale } from '../../../shared/i18n/locale'
+
+export type Side = 'first' | 'second'
+export type Choice = Side | 'unsure'
+
+const OBSERVED = ['independent_correct', 'assisted_correct', 'incorrect', 'not_observed'] as const
+export type Observed = (typeof OBSERVED)[number]
+
+export interface Question {
+  scene: 'strips' | 'pizzas'
+  first: number
+  second: number
+  statement: string
+  help: 'none' | 'strips'
+}
+
+interface Place {
+  session_id: string
+  turn: number
+  last: Observed | null
+}
+
+export type Lesson = Place &
+  ({ state: 'asking'; question: Question } | { state: 'done' | 'to_see_again'; question: null })
+
+/** The lesson, null before the first one, undefined without an exact answer of the API. */
+export async function readLesson(
+  locale: Locale,
+  signal: AbortSignal,
+): Promise<Lesson | null | undefined> {
+  const body = await ask('/api/v1/actions/lesson_get', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ locale }),
+    signal,
+  })
+  if (!has(body, 'session')) return undefined
+  return body.session === null || isLesson(body.session) ? body.session : undefined
+}
+
+/** Null when it is not certain that the lesson started. */
+export const startLesson = async (locale: Locale, limit: () => AbortSignal) =>
+  lessonIn(await act('lesson_start', { lesson: 'unit_fractions', locale }, limit))
+
+/** Null when it is not certain that the answer was judged. */
+export const submitAnswer = async (
+  { session_id, turn }: Lesson,
+  answer: Choice,
+  locale: Locale,
+  limit: () => AbortSignal,
+) => lessonIn(await act('attempt_submit', { session_id, turn, answer, locale }, limit))
+
+const lessonIn = (body: unknown) => (isLesson(body) ? body : null)
+
+function isLesson(value: unknown): value is Lesson {
+  if (!has(value, 'session_id') || typeof value.session_id !== 'string') return false
+  if (!has(value, 'turn') || typeof value.turn !== 'number') return false
+  if (!has(value, 'last') || !(value.last === null || isOneOf(OBSERVED, value.last))) return false
+  if (!has(value, 'state') || !has(value, 'question')) return false
+  return value.state === 'asking'
+    ? isQuestion(value.question)
+    : isOneOf(['done', 'to_see_again'], value.state) && value.question === null
+}
+
+const isQuestion = (value: unknown): value is Question =>
+  has(value, 'scene') &&
+  isOneOf(['strips', 'pizzas'], value.scene) &&
+  has(value, 'help') &&
+  isOneOf(['none', 'strips'], value.help) &&
+  has(value, 'statement') &&
+  typeof value.statement === 'string' &&
+  has(value, 'first') &&
+  canBeDrawn(value.first) &&
+  has(value, 'second') &&
+  canBeDrawn(value.second)
+
+const isOneOf = (words: readonly string[], value: unknown) => words.some((word) => word === value)
+
+const canBeDrawn = (parts: unknown) =>
+  typeof parts === 'number' && Number.isInteger(parts) && parts >= 2 && parts <= 12

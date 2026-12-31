@@ -136,11 +136,61 @@
     "answer": "Open a profile for each child.",
     "detail": "A first maths problem waits in each profile. It is not corrected yet. The accounts belong to fictional people: never enter real information about anyone."
   },
+  "lesson": {
+    "title": "Compare two pieces",
+    "about": "Compare two pieces, one question at a time. Stop when you want: your place is kept.",
+    "start": "Start",
+    "again": "Do it again",
+    "back": "Back to my sheet",
+    "turn": "Answer {turn}. If you stop here, your place is kept.",
+    "strips": {
+      "first": "1/{parts} of the first strip",
+      "second": "1/{parts} of the second strip"
+    },
+    "pizzas": {
+      "first": "First pizza, {parts} friends",
+      "second": "Second pizza, {parts} friends"
+    },
+    "cut": "The strip is cut into {parts} equal parts.",
+    "unsure": "I don’t know",
+    "confirm": "This is my answer",
+    "sending": "Checking…",
+    "chooseFirst": "Choose one first.",
+    "help": {
+      "incorrect": "Not this one. Here are the strips, cut into equal parts. Look at the coloured pieces, then choose again.",
+      "not_observed": "That’s fine. Here are the strips, cut into equal parts. Look at the coloured pieces, then choose again."
+    },
+    "asStrips": "Each strip stands for a pizza, and each part for a share.",
+    "result": {
+      "independent_correct": "Yes, that’s it.",
+      "assisted_correct": "Yes, that’s it. The strips helped.",
+      "incorrect": "Not this one. Compare the coloured pieces once more.",
+      "not_observed": "That’s fine. Compare the coloured pieces once more."
+    },
+    "look": "Look at the two coloured pieces. Take your time before you go on.",
+    "next": "Go on",
+    "done": "Finished. You found the last ones without help.",
+    "doneDetail": "Another day, try again to see if it stays.",
+    "toSeeAgain": "That’s enough for this time.",
+    "toSeeAgainDetail": "This one takes time. Try again another day, or do it with somebody.",
+    "checking": "Checking…",
+    "unknown": "Your lesson cannot be shown.",
+    "unknownDetail": "Go back to your sheet and check that your profile is open. If nothing changes, tell an adult.",
+    "failed": "There was no clear answer. Here is where your lesson is now.",
+    "trouble": "Something looks wrong on this page? Show it to an adult.",
+    "door": {
+      "question": "Which piece is longer?",
+      "learner": "A lesson on fractions.",
+      "learnerDetail": "You compare two pieces, and each answer is checked. No AI is used.",
+      "open": "Open the lesson",
+      "adult": "A lesson waits in each profile.",
+      "adultDetail": "A child compares two pieces, such as 1/3 and 1/6. Each answer is checked by the application, without AI. No teacher has reviewed the questions yet."
+    }
+  },
   "next": {
     "question": "What comes next, in this order?",
     "empty": "not written yet",
     "steps": {
-      "session": "Do a first session on fractions",
       "print": "Print a worksheet and its answer key",
       "photo": "Photograph a worksheet from school"
     }
