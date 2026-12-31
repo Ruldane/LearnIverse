@@ -59,6 +59,8 @@ test.describe('with the API running', { tag: '@up' }, () => {
 
   test('the language and the new check are reachable by keyboard alone', async ({ page }) => {
     await page.goto('/')
+    // The page is still empty when the browser says that it is loaded. A key pressed then goes nowhere.
+    await expect(page.getByRole('link', { name: 'Français' })).toBeVisible()
     await page.keyboard.press('Tab')
     await page.keyboard.press('Tab')
     await page.keyboard.press('Enter')
