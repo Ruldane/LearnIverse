@@ -184,6 +184,62 @@ button:hover,
   border-inline-start: 4px solid var(--red);
 }
 
+/* A class list: one handwritten name per line, and what can be done with it. */
+.names {
+  max-width: 38rem;
+  padding: 0;
+  list-style: none;
+}
+
+.names li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+}
+
+.names button {
+  margin-block: 0.5rem;
+}
+
+.name {
+  --u: 0.75rem;
+
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
+.answer,
+.name {
+  overflow-wrap: anywhere;
+}
+
+.new-name {
+  margin-top: 1.75rem;
+}
+
+.new-name label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.new-name input {
+  width: 100%;
+  max-width: 24rem;
+  min-height: 3rem;
+  padding-inline: 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.25rem;
+  background: var(--paper);
+  color: var(--pen);
+  font: 400 1.125rem / 1.4 var(--print);
+}
+
+.new-name .problem {
+  margin-block: 0.75rem 0;
+}
+
 .blanks {
   padding: 0;
   counter-reset: step;

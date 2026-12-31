@@ -1,7 +1,8 @@
 # Database
 
 Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.md) for the roles,
-[ADR 0008](../adr/0008-workspaces-refused-by-the-database.md) for the workspaces.
+[ADR 0008](../adr/0008-workspaces-refused-by-the-database.md) for the workspaces,
+[ADR 0009](../adr/0009-one-session-one-child.md) for the children.
 
 | Database | Owner | Holds |
 |---|---|---|
@@ -19,10 +20,11 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 |---|---|---|---|
 | `ops.alembic_version` | operations | `api`, for `/health/ready` | One row, no personal data |
 | `iam.users`, `iam.sessions`, `iam.workspaces`, `iam.memberships` | identity | `api` | See [identity](identity.md) |
+| `learn.profiles` | learners | `api` | See [identity](identity.md#profiles) |
 
 ## Add a migration
 
-1. Add `apps/backend/migrations/versions/r0004_<what>.py` with `revision = "0004"` and `down_revision = "0003"`.
+1. Add `apps/backend/migrations/versions/r0005_<what>.py` with `revision = "0005"` and `down_revision = "0004"`.
 2. Create a schema when the first table needs it. Grant each right to `learniverse_app` by name: nothing is granted by default.
 3. Keep the previous release working. Never edit a migration that was shared.
 4. The step from each previous revision is tested on an empty schema. When a table holds rows, add a test with rows.
@@ -30,29 +32,35 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 
 ## Add a table that belongs to a workspace
 
-Replace `notes` and its schema. The integration tests refuse a new table that forgets the key, the two `ALTER` or the policy.
+This one holds the work of a child, which is the usual case. Replace `drafts` and its schema. The integration tests refuse
+a new table that forgets the key, the two `ALTER`, the workspace or the profile.
 
 ```sql
-CREATE TABLE learn.notes (
-    workspace_id uuid NOT NULL REFERENCES iam.workspaces ON DELETE CASCADE,
+CREATE TABLE learn.drafts (
+    workspace_id uuid NOT NULL,
     id uuid NOT NULL DEFAULT uuidv7(),
+    profile_id uuid NOT NULL,
     body text NOT NULL,
-    PRIMARY KEY (workspace_id, id)
+    PRIMARY KEY (workspace_id, id),
+    FOREIGN KEY (workspace_id, profile_id) REFERENCES learn.profiles ON DELETE CASCADE
 );
-ALTER TABLE learn.notes ENABLE ROW LEVEL SECURITY;
-ALTER TABLE learn.notes FORCE ROW LEVEL SECURITY;
-CREATE POLICY same_workspace ON learn.notes TO learniverse_app
-    USING (workspace_id = (SELECT iam.allowed_workspace()));
-GRANT SELECT, INSERT, UPDATE, DELETE ON learn.notes TO learniverse_app;
+CREATE INDEX ON learn.drafts (workspace_id, profile_id);
+ALTER TABLE learn.drafts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE learn.drafts FORCE ROW LEVEL SECURITY;
+CREATE POLICY own_profile ON learn.drafts TO learniverse_app
+    USING (workspace_id = (SELECT iam.allowed_workspace())
+           AND profile_id = (SELECT iam.acting_profile()));
+GRANT SELECT, INSERT, UPDATE, DELETE ON learn.drafts TO learniverse_app;
 ```
 
-- A link to another table of the workspace uses both columns: `FOREIGN KEY (workspace_id, note_id)`. No test sees a
+- A link to another table of the workspace uses both columns: `FOREIGN KEY (workspace_id, draft_id)`. No test sees a
   link that forgets the first one.
 - Keep the `SELECT` around the function: the right is then checked once per query, not once per row.
 - Without `WITH CHECK`, the same condition applies to what is written.
-- This wall separates families, not two children of one family. That condition arrives with profiles, T02-d.
-- In the code, open the transaction with the person and the workspace: `adapters/postgres/transactions.py`. The person comes
-  from the session. The workspace can come from a request, because PostgreSQL checks it.
+- A table that a whole family shares refers to `iam.workspaces` and leaves the profile out. Declare it in
+  `SHARED_IN_A_FAMILY`, `tests/integration/row_security.py`, with the reason: every child will read it.
+- In the code, open the transaction with the `Actor` of the session: `kernel/access.py`. For an adult, the workspace can come
+  from a request, `actor.at(workspace_id)`, because PostgreSQL checks it. The profile never does.
 
 A person who belongs to no workspace, or names a wrong one, sees zero rows and no error.
 
@@ -72,4 +80,3 @@ A later ticket that adds a role to `roles.sql` applies it with the second comman
 ## Not covered yet
 
 - Backup and restore: planned in T23. See risk R13 in [risks](../architecture/risks.md).
-- Two profiles of one family: T02-d.

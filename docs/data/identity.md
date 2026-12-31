@@ -28,6 +28,9 @@ this computer. Copy it without showing it:
 | `iam.workspaces.kind`, `created_at` | Know that it is a family space. No name is asked for | Deletion comes in T18 |
 | `iam.workspaces.opened_by` | Open one family space per person. The API cannot read it | Emptied when the account is deleted |
 | `iam.memberships.*` | Know who enters which space, with which role, since when, until when | With the account or the space |
+| `iam.sessions.workspace_id`, `profile_id` | Keep this browser in one child's profile. Empty for an adult | With the session |
+| `learn.profiles.alias` | Tell the children apart. A nickname, the page asks not to write the real name | With the space, deletion of one profile comes in T18 |
+| `learn.profiles.created_at` | Keep the list in the same order | Same |
 | Database `identity` | User name and password hash, managed by Keycloak | With the account |
 
 | Exit | What leaves |
@@ -39,7 +42,8 @@ this computer. Copy it without showing it:
 
 Consequence: a failed sign-in leaves no trace. Ten failures in a row still block the account for a while.
 
-Nothing about a space leaves this computer. The browser receives the identifier, kind and role of the person's own spaces.
+Nothing about a space or a profile leaves this computer, and no nickname is written in a log. The browser receives the
+identifier, kind and role of the person's own spaces.
 
 `learniverse_app` can read and add users, not change or delete them. Disabling an account is done by the owner role today.
 
@@ -47,11 +51,24 @@ Nothing about a space leaves this computer. The browser receives the identifier,
 
 | Request | Answer |
 |---|---|
-| `GET /api/v1/me` | The identifier of the person and their spaces: `id`, `kind`, `role` |
+| `GET /api/v1/me` | `id` of the person, `acting_as` (`adult` or `learner`), their `workspaces` (`id`, `kind`, `role`), empty for a child, and the `profile` of the child |
 | `POST /api/v1/workspaces` | The family space of the person, opened now or before. 409 `family_left` if they were removed from it |
 
 Nobody can be invited or removed from the page yet, see risk R3. The rules of the database are explained in
 [database](database.md#add-a-table-that-belongs-to-a-workspace).
+
+## Profiles
+
+Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` is `/api/v1/workspaces/{workspace_id}/profiles`.
+
+| Request | Answer |
+|---|---|
+| `GET P` | The profiles of the space: `id`, `alias`. Empty for a space of somebody else. 403 `adult_only` for a child |
+| `POST P` with `alias` | 201 and the profile. 409 `alias_taken`, 422 `alias_invalid`, 404 `no_such_space`, 403 `adult_only` |
+| `POST P/{profile_id}/enter` | For a form: back to the page as this child, or with `profile=unavailable` in the address |
+
+To leave a profile, sign in again: `GET /api/v1/auth/login` always asks for the password. Nobody can rename or delete a
+profile from the page yet, T18.
 
 ## Change a secret
 

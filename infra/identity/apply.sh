@@ -13,6 +13,12 @@ kc get "realms/$realm" --fields realm >/dev/null 2>&1 || kc create realms -s rea
 kc update "realms/$realm" -f realm.json
 kc update users/profile -r $realm -f profile.json
 
+# A page can ask for one of these actions without any password for five minutes. A child who sits in front of the
+# account of an adult could then change the password or add a second factor. Nothing here uses them.
+for action in $(kc get authentication/required-actions -r $realm --fields alias,enabled --format csv --noquotes | sed -n 's/,true$//p'); do
+  kc update "authentication/required-actions/$action" -r $realm -s enabled=false
+done
+
 id_of() { kc get "$1" -r $realm -q "$2=$3" -q exact=true --fields id --format csv --noquotes; }
 
 client=$(id_of clients clientId learniverse-web)

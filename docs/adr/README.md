@@ -12,5 +12,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0006](0006-database-roles-and-migrations.md) | One database role per purpose, migrations that only go forward | Accepted |
 | [0007](0007-sign-in-through-the-api.md) | Sign-in goes through the API, sessions live in our database | Accepted |
 | [0008](0008-workspaces-refused-by-the-database.md) | The database itself refuses the rows of another workspace | Accepted |
+| [0009](0009-one-session-one-child.md) | A browser session belongs to the adult or to one child | Accepted |
 
 Template: [0000-template.md](0000-template.md).

@@ -1,19 +1,21 @@
-"""How a module reaches the database: a transaction that says who acts, and in which workspace."""
+"""How a module reaches the database: a transaction that says who acts, where, and for which child."""
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from uuid import UUID
+from dataclasses import asdict
 
 from sqlalchemy import text
 from sqlalchemy.exc import InterfaceError, OperationalError
 from sqlalchemy.exc import TimeoutError as PoolTimeout
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
+from learniverse.kernel.access import Actor
 from learniverse.kernel.errors import Unavailable
 
-# `true` ends both values with the transaction: the next request on this connection starts from nothing.
+# `true` ends the values with the transaction: the next request on this connection starts from nothing.
 ACT_AS = text("""
-    SELECT set_config('app.user_id', :user_id, true), set_config('app.workspace_id', :workspace_id, true)
+    SELECT set_config('app.user_id', :user_id, true), set_config('app.workspace_id', :workspace_id, true),
+           set_config('app.profile_id', :profile_id, true)
 """)
 
 
@@ -22,14 +24,11 @@ class Transactions:
         self._engine = engine
 
     @asynccontextmanager
-    async def __call__(
-        self, user_id: UUID | None = None, workspace_id: UUID | None = None
-    ) -> AsyncIterator[AsyncConnection]:
-        """`user_id` comes from a verified session, never from a request. PostgreSQL checks the workspace."""
+    async def __call__(self, actor: Actor | None = None) -> AsyncIterator[AsyncConnection]:
         try:
             async with self._engine.begin() as connection:
-                if user_id:
-                    who = {"user_id": str(user_id), "workspace_id": str(workspace_id or "")}
+                if actor:
+                    who = {name: str(value or "") for name, value in asdict(actor).items()}
                     await connection.execute(ACT_AS, who)
                 yield connection
         except (OperationalError, InterfaceError, PoolTimeout, OSError) as error:

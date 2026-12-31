@@ -37,7 +37,8 @@ body {
 h1,
 h2,
 p,
-ol {
+ol,
+ul {
   margin: 0;
 }
 

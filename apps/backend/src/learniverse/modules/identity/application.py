@@ -4,6 +4,7 @@ import hashlib
 import secrets
 from uuid import UUID
 
+from learniverse.kernel.access import Actor
 from learniverse.modules.identity.domain import Attempt, Refused
 from learniverse.modules.identity.ports import Provider, Sessions
 
@@ -28,8 +29,17 @@ class SignIn:
         await self._sessions.open(_hash(token), person, _hash(previous) if previous else None)
         return token
 
-    async def user_of(self, token: str) -> UUID | None:
-        return await self._sessions.user_of(_hash(token)) if token else None
+    async def actor_of(self, token: str) -> Actor | None:
+        return await self._sessions.actor_of(_hash(token)) if token else None
+
+    async def enter(self, token: str, workspace_id: UUID, profile_id: UUID) -> str | None:
+        """Give the browser to a child. Return the value of the new session, or None if no adult was there.
+
+        The caller checked that this adult sees the profile. Only a new sign-in leads back to the adult.
+        """
+        new = secrets.token_urlsafe(32)
+        entered = await self._sessions.enter(_hash(token), _hash(new), workspace_id, profile_id)
+        return new if entered else None
 
     async def sign_out(self, token: str, language: str) -> str | None:
         """End the session here first, then return where to end it at the provider."""

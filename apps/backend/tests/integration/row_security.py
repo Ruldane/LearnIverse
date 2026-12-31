@@ -1,4 +1,6 @@
-"""Which tables of a base would show the rows of one workspace to another? Used by the tests of isolation."""
+"""Which tables of a base would show the rows of one family or child to another? Used by the tests."""
+
+from collections.abc import Sequence
 
 from sqlalchemy import Connection, text
 
@@ -6,6 +8,8 @@ from sqlalchemy import Connection, text
 NOT_IN_A_WORKSPACE = ["ops.alembic_version", "iam.users", "iam.sessions"]
 # These two say who belongs where, so their rules are their own. The tests attack them directly.
 OWN_RULES = ["iam.workspaces", "iam.memberships"]
+# Tables that every child of a family may read. Adding one here is a decision: write its reason next to it.
+SHARED_IN_A_FAMILY: list[str] = []
 
 UNPROTECTED = text("""
     WITH relation AS (
@@ -14,6 +18,13 @@ UNPROTECTED = text("""
         FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
         WHERE c.relkind IN ('r', 'p', 'v', 'm', 'f')
           AND n.nspname NOT LIKE 'pg\\_%' AND n.nspname <> 'information_schema'
+    ), condition AS (
+        -- An empty USING or WITH CHECK means that the other one applies, or that there is nothing to check.
+        SELECT p.polrelid AS oid, expression
+        FROM pg_policy p, LATERAL (VALUES
+            (pg_get_expr(p.polqual, p.polrelid)), (pg_get_expr(p.polwithcheck, p.polrelid))
+        ) AS part (expression)
+        WHERE p.polpermissive AND expression IS NOT NULL
     )
     SELECT name FROM relation
     WHERE name <> ALL (:not_in_a_workspace)
@@ -21,18 +32,20 @@ UNPROTECTED = text("""
         (SELECT a.attname FROM pg_index i
          JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = i.indkey[0]
          WHERE i.indrelid = relation.oid AND i.indisprimary) IS NOT DISTINCT FROM 'workspace_id'
-        AND EXISTS (SELECT FROM pg_policy p WHERE p.polrelid = relation.oid)
+        AND EXISTS (SELECT FROM condition WHERE condition.oid = relation.oid)
         AND NOT EXISTS (
-            SELECT FROM pg_policy p WHERE p.polrelid = relation.oid AND p.polpermissive AND (
-                coalesce(pg_get_expr(p.polqual, p.polrelid), 'allowed_workspace')
-                    NOT LIKE '%allowed_workspace%'
-                OR coalesce(pg_get_expr(p.polwithcheck, p.polrelid), 'allowed_workspace')
-                    NOT LIKE '%allowed_workspace%'))
+            SELECT FROM condition WHERE condition.oid = relation.oid AND (
+                expression NOT LIKE '%allowed_workspace%'
+                OR (expression NOT LIKE '%acting_profile%' AND name <> ALL (:shared))))
       )))
     ORDER BY name
 """)
 
 
-def unprotected(connection: Connection) -> list[str]:
-    names = {"not_in_a_workspace": NOT_IN_A_WORKSPACE, "own_rules": OWN_RULES}
+def unprotected(connection: Connection, shared: Sequence[str] = ()) -> list[str]:
+    names = {
+        "not_in_a_workspace": NOT_IN_A_WORKSPACE,
+        "own_rules": OWN_RULES,
+        "shared": [*SHARED_IN_A_FAMILY, *shared],
+    }
     return list(connection.execute(UNPROTECTED, names).scalars())

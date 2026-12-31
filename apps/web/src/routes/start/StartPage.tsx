@@ -1,7 +1,8 @@
 import { Answer } from '../../design/sheet/Answer'
 import { Exercise } from '../../design/sheet/Exercise'
-import { Account, useSession } from '../../features/account/public'
-import { FamilySpace } from '../../features/family-space/public'
+import { Account, useSession, type SessionState } from '../../features/account/public'
+import { FamilySpace, useFamily, type FamilyState } from '../../features/family-space/public'
+import { FamilyProfiles, LearnerProfile } from '../../features/profiles/public'
 import { ServerStatus } from '../../features/server-status/public'
 import { useI18n } from '../../shared/i18n/I18n'
 import { LanguageLinks } from '../../shared/i18n/LanguageLinks'
@@ -9,6 +10,7 @@ import { LanguageLinks } from '../../shared/i18n/LanguageLinks'
 export function StartPage() {
   const { locale, texts } = useI18n()
   const session = useSession()
+  const family = useFamily(session === 'signedIn')
   const today = new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(new Date())
   return (
     <div className="desk">
@@ -32,18 +34,23 @@ export function StartPage() {
           </Exercise>
           <Exercise number={3} question={texts.family.question}>
             {session === 'signedIn' ? (
-              <FamilySpace />
+              <FamilySpace family={family} />
             ) : (
-              <Answer key={session} tone={session === 'unknown' ? 'wrong' : 'pen'}>
-                {texts.family.session[session]}
-              </Answer>
+              <SignInFirst state={session} />
             )}
           </Exercise>
-          <Exercise number={4} question={texts.today.question}>
+          <Exercise number={4} question={texts.profiles.question}>
+            {session === 'signedIn' ? (
+              <Learners state={family.state} />
+            ) : (
+              <SignInFirst state={session} />
+            )}
+          </Exercise>
+          <Exercise number={5} question={texts.today.question}>
             <Answer>{texts.today.answer}</Answer>
             <p className="note">{texts.today.detail}</p>
           </Exercise>
-          <Exercise number={5} question={texts.next.question}>
+          <Exercise number={6} question={texts.next.question}>
             <ol className="blanks">
               {Object.entries(texts.next.steps).map(([key, step]) => (
                 <li key={key}>
@@ -56,5 +63,25 @@ export function StartPage() {
         </main>
       </div>
     </div>
+  )
+}
+
+function SignInFirst({ state }: { state: Exclude<SessionState, 'signedIn'> }) {
+  const { family } = useI18n().texts
+  return (
+    <Answer key={state} tone={state === 'unknown' ? 'wrong' : 'pen'}>
+      {family.session[state]}
+    </Answer>
+  )
+}
+
+function Learners({ state }: { state: FamilyState }) {
+  const { profiles } = useI18n().texts
+  if (state.step === 'open') return <FamilyProfiles workspaceId={state.id} />
+  if (state.step === 'learner') return <LearnerProfile alias={state.alias} />
+  return (
+    <Answer key={state.step} tone={state.step === 'unknown' ? 'wrong' : 'pen'}>
+      {state.step === 'none' ? profiles.waiting : profiles[state.step]}
+    </Answer>
   )
 }

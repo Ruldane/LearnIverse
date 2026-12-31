@@ -24,13 +24,18 @@ This is the entry of the product, not one of its learning universes. Those are d
 | Checking | "Checking…" in pen |
 | Server answers | "Yes, it answers." in pen |
 | Server stopped, slow or replaced by another page | "No, it cannot be reached." in red, what to do, and the button |
-
 | Signed out | "Not yet." and the link to sign in |
 | Signed in | "Yes, you are." and the button to sign out |
 | Session unknown | "Impossible to say." in red, and no action |
 | Family space, signed out | "Sign in first." and no action |
 | Family space, not opened | "Not opened yet." and the button. After it, the keyboard continues on the answer |
 | Family space, open | "Yes, it is open." and who can enter |
+| Who is learning, no space yet | "Open the family space first." |
+| Nobody yet | "Nobody yet." and one field for a nickname. After each child, the keyboard is ready for the next one |
+| Children | One handwritten line per child and the button to open their profile |
+| Nickname already used, or not possible | One sentence with a red line. What was written stays in the field |
+| In a child's profile | Their nickname only, and the way back to the adult, with the password |
+| Profile out of reach | "This profile is closed." in red, and the way back |
 | Opening without a clear answer | One sentence with a red line. Trying again never makes two spaces |
 | Sign-in failed, service down, sign-out incomplete | One sentence with a red line, with what to do |
 
@@ -43,6 +48,8 @@ The answer about the server is announced to screen readers. Color is never the o
 - The language is in the address (`?lang=fr`), then taken from the browser. Nothing is stored on the device.
 - Signing in is a link and signing out a form: both work without our script.
 - The page of Keycloak takes our colors, `infra/identity/theme/`. No template is copied.
+- Opening a profile and going back with the browser both ask the server again: nothing of the adult stays on the page.
+- A nickname can be written in any script. Its direction comes from the text, `dir="auto"`.
 - Light theme only for now.
 
 ## Not checked

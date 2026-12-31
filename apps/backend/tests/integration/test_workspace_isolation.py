@@ -1,8 +1,6 @@
 """Two families in one base, attacked with the role of the API. PostgreSQL has to refuse alone."""
 
 import asyncio
-from collections.abc import Iterator
-from contextlib import contextmanager
 from uuid import UUID, uuid4
 
 import pytest
@@ -11,63 +9,13 @@ from sqlalchemy.exc import DBAPIError
 
 from learniverse.adapters.postgres.connection import async_engine
 from learniverse.adapters.postgres.transactions import Transactions
+from learniverse.kernel.access import Actor
 from tests.integration.conftest import connect, url
+from tests.integration.families import ACT_AS, Families
 from tests.integration.row_security import unprotected
 
-# What every later table that belongs to a workspace looks like, see docs/data/database.md.
-NOTES = """
-    CREATE TABLE public.notes (
-        workspace_id uuid NOT NULL REFERENCES iam.workspaces ON DELETE CASCADE,
-        id uuid NOT NULL DEFAULT uuidv7(),
-        body text NOT NULL,
-        PRIMARY KEY (workspace_id, id)
-    );
-    ALTER TABLE public.notes ENABLE ROW LEVEL SECURITY;
-    ALTER TABLE public.notes FORCE ROW LEVEL SECURITY;
-    CREATE POLICY same_workspace ON public.notes TO learniverse_app
-        USING (workspace_id = (SELECT iam.allowed_workspace()));
-    GRANT SELECT, INSERT, UPDATE, DELETE ON public.notes TO learniverse_app;
-"""
-
-ACT_AS = text("""
-    SELECT set_config('app.user_id', :who, true), set_config('app.workspace_id', :where, true)
-""")
-
-
-class Families:
-    """Ana and Ben each have a space with one note."""
-
-    def __init__(self, database: str) -> None:
-        self.database = database
-        with connect("learniverse_owner", database).begin() as owner:
-            owner.execute(text(NOTES))
-        self.ana, self.ben = self._person("ana"), self._person("ben")
-        self.anas, self.bens = self._space(self.ana), self._space(self.ben)
-
-    @contextmanager
-    def api(self, person: UUID | None = None, space: UUID | None = None) -> Iterator[Connection]:
-        with connect("learniverse_app", self.database).begin() as connection:
-            connection.execute(ACT_AS, {"who": str(person or ""), "where": str(space or "")})
-            yield connection
-
-    def admin(self, statement: str, **values: object) -> list[object]:
-        """Outside every protection, to prepare and to look."""
-        with connect("postgres", self.database).begin() as connection:
-            result = connection.execute(text(statement), values)
-            return list(result.scalars()) if result.returns_rows else []
-
-    def _person(self, name: str) -> UUID:
-        with self.api() as connection:
-            query = text("INSERT INTO iam.users (issuer, subject) VALUES ('test', :name) RETURNING id")
-            person: UUID = connection.execute(query, {"name": name}).scalar_one()
-            return person
-
-    def _space(self, person: UUID) -> UUID:
-        with self.api(person) as connection:
-            connection.execute(text("SELECT iam.open_family()"))
-            space: UUID = connection.execute(text("SELECT id FROM iam.workspaces")).scalar_one()
-        self.admin("INSERT INTO notes (workspace_id, body) VALUES (:space, 'private')", space=space)
-        return space
+# The table of the tests belongs to a whole family on purpose, not to one child.
+SHARED = ["public.notes"]
 
 
 @pytest.fixture
@@ -174,7 +122,7 @@ def test_a_space_cannot_be_opened_for_nobody(families: Families) -> None:
 def test_the_door_itself_cannot_act_for_somebody_else(families: Families, attack: str) -> None:
     """It runs with the rights of the owner, and these rights stop at the person who acts."""
     with connect("learniverse_owner", families.database).begin() as owner:
-        owner.execute(ACT_AS, {"who": str(families.ana), "where": ""})
+        owner.execute(ACT_AS, {"who": str(families.ana), "where": "", "child": ""})
         with pytest.raises(DBAPIError, match="row-level security"):
             owner.execute(text(attack), {"anas": families.anas, "ben": families.ben})
 
@@ -227,11 +175,12 @@ def test_a_connection_keeps_nothing_for_the_next_request(families: Families) -> 
         engine = async_engine(url("learniverse_app", families.database))
         begin = Transactions(engine)
         answers = []
-        for person, space in [(families.ana, families.anas), (None, None), (families.ben, families.bens)]:
-            async with begin(person, space) as connection:
+        ana, ben = Actor(families.ana, families.anas), Actor(families.ben, families.bens)
+        for actor in (ana, None, ben):
+            async with begin(actor) as connection:
                 answers.append((await connection.execute(query)).one())
         with pytest.raises(ZeroDivisionError):
-            async with begin(families.ana, families.anas):
+            async with begin(ana):
                 raise ZeroDivisionError
         async with begin() as connection:
             answers.append((await connection.execute(query)).one())
@@ -262,15 +211,15 @@ def test_every_table_is_protected(migrated: str) -> None:
 )
 def test_a_table_that_forgets_a_rule_is_noticed(families: Families, mistake: str) -> None:
     with connect("postgres", families.database).connect() as connection:
-        assert unprotected(connection) == []
+        assert unprotected(connection, SHARED) == []
         connection.execute(text(mistake))
-        assert unprotected(connection) == ["public.notes"]
+        assert unprotected(connection, SHARED) == ["public.notes"]
 
 
 def test_a_view_is_noticed_because_it_reads_with_the_rights_of_its_owner(families: Families) -> None:
     with connect("postgres", families.database).connect() as connection:
         connection.execute(text("CREATE VIEW all_notes AS SELECT * FROM notes"))
-        assert unprotected(connection) == ["public.all_notes"]
+        assert unprotected(connection, SHARED) == ["public.all_notes"]
 
 
 def test_a_function_that_lends_the_rights_of_its_owner_fixes_where_names_are_searched(migrated: str) -> None:

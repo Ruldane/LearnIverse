@@ -24,6 +24,8 @@ class FakeProvider:
         self.claims: dict[str, Any] = {}
         self.issuer = ISSUER
         self.down = False
+        # The person typed their password long ago, and the service answers without asking again.
+        self.remembers = False
         self.codes: dict[str, dict[str, str]] = {}
 
     @property
@@ -74,7 +76,8 @@ class FakeProvider:
             return httpx2.Response(400, json={"error": "invalid_grant"})
         now = int(time.time())
         claims: dict[str, Any] = {"iss": ISSUER, "aud": CLIENT_ID, "azp": CLIENT_ID, "sub": asked["subject"]}
-        claims |= {"nonce": asked["nonce"], "iat": now, "exp": now + 60} | self.claims
+        typed = now - 3600 if self.remembers and asked.get("prompt") != "login" else now
+        claims |= {"nonce": asked["nonce"], "iat": now, "exp": now + 60, "auth_time": typed} | self.claims
         header = {"alg": "RS256", "kid": "one"}
         token = jwt.encode(header, {k: v for k, v in claims.items() if v is not None}, self.signing_key)
         return httpx2.Response(

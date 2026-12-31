@@ -36,20 +36,43 @@
     "none": "Pas encore ouvert.",
     "open": "Oui, il est ouvert.",
     "unknown": "Impossible à dire.",
-    "detail": "Il est encore vide. Aucun autre compte ne peut y entrer : la base de données elle-même refuse.",
+    "detail": "Aucun autre compte ne peut y entrer : la base de données elle-même refuse.",
     "openIt": "Ouvrir mon espace famille",
-    "failed": "Il n’y a pas eu de réponse claire. Réessayez : vous n’aurez jamais deux espaces."
+    "failed": "Il n’y a pas eu de réponse claire. Réessayez : vous n’aurez jamais deux espaces.",
+    "learnerDetail": "Un adulte s’en occupe."
+  },
+  "profiles": {
+    "question": "Qui apprend ?",
+    "waiting": "Ouvrez d’abord l’espace famille.",
+    "checking": "Vérification…",
+    "none": "Personne encore.",
+    "unknown": "Impossible à dire.",
+    "gone": "Ce profil est fermé.",
+    "list": "Profils de la famille",
+    "enter": "Ouvrir",
+    "detail": "Un enfant ne voit que son profil. Pour revenir ici, le mot de passe est demandé.",
+    "alias": "Surnom de l’enfant",
+    "hint": "Un surnom suffit. N’écrivez jamais le vrai nom.",
+    "add": "Ajouter ce profil",
+    "learnerDetail": "Ce profil est le tien. Personne d’autre de la famille n’apparaît ici.",
+    "leave": "Revenir à l’adulte",
+    "leaveDetail": "Le mot de passe de l’adulte est demandé.",
+    "problems": {
+      "taken": "Ce surnom est déjà pris. Choisissez-en un autre.",
+      "invalid": "Écrivez un surnom de 1 à 30 caractères, sur une ligne.",
+      "failed": "Il n’y a pas eu de réponse claire. Regardez la liste, puis réessayez si l’enfant n’y est pas.",
+      "unavailable": "Le profil n’a pas pu être ouvert. Rien n’a changé. Réessayez."
+    }
   },
   "today": {
     "question": "Que peut-on faire ici aujourd’hui ?",
-    "answer": "Ouvrir un espace encore vide.",
+    "answer": "Ouvrir un profil par enfant.",
     "detail": "Il n’y a encore rien à apprendre ici. Les comptes sont ceux de personnes fictives : n’entrez jamais de vraies informations sur quelqu’un."
   },
   "next": {
     "question": "Qu’est-ce qui vient ensuite, dans cet ordre ?",
     "empty": "pas encore écrit",
     "steps": {
-      "profile": "Donner un profil à chaque enfant",
       "teacher": "Choisir un professeur et une façon d’apprendre",
       "session": "Faire une première séance sur les fractions",
       "print": "Imprimer une fiche et son corrigé",

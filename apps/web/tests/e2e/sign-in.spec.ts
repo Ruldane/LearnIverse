@@ -1,9 +1,7 @@
-import { readFileSync } from 'node:fs'
-
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-const password = () => readFileSync('/run/secrets/identity_demo_password', 'utf8').trim()
+import { password } from './person'
 
 async function fillIn(page: Page, name: string, secret = password()) {
   await page.locator('#username').fill(name)

@@ -1,9 +1,8 @@
 """The spaces of a person. PostgreSQL hides the others, so no query here needs a condition."""
 
-from uuid import UUID
-
 from sqlalchemy import text
 
+from learniverse.kernel.access import Actor
 from learniverse.modules.identity.adapters.transactions import Begin
 from learniverse.modules.identity.domain import Workspace
 
@@ -17,10 +16,10 @@ class PostgresWorkspaces:
     def __init__(self, begin: Begin) -> None:
         self._begin = begin
 
-    async def of(self, user_id: UUID) -> list[Workspace]:
-        async with self._begin(user_id) as connection:
+    async def of(self, actor: Actor) -> list[Workspace]:
+        async with self._begin(actor) as connection:
             return [Workspace(row.id, row.kind, row.role) for row in await connection.execute(MINE)]
 
-    async def open_family(self, user_id: UUID) -> None:
-        async with self._begin(user_id) as connection:
+    async def open_family(self, actor: Actor) -> None:
+        async with self._begin(actor) as connection:
             await connection.execute(OPEN_FAMILY)

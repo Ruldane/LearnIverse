@@ -5,7 +5,8 @@ import { expect, test, vi } from 'vitest'
 import { App } from '../../src/app/App'
 
 const family = { id: '019b0000-0000-7000-8000-000000000001', kind: 'family', role: 'guardian' }
-const me = (...workspaces: unknown[]) => Response.json({ id: 'someone', workspaces })
+const me = (...workspaces: unknown[]) =>
+  Response.json({ id: 'someone', acting_as: 'adult', workspaces, profile: null })
 const down = () => new Response('', { status: 502 })
 
 type Answer = () => Response | Promise<Response>
@@ -46,7 +47,7 @@ test('opens a space on demand, then keeps the keyboard on the answer', async () 
 
   const answer = await space.findByText('Oui, il est ouvert.')
   expect(answer.closest('[tabindex="-1"]')).toHaveFocus()
-  expect(space.getByText(/encore vide/)).toBeVisible()
+  expect(space.getByText(/base de données elle-même/)).toBeVisible()
   expect(space.queryByRole('button')).toBeNull()
 })
 

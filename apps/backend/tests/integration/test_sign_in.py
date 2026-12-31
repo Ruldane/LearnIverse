@@ -52,6 +52,9 @@ def test_only_an_opaque_identifier_is_asked_for(browser: TestClient) -> None:
         {"exp": None},
         {"sub": None},
         {"sub": ""},
+        {"auth_time": 1},
+        {"auth_time": None},
+        {"auth_time": "now"},
     ],
     ids=str,
 )

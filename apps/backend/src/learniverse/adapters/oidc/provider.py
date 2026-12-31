@@ -16,6 +16,8 @@ TIMEOUT_S = 3
 # Only a public key of the provider can verify this one. `none` and shared-secret algorithms are refused.
 ALGORITHMS = ["RS256"]
 CLOCK_DIFFERENCE_S = 5
+# Between the password and the token. More means that the service answered from its memory.
+PASSWORD_AGE_S = 30
 
 
 class OidcProvider:
@@ -41,6 +43,8 @@ class OidcProvider:
             "code_challenge": attempt.challenge,
             "code_challenge_method": "S256",
             "ui_locales": language,
+            # Always ask for the password: this is also how an adult takes the browser back from a child.
+            "prompt": "login",
         }
         return f"{endpoint}?{urlencode(query)}"
 
@@ -86,6 +90,10 @@ class OidcProvider:
             raise Refused("ID token: another audience")
         if not isinstance(claims.get("sub"), str) or not claims["sub"]:
             raise Refused("ID token: no subject")
+        # The person can remove `prompt` from the address. Nobody can change this signed time.
+        typed = claims.get("auth_time")
+        if not isinstance(typed, int) or claims["iat"] - typed > PASSWORD_AGE_S:
+            raise Refused("ID token: the password was not just typed")
 
     async def _discover(self) -> dict[str, Any]:
         places = await self._call("GET", f"{self._settings.internal_url}/.well-known/openid-configuration")

@@ -36,20 +36,43 @@
     "none": "Not opened yet.",
     "open": "Yes, it is open.",
     "unknown": "Impossible to say.",
-    "detail": "It is still empty. No other account can enter it: the database itself refuses.",
+    "detail": "No other account can enter it: the database itself refuses.",
     "openIt": "Open my family space",
-    "failed": "There was no clear answer. Try again: you will never get two spaces."
+    "failed": "There was no clear answer. Try again: you will never get two spaces.",
+    "learnerDetail": "An adult looks after it."
+  },
+  "profiles": {
+    "question": "Who is learning?",
+    "waiting": "Open the family space first.",
+    "checking": "Checking…",
+    "none": "Nobody yet.",
+    "unknown": "Impossible to say.",
+    "gone": "This profile is closed.",
+    "list": "Profiles of the family",
+    "enter": "Open",
+    "detail": "A child sees their own profile only. To come back here, the password is asked.",
+    "alias": "Nickname of the child",
+    "hint": "A nickname is enough. Never write the real name.",
+    "add": "Add this profile",
+    "learnerDetail": "This profile is yours. Nobody else in the family is shown here.",
+    "leave": "Back to the adult",
+    "leaveDetail": "The password of the adult is asked.",
+    "problems": {
+      "taken": "This nickname is already used. Choose another one.",
+      "invalid": "Write a nickname of 1 to 30 characters, on one line.",
+      "failed": "There was no clear answer. Look at the list, then try again if the child is missing.",
+      "unavailable": "The profile could not be opened. Nothing changed. Try again."
+    }
   },
   "today": {
     "question": "What can you do here today?",
-    "answer": "Open an empty space.",
+    "answer": "Open a profile for each child.",
     "detail": "There is nothing to learn here yet. The accounts belong to fictional people: never enter real information about anyone."
   },
   "next": {
     "question": "What comes next, in this order?",
     "empty": "not written yet",
     "steps": {
-      "profile": "Give each child a profile",
       "teacher": "Choose a teacher and a way to learn",
       "session": "Do a first session on fractions",
       "print": "Print a worksheet and its answer key",
