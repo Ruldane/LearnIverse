@@ -3,7 +3,7 @@ import { useId, useState } from 'react'
 import { useI18n } from '../../../shared/i18n/I18n'
 import { SUBJECTS, type Subject } from '../api/briefs'
 import { BriefOfOneChild } from './BriefOfOneChild'
-import { Line } from './Line'
+import { Line } from '../../../design/sheet/Line'
 
 interface Child {
   id: string

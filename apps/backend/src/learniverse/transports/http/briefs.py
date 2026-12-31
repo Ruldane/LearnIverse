@@ -19,9 +19,8 @@ from learniverse.modules.learners.public import (
     SavedBrief,
     Subject,
 )
-from learniverse.transports.http.access import adult
 from learniverse.transports.http.errors import ApiError
-from learniverse.transports.http.profiles import PLACE
+from learniverse.transports.http.profiles import PLACE, of_the_family
 
 OF_A_CHILD = f"{PLACE}/{{profile_id}}/briefs"
 
@@ -38,16 +37,7 @@ class Answers(BaseModel):
 
 def create_router(sign_in: SignIn, profiles: Profiles, briefs: Briefs) -> APIRouter:
     router = APIRouter(tags=["learners"])
-
-    async def in_the_family(
-        workspace_id: UUID, profile_id: UUID, actor: Annotated[Actor, Depends(adult(sign_in))]
-    ) -> Actor:
-        here = actor.at(workspace_id)
-        if profile_id not in [profile.id for profile in await profiles.of(here)]:
-            raise ApiError(404, "no_such_profile")
-        return here
-
-    Adult = Annotated[Actor, Depends(in_the_family)]
+    Adult = Annotated[Actor, Depends(of_the_family(sign_in, profiles))]
 
     @router.get(OF_A_CHILD)
     async def of_a_child(profile_id: UUID, actor: Adult) -> list[SavedBrief]:

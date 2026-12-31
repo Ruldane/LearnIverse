@@ -42,6 +42,8 @@ was rejected: it hides the problem. The characters are things of a pencil case, 
 | Nickname already used, or not possible | One sentence with a red line. What was written stays in the field |
 | Assistants | Next to each child, a button that opens them to the assistants of the adult. The page says which child is open and shows the two values to copy. When the server gives no exact answer, only stopping is offered |
 | How a lesson starts, for adults | A sentence to complete under the children: child, subject, then three choices. "Nothing written yet", "Not written down yet" or "Written down" |
+| What was done in the lesson, for adults | One child at a time. One line for each lesson: the day, how it ended, the number of answers. The answers come after a gesture, as facts: "1/3 or 1/6: chose 1/6, not the bigger piece." What the child said is between quotation marks. Never a level |
+| Lessons out of reach | "The lessons cannot be shown." in red. Never "No lesson yet." |
 | Changed somewhere else | One sentence with a red line, and what is written now |
 | In a child's profile | Their nickname only, and the way back to the adult, with the password |
 | Teacher, for a child | "Choose who helps you." and three characters side by side. After it, "Pico helps you.", a circle in pen, and the sentence of this teacher under them |

@@ -1,6 +1,6 @@
 import { useI18n } from '../../../shared/i18n/I18n'
 import { CHOICES, type Answers } from '../api/briefs'
-import { Line } from './Line'
+import { Line } from '../../../design/sheet/Line'
 
 export type Draft = { [Name in keyof Answers]?: Answers[Name] | undefined }
 

@@ -42,3 +42,19 @@ class Answers:
     observed: Sequence[Observation] = ()
     # About the last answer only.
     explanation: Explanation | None = None
+
+
+@dataclass(frozen=True)
+class GivenAnswer:
+    """One answer as an adult of the family reads it."""
+
+    first: int
+    second: int
+    # The strips were there before the answer.
+    helped: bool
+    answer: Answer
+    observation: Observation
+    # What the child said about it, in their own view.
+    explanation: Explanation | None
+    # The answer, or what was said about it, came from an application.
+    by_assistant: bool

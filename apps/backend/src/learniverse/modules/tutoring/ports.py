@@ -1,6 +1,7 @@
 """What this module needs from the outside."""
 
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Protocol
 from uuid import UUID
 
@@ -35,3 +36,17 @@ class Sessions(Protocol):
         ...
 
     async def end(self, actor: Actor, session: UUID) -> None: ...
+
+
+@dataclass(frozen=True)
+class PastSession:
+    session: Session
+    started_at: datetime
+
+
+class PastSessions(Protocol):
+    """For an adult and one child of their family. Nothing for anybody else."""
+
+    async def last_of(self, actor: Actor, profile_id: UUID) -> list[PastSession]:
+        """The last five, the newest first."""
+        ...

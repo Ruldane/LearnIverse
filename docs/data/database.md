@@ -31,9 +31,9 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `learn.briefs` | learners | `api`, for adults only. `api` and `mcp` learn where the child of the session starts from `learn.starting_pace` | With the profile, or when an adult erases it. See [identity](identity.md#profiles) |
 | `learn.chosen_teachers` | teachers | `api`, `mcp`, for the child of the session only | With the profile |
 | `learn.profiles` | learners | `api`, `mcp` | See [identity](identity.md#profiles) |
-| `tutor.sessions` | tutoring | `api`, `mcp`, for the child of the session only | With the profile |
-| `assessment.attempts` | assessment | `api`, `mcp`, for the child of the session only. Added, never changed | With the profile |
-| `assessment.explanations` | assessment | `api`, `mcp`, for the child of the session only. Added, never changed | With the profile |
+| `tutor.sessions` | tutoring | `api`, `mcp`, for the child of the session. An adult of the family reads it, `api` only, see [ADR 0023](../adr/0023-an-adult-reads-facts-and-the-child-knows.md) | With the profile |
+| `assessment.attempts` | assessment | `api`, `mcp`, for the child of the session. Added, never changed. The same adults read it | With the profile |
+| `assessment.explanations` | assessment | `api`, `mcp`, for the child of the session. Added, never changed. The same adults read it | With the profile |
 
 ## Add a migration
 
@@ -74,6 +74,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON learn.drafts TO learniverse_app;
   `SHARED_IN_A_FAMILY`, `tests/integration/row_security.py`, with the reason: every child will read it.
 - A table that only adults may read replaces the profile condition with `(SELECT iam.acting_profile()) IS NULL`, like
   `learn.briefs`.
+- A table of the child that adults may also read keeps the rule of the child and gets a second one, `FOR SELECT` only, like
+  `tutor.sessions`. It opens the whole family: each query of an adult names the child.
 - In the code, open the transaction with the `Actor` of the session: `kernel/access.py`. For an adult, the workspace can come
   from a request, `actor.at(workspace_id)`, because PostgreSQL checks it. The profile never does.
 

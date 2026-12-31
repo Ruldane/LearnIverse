@@ -65,7 +65,9 @@ test.each([
   await confirm()
   const asked = await screen.findByText(HOW)
   await waitFor(() => expect(asked.parentElement).toHaveFocus())
-  expect(screen.getByText(/What you say is kept with your lesson/)).toBeVisible()
+  expect(
+    screen.getByText(/What you say is kept, and the adults of your family can read it/),
+  ).toBeVisible()
   expect(cuts(page)).toBe(0)
   expect(screen.queryByRole('radio')).toBeNull()
   await userEvent.click(screen.getByRole('button', { name: button }))

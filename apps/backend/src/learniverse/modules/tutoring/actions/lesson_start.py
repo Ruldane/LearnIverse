@@ -33,7 +33,8 @@ def lesson_start(
     return Action(
         name="lesson_start",
         version=1,
-        summary="Start a lesson for the child of this session, or go on with the one that is open.",
+        summary="Start a lesson for the child of this session, or go on with the one that is open. "
+        "Tell the child first: the adults of the family can read the answers.",
         input_model=LessonStartInput,
         output_model=LessonState,
         required_scopes=frozenset({"practice:use"}),

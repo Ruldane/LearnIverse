@@ -27,6 +27,7 @@ test('asks a question without giving anything away', async () => {
   expect(cuts(page)).toBe(0)
   expect(screen.queryByText(/equal parts/)).toBeNull()
   expect(screen.getByText(/^Answer 1\. .*your place is kept/)).toBeVisible()
+  expect(screen.getByText(/adults of your family can see your answers/)).toBeVisible()
 })
 
 test('sends nothing before the child confirms', async () => {

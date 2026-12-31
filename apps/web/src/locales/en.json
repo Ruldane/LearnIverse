@@ -138,13 +138,34 @@
     "answer": "Open a profile for each child.",
     "detail": "A first maths problem waits in each profile. It is not corrected yet. The accounts belong to fictional people: never enter real information about anyone."
   },
+  "records": {
+    "title": "What was done in the lesson",
+    "child": "Child",
+    "checking": "Checking…",
+    "unknown": "The lessons cannot be shown.",
+    "none": "No lesson yet.",
+    "states": {
+      "asking": "Not finished yet.",
+      "done": "Finished, the last ones without help.",
+      "to_see_again": "Stopped, to see again another day."
+    },
+    "count": "Answers: {count}.",
+    "pieces": "1/{first} or 1/{second}",
+    "helped": "1/{first} or 1/{second}, with the strips",
+    "bigger": "{pieces}: chose 1/{chosen}, the bigger piece.",
+    "notBigger": "{pieces}: chose 1/{chosen}, not the bigger piece.",
+    "unsure": "{pieces}: said “I don’t know”.",
+    "said": "Then said: “{words}”.",
+    "assistant": "Sent by a connected application.",
+    "detail": "The last five lessons at most. These are answers given on one day, not a level. What a child says about a choice is their own word. The lesson tells them that you can read it."
+  },
   "lesson": {
     "title": "Compare two pieces",
     "about": "Compare two pieces, one question at a time. Stop when you want: your place is kept.",
     "start": "Start",
     "again": "Do it again",
     "back": "Back to my sheet",
-    "turn": "Answer {turn}. If you stop here, your place is kept.",
+    "turn": "Answer {turn}. If you stop here, your place is kept. The adults of your family can see your answers.",
     "strips": {
       "first": "1/{parts} of the first strip",
       "second": "1/{parts} of the second strip"
@@ -162,7 +183,7 @@
     "helpFirstDetail": "The strips are cut for you. It counts as an answer with help, not as a mistake.",
     "explaining": {
       "question": "Not this one. How did you choose?",
-      "detail": "There is no bad answer here. What you say is kept with your lesson, and the help answers it.",
+      "detail": "There is no bad answer here. The help answers what you say. What you say is kept, and the adults of your family can read it.",
       "ways": {
         "bigger_number": "{bigger} is bigger than {smaller}",
         "guess": "I guessed",

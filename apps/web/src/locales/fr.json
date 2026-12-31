@@ -138,13 +138,34 @@
     "answer": "Ouvrir un profil par enfant.",
     "detail": "Un premier problème de maths attend dans chaque profil. Il n’est pas encore corrigé. Les comptes sont ceux de personnes fictives : n’entrez jamais de vraies informations sur quelqu’un."
   },
+  "records": {
+    "title": "Ce qui a été fait dans la leçon",
+    "child": "Enfant",
+    "checking": "Vérification…",
+    "unknown": "Les leçons ne peuvent pas être affichées.",
+    "none": "Pas encore de leçon.",
+    "states": {
+      "asking": "Pas encore finie.",
+      "done": "Finie, les dernières réponses sans aide.",
+      "to_see_again": "Arrêtée, à revoir un autre jour."
+    },
+    "count": "Réponses : {count}.",
+    "pieces": "1/{first} ou 1/{second}",
+    "helped": "1/{first} ou 1/{second}, avec les bandes",
+    "bigger": "{pieces} : a choisi 1/{chosen}, le plus grand morceau.",
+    "notBigger": "{pieces} : a choisi 1/{chosen}, pas le plus grand morceau.",
+    "unsure": "{pieces} : a dit « Je ne sais pas ».",
+    "said": "A dit ensuite : « {words} ».",
+    "assistant": "Envoyé par une application connectée.",
+    "detail": "Les cinq dernières leçons au plus. Ce sont les réponses d’un jour, pas un niveau. Ce qu’un enfant dit de son choix, ce sont ses mots. La leçon lui dit que vous pouvez les lire."
+  },
   "lesson": {
     "title": "Compare deux morceaux",
     "about": "Compare deux morceaux, une question à la fois. Arrête-toi quand tu veux : ta place est gardée.",
     "start": "Commencer",
     "again": "Recommencer",
     "back": "Retour à ma feuille",
-    "turn": "Réponse {turn}. Si tu t’arrêtes ici, ta place est gardée.",
+    "turn": "Réponse {turn}. Si tu t’arrêtes ici, ta place est gardée. Les adultes de ta famille peuvent voir tes réponses.",
     "strips": {
       "first": "1/{parts} de la première bande",
       "second": "1/{parts} de la deuxième bande"
@@ -162,7 +183,7 @@
     "helpFirstDetail": "Les bandes sont coupées pour toi. Ta réponse compte comme une réponse avec aide, pas comme une erreur.",
     "explaining": {
       "question": "Pas celui-là. Comment as-tu choisi ?",
-      "detail": "Il n’y a pas de mauvaise réponse ici. Ce que tu dis est gardé avec ta leçon, et l’aide te répond.",
+      "detail": "Il n’y a pas de mauvaise réponse ici. L’aide te répond. Ce que tu dis est gardé, et les adultes de ta famille peuvent le lire.",
       "ways": {
         "bigger_number": "{bigger} est plus grand que {smaller}",
         "guess": "J’ai deviné",

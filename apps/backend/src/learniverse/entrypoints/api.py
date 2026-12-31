@@ -15,6 +15,7 @@ from learniverse.adapters.postgres.connection import async_engine, database_url
 from learniverse.adapters.postgres.readiness import schema_is_ready
 from learniverse.adapters.postgres.transactions import Transactions
 from learniverse.bootstrap.catalog import postgres_catalog
+from learniverse.modules.assessment.adapters.given_answers import PostgresGivenAnswers
 from learniverse.modules.identity.adapters.assistants import PostgresAssistants
 from learniverse.modules.identity.adapters.repository import PostgresSessions
 from learniverse.modules.identity.adapters.workspaces import PostgresWorkspaces
@@ -24,6 +25,8 @@ from learniverse.modules.learners.adapters.profiles import PostgresProfiles
 from learniverse.modules.operations.adapters.job_events import PostgresJobEvents
 from learniverse.modules.operations.adapters.receipts import PostgresReceipts
 from learniverse.modules.operations.adapters.refusals import PostgresRefusals
+from learniverse.modules.tutoring.adapters.past_sessions import PostgresPastSessions
+from learniverse.modules.tutoring.public import LessonRecords
 from learniverse.transports.http import (
     actions,
     assistant,
@@ -32,6 +35,7 @@ from learniverse.transports.http import (
     errors,
     health,
     jobs,
+    lessons,
     me,
     profiles,
     workspaces,
@@ -68,6 +72,8 @@ def build(database: URL, oidc: OidcSettings, transport: httpx2.AsyncBaseTranspor
     business.include_router(workspaces.create_router(sign_in, spaces))
     business.include_router(profiles.create_router(sign_in, children, oidc.public_url))
     business.include_router(briefs.create_router(sign_in, children, PostgresBriefs(begin)))
+    records = LessonRecords(PostgresPastSessions(begin), PostgresGivenAnswers(begin))
+    business.include_router(lessons.create_router(sign_in, children, records))
     business.include_router(assistant.create_router(sign_in, children, PostgresAssistants(begin)))
     dispatcher = Dispatcher(postgres_catalog(begin), PostgresRefusals(begin), PostgresReceipts(begin))
     business.include_router(actions.create_router(sign_in, dispatcher))

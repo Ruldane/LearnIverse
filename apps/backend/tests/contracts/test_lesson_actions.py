@@ -229,6 +229,11 @@ def test_nobody_says_that_they_were_right(wrong: dict[str, object]) -> None:
     assert lesson.refusal(lesson.start(), "first", **wrong) == "invalid_input"
 
 
+def test_an_application_is_told_to_say_who_reads() -> None:
+    told = {action.name for action in fake_catalog() if "adults of the family can read" in action.summary}
+    assert told == {"lesson_start", "explanation_submit"}
+
+
 def test_nothing_says_which_answer_is_right() -> None:
     at = Lesson().start()
     assert set(at) == {"session_id", "lesson", "turn", "state", "last", "question", "explanation"}

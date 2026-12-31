@@ -1,5 +1,6 @@
 """The profiles of a space, and giving the browser to one child."""
 
+from collections.abc import Awaitable, Callable
 from typing import Annotated
 from uuid import UUID
 
@@ -28,6 +29,20 @@ PLACE = "/workspaces/{workspace_id}/profiles"
 class NewProfile(BaseModel):
     # The exact rule is `clean_alias`. This one only refuses to work on a huge text.
     alias: str = Field(max_length=200)
+
+
+def of_the_family(sign_in: SignIn, profiles: Profiles) -> Callable[..., Awaitable[Actor]]:
+    """The adult, in the space that the address names, when the child that it names is there."""
+
+    async def in_the_family(
+        workspace_id: UUID, profile_id: UUID, actor: Annotated[Actor, Depends(adult(sign_in))]
+    ) -> Actor:
+        here = actor.at(workspace_id)
+        if profile_id not in [profile.id for profile in await profiles.of(here)]:
+            raise ApiError(404, "no_such_profile")
+        return here
+
+    return in_the_family
 
 
 def create_router(sign_in: SignIn, profiles: Profiles, public_url: str) -> APIRouter:

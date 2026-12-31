@@ -34,8 +34,9 @@ this computer. Copy it without showing it:
 | `learn.briefs.subject`, `pace`, `first_help`, `minutes` | Start a lesson at the right place. Today only `pace` in maths is used. Choices from closed lists, no text | When an adult erases it, or with the profile |
 | `learn.briefs.version` | Refuse a change made on an old page | Same |
 | `learn.chosen_teachers.teacher` | Show the child the teacher that they chose. A name from a closed list | With the profile |
-| `tutor.sessions.*` | Find a lesson again: which one, its version, start, end | With the profile |
-| `assessment.attempts.*` | Choose the next question: the question, the answer from a closed list, with help or not, what was observed, sent by an assistant or not, time. No text of the child | With the profile |
+| `tutor.sessions.*` | Find a lesson again: which one, its version, start, end. Show the last five to the adults of the family | With the profile |
+| `assessment.attempts.*` | Choose the next question: the question, the answer from a closed list, with help or not, what was observed, sent by an assistant or not, time. Show them to the adults of the family, and the child is told. No text of the child | With the profile |
+| `assessment.explanations.*` | Answer what the child says about a wrong answer, one of four words, and show it to the adults of the family as their word. The child is told | With the profile |
 | `iam.assistants.*` | Know which child the assistants of an adult act for, and since when | With the choice, the profile or the account |
 | `ops.refusals.*` | See an application that insists: hour, channel, action, code, adult, count. No child, nothing of what was sent | At the first refusal after 30 days, or with the account |
 | `ops.jobs.*` | Finish long work once: who asked, for which child, kind, an identifier, state, times. No content | With the child, the account or the space |
@@ -79,6 +80,7 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 | `GET P/{profile_id}/briefs` | How a lesson starts, one for each subject that has answers. 403 `adult_only`, 404 `no_such_profile` |
 | `PUT P/{profile_id}/briefs/{subject}` with `after`, `pace`, `first_help`, `minutes` | The answers and their new `version`. `after` is the version that was read, or null. 409 `brief_changed` |
 | `DELETE P/{profile_id}/briefs/{subject}` | 204, even when there was nothing |
+| `GET P/{profile_id}/lessons` | The last five lessons of the child, the newest first: `started_at`, `state`, `answers`. 403 `adult_only`, 404 `no_such_profile` |
 | `POST /api/v1/actions/teacher_choose` | For a child, in their own profile. See [the action](../mcp/tools/teacher.md) |
 | `POST P/{profile_id}/enter` | For a form: back to the page as this child, or with `profile=unavailable` in the address |
 

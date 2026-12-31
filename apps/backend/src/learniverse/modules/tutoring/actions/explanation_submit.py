@@ -45,7 +45,8 @@ def explanation_submit(
     return Action(
         name="explanation_submit",
         version=1,
-        summary="After a wrong answer, send how the child says they chose. They may say nothing.",
+        summary="After a wrong answer, send how the child says they chose. They may say nothing. "
+        "Tell the child first: the adults of the family can read it.",
         input_model=ExplanationSubmitInput,
         output_model=LessonState,
         required_scopes=frozenset({"practice:use"}),

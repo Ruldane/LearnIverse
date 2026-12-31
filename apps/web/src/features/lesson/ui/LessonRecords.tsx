@@ -1,0 +1,92 @@
+import { useId, useState } from 'react'
+
+import { Answer } from '../../../design/sheet/Answer'
+import { Line } from '../../../design/sheet/Line'
+import { useI18n } from '../../../shared/i18n/I18n'
+import type { GivenAnswer, LessonRecord } from '../api/records'
+import { useRecords } from '../model/useRecords'
+import { withNumbers } from './words'
+
+interface Child {
+  id: string
+  alias: string
+}
+
+/** For an adult: facts about the last lessons of one child at a time, never a level. */
+export function LessonRecords(props: { workspaceId: string; learners: readonly Child[] }) {
+  const { records: texts } = useI18n().texts
+  const { workspaceId, learners } = props
+  const [chosen, setChosen] = useState<string>()
+  const title = useId()
+  const child = learners.find(({ id }) => id === chosen) ?? learners[0]
+  if (!child) return null
+  return (
+    <section className="brief" aria-labelledby={title}>
+      <h3 id={title}>{texts.title}</h3>
+      <Line
+        label={texts.child}
+        value={child.id}
+        choices={learners.map(({ id, alias }) => [id, alias])}
+        choose={setChosen}
+      />
+      {/* Another child starts from nothing: no lesson passes from one to the other. */}
+      <OfOneChild key={child.id} workspaceId={workspaceId} profileId={child.id} />
+      <p className="note">{texts.detail}</p>
+    </section>
+  )
+}
+
+function OfOneChild({ workspaceId, profileId }: { workspaceId: string; profileId: string }) {
+  const { records: texts } = useI18n().texts
+  const records = useRecords(workspaceId, profileId)
+  if (!records?.length) {
+    const step = records ? 'none' : records === null ? 'unknown' : 'checking'
+    return (
+      <Answer key={step} tone={step === 'unknown' ? 'wrong' : 'pen'}>
+        {texts[step]}
+      </Answer>
+    )
+  }
+  return records.map((record) => <OneLesson key={record.started_at} record={record} />)
+}
+
+/** Closed at first: a brother or a sister may stand next to the adult. */
+function OneLesson({ record }: { record: LessonRecord }) {
+  const { locale, texts } = useI18n()
+  const { state, answers, started_at } = record
+  const day = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeStyle: 'short' })
+  return (
+    <details className="record">
+      <summary>
+        <strong>{day.format(new Date(started_at))}</strong> {texts.records.states[state]}{' '}
+        {texts.records.count.replace('{count}', String(answers.length))}
+      </summary>
+      <ol>
+        {answers.map((given, place) => (
+          <li key={place}>
+            <Fact given={given} />
+          </li>
+        ))}
+      </ol>
+    </details>
+  )
+}
+
+function Fact({ given }: { given: GivenAnswer }) {
+  const { records: texts, lesson } = useI18n().texts
+  const { first, second, answer, observation, explanation } = given
+  const pieces = (given.helped ? texts.helped : texts.pieces)
+    .replace('{first}', String(first))
+    .replace('{second}', String(second))
+  const bigger = observation === 'independent_correct' || observation === 'assisted_correct'
+  const said = answer === 'unsure' ? texts.unsure : bigger ? texts.bigger : texts.notBigger
+  const words = [
+    said
+      .replace('{pieces}', pieces)
+      .replace('{chosen}', String(answer === 'second' ? second : first)),
+    explanation &&
+      texts.said.replace('{words}', withNumbers(lesson.explaining.ways[explanation], given)),
+    given.by_assistant && texts.assistant,
+  ]
+  return words.filter(Boolean).join(' ')
+}

@@ -51,6 +51,8 @@ gesture, and something that covers the pieces. Before a choice, the place stays 
 - The page draws what the server observed. It does not compare the numbers itself.
 - Asking for help is never described as a mistake, and its price is written before the touch.
 - What a child says is never called right or wrong. The four answers look the same, and the page says that they are kept.
+- The child reads at each question that the adults of their family can see the answers. Nothing is shown to an adult that the
+  page did not announce.
 - The tip of a teacher comes with the strips and never before: the answer would no longer be found without help.
 - After a gesture, the keyboard continues on the slip of paper that says what happened.
 - A pizza is compared as a strip, and the page says so.

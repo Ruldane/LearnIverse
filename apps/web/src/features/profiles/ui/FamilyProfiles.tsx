@@ -3,6 +3,7 @@ import { useId, type ReactNode } from 'react'
 import { Answer } from '../../../design/sheet/Answer'
 import { useI18n } from '../../../shared/i18n/I18n'
 import { LearningBrief } from '../../learning-brief/public'
+import { LessonRecords } from '../../lesson/public'
 import { entrance, type Profile } from '../api/profiles'
 import { useAssistant } from '../model/useAssistant'
 import { useProfiles } from '../model/useProfiles'
@@ -57,6 +58,7 @@ export function FamilyProfiles({ workspaceId }: { workspaceId: string }) {
       )}
       <NewProfile refusal={refusal} add={add} />
       <LearningBrief workspaceId={workspaceId} learners={profiles} />
+      <LessonRecords workspaceId={workspaceId} learners={profiles} />
     </>
   )
 }

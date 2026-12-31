@@ -114,7 +114,6 @@ class TestTheDatabaseAlone:
         found = home.families
         for who in (
             (),
-            (found.ana, found.anas),
             (found.ana, found.anas, home.mia.profile_id),
             (found.ben, found.bens, home.zoe.profile_id),
             (found.ben, found.anas, home.leo.profile_id),

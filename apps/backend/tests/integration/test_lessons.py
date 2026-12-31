@@ -240,7 +240,7 @@ class TestTheDatabaseAlone:
         at = begin_lesson(home, home.leo)
         at_once(home, (home.leo, "attempt_submit", reply(at, "first")))
         found = home.families
-        nobody = [(), (found.ana, found.anas), (found.ben, found.bens, home.zoe.profile_id)]
+        nobody = [(), (found.ben, found.bens, home.zoe.profile_id)]
         siblings = [
             (found.ana, found.anas, home.mia.profile_id),
             (found.ben, found.anas, home.leo.profile_id),

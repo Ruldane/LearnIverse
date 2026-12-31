@@ -26,5 +26,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0020](0020-help-that-was-asked-is-kept-with-the-lesson.md) | Help that a child asked for is kept with the lesson | Accepted |
 | [0021](0021-what-a-child-says-is-kept-as-their-word.md) | What a child says about a wrong answer is kept as their word | Accepted |
 | [0022](0022-a-teacher-gives-a-tip-with-the-strips-only.md) | A teacher gives a tip with the strips only, and is not kept with the lesson | Accepted |
+| [0023](0023-an-adult-reads-facts-and-the-child-knows.md) | An adult of the family reads facts about a lesson, and the child knows it | Accepted |
 
 Template: [0000-template.md](0000-template.md).
