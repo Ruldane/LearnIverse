@@ -6,8 +6,9 @@ from sqlalchemy import Connection, text
 
 # Read before anybody is known, or without any personal data.
 NOT_IN_A_WORKSPACE = ["ops.alembic_version", "iam.users", "iam.sessions"]
-# These two say who belongs where, so their rules are their own. The tests attack them directly.
-OWN_RULES = ["iam.workspaces", "iam.memberships"]
+# Who belongs where, and the child that an adult opened to assistants. Their rules are their own.
+# The tests attack them directly.
+OWN_RULES = ["iam.workspaces", "iam.memberships", "iam.assistants"]
 # Tables that every child of a family may read. Adding one here is a decision: write its reason next to it.
 SHARED_IN_A_FAMILY: list[str] = []
 

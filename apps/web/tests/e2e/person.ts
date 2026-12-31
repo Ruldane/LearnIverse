@@ -23,6 +23,21 @@ export async function openSpace(page: Page) {
   await expect(page.getByText('Yes, it is open.')).toBeVisible()
 }
 
+export const who = (page: Page) => page.getByRole('region', { name: 'Who is learning?' })
+
+/** Profiles stay between two runs too. */
+export async function haveChildren(page: Page, ...names: string[]) {
+  await expect(who(page).getByRole('textbox')).toBeVisible()
+  for (const name of names) {
+    const open = who(page).getByRole('button', { name: `Open ${name}`, exact: true })
+    if (!(await open.isVisible())) {
+      await who(page).getByRole('textbox').fill(name)
+      await who(page).getByRole('textbox').press('Enter')
+    }
+    await expect(open).toBeVisible()
+  }
+}
+
 /** Each part and each word is measured, because the desk hides what leaves it. */
 export const outOfScreen = (page: Page) =>
   page.evaluate(() => {

@@ -1,0 +1,36 @@
+{
+  "clientId": "learniverse-assistant",
+  "name": "Learniverse assistant",
+  "enabled": true,
+  "protocol": "openid-connect",
+  "publicClient": true,
+  "standardFlowEnabled": true,
+  "implicitFlowEnabled": false,
+  "directAccessGrantsEnabled": false,
+  "serviceAccountsEnabled": false,
+  "fullScopeAllowed": false,
+  "consentRequired": false,
+  "redirectUris": ["http://127.0.0.1/*", "http://localhost/*"],
+  "webOrigins": [],
+  "defaultClientScopes": ["basic"],
+  "optionalClientScopes": ["profile:read"],
+  "authenticationFlowBindingOverrides": { "browser": "@PASSWORD_FLOW@" },
+  "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "access.token.lifespan": "43200",
+    "use.refresh.tokens": "false"
+  },
+  "protocolMappers": [
+    {
+      "name": "only for the MCP server",
+      "protocol": "openid-connect",
+      "protocolMapper": "oidc-audience-mapper",
+      "config": {
+        "included.custom.audience": "@PUBLIC_URL@/mcp",
+        "access.token.claim": "true",
+        "id.token.claim": "false",
+        "introspection.token.claim": "false"
+      }
+    }
+  ]
+}

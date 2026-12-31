@@ -5,6 +5,7 @@ import hashlib
 import hmac
 import secrets
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Self
 from uuid import UUID
 
@@ -18,6 +19,16 @@ class SignedIn:
     issuer: str
     subject: str
     id_token: str
+
+
+@dataclass(frozen=True)
+class AssistantToken:
+    """What an MCP client brings: who typed the password, when, and the rights that were asked for."""
+
+    issuer: str
+    subject: str
+    issued_at: datetime
+    scopes: frozenset[str]
 
 
 @dataclass(frozen=True)

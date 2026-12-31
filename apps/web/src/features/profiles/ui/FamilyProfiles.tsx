@@ -1,14 +1,17 @@
-import { useId } from 'react'
+import { useId, type ReactNode } from 'react'
 
 import { Answer } from '../../../design/sheet/Answer'
 import { useI18n } from '../../../shared/i18n/I18n'
 import { entrance, type Profile } from '../api/profiles'
+import { useAssistant } from '../model/useAssistant'
 import { useProfiles } from '../model/useProfiles'
+import { AssistantNote } from './AssistantNote'
 import { NewProfile } from './NewProfile'
 
 /** For an adult: the children of the family, and adding one. */
 export function FamilyProfiles({ workspaceId }: { workspaceId: string }) {
   const { profiles, refusal, add } = useProfiles(workspaceId)
+  const assistant = useAssistant(workspaceId)
   const { profiles: texts } = useI18n().texts
   if (!profiles) {
     const step = profiles === null ? 'unknown' : 'checking'
@@ -18,6 +21,8 @@ export function FamilyProfiles({ workspaceId }: { workspaceId: string }) {
       </Answer>
     )
   }
+  const { choice, change } = assistant
+  const opened = choice.step === 'known' ? choice.profileId : undefined
   const notOpened = new URLSearchParams(location.search).get('profile') === 'unavailable'
   return (
     <>
@@ -32,10 +37,21 @@ export function FamilyProfiles({ workspaceId }: { workspaceId: string }) {
         <>
           <ul className="names" aria-label={texts.list}>
             {profiles.map((profile) => (
-              <Entry key={profile.id} workspaceId={workspaceId} profile={profile} />
+              <Entry key={profile.id} workspaceId={workspaceId} profile={profile}>
+                {(name) =>
+                  opened !== undefined && (
+                    <AssistantButton
+                      name={name}
+                      isOpen={opened === profile.id}
+                      change={(open) => void change(open ? profile.id : null)}
+                    />
+                  )
+                }
+              </Entry>
             ))}
           </ul>
           <p className="note">{texts.detail}</p>
+          <AssistantNote {...assistant} alias={profiles.find(({ id }) => id === opened)?.alias} />
         </>
       )}
       <NewProfile refusal={refusal} add={add} />
@@ -44,7 +60,13 @@ export function FamilyProfiles({ workspaceId }: { workspaceId: string }) {
 }
 
 /** A form, not a script: the page starts again and keeps nothing that the adult was reading. */
-function Entry({ workspaceId, profile }: { workspaceId: string; profile: Profile }) {
+function Entry(props: {
+  workspaceId: string
+  profile: Profile
+  /** What else can be done, given the id of the written name. */
+  children: (name: string) => ReactNode
+}) {
+  const { workspaceId, profile, children } = props
   const { locale, texts } = useI18n()
   const id = useId()
   return (
@@ -57,6 +79,22 @@ function Entry({ workspaceId, profile }: { workspaceId: string; profile: Profile
           {texts.profiles.enter}
         </button>
       </form>
+      {children(`${id}name`)}
     </li>
+  )
+}
+
+function AssistantButton(props: {
+  name: string
+  isOpen: boolean
+  change: (open: boolean) => void
+}) {
+  const { assistant } = useI18n().texts.profiles
+  const { name, isOpen, change } = props
+  const id = useId()
+  return (
+    <button type="button" id={id} aria-labelledby={`${id} ${name}`} onClick={() => change(!isOpen)}>
+      {isOpen ? assistant.close : assistant.open}
+    </button>
   )
 }

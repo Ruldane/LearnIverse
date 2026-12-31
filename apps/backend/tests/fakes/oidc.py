@@ -15,6 +15,7 @@ ISSUER = f"{PUBLIC}/identity/realms/learniverse"
 INTERNAL = "http://identity:8080/identity/realms/learniverse"
 CLIENT_ID = "learniverse-web"
 CLIENT_SECRET = "synthetic-client"
+ASSISTANT = "learniverse-assistant"
 
 
 class FakeProvider:
@@ -38,6 +39,17 @@ class FakeProvider:
         code = f"code-{len(self.codes)}"
         self.codes[code] = {**asked, "subject": subject}
         return {"code": code, "state": asked["state"]}
+
+    def assistant_token(self, subject: str = "subject-1", **changed: Any) -> str:
+        """What the sign-in service gives to an MCP client, a second after the adult opened a profile."""
+        now = int(time.time()) + 1
+        claims: dict[str, Any] = {"iss": ISSUER, "aud": f"{PUBLIC}/mcp", "azp": ASSISTANT, "typ": "Bearer"}
+        claims |= {"sub": subject, "scope": "profile:read", "iat": now, "auth_time": now, "exp": now + 60}
+        return self._sign(claims | changed)
+
+    def _sign(self, claims: dict[str, Any]) -> str:
+        header = {"alg": "RS256", "kid": "one"}
+        return jwt.encode(header, {k: v for k, v in claims.items() if v is not None}, self.signing_key)
 
     def _answer(self, request: httpx2.Request) -> httpx2.Response:
         if self.down:
@@ -78,8 +90,7 @@ class FakeProvider:
         claims: dict[str, Any] = {"iss": ISSUER, "aud": CLIENT_ID, "azp": CLIENT_ID, "sub": asked["subject"]}
         typed = now - 3600 if self.remembers and asked.get("prompt") != "login" else now
         claims |= {"nonce": asked["nonce"], "iat": now, "exp": now + 60, "auth_time": typed} | self.claims
-        header = {"alg": "RS256", "kid": "one"}
-        token = jwt.encode(header, {k: v for k, v in claims.items() if v is not None}, self.signing_key)
+        token = self._sign(claims)
         return httpx2.Response(
             200, json={"id_token": token, "access_token": "unused", "token_type": "Bearer"}
         )

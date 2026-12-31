@@ -19,8 +19,8 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 | Table | Owner module | Readers | Retention |
 |---|---|---|---|
 | `ops.alembic_version` | operations | `api`, for `/health/ready` | One row, no personal data |
-| `iam.users`, `iam.sessions`, `iam.workspaces`, `iam.memberships` | identity | `api` | See [identity](identity.md) |
-| `learn.profiles` | learners | `api` | See [identity](identity.md#profiles) |
+| `iam.users`, `iam.sessions`, `iam.workspaces`, `iam.memberships`, `iam.assistants` | identity | `api`, `mcp` | See [identity](identity.md) |
+| `learn.profiles` | learners | `api`, `mcp` | See [identity](identity.md#profiles) |
 
 ## Add a migration
 

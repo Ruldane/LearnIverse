@@ -1,13 +1,15 @@
 """The common shape of an error, and the proof that a request comes from our own page."""
 
 import logging
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Sequence
+from dataclasses import asdict
 from uuid import uuid4
 
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from learniverse.actions.dispatcher import FieldError
 from learniverse.kernel.errors import Unavailable
 
 NO_STORE = {"Cache-Control": "no-store"}
@@ -15,16 +17,17 @@ log = logging.getLogger(__name__)
 
 
 class ApiError(Exception):
-    def __init__(self, status: int, code: str) -> None:
+    def __init__(self, status: int, code: str, fields: Sequence[FieldError] = ()) -> None:
         super().__init__(code)
         self.status = status
         self.code = code
+        self.fields = fields
 
 
 def install(app: FastAPI) -> None:
     @app.exception_handler(ApiError)
     async def refused(_: Request, error: ApiError) -> JSONResponse:
-        return _answer(error.status, error.code, retryable=False)
+        return _answer(error.status, error.code, retryable=False, fields=error.fields)
 
     @app.exception_handler(RequestValidationError)
     async def malformed(_: Request, __: RequestValidationError) -> JSONResponse:
@@ -37,7 +40,7 @@ def install(app: FastAPI) -> None:
         return _answer(503, "unavailable", retryable=True)
 
 
-def _answer(status: int, code: str, *, retryable: bool) -> JSONResponse:
+def _answer(status: int, code: str, *, retryable: bool, fields: Sequence[FieldError] = ()) -> JSONResponse:
     trace_id = uuid4().hex
     log.info("answered %s %s, trace %s", status, code, trace_id)
     body = {
@@ -45,7 +48,7 @@ def _answer(status: int, code: str, *, retryable: bool) -> JSONResponse:
         "message_key": f"errors.{code}",
         "retryable": retryable,
         "trace_id": trace_id,
-        "field_errors": [],
+        "field_errors": [asdict(field) for field in fields],
     }
     return JSONResponse(body, status, NO_STORE)
 

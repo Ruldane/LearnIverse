@@ -57,6 +57,17 @@
     "learnerDetail": "This profile is yours. Nobody else in the family is shown here.",
     "leave": "Back to the adult",
     "leaveDetail": "The password of the adult is asked.",
+    "assistant": {
+      "open": "Open to my assistants",
+      "close": "Stop my assistants",
+      "nobody": "Your assistants cannot read any profile. An assistant is an application that you connect yourself, such as a chat application.",
+      "someone": "Your assistants act for one child only:",
+      "unknown": "Impossible to say what your assistants can read.",
+      "address": "Address to add in the application",
+      "client": "Client ID to give",
+      "detail": "The application then asks for your password, and receives what it reads about this child. Opening another child, or closing, ends the access given before.",
+      "failed": "There was no clear answer. Look at what is written here, then try again if needed."
+    },
     "problems": {
       "taken": "This nickname is already used. Choose another one.",
       "invalid": "Write a nickname of 1 to 30 characters, on one line.",

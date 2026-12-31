@@ -33,5 +33,5 @@
   "cost_class": "free",
   "supports_async": false,
   "audit_kind": "none",
-  "agent_callable": false
+  "agent_callable": true
 }

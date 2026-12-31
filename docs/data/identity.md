@@ -31,6 +31,7 @@ this computer. Copy it without showing it:
 | `iam.sessions.workspace_id`, `profile_id` | Keep this browser in one child's profile. Empty for an adult | With the session |
 | `learn.profiles.alias` | Tell the children apart. A nickname, the page asks not to write the real name | With the space, deletion of one profile comes in T18 |
 | `learn.profiles.created_at` | Keep the list in the same order | Same |
+| `iam.assistants.*` | Know which child the assistants of an adult act for, and since when | With the choice, the profile or the account |
 | Database `identity` | User name and password hash, managed by Keycloak | With the account |
 
 | Exit | What leaves |
@@ -38,11 +39,12 @@ this computer. Copy it without showing it:
 | Browser | Two random cookies, out of reach of scripts. The ID token passes once in an address at sign-out |
 | API log | The kind of a failure. No access log, because an address can hold a one-time code |
 | Keycloak log | No sign-in event: a person can type a password in the field of the name |
-| Outside this computer | Nothing |
+| Application connected by an adult | What its actions read: today the nickname of the child who is open. It may send it to its own provider |
+| Outside this computer | Nothing else |
 
 Consequence: a failed sign-in leaves no trace. Ten failures in a row still block the account for a while.
 
-Nothing about a space or a profile leaves this computer, and no nickname is written in a log. The browser receives the
+Apart from an application that the adult connects, nothing about a space or a profile leaves this computer. No nickname is written in a log. The browser receives the
 identifier, kind and role of the person's own spaces.
 
 `learniverse_app` can read and add users, not change or delete them. Disabling an account is done by the owner role today.
@@ -69,6 +71,16 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 
 To leave a profile, sign in again: `GET /api/v1/auth/login` always asks for the password. Nobody can rename or delete a
 profile from the page yet, T18.
+
+## Assistants
+
+An adult opens one child to the applications that they connect. Steps for a person: [connect](../mcp/connect.md).
+
+| Request | Answer |
+|---|---|
+| `GET /api/v1/assistant` | `profile_id` of the child who is open, or null. 403 `adult_only` for a child |
+| `PUT P/{profile_id}/assistant` | 204. Another child ends the access given before. 404 `no_such_profile` |
+| `DELETE /api/v1/assistant` | 204. Ends every access |
 
 ## Change a secret
 

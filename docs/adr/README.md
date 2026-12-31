@@ -14,5 +14,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0008](0008-workspaces-refused-by-the-database.md) | The database itself refuses the rows of another workspace | Accepted |
 | [0009](0009-one-session-one-child.md) | A browser session belongs to the adult or to one child | Accepted |
 | [0010](0010-one-contract-per-action.md) | An action enters the catalog only when all it declares is enforced | Accepted |
+| [0011](0011-an-assistant-acts-for-one-child.md) | An MCP client signs in through Keycloak and acts for one child | Accepted |
 
 Template: [0000-template.md](0000-template.md).

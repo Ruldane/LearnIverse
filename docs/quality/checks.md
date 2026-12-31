@@ -53,7 +53,8 @@ docker compose start identity
 through the proxy. It plays the role of the `smoke` check of the blueprint. It signs in with the fictional
 accounts, at the address of `PUBLIC_URL`. Always choose one group: `@up`, `@down` (API stopped) or `@identity-down`.
 
-Checks named in the blueprint and not built yet: `mcp-parity` (T03-b).
+The `mcp-parity` check of the blueprint is `test_parity.py`, part of `integration`: the official Python client and the page ask
+the same questions on the same tables. `mcp.spec.ts`, part of `e2e`, signs in for real with the official TypeScript client.
 
 ## On GitHub
 

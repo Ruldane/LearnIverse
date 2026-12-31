@@ -5,5 +5,5 @@ ENV KC_DB=postgres KC_CACHE=local KC_HEALTH_ENABLED=true KC_HTTP_RELATIVE_PATH=/
 RUN /opt/keycloak/bin/kc.sh build
 COPY theme /opt/keycloak/themes/learniverse/login
 COPY --chmod=0755 start.sh apply.sh /opt/learniverse/
-COPY realm.json client.json profile.json /opt/learniverse/
+COPY realm.json assistant.json client.json profile.json /opt/learniverse/
 ENTRYPOINT ["/opt/learniverse/start.sh"]

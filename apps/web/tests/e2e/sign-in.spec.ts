@@ -89,14 +89,14 @@ test.describe('with the sign-in service running', { tag: '@up' }, () => {
 })
 
 test.describe('the page of the sign-in service', { tag: '@up' }, () => {
-  test('is the only part of that service which can be reached from outside', async ({ page }) => {
+  test('is reached from outside, and what nobody needs there is not', async ({ page }) => {
     await page.goto('/')
     const realms = '/identity/realms'
     const closed = [
       '/identity/admin/',
       `${realms}/master/protocol/openid-connect/auth`,
       `${realms}/learniverse/account/`,
-      `${realms}/learniverse/protocol/openid-connect/token`,
+      `${realms}/learniverse/protocol/openid-connect/certs`,
       `${realms}/learniverse/protocol/openid-connect/userinfo`,
       '/identity/resources/..%2frealms/master',
     ]

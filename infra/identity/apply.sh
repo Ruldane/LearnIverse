@@ -30,6 +30,32 @@ fi
 secret=$(</run/secrets/identity_client_secret)
 sed -e "s|@PUBLIC_URL@|$PUBLIC_URL|g" -e "s|@SECRET@|$secret|" client.json | kc update "clients/$client" -r $realm -f -
 
+# Clients that Keycloak adds by itself. One of them accepts a password without any page. Nothing here uses them.
+for name in account account-console admin-cli security-admin-console; do
+  kc update "clients/$(id_of clients clientId $name)" -r $realm -s enabled=false
+done
+
+# The rights that an assistant can ask for. The same names as in the catalog of actions.
+for scope in profile:read; do
+  kc get client-scopes -r $realm --fields name --format csv --noquotes | grep -qx "$scope" ||
+    kc create client-scopes -r $realm -s name="$scope" -s protocol=openid-connect \
+      -s 'attributes={"include.in.token.scope":"true","display.on.consent.screen":"false"}'
+done
+
+# The normal page skips the password when the browser remembers the adult. A child could then connect an assistant.
+flow_id() { kc get authentication/flows -r $realm --fields alias,id --format csv --noquotes | sed -n 's/^always-ask-password,//p'; }
+if [ -z "$(flow_id)" ]; then
+  kc create authentication/flows -r $realm -s alias=always-ask-password -s providerId=basic-flow -s topLevel=true -s builtIn=false
+  kc create authentication/flows/always-ask-password/executions/execution -r $realm -s provider=auth-username-password-form
+fi
+step=$(kc get authentication/flows/always-ask-password/executions -r $realm --fields id --format csv --noquotes)
+kc update authentication/flows/always-ask-password/executions -r $realm -n -b "{\"id\":\"$step\",\"requirement\":\"REQUIRED\"}"
+
+# Made again each time: an update would keep old scopes and mappers. No account or open token depends on it.
+assistant=$(id_of clients clientId learniverse-assistant)
+[ -z "$assistant" ] || kc delete "clients/$assistant" -r $realm
+sed -e "s|@PUBLIC_URL@|$PUBLIC_URL|g" -e "s|@PASSWORD_FLOW@|$(flow_id)|" assistant.json | kc create clients -r $realm -f -
+
 # Fictional people, one password known by this computer only. Never where real people sign in.
 if [ "${DEMO_ACCOUNTS:-false}" = true ]; then
   password=$(</run/secrets/identity_demo_password)

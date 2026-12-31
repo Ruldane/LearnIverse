@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from pydantic import ValidationError
 
-from learniverse.actions.catalog import Catalog, Contract, Scope
+from learniverse.actions.catalog import Catalog, Contract
 from learniverse.kernel.access import Actor
 
 
@@ -14,8 +14,9 @@ from learniverse.kernel.access import Actor
 class Caller:
     """Built by a channel from a verified session or token, never from the arguments of a call."""
 
-    actor: Actor
-    scopes: frozenset[Scope]
+    # None: a token that no child is open to. It never acts for the adult instead.
+    actor: Actor | None
+    scopes: frozenset[str]
 
 
 @dataclass(frozen=True)
@@ -51,6 +52,8 @@ class Dispatcher:
         if not action.required_scopes <= caller.scopes:
             raise ActionRefused("missing_scope")
         asked = _read(action.input_model, raw)
+        if caller.actor is None:
+            raise ActionRefused("no_active_profile")
         return _checked(action.name, action.output_model, await action.handler(caller.actor, asked))
 
 

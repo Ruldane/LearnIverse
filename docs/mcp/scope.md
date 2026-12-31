@@ -1,6 +1,7 @@
 # MCP scope
 
-State: no MCP server exists. The first action, [`profile_get`](tools/profile.md), is in the catalog. Its tool comes with T03-b.
+State: the process `mcp` offers one tool, [`profile_get`](tools/profile.md), to an adult's own client.
+How to connect one: [connect](connect.md).
 Source: blueprint card [s08b](../../references/blueprint/v1/s08b.md).
 
 ## Parity rule
@@ -20,9 +21,7 @@ refusal. A merge is blocked when an action marked `agent_callable` has no tool o
 
 An action that exists in the product and is not callable by the tutor is added here with its reason.
 
-| Action | Reason |
-|---|---|
-| `profile_get` | For now only: `agent_callable` becomes true with its MCP tool and its parity test, T03-b |
+There is none today.
 
 ## Add an action
 
@@ -32,3 +31,6 @@ An action that exists in the product and is not callable by the tutor is added h
 3. Run `backend-checks`. The failing test shows the contract to record in `contracts/actions/`. Once others use it, a
    change that breaks them needs a new version, and the old file stays.
 4. Describe it in `tools/<family>.md`. The text under an input or a result class is public.
+5. Give both channels the same questions in `tests/integration/test_parity.py`: one success, one refusal, one wrong input.
+6. A new scope is added in `infra/identity/apply.sh`, `infra/identity/assistant.json` and `SESSION_SCOPES`. Decide first what
+   may leave this computer: an assistant is an application that Learniverse does not control.

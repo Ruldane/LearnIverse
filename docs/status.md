@@ -7,9 +7,9 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T03, catalog of actions and MCP |
-| Next eligible ticket | T03-b, `profile_get` over HTTP and MCP, and their comparison. Its sheet is to be written. |
+| Next eligible ticket | T03-c, tools listed by right, and what a refusal leaves behind. Its sheet is to be written. |
 | Handoff | [T03](handoffs/T03.md) |
-| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children and opens the profile of one. Nothing to learn yet |
+| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, opens the profile of one, and opens one to an MCP client. Nothing to learn yet |
 
 ## Tickets
 
@@ -28,9 +28,10 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | [T02-b](tickets/T02/T02-b.md) | done | 45 tests on sign-in and sessions, real journey with Keycloak in Chromium. Safari and Firefox not tried |
 | [T02-c](tickets/T02/T02-c.md) | done | 40 tests on spaces, real journey with two accounts. 21 protections removed one at a time, all noticed. Separates families, not yet two children |
 | [T02-d](tickets/T02/T02-d.md) | done | 67 tests on profiles, real journey with Keycloak. 31 protections removed one at a time, all noticed. No content of a child exists yet |
-| [T03-a](tickets/T03/T03-a.md) | done | 41 tests on the contract and 2 on the real tables. 28 protections removed one at a time, all noticed. No channel uses it yet |
+| [T03-a](tickets/T03/T03-a.md) | done | 41 tests on the contract and 2 on the real tables. 28 protections removed one at a time, all noticed |
+| [T03-b](tickets/T03/T03-b.md) | done | The page and a real MCP client get the same answers and refusals. Real journey with a second client and Keycloak. 54 protections removed, all noticed. Claude Code, VS Code and Copilot not tried |
 
-T03-b to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
+T03-c to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 

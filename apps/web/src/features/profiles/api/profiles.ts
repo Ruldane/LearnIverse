@@ -9,7 +9,7 @@ export type Refusal = 'taken' | 'invalid' | 'failed'
 
 const REFUSALS: Record<string, Refusal> = { alias_taken: 'taken', alias_invalid: 'invalid' }
 
-const place = (workspaceId: string) => `/api/v1/workspaces/${workspaceId}/profiles`
+export const place = (workspaceId: string) => `/api/v1/workspaces/${workspaceId}/profiles`
 
 /** Where a form sends the browser to open this profile. */
 export const entrance = (workspaceId: string, profileId: string, locale: string) =>

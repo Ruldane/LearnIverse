@@ -97,11 +97,14 @@ This is what runs today. One door is open, on your computer only.
 
 <img src="docs/images/architecture.webp" width="100%" alt="The browser reaches edge, the only open port. Edge leads to web, api and identity. Api and identity use PostgreSQL, which has no way out. Api calls identity. Migrate runs once on PostgreSQL.">
 
+Not drawn yet: `mcp`, a second door behind `edge` for the applications that an adult connects, see
+[how to connect one](docs/mcp/connect.md).
+
 - **One application, clear modules.** A module reaches another one through its public file only. A test refuses the rest.
-- **One catalog of actions.** The website, the tutor and MCP clients will all go through the same door, with the same rights.
+- **One catalog of actions.** The website and MCP clients go through the same door, with the same rights. The tutor will too.
 - **The model proposes, the server decides.** No text written by a model will choose a right, a budget or a tool.
 
-The first rule is checked today. The two others shape the code to come.
+The first two rules are checked today. The third shapes the code to come.
 See the [target design](docs/architecture/context.md) and [why each choice was made](docs/adr/README.md).
 
 ## Rules that protect learners

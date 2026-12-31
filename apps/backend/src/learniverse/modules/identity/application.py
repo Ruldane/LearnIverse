@@ -6,7 +6,7 @@ from uuid import UUID
 
 from learniverse.kernel.access import Actor
 from learniverse.modules.identity.domain import Attempt, Refused
-from learniverse.modules.identity.ports import Provider, Sessions
+from learniverse.modules.identity.ports import Assistants, AssistantTokens, Provider, Sessions
 
 
 class SignIn:
@@ -45,6 +45,18 @@ class SignIn:
         """End the session here first, then return where to end it at the provider."""
         id_token = await self._sessions.close(_hash(token)) if token else None
         return await self._provider.sign_out_url(id_token, language) if id_token else None
+
+
+class AssistantAccess:
+    """Recognise an MCP client. A token is worth one child, never the adult who typed the password."""
+
+    def __init__(self, tokens: AssistantTokens, assistants: Assistants) -> None:
+        self._tokens, self._assistants = tokens, assistants
+
+    async def recognise(self, token: str) -> tuple[Actor | None, frozenset[str]]:
+        """Return the child, if one is open, and the rights of the token. Raise `Refused`."""
+        read = await self._tokens.read(token)
+        return await self._assistants.child_for(read), read.scopes
 
 
 def _hash(token: str) -> bytes:

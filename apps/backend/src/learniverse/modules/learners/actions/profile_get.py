@@ -40,7 +40,6 @@ def profile_get(profiles: Profiles) -> Action[ProfileGetInput, ProfileGetResult]
         cost_class="free",
         supports_async=False,
         audit_kind="none",
-        # True with its MCP tool and the parity test, T03-b.
-        agent_callable=False,
+        agent_callable=True,
         handler=handler,
     )

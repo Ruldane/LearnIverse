@@ -15,8 +15,9 @@
 
 	# The pages of Keycloak contain inline scripts and styles, ours never do. Two rules that exclude each other:
 	# the last one applied would win over the other.
+	# After the password, the form leads back to the MCP client, a program that listens on the same computer.
 	@keycloak path /identity/*
-	header @keycloak Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'" {
+	header @keycloak Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self' http://127.0.0.1:* http://localhost:*; frame-ancestors 'none'; object-src 'none'" {
 		defer
 	}
 	@ours not path /identity/*
@@ -40,8 +41,29 @@
 		}
 	}
 
-	# Only the pages that a person sees. Tokens, administration and the other realms are reached from inside only.
-	@identity path /identity/realms/learniverse/protocol/openid-connect/auth /identity/realms/learniverse/protocol/openid-connect/logout /identity/realms/learniverse/protocol/openid-connect/logout/* /identity/realms/learniverse/login-actions/* /identity/resources/*
+	# An MCP client starts at one of these two addresses, and reads there where to sign in.
+	@mcp path /mcp /.well-known/oauth-protected-resource/mcp
+	handle @mcp {
+		reverse_proxy mcp:8000 {
+			transport http {
+				dial_timeout 2s
+			}
+		}
+	}
+
+	# The address where RFC 8414 puts the description of the sign-in service. Keycloak puts it elsewhere.
+	handle /.well-known/oauth-authorization-server/identity/realms/learniverse {
+		rewrite /identity/realms/learniverse/.well-known/oauth-authorization-server
+		reverse_proxy identity:8080 {
+			transport http {
+				dial_timeout 2s
+			}
+		}
+	}
+
+	# The pages that a person sees, and what an MCP client needs to get its token. Administration, keys, registration of
+	# clients and the other realms are reached from inside only.
+	@identity path /identity/realms/learniverse/.well-known/openid-configuration /identity/realms/learniverse/protocol/openid-connect/token /identity/realms/learniverse/protocol/openid-connect/auth /identity/realms/learniverse/protocol/openid-connect/logout /identity/realms/learniverse/protocol/openid-connect/logout/* /identity/realms/learniverse/login-actions/* /identity/resources/*
 	handle @identity {
 		reverse_proxy identity:8080 {
 			transport http {

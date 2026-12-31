@@ -2,7 +2,7 @@
 name = "learniverse-backend"
 version = "0.0.0"
 requires-python = "==3.13.*"
-dependencies = ["alembic", "fastapi", "httpx2", "joserfc", "psycopg[binary]", "pydantic", "sqlalchemy[asyncio]", "uvicorn"]
+dependencies = ["alembic", "fastapi", "httpx2", "joserfc", "mcp", "psycopg[binary]", "pydantic", "sqlalchemy[asyncio]", "uvicorn"]
 
 [dependency-groups]
 dev = ["mypy", "pytest"]

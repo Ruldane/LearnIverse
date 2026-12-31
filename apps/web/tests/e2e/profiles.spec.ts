@@ -1,23 +1,9 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-import { openSpace, outOfScreen, password, signIn } from './person'
+import { haveChildren, openSpace, outOfScreen, password, signIn, who } from './person'
 
-const who = (page: Page) => page.getByRole('region', { name: 'Who is learning?' })
 const violations = async (page: Page) => (await new AxeBuilder({ page }).analyze()).violations
-
-/** Profiles stay between two runs too. */
-async function haveChildren(page: Page, ...names: string[]) {
-  await expect(who(page).getByRole('textbox')).toBeVisible()
-  for (const name of names) {
-    const open = who(page).getByRole('button', { name: `Open ${name}`, exact: true })
-    if (!(await open.isVisible())) {
-      await who(page).getByRole('textbox').fill(name)
-      await who(page).getByRole('textbox').press('Enter')
-    }
-    await expect(open).toBeVisible()
-  }
-}
 
 const reach = (page: Page, path: string) =>
   page.evaluate(async (address) => {

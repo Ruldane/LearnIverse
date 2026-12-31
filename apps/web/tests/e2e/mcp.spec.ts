@@ -1,0 +1,85 @@
+import { UnauthorizedError } from '@modelcontextprotocol/client'
+import { expect, test } from '@playwright/test'
+
+import { Assistant, openRelay } from './mcp-client'
+import { haveChildren, openSpace, password, signIn, who } from './person'
+
+const REALM = '/identity/realms/learniverse'
+
+test.describe('an assistant of the family', { tag: '@up' }, () => {
+  test('signs in from the address alone, reads one child, and loses the access', async ({
+    page,
+    context,
+  }) => {
+    const closeRelay = await openRelay()
+    const assistant = await Assistant.start()
+    await signIn(page, 'demo-parent')
+    await openSpace(page)
+    await haveChildren(page, 'Leo', 'Mia')
+    // The choice stays between two runs too.
+    await expect(who(page).getByRole('status')).toBeVisible()
+    const close = who(page).getByRole('button', { name: /^Stop my assistants/ })
+    if (await close.isVisible()) await close.click()
+    await who(page).getByRole('button', { name: 'Open to my assistants Leo', exact: true }).click()
+    await expect(who(page).getByRole('status')).toContainText('Leo')
+    // A token made in the same second as the choice is refused.
+    await page.waitForTimeout(1_100)
+
+    await expect(assistant.connect()).rejects.toThrow(UnauthorizedError)
+    const other = await context.newPage()
+    await other.goto(String(assistant.signInPage))
+    // The browser remembers this adult. The password is asked all the same.
+    await expect(other.locator('#password')).toBeVisible()
+    if (await other.locator('#username').isVisible()) {
+      await other.locator('#username').fill('demo-parent')
+    }
+    await other.locator('#password').fill(password())
+    await other.locator('#kc-login').click()
+    await expect(other.getByText('Go back to the application.')).toBeVisible()
+    await assistant.finish()
+
+    const client = await assistant.connect()
+    expect((await client.listTools()).tools.map(({ name }) => name)).toEqual(['profile_get'])
+    const answer = await client.callTool({ name: 'profile_get', arguments: {} })
+    expect(answer.structuredContent).toEqual({ alias: 'Leo' })
+    const refused = await client.callTool({ name: 'profile_get', arguments: { profile: 'Mia' } })
+    expect(refused.isError).toBe(true)
+    expect(JSON.stringify(refused.content)).toContain('invalid_input')
+
+    await who(page).getByRole('button', { name: 'Open to my assistants Mia', exact: true }).click()
+    await expect(who(page).getByRole('status')).toContainText('Mia')
+    await expect(client.callTool({ name: 'profile_get', arguments: {} })).rejects.toThrow(
+      UnauthorizedError,
+    )
+    assistant.stop()
+    closeRelay()
+  })
+
+  test('cannot register itself, reach the administration or skip the page', async ({ page }) => {
+    await page.goto('/')
+    const post = (path: string, form: Record<string, string> = {}) =>
+      page.evaluate(
+        async ([address, fields]) =>
+          (await fetch(address, { method: 'POST', body: new URLSearchParams(fields) })).status,
+        [path, form] as const,
+      )
+    for (const path of [
+      `${REALM}/clients-registrations/openid-connect`,
+      `${REALM}/protocol/openid-connect/certs`,
+      `${REALM}/protocol/openid-connect/userinfo`,
+      '/identity/realms/master/protocol/openid-connect/token',
+      '/identity/admin/',
+      '/health/ready',
+    ]) {
+      expect(await post(path), path).toBe(404)
+    }
+    const adult = { grant_type: 'password', username: 'demo-parent', password: password() }
+    for (const client of ['admin-cli', 'account-console', 'learniverse-assistant']) {
+      const status = await post(`${REALM}/protocol/openid-connect/token`, {
+        ...adult,
+        client_id: client,
+      })
+      expect([400, 401], client).toContain(status)
+    }
+  })
+})

@@ -34,6 +34,7 @@ This is the entry of the product, not one of its learning universes. Those are d
 | Nobody yet | "Nobody yet." and one field for a nickname. After each child, the keyboard is ready for the next one |
 | Children | One handwritten line per child and the button to open their profile |
 | Nickname already used, or not possible | One sentence with a red line. What was written stays in the field |
+| Assistants | Next to each child, a button that opens them to the assistants of the adult. The page says which child is open and shows the two values to copy. When the server gives no exact answer, only stopping is offered |
 | In a child's profile | Their nickname only, and the way back to the adult, with the password |
 | Profile out of reach | "This profile is closed." in red, and the way back |
 | Opening without a clear answer | One sentence with a red line. Trying again never makes two spaces |

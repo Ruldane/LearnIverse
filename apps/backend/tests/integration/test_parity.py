@@ -1,0 +1,127 @@
+"""The page and an assistant ask the same action, on the same tables. They must be told the same thing."""
+
+from typing import Any
+
+import pytest
+from fastapi.testclient import TestClient
+from mcp import Client
+from mcp.types import Tool
+from sqlalchemy import text
+from starlette.applications import Starlette
+
+from learniverse.adapters.oidc.settings import IssuerSettings
+from learniverse.bootstrap.catalog import create_catalog
+from learniverse.entrypoints.mcp import build
+from tests.fakes.assistant import call, talk
+from tests.fakes.oidc import INTERNAL, ISSUER, PUBLIC, FakeProvider
+from tests.fakes.profiles import EveryProfile
+from tests.fakes.visitor import sign_in
+from tests.integration.conftest import connect, url
+from tests.integration.test_profiles import SAME_ORIGIN, add, enter, open_family
+
+SAID = ("code", "retryable", "field_errors")
+
+
+def assistant(database: str, provider: FakeProvider) -> Starlette:
+    issuer = IssuerSettings(PUBLIC, ISSUER, INTERNAL)
+    return build(url("learniverse_app", database), issuer, provider.transport)
+
+
+def by_page(browser: TestClient, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
+    answer = browser.post(f"/api/v1/actions/{name}", json=arguments, headers=SAME_ORIGIN)
+    said: dict[str, Any] = answer.json()
+    return said if answer.is_success else {word: said[word] for word in SAID}
+
+
+@pytest.fixture
+def family(browser: TestClient, provider: FakeProvider) -> str:
+    """Leo is open to assistants, his sister is not."""
+    sign_in(browser, provider)
+    profiles = open_family(browser)
+    leo, _ = add(browser, profiles, "Léo"), add(browser, profiles, "Mia")
+    assert browser.put(f"{profiles}/{leo}/assistant", headers=SAME_ORIGIN).status_code == 204
+    return f"{profiles}/{leo}"
+
+
+def give_the_browser_to_leo(browser: TestClient, leo: str) -> None:
+    profiles, _, child = leo.rpartition("/")
+    assert enter(browser, profiles, child) == "/?lang=en"
+
+
+def test_both_channels_give_the_same_profile(
+    browser: TestClient, provider: FakeProvider, migrated: str, family: str
+) -> None:
+    given = call(assistant(migrated, provider), provider.assistant_token(), "profile_get", {})
+    give_the_browser_to_leo(browser, family)
+    assert by_page(browser, "profile_get", {}) == given == {"alias": "Léo"}
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        {"profile_id": "019b0000-0000-7000-8000-000000000001"},
+        {"actor_id": "somebody", "workspace_id": 3},
+        {"a secret": None},
+    ],
+)
+def test_both_channels_refuse_the_same_input(
+    browser: TestClient, provider: FakeProvider, migrated: str, family: str, arguments: dict[str, Any]
+) -> None:
+    refused = call(assistant(migrated, provider), provider.assistant_token(), "profile_get", arguments)
+    give_the_browser_to_leo(browser, family)
+    assert by_page(browser, "profile_get", arguments) == refused
+    assert refused["code"] == "invalid_input"
+    assert refused["field_errors"] == [{"field": "", "problem": "extra_forbidden"}] * len(arguments)
+
+
+def test_both_channels_refuse_without_a_child(
+    browser: TestClient, provider: FakeProvider, migrated: str, family: str
+) -> None:
+    assert browser.delete("/api/v1/assistant", headers=SAME_ORIGIN).status_code == 204
+    for arguments, code in (({}, "no_active_profile"), ({"wrong": 1}, "invalid_input")):
+        refused = call(assistant(migrated, provider), provider.assistant_token(), "profile_get", arguments)
+        assert by_page(browser, "profile_get", arguments) == refused
+        assert (refused["code"], refused["retryable"]) == (code, False)
+
+
+def test_both_channels_refuse_an_unknown_action(
+    browser: TestClient, provider: FakeProvider, migrated: str, family: str
+) -> None:
+    refused = call(assistant(migrated, provider), provider.assistant_token(), "profile_delete", {})
+    assert by_page(browser, "profile_delete", {})["code"] == refused["code"] == "unknown_action"
+
+
+def test_a_deleted_profile_ends_both(
+    browser: TestClient, provider: FakeProvider, migrated: str, family: str
+) -> None:
+    app, token = assistant(migrated, provider), provider.assistant_token()
+    with connect("postgres", migrated).begin() as admin:
+        admin.execute(text("DELETE FROM learn.profiles WHERE alias = 'Léo'"))
+    assert call(app, token, "profile_get", {})["code"] == "no_active_profile"
+
+
+def test_a_token_without_the_right_is_refused_like_a_session(
+    browser: TestClient, provider: FakeProvider, migrated: str, family: str
+) -> None:
+    for scope in ("openid", "", None, "profile:write profile:readable"):
+        token = provider.assistant_token(scope=scope)
+        assert call(assistant(migrated, provider), token, "profile_get", {})["code"] == "missing_scope"
+
+
+def test_the_tools_are_the_actions_that_the_tutor_can_call(
+    browser: TestClient, provider: FakeProvider, migrated: str, family: str
+) -> None:
+    async def all_pages(client: Client) -> list[Tool]:
+        page = await client.list_tools()
+        tools = page.tools
+        while page.next_cursor:
+            page = await client.list_tools(cursor=page.next_cursor)
+            tools += page.tools
+        return tools
+
+    tools = talk(assistant(migrated, provider), provider.assistant_token(), all_pages)
+    expected = [action.contract() for action in create_catalog(EveryProfile()) if action.agent_callable]
+    assert expected
+    assert [(t.name, t.description, t.input_schema, t.output_schema) for t in tools] == [
+        (a["name"], a["summary"], a["input_schema"], a["output_schema"]) for a in expected
+    ]

@@ -57,6 +57,17 @@
     "learnerDetail": "Ce profil est le tien. Personne d’autre de la famille n’apparaît ici.",
     "leave": "Revenir à l’adulte",
     "leaveDetail": "Le mot de passe de l’adulte est demandé.",
+    "assistant": {
+      "open": "Ouvrir à mes assistants",
+      "close": "Fermer à mes assistants",
+      "nobody": "Vos assistants ne peuvent lire aucun profil. Un assistant est une application que vous connectez vous-même, par exemple une application de discussion.",
+      "someone": "Vos assistants agissent pour un seul enfant :",
+      "unknown": "Impossible de dire ce que vos assistants peuvent lire.",
+      "address": "Adresse à ajouter dans l’application",
+      "client": "Identifiant client à donner",
+      "detail": "L’application demande ensuite votre mot de passe, et reçoit ce qu’elle lit sur cet enfant. Ouvrir un autre enfant, ou fermer, met fin aux accès donnés avant.",
+      "failed": "Il n’y a pas eu de réponse claire. Regardez ce qui est écrit ici, puis réessayez si besoin."
+    },
     "problems": {
       "taken": "Ce surnom est déjà pris. Choisissez-en un autre.",
       "invalid": "Écrivez un surnom de 1 à 30 caractères, sur une ligne.",

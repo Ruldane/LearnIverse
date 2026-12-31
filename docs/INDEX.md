@@ -19,10 +19,11 @@ Open the row that matches your question. Do not read the whole table of contents
 | What does each check prove? | [quality/checks.md](quality/checks.md) |
 | How does the AI decide? | [ai/INDEX.md](ai/INDEX.md) |
 | What is exposed over MCP, what is excluded, how to add an action? | [mcp/scope.md](mcp/scope.md) |
+| How does a person connect an MCP client? | [mcp/connect.md](mcp/connect.md) |
 | What does an action take, return and refuse? | [mcp/tools/](mcp/tools/profile.md) |
 | Where is the original specification? | [../references/INDEX.md](../references/INDEX.md) |
 | Which roles and tables exist, who reads them? | [data/database.md](data/database.md) |
 | Who can sign in, what is kept about them and the children? | [data/identity.md](data/identity.md) |
-| Which routes and errors exist? | `docs/api/`, planned by T03-b |
+| Which routes and errors exist? | [data/identity.md](data/identity.md), and [mcp/tools/](mcp/tools/profile.md) for the actions |
 | How does the start page behave? | [design/start-page.md](design/start-page.md) |
 | How does a learner screen or block behave? | `docs/design/`, planned by T04 |

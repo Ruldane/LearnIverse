@@ -22,7 +22,7 @@ existing value. On Linux with a user id other than 1000, export `LOCAL_UID` and 
 
 Expected result: every check prints `ok` and `checks` ends with `all checks passed`. `backend-checks` and
 `web-checks` report their tests as passed. `integration`
-ends with code 0. `postgres`, `identity`, `edge`, `web` and `api` are reported `Healthy`, and `migrate` as `Exited`: its work is done. <http://127.0.0.1:8080> shows a
+ends with code 0. `postgres`, `identity`, `edge`, `web`, `api` and `mcp` are reported `Healthy`, and `migrate` as `Exited`: its work is done. <http://127.0.0.1:8080> shows a
 page whose first answer is "Yes, it answers." To sign in: [identity](../data/identity.md#sign-in-with-a-fictional-account). `docker compose stop` stops the application.
 The build needs Internet access once. The checks run without network.
 

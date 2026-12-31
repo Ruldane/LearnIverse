@@ -4,7 +4,7 @@ from typing import Protocol
 from uuid import UUID
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.identity.domain import Attempt, SignedIn, Workspace
+from learniverse.modules.identity.domain import AssistantToken, Attempt, SignedIn, Workspace
 
 
 class Provider(Protocol):
@@ -33,6 +33,34 @@ class Sessions(Protocol):
 
     async def close(self, token_hash: bytes) -> str | None:
         """Return the ID token of the session that ended, if there was one."""
+        ...
+
+
+class AssistantTokens(Protocol):
+    async def read(self, token: str) -> AssistantToken:
+        """Raise `Refused` unless this provider made the token for our MCP server, just after a password."""
+        ...
+
+
+class Assistants(Protocol):
+    """The one child that the assistants of an adult can act for. Nobody at first."""
+
+    async def open_to(self, actor: Actor, profile_id: UUID) -> None:
+        """Another child ends the access of the tokens made before. The same child changes nothing.
+
+        The caller checked that this adult sees the profile, in the workspace of `actor`.
+        """
+        ...
+
+    async def close(self, actor: Actor) -> None: ...
+
+    async def profile_of(self, actor: Actor) -> UUID | None: ...
+
+    async def child_for(self, token: AssistantToken) -> Actor | None:
+        """None when no child is open. Never the adult.
+
+        Raise `Refused` for a disabled account, or a token older than the choice of the child.
+        """
         ...
 
 

@@ -5,7 +5,7 @@ Only the owner writes to its tables. Others use `public.py`, a typed port or an 
 
 | Module | Owns | Offers to others | First ticket |
 |---|---|---|---|
-| identity | Session, external identity, workspace, role | Authenticated principal, access decision | T02 |
+| identity | Session, external identity, workspace, role, child open to assistants | Authenticated principal, access decision | T02 |
 | learners | Profile, languages, preferences, grants, learning briefs | Minimal projection for one session | T02, T04 |
 | teachers | Persona, allowed tools, libraries | Frozen configuration resolved by the server | T04 |
 | curriculum | Jurisdictions, programs, expected skills | Dated alignment with its justification | T09 |
