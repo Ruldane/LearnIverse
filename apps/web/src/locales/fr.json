@@ -1,0 +1,30 @@
+{
+  "title": "Learniverse",
+  "intro": "Un professeur IA international, en construction. Cette fiche dit ce qui marche déjà.",
+  "language": "Langue",
+  "date": "Date",
+  "server": {
+    "question": "Le serveur répond-il ?",
+    "checking": "Vérification…",
+    "available": "Oui, il répond.",
+    "unreachable": "Non, il est injoignable.",
+    "help": "Démarrez-le avec « docker compose up », attendez quelques secondes, puis vérifiez à nouveau.",
+    "retry": "Vérifier à nouveau"
+  },
+  "today": {
+    "question": "Que peut-on faire ici aujourd’hui ?",
+    "answer": "Vérifier qu’il démarre.",
+    "detail": "Il n’y a encore rien à apprendre ici. Cette page ne demande ni compte, ni clé, ni donnée personnelle."
+  },
+  "next": {
+    "question": "Qu’est-ce qui vient ensuite, dans cet ordre ?",
+    "empty": "pas encore écrit",
+    "steps": {
+      "signIn": "Se connecter à un espace privé",
+      "teacher": "Choisir un professeur et une façon d’apprendre",
+      "session": "Faire une première séance sur les fractions",
+      "print": "Imprimer une fiche et son corrigé",
+      "photo": "Photographier une fiche de l’école"
+    }
+  }
+}

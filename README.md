@@ -7,7 +7,7 @@ An adult can use the same product without any school.
 
 ## State of the project
 
-Foundations, and an API that only answers its health probe. There is nothing to open in a browser yet.
+Foundations, and a start page that shows whether the server answers. There is nothing to learn in it yet.
 [docs/status.md](docs/status.md) is the only place that says what works, with its evidence.
 
 ## Requirements
@@ -21,12 +21,15 @@ docker compose -f infra/compose/bootstrap.yaml run --rm bootstrap init
 docker compose build checks
 docker compose run --rm checks all
 docker compose run --rm --build backend-checks
-docker compose up --detach --wait --build api
+docker compose run --rm --build web-checks
+docker compose up --detach --wait --build
 ```
+
+Then open <http://127.0.0.1:8080>. When this port is busy, change `EDGE_PORT` in `.env`.
 
 `bootstrap init` creates the missing local settings and passwords, and never changes an existing one.
 `checks` has no network access and reads the repository in read-only mode.
-`backend-checks` runs the types and tests of the backend. `api` publishes no port until T01-c brings the proxy.
+`backend-checks` and `web-checks` run the types and tests of each application. `docker compose stop` stops it.
 Run `docker compose run --rm checks --help` for the list of individual checks.
 
 ## Where to go next

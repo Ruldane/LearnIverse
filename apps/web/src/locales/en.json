@@ -1,0 +1,30 @@
+{
+  "title": "Learniverse",
+  "intro": "An international AI tutor, under construction. This sheet says what already works.",
+  "language": "Language",
+  "date": "Date",
+  "server": {
+    "question": "Is the server answering?",
+    "checking": "Checking…",
+    "available": "Yes, it answers.",
+    "unreachable": "No, it cannot be reached.",
+    "help": "Start it with “docker compose up”, wait a few seconds, then check again.",
+    "retry": "Check again"
+  },
+  "today": {
+    "question": "What can you do here today?",
+    "answer": "Check that it starts.",
+    "detail": "There is nothing to learn here yet. This page asks for no account, no key and no personal data."
+  },
+  "next": {
+    "question": "What comes next, in this order?",
+    "empty": "not written yet",
+    "steps": {
+      "signIn": "Sign in to a private space",
+      "teacher": "Choose a teacher and a way to learn",
+      "session": "Do a first session on fractions",
+      "print": "Print a worksheet and its answer key",
+      "photo": "Photograph a worksheet from school"
+    }
+  }
+}

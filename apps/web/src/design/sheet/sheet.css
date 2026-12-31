@@ -1,0 +1,223 @@
+/* A cutting mat under a school sheet. */
+.desk {
+  isolation: isolate;
+  min-height: 100vh;
+  padding-block: clamp(0.75rem, 5vw, 4rem);
+  padding-inline: clamp(0.5rem, 6vw, 6rem);
+  background:
+    linear-gradient(var(--desk-line) 1px, transparent 1px) 0 0 / 100% 3rem,
+    linear-gradient(90deg, var(--desk-line) 1px, transparent 1px) 0 0 / 3rem 100%;
+}
+
+.sheet {
+  --margin: clamp(2.25rem, 11vw, 9rem);
+
+  position: relative;
+  max-width: 58rem;
+  padding-block: clamp(1.25rem, 4vw, 3rem);
+  padding-inline: calc(var(--margin) + clamp(0.75rem, 2vw, 2rem)) clamp(1rem, 5vw, 5rem);
+  background: linear-gradient(var(--red), var(--red)) var(--margin) 0 / 2px 100% no-repeat
+    var(--paper);
+  box-shadow: 0 1px 2px rgb(35 48 107 / 25%);
+}
+
+/* The next sheet of the pile. */
+.sheet::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--paper);
+  box-shadow: 0 1px 3px rgb(35 48 107 / 30%);
+  content: '';
+  rotate: 1.2deg;
+}
+
+/*
+ * French school ruling: a strong line every four thin ones, `--u` apart.
+ * Both handwriting fonts have an x-height of 0.52em, so a small letter fills one space.
+ * The top padding puts the baseline of every row on a strong line.
+ */
+.ruled {
+  --row: calc(var(--u) * 4);
+
+  padding-block: calc(var(--u) * 1.11) calc(var(--u) * 0.89);
+  background:
+    repeating-linear-gradient(transparent 0 calc(var(--row) - 1.5px), var(--rule) 0 var(--row)),
+    repeating-linear-gradient(transparent 0 calc(var(--u) - 1px), var(--rule-soft) 0 var(--u)),
+    repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 0 var(--row));
+  font: 400 calc(var(--u) * 1.92) / var(--row) var(--hand);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+}
+
+.pen {
+  color: var(--pen);
+}
+
+.languages {
+  display: flex;
+  gap: 0.25rem;
+  margin-inline: -0.75rem;
+}
+
+.languages a {
+  display: grid;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.75rem;
+  color: var(--ink);
+}
+
+.languages [aria-current] {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+h1 {
+  --u: 0.8125rem;
+
+  flex: 1 0 100%;
+  margin-block: 0.75rem 1.25rem;
+}
+
+/* Titles are underlined in red, with a ruler. */
+h1 span {
+  position: relative;
+  display: inline-block;
+}
+
+h1 span::after {
+  position: absolute;
+  top: calc(var(--u) * 3.95);
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--red);
+  content: '';
+}
+
+@media (width >= 48rem) {
+  h1 {
+    --u: 1.375rem;
+  }
+}
+
+.intro {
+  max-width: 38rem;
+  font-size: 1.1875rem;
+}
+
+.exercise {
+  position: relative;
+  margin-top: clamp(2rem, 5vw, 3.25rem);
+}
+
+.number {
+  position: absolute;
+  inset-inline-end: calc(100% + clamp(1.125rem, 4vw, 3.5rem));
+  color: var(--red);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.answer {
+  --u: 0.75rem;
+
+  color: var(--pen);
+}
+
+.answer span {
+  display: block;
+}
+
+.answer.wrong {
+  color: var(--red);
+}
+
+.note {
+  max-width: 38rem;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+button {
+  min-height: 3rem;
+  margin-top: 1rem;
+  padding-inline: 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font: 700 1rem / 1 var(--print);
+}
+
+button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.blanks {
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.blanks li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding-block: 0.5rem;
+  gap: 0 0.75rem;
+}
+
+/* A line left empty on purpose: the answer does not exist yet. */
+.blank {
+  flex: 1 1 9rem;
+  border-bottom: 2px dotted var(--ink-soft);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  text-align: end;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  h1 span,
+  .answer span {
+    animation: write 700ms ease-out backwards;
+  }
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(-50% 100% -50% 0);
+  }
+
+  to {
+    clip-path: inset(-50% -5% -50% 0);
+  }
+}
+
+@media print {
+  .desk {
+    padding: 0;
+    background: none;
+  }
+
+  button,
+  .languages {
+    display: none;
+  }
+}

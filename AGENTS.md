@@ -20,7 +20,8 @@ Conversation history is never a source of truth. The repository is.
 4. For a boundary change, document the failure path, the migration and the rollback in an ADR.
 5. Establish a failing behavior test first. Implement one independently reviewable slice.
 6. Run the focused checks, then `docker compose run --rm checks all`. When `apps/backend` changed, add
-   `docker compose run --rm --build backend-checks`.
+   `docker compose run --rm --build backend-checks`. When `apps/web` changed, add `web-checks` the same way, then the
+   browser tests of [docs/quality/checks.md](docs/quality/checks.md#web).
 7. Update status, ADRs, reference dates and the handoff in the same slice.
 8. Report evidence, skipped checks, risks and the next narrow action.
 

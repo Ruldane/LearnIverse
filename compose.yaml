@@ -20,12 +20,47 @@ x-backend: &backend
   cap_drop: [ALL]
   security_opt: ["no-new-privileges:true"]
 
+x-proxy: &proxy
+  read_only: true
+  tmpfs: [/tmp]
+  environment:
+    XDG_DATA_HOME: /tmp
+    XDG_CONFIG_HOME: /tmp
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  healthcheck:
+    test: ["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1:8080/"]
+    interval: 10s
+    timeout: 3s
+    start_period: 20s
+    start_interval: 1s
+    retries: 3
+
 services:
-  # No port and no network yet: its first caller is the proxy of T01-c.
+  # The only published port, on this computer only. It starts without waiting for the API: the page says when it is down.
+  edge:
+    <<: *proxy
+    build: ./infra/proxy
+    image: learniverse-edge
+    ports: ["127.0.0.1:${EDGE_PORT:-8080}:8080"]
+    networks: [edge_net, app_net]
+    depends_on:
+      web:
+        condition: service_healthy
+
+  web:
+    <<: *proxy
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: runtime
+    image: learniverse-web
+    networks: [app_net]
+
   api:
     <<: *backend
     init: true
-    network_mode: none
+    networks: [app_net]
     command: ["uvicorn", "learniverse.entrypoints.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health/live', timeout=2)"]
@@ -45,6 +80,34 @@ services:
     profiles: [tools]
     network_mode: none
 
+  # Format, lint, types, import rules and component tests of the web application.
+  web-checks:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: checks
+    image: learniverse-web-checks
+    profiles: [tools]
+    network_mode: none
+    read_only: true
+    tmpfs: [/tmp, /repo/apps/web/node_modules/.vite, /repo/apps/web/node_modules/.vite-temp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Browser tests through the proxy. `edge` must run. See docs/quality/checks.md.
+  e2e:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: e2e
+    image: learniverse-e2e
+    profiles: [tools]
+    networks: [app_net]
+    init: true
+    shm_size: 256m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
   # Reads the repository, writes nothing.
   checks:
     <<: *checks
@@ -58,3 +121,18 @@ services:
     <<: *checks
     volumes:
       - .:/repo
+
+# Small declared ranges: a busy computer runs out of the ranges that Docker chooses by itself (risk R10).
+# Change them in .env when they collide with a VPN or an office network.
+networks:
+  # Services talk here. No way out to the Internet.
+  app_net:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${APP_SUBNET:-10.213.77.0/26}
+  # Needed to publish the port of `edge`, which is alone here.
+  edge_net:
+    ipam:
+      config:
+        - subnet: ${EDGE_SUBNET:-10.213.77.64/29}

@@ -1,0 +1,47 @@
+:root {
+  color-scheme: light;
+
+  --desk: #bfe3d3;
+  --desk-line: #a5d3c0;
+  --paper: #ffffff;
+  --ink: #23306b;
+  --ink-soft: #4a5688;
+  --pen: #1f46c7;
+  --red: #c2185b;
+  --rule: #c5cdf0;
+  --rule-soft: #e6e9fa;
+
+  /* Andika was drawn for people who are learning to read. */
+  --print: 'Andika', sans-serif;
+  --hand: 'Playwrite US Modern', cursive;
+}
+
+/* The answers use the handwriting taught at school in the language of the page. */
+:lang(fr) {
+  --hand: 'Playwrite FR Moderne', cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 1.0625rem / 1.6 var(--print);
+}
+
+h1,
+h2,
+p,
+ol {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}

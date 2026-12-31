@@ -1,0 +1,39 @@
+# Start page
+
+Route `/`. Code: `apps/web/src/routes/start/`, `apps/web/src/design/sheet/`.
+
+## Idea
+
+The product starts from a photographed worksheet, so the page is a worksheet being filled in. What works is answered in
+pen. What does not exist yet is a line left empty. The answers use the handwriting taught at school in the language of the
+page (Playwrite FR, Playwrite US). The printed text uses Andika, drawn for people who are learning to read.
+
+This is the entry of the product, not one of its learning universes. Those are designed in T04 and T15.
+
+## Structures compared
+
+| Structure | Verdict |
+|---|---|
+| Status page with one card per service | Rejected: a dashboard, it speaks to an operator |
+| Worksheet with three numbered questions | Chosen: one reading order, no layout change on a phone |
+
+## States
+
+| State | What the person sees |
+|---|---|
+| Checking | "Checking…" in pen |
+| Server answers | "Yes, it answers." in pen |
+| Server stopped, slow or replaced by another page | "No, it cannot be reached." in red, what to do, and the button |
+
+The answer is announced to screen readers. Color is never the only sign.
+
+## Rules to keep
+
+- Handwriting for short answers only. Its baseline sits on a strong line: change `--u`, never the font size alone.
+- Fonts are served by the application. The content security policy refuses any other origin and any inline style.
+- The language is in the address (`?lang=fr`), then taken from the browser. Nothing is stored on the device.
+- Light theme only for now.
+
+## Not checked
+
+A real screen reader, zoom at 200 percent, a native speaker's review. Right to left waits for the first such language.

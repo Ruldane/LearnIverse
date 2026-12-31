@@ -8,7 +8,7 @@ Design: [ADR 0004](../adr/0004-checks-container.md).
 | `lines` | Text above 400 physical lines or 100,000 bytes, invalid UTF-8, symbolic links, unknown binaries. Warns above 300 lines | That a file has one responsibility |
 | `links` | A relative link to a missing or untracked file, or to a missing heading | That external links work |
 | `assets` | A skill or agent with a missing section, a wrong name, an unknown skill, or a write scope that contradicts its tools. An entry file that lost an invariant | That an agent obeys |
-| `boundaries` | A forbidden import, a vendor SDK outside its adapter, an import cycle, a catch-all file name | Dynamic imports, rules between React features (T01-c) |
+| `boundaries` | A forbidden import, a vendor SDK outside its adapter, an import cycle, a catch-all file name | Dynamic imports, React imports: see Web below |
 | `format`, `lint` | Badly formatted or suspicious Python, tooling and backend | |
 | `types` | Untyped tooling code | Backend types: see below |
 | `unit` | A regression of the checks themselves | |
@@ -24,7 +24,22 @@ Three files written by a package manager are exempt from `lines`, by exact path,
 `docker compose run --rm --build backend-checks` runs the types and tests of `apps/backend`, offline, with the locked
 dependencies. Keep `--build`: the image holds a copy of the code, so without it an old copy is tested.
 
-Checks named in the blueprint and not built yet: `smoke` (T01-c), `integration` (T02), `mcp-parity` (T03).
+## Web
+
+```bash
+docker compose run --rm --build web-checks
+docker compose up --detach --wait --build
+docker compose run --rm --build e2e --grep @up
+docker compose stop api
+docker compose run --rm e2e --grep @down
+docker compose start api
+```
+
+`web-checks` runs formatting, lint, types, import rules and component tests, offline. `e2e` opens the real page in Chromium
+through the proxy. It plays the role of the `smoke` check of the blueprint. Always choose `@up` or `@down`: each group
+needs the API in that state, and the other group would fail.
+
+Checks named in the blueprint and not built yet: `integration` (T02), `mcp-parity` (T03).
 
 ## Change a version
 

@@ -2,7 +2,7 @@
 
 Enforced by the `boundaries` check ([quality/checks.md](../quality/checks.md)) on
 `apps/backend/src/learniverse`. The table and `scripts/checks/boundaries/rules.py` change together.
-The React rules arrive with T01-c.
+The React rules are at the end of this page.
 
 | Layer | May import from the package | Libraries |
 |---|---|---|
@@ -26,3 +26,19 @@ Rules that hold everywhere, assembly included:
 2. No import cycle between two files, including through a third one.
 3. Catch-all file names (`utils.py`, `helpers.py`, `service.py`, `models.py`, `all_agents.py`) are refused.
 4. A file outside these layers is refused. A new layer needs an ADR.
+
+## React application
+
+Enforced by `web-checks` on `apps/web/src`. This table and `apps/web/.dependency-cruiser.mjs` change together.
+
+| Layer | May import |
+|---|---|
+| `app` | Everything below |
+| `routes` | `features/<f>/public.ts`, `design`, `shared`, `locales` |
+| `features/<f>` | Itself, `public.ts` of another feature, `design`, `shared`, `locales` |
+| `shared` | `shared`, `locales` |
+| `design` | `design`, `shared`. It knows no business and holds no text |
+| `locales` | Nothing |
+
+No cycle, and no provider SDK in the browser. One forbidden example per direction is kept in
+`apps/web/tests/boundaries/forbidden/` and must stay refused.

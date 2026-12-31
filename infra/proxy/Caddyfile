@@ -1,0 +1,37 @@
+# The only entry of the application. Local use, so plain HTTP. HTTPS belongs to the deployment ticket.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	header {
+		Content-Security-Policy "default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+
+	# The probe has no version. Only this path is rewritten, business routes keep /api/v1.
+	handle /api/health/live {
+		rewrite /health/live
+		reverse_proxy api:8000 {
+			transport http {
+				dial_timeout 2s
+			}
+		}
+	}
+
+	handle /api/* {
+		reverse_proxy api:8000 {
+			transport http {
+				dial_timeout 2s
+			}
+		}
+	}
+
+	handle {
+		reverse_proxy web:8080
+	}
+}

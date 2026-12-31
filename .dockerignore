@@ -1,0 +1,12 @@
+# Context of images built from the root (web). Nothing enters unless it is named here.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!apps
+apps/*
+!apps/web
+**/node_modules
+**/dist
+**/test-results
+**/playwright-report

@@ -8,5 +8,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0002](0002-agent-asset-locations.md) | One home for skills and agents, distinct skill names | Accepted |
 | [0003](0003-import-the-master-plan-as-cards.md) | The master plan is imported as short cards | Accepted |
 | [0004](0004-checks-container.md) | Checks run in one offline, read-only container | Accepted |
+| [0005](0005-one-local-entry.md) | One local entry, declared networks, web tooling | Accepted |
 
 Template: [0000-template.md](0000-template.md).

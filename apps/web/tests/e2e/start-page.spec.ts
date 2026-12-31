@@ -1,0 +1,70 @@
+import { AxeBuilder } from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+
+test.describe('with the API running', { tag: '@up' }, () => {
+  test('the page gets its answer from the real API', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByText('Yes, it answers.')).toBeVisible()
+  })
+
+  test('the browser contacts nothing but this application and logs no error', async ({ page }) => {
+    const problems: string[] = []
+    page.on('request', (request) => {
+      if (new URL(request.url()).host !== 'edge:8080') problems.push(request.url())
+    })
+    page.on('console', (message) => {
+      if (message.type() === 'error') problems.push(message.text())
+    })
+    await page.goto('/')
+    await expect(page.getByText('Yes, it answers.')).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    expect(problems).toEqual([])
+  })
+
+  for (const lang of ['en', 'fr']) {
+    for (const width of [320, 360, 768, 1440]) {
+      test(`${lang} at ${width} px: nothing overflows and axe finds nothing`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 })
+        await page.emulateMedia({ reducedMotion: 'reduce' })
+        await page.goto(`/?lang=${lang}`)
+        await expect(page.getByRole('status')).toContainText(/answers|répond/)
+        const overflow = await page.evaluate(() => {
+          const { scrollWidth, clientWidth } = document.documentElement
+          return scrollWidth - clientWidth
+        })
+        expect(overflow).toBe(0)
+        expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+      })
+    }
+  }
+
+  test('handwriting on two lines is entirely visible once written', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 })
+    await page.goto('/?lang=fr')
+    const answer = page.getByText('Vérifier qu’il démarre.')
+    await answer.evaluate((node) => Promise.all(node.getAnimations().map((play) => play.finished)))
+    await expect(answer).toHaveCSS('clip-path', 'none')
+  })
+
+  test('the language and the new check are reachable by keyboard alone', async ({ page }) => {
+    await page.goto('/')
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Enter')
+    await expect(page.getByText('Oui, il répond.')).toBeVisible()
+
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: 'Vérifier à nouveau' })).toBeFocused()
+  })
+})
+
+test.describe('with the API stopped', { tag: '@down' }, () => {
+  test('the page still opens, says so and explains what to do', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByText('No, it cannot be reached.')).toBeVisible()
+    await expect(page.getByText(/docker compose up/)).toBeVisible()
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  })
+})

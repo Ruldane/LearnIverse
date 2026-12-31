@@ -7,9 +7,9 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T01, bootstrap and health |
-| Next eligible ticket | [T01-c](tickets/T01/T01-c.md), start page and proxy |
+| Next eligible ticket | [T01-d](tickets/T01/T01-d.md), continuous integration |
 | Handoff | [T01](handoffs/T01.md) |
-| Application | An API that answers its health probe. Nothing to open in a browser |
+| Application | A start page on `127.0.0.1:8080` that shows whether the server answers. Nothing to learn yet |
 
 ## Tickets
 
@@ -22,8 +22,8 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | [T00-d](tickets/T00/T00-d.md) | done | Shape checked. [Audit skill](quality/audit-skill-evaluation.md) compared in five runs. The other skills and the agents are not measured |
 | [T01-a](tickets/T01/T01-a.md) | done | Run twice for real on Windows, digests identical |
 | [T01-b](tickets/T01/T01-b.md) | done | 4 tests. Real container healthy, read-only, non root, no published port |
-| [T01-c](tickets/T01/T01-c.md) | not started | |
-| T01-d | not started | Continuous integration. Written without being executed until R11 is decided |
+| [T01-c](tickets/T01/T01-c.md) | done | 19 component tests, 13 browser tests with the API running then stopped |
+| [T01-d](tickets/T01/T01-d.md) | not started | Continuous integration. Written without being executed until R11 is decided |
 
 T02 to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
 
