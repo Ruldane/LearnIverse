@@ -231,6 +231,11 @@
   "worksheet": {
     "paper": "Papier",
     "print": "Imprimer",
+    "pdf": {
+      "download": "Télécharger le PDF",
+      "making": "Le PDF se prépare…",
+      "failed": "Le PDF ne peut pas être fait pour l’instant. « Imprimer » fonctionne toujours, ou il faut réessayer dans un moment."
+    },
     "checking": "Vérification…",
     "unknown": {
       "says": "La fiche ne peut pas être affichée.",

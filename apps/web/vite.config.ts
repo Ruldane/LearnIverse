@@ -9,7 +9,7 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    include: ['tests/{component,boundaries}/**/*.test.{ts,tsx}'],
+    include: ['tests/{component,boundaries,renderer}/**/*.test.{ts,tsx}'],
     setupFiles: './tests/setup.ts',
     testTimeout: 15_000,
     unstubGlobals: true,

@@ -231,6 +231,11 @@
   "worksheet": {
     "paper": "Paper",
     "print": "Print",
+    "pdf": {
+      "download": "Download the PDF",
+      "making": "The PDF is being made…",
+      "failed": "The PDF cannot be made now. “Print” still works, or try again in a moment."
+    },
     "checking": "Checking…",
     "unknown": {
       "says": "The worksheet cannot be shown.",

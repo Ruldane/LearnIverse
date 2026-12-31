@@ -40,5 +40,6 @@ Enforced by `web-checks` on `apps/web/src`. This table and `apps/web/.dependency
 | `design` | `design`, `shared`. It knows no business and holds no text |
 | `locales` | Nothing |
 
+`apps/web/renderer` is another process: it imports nothing from `src`, and prints the built page.
 No cycle, and no provider SDK in the browser. One forbidden example per direction is kept in
 `apps/web/tests/boundaries/forbidden/` and must stay refused.

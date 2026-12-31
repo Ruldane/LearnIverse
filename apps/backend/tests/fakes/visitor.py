@@ -5,15 +5,20 @@ from sqlalchemy.engine import URL
 
 from learniverse.adapters.oidc.settings import OidcSettings
 from learniverse.entrypoints.api import build
+from learniverse.modules.exports.public import Renderer
 from tests.fakes.oidc import CLIENT_ID, CLIENT_SECRET, INTERNAL, ISSUER, PUBLIC, FakeProvider
+from tests.fakes.renderer import FakeRenderer
 
 LOGIN, CALLBACK = "/api/v1/auth/login", "/api/v1/auth/callback"
 LOGOUT, SESSION, ME = "/api/v1/auth/logout", "/api/v1/auth/session", "/api/v1/me"
 
 
-def visit(database: URL, provider: FakeProvider, address: str = PUBLIC) -> TestClient:
+def visit(
+    database: URL, provider: FakeProvider, address: str = PUBLIC, renderer: Renderer | None = None
+) -> TestClient:
     settings = OidcSettings(address, ISSUER, INTERNAL, CLIENT_ID, CLIENT_SECRET)
-    return TestClient(build(database, settings, provider.transport), address, follow_redirects=False)
+    app = build(database, settings, renderer or FakeRenderer(), provider.transport)
+    return TestClient(app, address, follow_redirects=False)
 
 
 def sign_in(browser: TestClient, provider: FakeProvider, subject: str = "subject-1") -> str:

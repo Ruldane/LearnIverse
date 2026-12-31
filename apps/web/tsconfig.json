@@ -16,8 +16,9 @@
     "erasableSyntaxOnly": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["src", "tests", "*.config.ts"],
+  "include": ["src", "renderer", "tests", "*.config.ts"],
   "exclude": ["tests/boundaries/forbidden"]
 }

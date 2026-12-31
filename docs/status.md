@@ -1,15 +1,15 @@
 # Status
 
-Updated: 2026-12-31. States: not started, in progress, done. "Done" means that the evidence can be replayed.
+Updated: 2027-01-01. States: not started, in progress, done. "Done" means that the evidence can be replayed.
 
 ## Now
 
 | | |
 |---|---|
 | Active lot | T07, worksheet and answer key |
-| Next eligible ticket | T07-b: the server makes the PDF, the same for every browser. Its sheet is to be written |
+| Next eligible ticket | T07-c: a file that is made is kept and used again, and an application can ask for it. Its sheet is to be written |
 | Handoff | [T07](handoffs/T07.md) |
-| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code. `/print` gives one worksheet to print, and its answer key to an adult only |
+| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code. `/print` gives one worksheet to print or to download as a PDF, and its answer key to an adult only |
 
 ## Tickets
 
@@ -44,6 +44,7 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | [T06-e](tickets/T06/T06-e.md) | done | The teacher whom the child chose is in the lesson, and gives a tip with the strips only. 13 rules removed, all noticed after one test was completed. No teacher has read the tips |
 | [T06-f](tickets/T06/T06-f.md) | done | An adult reads the last five lessons of one child as facts, and the child is told. 32 rules removed: 29 noticed at once, two after two tests were completed, one is not and the sheet says why. No family has tried it |
 | [T07-a](tickets/T07/T07-a.md) | done | A worksheet on A4 or Letter, and its answer key for an adult only. In a real browser, a child received none of the six solutions. 33 rules removed, all noticed after two tests were completed. Not printed on a real printer, no teacher has read it |
+| [T07-b](tickets/T07/T07-b.md) | done | The server makes the PDF, in a process without a way out. Another program read the file of the child and found none of the six solutions. 36 rules removed, all noticed after two tests were completed. Two files at the same time, not for a class yet |
 
 Rest of T07 and T08 to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
 

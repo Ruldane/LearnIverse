@@ -16,6 +16,8 @@ from learniverse.adapters.postgres.readiness import schema_is_ready
 from learniverse.adapters.postgres.transactions import Transactions
 from learniverse.bootstrap.catalog import postgres_catalog
 from learniverse.modules.assessment.adapters.given_answers import PostgresGivenAnswers
+from learniverse.modules.exports.adapters.renderer import HttpRenderer
+from learniverse.modules.exports.public import Renderer
 from learniverse.modules.identity.adapters.assistants import PostgresAssistants
 from learniverse.modules.identity.adapters.repository import PostgresSessions
 from learniverse.modules.identity.adapters.workspaces import PostgresWorkspaces
@@ -53,8 +55,10 @@ def create_app(is_ready: health.Probe) -> FastAPI:
     return app
 
 
-def build(database: URL, oidc: OidcSettings, transport: httpx2.AsyncBaseTransport | None = None) -> FastAPI:
-    """Starts even when the database or the sign-in service is down, and recovers alone."""
+def build(
+    database: URL, oidc: OidcSettings, renderer: Renderer, transport: httpx2.AsyncBaseTransport | None = None
+) -> FastAPI:
+    """Starts even when the database, the sign-in service or the renderer is down, and recovers alone."""
     engine = async_engine(database)
     provider = OidcProvider(oidc, transport)
 
@@ -77,7 +81,7 @@ def build(database: URL, oidc: OidcSettings, transport: httpx2.AsyncBaseTranspor
     business.include_router(briefs.create_router(sign_in, children, PostgresBriefs(begin)))
     records = LessonRecords(PostgresPastSessions(begin), PostgresGivenAnswers(begin))
     business.include_router(lessons.create_router(sign_in, children, records))
-    business.include_router(worksheets.create_router(sign_in, Worksheets(WrittenWorksheets())))
+    business.include_router(worksheets.create_router(sign_in, Worksheets(WrittenWorksheets()), renderer))
     business.include_router(assistant.create_router(sign_in, children, PostgresAssistants(begin)))
     dispatcher = Dispatcher(postgres_catalog(begin), PostgresRefusals(begin), PostgresReceipts(begin))
     business.include_router(actions.create_router(sign_in, dispatcher))
@@ -87,4 +91,5 @@ def build(database: URL, oidc: OidcSettings, transport: httpx2.AsyncBaseTranspor
 
 
 def from_environment() -> FastAPI:
-    return build(database_url(os.environ), oidc_settings(os.environ))
+    renderer = HttpRenderer(os.environ["RENDERER_ORIGIN"])
+    return build(database_url(os.environ), oidc_settings(os.environ), renderer)

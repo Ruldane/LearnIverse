@@ -22,7 +22,7 @@ existing value. On Linux with a user id other than 1000, export `LOCAL_UID` and 
 
 Expected result: every check prints `ok` and `checks` ends with `all checks passed`. `backend-checks` and
 `web-checks` report their tests as passed. `integration`
-ends with code 0. `postgres`, `identity`, `edge`, `web`, `api` and `mcp` are reported `Healthy`, and `migrate` as `Exited`: its work is done. <http://127.0.0.1:8080> shows a
+ends with code 0. `postgres`, `identity`, `edge`, `web`, `renderer`, `api` and `mcp` are reported `Healthy`, and `migrate` as `Exited`: its work is done. <http://127.0.0.1:8080> shows a
 page whose first answer is "Yes, it answers." To sign in: [identity](../data/identity.md#sign-in-with-a-fictional-account). `docker compose stop` stops the application.
 The build needs Internet access once. The checks run without network.
 
@@ -40,7 +40,7 @@ Then read, in this order: `AGENTS.md`, `docs/status.md`, the handoff of the acti
 | Symptom | Cause | Action |
 |---|---|---|
 | `port is already allocated` or `address already in use` | Another program holds 8080 | Set `EDGE_PORT` in `.env`, for example 8088, then start again |
-| `Pool overlaps with other one on this address space` | Another network uses the declared range | Set `APP_SUBNET`, `DATA_SUBNET` and `EDGE_SUBNET` in `.env` |
+| `Pool overlaps with other one on this address space` | Another network uses the declared range | Set `APP_SUBNET`, `RENDER_SUBNET`, `DATA_SUBNET` and `EDGE_SUBNET` in `.env` |
 | `bind source path does not exist` with a name in `.secrets` | A newer version needs a new password | Run `bootstrap init` again. It keeps the existing ones |
 | `identity` stays unhealthy, `docker compose logs identity` ends before `realm learniverse applied` | The administrator password in `.secrets/` is not the one of the first start | [Change a secret](../data/identity.md#change-a-secret) |
 | Signing in answers `Invalid parameter: redirect_uri` | `PUBLIC_URL` changed and `identity` kept running | `docker compose up --detach --wait` |

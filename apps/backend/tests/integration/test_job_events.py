@@ -23,6 +23,7 @@ from learniverse.kernel.access import Actor
 from learniverse.modules.operations.adapters.job_events import PostgresJobEvents
 from learniverse.modules.operations.public import JobEvent, JobNews
 from tests.fakes.oidc import CLIENT_ID, CLIENT_SECRET, INTERNAL, ISSUER, PUBLIC, FakeProvider
+from tests.fakes.renderer import FakeRenderer
 from tests.fakes.visitor import LOGOUT, ME, sign_in
 from tests.integration.conftest import connect, url
 from tests.integration.families import Families
@@ -224,7 +225,7 @@ def child(migrated: str, browser: TestClient, provider: FakeProvider) -> Child:
 @pytest.fixture
 def address(migrated: str, provider: FakeProvider) -> Iterator[str]:
     settings = OidcSettings(PUBLIC, ISSUER, INTERNAL, CLIENT_ID, CLIENT_SECRET)
-    app = build(url("learniverse_app", migrated), settings, provider.transport)
+    app = build(url("learniverse_app", migrated), settings, FakeRenderer(), provider.transport)
     server = uvicorn.Server(uvicorn.Config(app, port=0, log_level="warning", timeout_graceful_shutdown=1))
     thread = threading.Thread(target=server.run)
     thread.start()

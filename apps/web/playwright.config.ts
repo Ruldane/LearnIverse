@@ -10,6 +10,10 @@ export default defineConfig({
   fullyParallel: true,
   workers: 4,
   reporter: 'list',
+  // Pictures of reference. Update them with the command of docs/design/worksheet.md, then look at them.
+  snapshotPathTemplate: '{testDir}/references/{arg}{ext}',
+  updateSnapshots: 'none',
+  expect: { toHaveScreenshot: { maxDiffPixels: 50 } },
   use: {
     baseURL,
     locale: 'en-US',

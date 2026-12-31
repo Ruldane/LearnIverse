@@ -29,18 +29,19 @@ export interface AnswerKey {
   together: string
 }
 
-const address = '/api/v1/worksheets/unit_fractions'
+export const SHEET = '/api/v1/worksheets/unit_fractions'
+export const KEY = `${SHEET}/answers`
 const once = (signal: AbortSignal) => ({ signal, cache: 'no-store' }) as const
 
 /** Null when there is no exact answer of the API: half a worksheet is never printed. */
 export async function readWorksheet(locale: Locale, signal: AbortSignal) {
-  const body = await ask(`${address}?locale=${locale}`, once(signal))
+  const body = await ask(`${SHEET}?locale=${locale}`, once(signal))
   return isWorksheet(body) ? body : null
 }
 
 /** Another request with another right: a child never receives it. */
 export async function readAnswerKey(locale: Locale, signal: AbortSignal) {
-  const body = await ask(`${address}/answers?locale=${locale}`, once(signal))
+  const body = await ask(`${KEY}?locale=${locale}`, once(signal))
   return isAnswerKey(body) ? body : null
 }
 

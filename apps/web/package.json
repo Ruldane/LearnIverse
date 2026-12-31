@@ -12,6 +12,7 @@
     "@fontsource/andika": "^6.0.1",
     "@fontsource/playwrite-fr-moderne": "^6.0.0",
     "@fontsource/playwrite-us-modern": "^6.0.0",
+    "playwright": "1.66.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -31,6 +32,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "jsdom": "^31.3.0",
+    "pdfjs-dist": "^6.5.438",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.79.0",

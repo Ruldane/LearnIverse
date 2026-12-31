@@ -12,6 +12,7 @@ from sqlalchemy.pool import NullPool
 
 from learniverse.adapters.postgres.migrations import upgrade
 from tests.fakes.oidc import FakeProvider
+from tests.fakes.renderer import FakeRenderer
 from tests.fakes.visitor import visit
 
 SECRETS = Path("/run/secrets")
@@ -56,6 +57,11 @@ def provider() -> FakeProvider:
 
 
 @pytest.fixture
-def browser(migrated: str, provider: FakeProvider) -> Iterator[TestClient]:
-    with visit(url("learniverse_app", migrated), provider) as client:
+def renderer() -> FakeRenderer:
+    return FakeRenderer()
+
+
+@pytest.fixture
+def browser(migrated: str, provider: FakeProvider, renderer: FakeRenderer) -> Iterator[TestClient]:
+    with visit(url("learniverse_app", migrated), provider, renderer=renderer) as client:
         yield client

@@ -1,8 +1,9 @@
 import { Sheet } from '../../../design/paper/Sheet'
 import type { Paper } from '../../../design/paper/paper'
 import { useI18n } from '../../../shared/i18n/I18n'
-import { readAnswerKey } from '../api/worksheet'
+import { KEY, readAnswerKey } from '../api/worksheet'
 import { useDocument } from '../model/useDocument'
+import { ToPaper } from './ToPaper'
 import { Waiting } from './Waiting'
 
 /** For an adult. The server decides: this page only shows what it received. */
@@ -14,7 +15,7 @@ export function AnswerKey({ paper }: { paper: Paper }) {
     <Sheet
       paper={paper}
       title={key.title}
-      print={texts.print}
+      tools={<ToPaper address={KEY} paper={paper} />}
       foot={texts.foot.replace('{version}', String(key.version))}
     >
       <ol aria-label={texts.answers}>

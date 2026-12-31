@@ -2,8 +2,9 @@ import { Strip } from '../../../design/bench/Strip'
 import { Sheet } from '../../../design/paper/Sheet'
 import type { Paper } from '../../../design/paper/paper'
 import { useI18n } from '../../../shared/i18n/I18n'
-import { readWorksheet, type Exercise, type Pair } from '../api/worksheet'
+import { readWorksheet, SHEET, type Exercise, type Pair } from '../api/worksheet'
 import { useDocument } from '../model/useDocument'
+import { ToPaper } from './ToPaper'
 import { Waiting } from './Waiting'
 
 /** What a child receives: nothing on it, and nothing behind it, says which answer is right. */
@@ -16,7 +17,7 @@ export function Worksheet({ paper }: { paper: Paper }) {
     <Sheet
       paper={paper}
       title={sheet.title}
-      print={texts.print}
+      tools={<ToPaper address={SHEET} paper={paper} />}
       foot={texts.foot.replace('{version}', String(sheet.version))}
     >
       <p className="by-hand">
