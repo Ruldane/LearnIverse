@@ -7,6 +7,7 @@ from learniverse.modules.learners.domain import (
     FirstHelp,
     InvalidAlias,
     Minutes,
+    NoActiveProfile,
     NoSuchSpace,
     Pace,
     Profile,
@@ -14,7 +15,7 @@ from learniverse.modules.learners.domain import (
     Subject,
     clean_alias,
 )
-from learniverse.modules.learners.ports import Briefs, Profiles
+from learniverse.modules.learners.ports import Briefs, Profiles, StartingPaces
 
 __all__ = [
     "AliasTaken",
@@ -24,11 +25,13 @@ __all__ = [
     "FirstHelp",
     "InvalidAlias",
     "Minutes",
+    "NoActiveProfile",
     "NoSuchSpace",
     "Pace",
     "Profile",
     "Profiles",
     "SavedBrief",
+    "StartingPaces",
     "Subject",
     "clean_alias",
 ]

@@ -11,6 +11,7 @@ from learniverse.actions.catalog import Catalog, InvalidAction
 from learniverse.bootstrap.catalog import create_catalog
 from tests.fakes.actions import ECHO
 from tests.fakes.profiles import EveryProfile
+from tests.fakes.starts import SameStart
 
 CONTRACTS = Path("/contracts/actions")
 
@@ -65,7 +66,7 @@ def test_every_contract_is_the_recorded_one() -> None:
     """A change that others can keep using: record it. Any other: raise the version, keep the old file."""
     written = {
         f"{action.name}.v{action.version}.json": action.contract()
-        for action in create_catalog(EveryProfile())
+        for action in create_catalog(EveryProfile(), SameStart())
     }
     recorded = {path.name: json.loads(path.read_text(encoding="utf-8")) for path in CONTRACTS.glob("*.json")}
 

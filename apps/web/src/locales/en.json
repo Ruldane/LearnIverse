@@ -106,16 +106,23 @@
     "nothing": "Nothing written yet.",
     "pending": "Not written down yet.",
     "written": "Written down.",
-    "detail": "Only the adults of the family can read this. A child and your assistants never see it. Nothing uses it yet: the lessons are not written.",
+    "detail": "Only the adults of the family can read this. A child and your assistants only receive the problem that it leads to. For now, only “Start with” in maths is used.",
     "problems": {
       "changed": "This was changed somewhere else. Here is what is written now. Choose again if needed.",
       "failed": "There was no clear answer. Your choices are still here. Try again."
     }
   },
+  "activity": {
+    "title": "A first maths problem.",
+    "checking": "Checking…",
+    "unknown": "Your problem cannot be shown.",
+    "again": "Load the page again. If nothing changes, tell an adult.",
+    "detail": "Solve it on paper, in your own way. Nobody corrects it here yet."
+  },
   "today": {
     "question": "What can you do here today?",
     "answer": "Open a profile for each child.",
-    "detail": "There is nothing to learn here yet. The accounts belong to fictional people: never enter real information about anyone."
+    "detail": "A first maths problem waits in each profile. It is not corrected yet. The accounts belong to fictional people: never enter real information about anyone."
   },
   "next": {
     "question": "What comes next, in this order?",

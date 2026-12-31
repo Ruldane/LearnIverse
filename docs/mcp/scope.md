@@ -1,6 +1,7 @@
 # MCP scope
 
-State: the process `mcp` offers one tool, [`profile_get`](tools/profile.md), to an adult's own client.
+State: the process `mcp` offers two tools, [`profile_get`](tools/profile.md) and
+[`first_activity_get`](tools/lesson.md), to an adult's own client.
 How to connect one: [connect](connect.md).
 Source: blueprint card [s08b](../../references/blueprint/v1/s08b.md).
 

@@ -67,6 +67,6 @@ test('promises nothing that does not exist', async () => {
   render(<App locale="en" />)
   await screen.findByText('Yes, it answers.')
 
-  expect(screen.getByText(/nothing to learn here yet/i)).toBeVisible()
+  expect(screen.getByText(/first maths problem/i)).toBeVisible()
   expect(screen.getAllByText('not written yet')).toHaveLength(4)
 })

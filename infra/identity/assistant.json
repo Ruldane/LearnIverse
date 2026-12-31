@@ -13,7 +13,7 @@
   "redirectUris": ["http://127.0.0.1/*", "http://localhost/*"],
   "webOrigins": [],
   "defaultClientScopes": ["basic"],
-  "optionalClientScopes": ["profile:read"],
+  "optionalClientScopes": ["lesson:read", "profile:read"],
   "authenticationFlowBindingOverrides": { "browser": "@PASSWORD_FLOW@" },
   "attributes": {
     "pkce.code.challenge.method": "S256",

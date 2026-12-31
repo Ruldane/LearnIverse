@@ -7,9 +7,9 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T04, learning brief and minimal teacher |
-| Next eligible ticket | T04-b, two children get two different first activities on fractions, chosen by the server. Its sheet is to be written. |
+| Next eligible ticket | T04-c, a minimal teacher that an adult chooses for a child. Its sheet is to be written. |
 | Handoff | [T04](handoffs/T04.md) |
-| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. Nothing to learn yet |
+| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said. Nothing corrects it |
 
 ## Tickets
 
@@ -31,9 +31,10 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | [T03-a](tickets/T03/T03-a.md) | done | 41 tests on the contract and 2 on the real tables. 28 protections removed one at a time, all noticed |
 | [T03-b](tickets/T03/T03-b.md) | done | The page and a real MCP client get the same answers and refusals. Real journey with a second client and Keycloak. 54 protections removed, all noticed. Claude Code, VS Code and Copilot not tried |
 | [T03-c](tickets/T03/T03-c.md) | done | A client sees only the tools of its rights. Refusals are counted the same way on both channels, without a child or what was sent. 24 protections removed, all noticed |
-| [T04-a](tickets/T04/T04-a.md) | done | An adult says where a lesson starts for each child and subject. The child and the assistants never receive it. 31 protections removed, all noticed. No lesson uses it yet |
+| [T04-a](tickets/T04/T04-a.md) | done | An adult says where a lesson starts for each child and subject. The child and the assistants never receive it. 31 protections removed, all noticed. |
+| [T04-b](tickets/T04/T04-b.md) | done | Two children of one family get two different first problems, on the page and through MCP. They never receive the reason. 20 protections removed, all noticed. No teacher has read the problems |
 
-T04-b to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
+T04-c to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 

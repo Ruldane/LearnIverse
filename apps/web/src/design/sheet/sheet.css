@@ -243,6 +243,14 @@ button:hover,
   font: 400 1.125rem / 1.4 var(--print);
 }
 
+/* What a child has to read slowly: printed, larger than the rest, short lines. */
+.statement {
+  max-width: 34rem;
+  margin: 1rem 0;
+  font-size: 1.3125rem;
+  line-height: 1.6;
+}
+
 .brief {
   margin-top: 2.25rem;
 }

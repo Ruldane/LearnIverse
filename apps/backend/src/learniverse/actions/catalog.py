@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict
 
 from learniverse.kernel.access import Actor
 
-type Scope = Literal["profile:read"]
+type Scope = Literal["lesson:read", "profile:read"]
 
 # The narrowest rule of the channels: MCP clients and model providers both accept it.
 NAME = re.compile(r"[a-z][a-z0-9_]{0,63}")

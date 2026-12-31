@@ -41,6 +41,8 @@ and all subjects was rejected: it compares children, and it does not fit a phone
 | How a lesson starts, for adults | A sentence to complete under the children: child, subject, then three choices. "Nothing written yet", "Not written down yet" or "Written down" |
 | Changed somewhere else | One sentence with a red line, and what is written now |
 | In a child's profile | Their nickname only, and the way back to the adult, with the password |
+| First problem, for a child | "A first maths problem." in pen, then the problem in large print, and where to solve it. Never why this one |
+| Problem out of reach | "Your problem cannot be shown." in red, and what to do |
 | Profile out of reach | "This profile is closed." in red, and the way back |
 | Opening without a clear answer | One sentence with a red line. Trying again never makes two spaces |
 | Sign-in failed, service down, sign-out incomplete | One sentence with a red line, with what to do |
@@ -49,6 +51,7 @@ The answer about the server is announced to screen readers. Color is never the o
 
 ## Rules to keep
 
+- What a child has to read slowly is printed, not handwritten.
 - Handwriting for short answers only. Its baseline sits on a strong line: change `--u`, never the font size alone.
 - Fonts are served by the application. The content security policy refuses any other origin and any inline style.
 - The language is in the address (`?lang=fr`), then taken from the browser. Nothing is stored on the device.

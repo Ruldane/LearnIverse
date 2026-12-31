@@ -4,7 +4,7 @@ from typing import Protocol
 from uuid import UUID
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.learners.domain import Brief, Profile, SavedBrief, Subject
+from learniverse.modules.learners.domain import Brief, Pace, Profile, SavedBrief, Subject
 
 
 class Profiles(Protocol):
@@ -29,3 +29,11 @@ class Briefs(Protocol):
         ...
 
     async def erase(self, actor: Actor, profile_id: UUID, subject: Subject) -> None: ...
+
+
+class StartingPaces(Protocol):
+    """For the child who is learning. It serves the choice of an activity and is never shown to them."""
+
+    async def of(self, actor: Actor, subject: Subject) -> Pace | None:
+        """None when no adult said anything. Raise `NoActiveProfile`."""
+        ...

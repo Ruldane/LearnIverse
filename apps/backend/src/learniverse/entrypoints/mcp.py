@@ -17,6 +17,7 @@ from learniverse.bootstrap.catalog import create_catalog
 from learniverse.modules.identity.adapters.assistants import PostgresAssistants
 from learniverse.modules.identity.public import AssistantAccess
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
+from learniverse.modules.learners.adapters.starting_paces import PostgresStartingPaces
 from learniverse.modules.operations.adapters.refusals import PostgresRefusals
 from learniverse.transports.mcp.server import PATH, create_server
 
@@ -30,7 +31,7 @@ def build(
     tokens = OidcAssistantTokens(issuer, f"{issuer.public_url}{PATH}", transport)
     access = AssistantAccess(tokens, PostgresAssistants(begin))
     app = create_server(
-        create_catalog(PostgresProfiles(begin)),
+        create_catalog(PostgresProfiles(begin), PostgresStartingPaces(begin)),
         PostgresRefusals(begin),
         access.recognise,
         lambda: schema_is_ready(engine),

@@ -21,6 +21,7 @@ from learniverse.modules.identity.adapters.workspaces import PostgresWorkspaces
 from learniverse.modules.identity.public import SignIn
 from learniverse.modules.learners.adapters.briefs import PostgresBriefs
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
+from learniverse.modules.learners.adapters.starting_paces import PostgresStartingPaces
 from learniverse.modules.operations.adapters.refusals import PostgresRefusals
 from learniverse.transports.http import (
     actions,
@@ -66,9 +67,8 @@ def build(database: URL, oidc: OidcSettings, transport: httpx2.AsyncBaseTranspor
     business.include_router(profiles.create_router(sign_in, children, oidc.public_url))
     business.include_router(briefs.create_router(sign_in, children, PostgresBriefs(begin)))
     business.include_router(assistant.create_router(sign_in, children, PostgresAssistants(begin)))
-    business.include_router(
-        actions.create_router(sign_in, Dispatcher(create_catalog(children), PostgresRefusals(begin)))
-    )
+    catalog = create_catalog(children, PostgresStartingPaces(begin))
+    business.include_router(actions.create_router(sign_in, Dispatcher(catalog, PostgresRefusals(begin))))
     app.include_router(business)
     return app
 

@@ -44,7 +44,13 @@ class FakeProvider:
         """What the sign-in service gives to an MCP client, a second after the adult opened a profile."""
         now = int(time.time()) + 1
         claims: dict[str, Any] = {"iss": ISSUER, "aud": f"{PUBLIC}/mcp", "azp": ASSISTANT, "typ": "Bearer"}
-        claims |= {"sub": subject, "scope": "profile:read", "iat": now, "auth_time": now, "exp": now + 60}
+        claims |= {
+            "sub": subject,
+            "scope": "lesson:read profile:read",
+            "iat": now,
+            "auth_time": now,
+            "exp": now + 60,
+        }
         return self._sign(claims | changed)
 
     def _sign(self, claims: dict[str, Any]) -> str:

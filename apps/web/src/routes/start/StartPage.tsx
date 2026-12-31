@@ -2,6 +2,7 @@ import { Answer } from '../../design/sheet/Answer'
 import { Exercise } from '../../design/sheet/Exercise'
 import { Account, useSession, type SessionState } from '../../features/account/public'
 import { FamilySpace, useFamily, type FamilyState } from '../../features/family-space/public'
+import { FirstActivity } from '../../features/first-activity/public'
 import { FamilyProfiles, LearnerProfile } from '../../features/profiles/public'
 import { ServerStatus } from '../../features/server-status/public'
 import { useI18n } from '../../shared/i18n/I18n'
@@ -47,8 +48,14 @@ export function StartPage() {
             )}
           </Exercise>
           <Exercise number={5} question={texts.today.question}>
-            <Answer>{texts.today.answer}</Answer>
-            <p className="note">{texts.today.detail}</p>
+            {session === 'signedIn' && family.state.step === 'learner' ? (
+              <FirstActivity />
+            ) : (
+              <>
+                <Answer>{texts.today.answer}</Answer>
+                <p className="note">{texts.today.detail}</p>
+              </>
+            )}
           </Exercise>
           <Exercise number={6} question={texts.next.question}>
             <ol className="blanks">

@@ -36,7 +36,7 @@ for name in account account-console admin-cli security-admin-console; do
 done
 
 # The rights that an assistant can ask for. The same names as in the catalog of actions.
-for scope in profile:read; do
+for scope in lesson:read profile:read; do
   kc get client-scopes -r $realm --fields name --format csv --noquotes | grep -qx "$scope" ||
     kc create client-scopes -r $realm -s name="$scope" -s protocol=openid-connect \
       -s 'attributes={"include.in.token.scope":"true","display.on.consent.screen":"false"}'

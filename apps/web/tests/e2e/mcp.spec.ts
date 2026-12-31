@@ -9,6 +9,17 @@ const REALM = '/identity/realms/learniverse'
 /** What the page says about the assistants, not about how a lesson starts. */
 const assistants = (page: Page) => who(page).getByText(/^(Your assistants|Impossible to say what)/)
 
+async function signInAgain(page: Page, address: string) {
+  await page.goto(address)
+  // The browser remembers this adult. The password is asked all the same.
+  await expect(page.locator('#password')).toBeVisible()
+  if (await page.locator('#username').isVisible())
+    await page.locator('#username').fill('demo-parent')
+  await page.locator('#password').fill(password())
+  await page.locator('#kc-login').click()
+  await expect(page.getByText('Go back to the application.')).toBeVisible()
+}
+
 test.describe('an assistant of the family', { tag: '@up' }, () => {
   test('signs in from the address alone, reads one child, and loses the access', async ({
     page,
@@ -29,22 +40,21 @@ test.describe('an assistant of the family', { tag: '@up' }, () => {
     await page.waitForTimeout(1_100)
 
     await expect(assistant.connect()).rejects.toThrow(UnauthorizedError)
-    const other = await context.newPage()
-    await other.goto(String(assistant.signInPage))
-    // The browser remembers this adult. The password is asked all the same.
-    await expect(other.locator('#password')).toBeVisible()
-    if (await other.locator('#username').isVisible()) {
-      await other.locator('#username').fill('demo-parent')
-    }
-    await other.locator('#password').fill(password())
-    await other.locator('#kc-login').click()
-    await expect(other.getByText('Go back to the application.')).toBeVisible()
+    await signInAgain(await context.newPage(), String(assistant.signInPage))
     await assistant.finish()
 
     const client = await assistant.connect()
-    expect((await client.listTools()).tools.map(({ name }) => name)).toEqual(['profile_get'])
+    expect((await client.listTools()).tools.map(({ name }) => name)).toEqual([
+      'first_activity_get',
+      'profile_get',
+    ])
     const answer = await client.callTool({ name: 'profile_get', arguments: {} })
     expect(answer.structuredContent).toEqual({ alias: 'Leo' })
+    const problem = await client.callTool({
+      name: 'first_activity_get',
+      arguments: { locale: 'fr' },
+    })
+    expect(Object.keys(problem.structuredContent ?? {})).toEqual(['statement'])
     const refused = await client.callTool({ name: 'profile_get', arguments: { profile: 'Mia' } })
     expect(refused.isError).toBe(true)
     expect(JSON.stringify(refused.content)).toContain('invalid_input')

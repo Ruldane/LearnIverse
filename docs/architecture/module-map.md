@@ -13,7 +13,7 @@ Only the owner writes to its tables. Others use `public.py`, a typed port or an 
 | ingest | Import, extraction, OCR corrections | Reference to validated content | T08 |
 | retrieval | Chunks, vectors, ranking | Authorized passages, opaque references | T10 |
 | tutoring | Sessions, runs, orchestration, messages | Path state and events | T05, T06 |
-| lessons | Objectives, blocks, versions, evidence | Validated document per role | T06 |
+| lessons | Objectives, blocks, versions, evidence | Validated document per role, first written problem | T04, T06 |
 | assessment | Items, answers, rubrics, mastery | Observation and next action | T06 |
 | labs | Activities and evaluators | Versioned capability catalog | T06, T20 |
 | media | Audio, illustrations, transcripts | Validated asset and retention | T16 |

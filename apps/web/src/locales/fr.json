@@ -106,16 +106,23 @@
     "nothing": "Rien de noté encore.",
     "pending": "Pas encore noté.",
     "written": "C’est noté.",
-    "detail": "Seuls les adultes de la famille peuvent lire ceci. Un enfant et vos assistants ne le voient jamais. Rien ne s’en sert encore : les leçons ne sont pas écrites.",
+    "detail": "Seuls les adultes de la famille peuvent lire ceci. Un enfant et vos assistants reçoivent seulement le problème qui en découle. Pour l’instant, seul « Commencer par » en maths est utilisé.",
     "problems": {
       "changed": "Ceci a été changé ailleurs. Voici ce qui est noté maintenant. Choisissez à nouveau si besoin.",
       "failed": "Il n’y a pas eu de réponse claire. Vos choix sont toujours là. Réessayez."
     }
   },
+  "activity": {
+    "title": "Un premier problème de maths.",
+    "checking": "Vérification…",
+    "unknown": "Ton problème ne peut pas être affiché.",
+    "again": "Recharge la page. Si rien ne change, préviens un adulte.",
+    "detail": "Résous-le sur papier, à ta façon. Personne ne le corrige encore ici."
+  },
   "today": {
     "question": "Que peut-on faire ici aujourd’hui ?",
     "answer": "Ouvrir un profil par enfant.",
-    "detail": "Il n’y a encore rien à apprendre ici. Les comptes sont ceux de personnes fictives : n’entrez jamais de vraies informations sur quelqu’un."
+    "detail": "Un premier problème de maths attend dans chaque profil. Il n’est pas encore corrigé. Les comptes sont ceux de personnes fictives : n’entrez jamais de vraies informations sur quelqu’un."
   },
   "next": {
     "question": "Qu’est-ce qui vient ensuite, dans cet ordre ?",

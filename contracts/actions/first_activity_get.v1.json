@@ -1,0 +1,50 @@
+{
+  "name": "first_activity_get",
+  "version": 1,
+  "summary": "Get the first maths problem of the child who is learning in this session.",
+  "input_schema": {
+    "additionalProperties": false,
+    "description": "The language only: the session says which child.",
+    "properties": {
+      "locale": {
+        "description": "Language of the problem.",
+        "enum": [
+          "en",
+          "fr"
+        ],
+        "title": "Locale",
+        "type": "string"
+      }
+    },
+    "required": [
+      "locale"
+    ],
+    "title": "FirstActivityGetInput",
+    "type": "object"
+  },
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "A problem to solve on paper.",
+    "properties": {
+      "statement": {
+        "description": "What to give to the child, word for word.",
+        "title": "Statement",
+        "type": "string"
+      }
+    },
+    "required": [
+      "statement"
+    ],
+    "title": "FirstActivityGetResult",
+    "type": "object"
+  },
+  "required_scopes": [
+    "lesson:read"
+  ],
+  "risk": "read",
+  "consent_purposes": [],
+  "cost_class": "free",
+  "supports_async": false,
+  "audit_kind": "none",
+  "agent_callable": true
+}

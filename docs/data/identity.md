@@ -31,7 +31,7 @@ this computer. Copy it without showing it:
 | `iam.sessions.workspace_id`, `profile_id` | Keep this browser in one child's profile. Empty for an adult | With the session |
 | `learn.profiles.alias` | Tell the children apart. A nickname, the page asks not to write the real name | With the space, deletion of one profile comes in T18 |
 | `learn.profiles.created_at` | Keep the list in the same order | Same |
-| `learn.briefs.subject`, `pace`, `first_help`, `minutes` | Start a lesson at the right place, from T04-b. Choices from closed lists, no text | When an adult erases it, or with the profile |
+| `learn.briefs.subject`, `pace`, `first_help`, `minutes` | Start a lesson at the right place. Today only `pace` in maths is used. Choices from closed lists, no text | When an adult erases it, or with the profile |
 | `learn.briefs.version` | Refuse a change made on an old page | Same |
 | `iam.assistants.*` | Know which child the assistants of an adult act for, and since when | With the choice, the profile or the account |
 | `ops.refusals.*` | See an application that insists: hour, channel, action, code, adult, count. No child, nothing of what was sent | At the first refusal after 30 days, or with the account |
@@ -42,7 +42,7 @@ this computer. Copy it without showing it:
 | Browser | Two random cookies, out of reach of scripts. The ID token passes once in an address at sign-out |
 | API log | The kind of a failure. No access log, because an address can hold a one-time code |
 | Keycloak log | No sign-in event: a person can type a password in the field of the name |
-| Application connected by an adult | What its actions read: today the nickname of the child who is open. It may send it to its own provider |
+| Application connected by an adult | What its actions read: today the nickname of the child who is open, and the text of their first problem. It may send it to its own provider |
 | Outside this computer | Nothing else |
 
 Consequence: a failed sign-in leaves no trace. Ten failures in a row still block the account for a while.

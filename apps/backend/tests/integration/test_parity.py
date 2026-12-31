@@ -15,8 +15,10 @@ from learniverse.entrypoints.mcp import build
 from tests.fakes.assistant import call, talk
 from tests.fakes.oidc import INTERNAL, ISSUER, PUBLIC, FakeProvider
 from tests.fakes.profiles import EveryProfile
+from tests.fakes.starts import SameStart
 from tests.fakes.visitor import sign_in
 from tests.integration.conftest import connect, url
+from tests.integration.test_briefs import CHALLENGE, write
 from tests.integration.test_profiles import SAME_ORIGIN, add, enter, open_family
 
 SAID = ("code", "retryable", "field_errors")
@@ -84,6 +86,25 @@ def test_both_channels_refuse_without_a_child(
         assert (refused["code"], refused["retryable"]) == (code, False)
 
 
+def test_both_channels_give_the_same_first_problem(
+    browser: TestClient, provider: FakeProvider, migrated: str, family: str
+) -> None:
+    name = "first_activity_get"
+    assert write(browser, family, CHALLENGE).status_code == 200
+    given = {
+        locale: call(assistant(migrated, provider), provider.assistant_token(), name, {"locale": locale})
+        for locale in ("en", "fr", "de")
+    }
+    weak = call(assistant(migrated, provider), provider.assistant_token(scope="profile:read"), name, {})
+    give_the_browser_to_leo(browser, family)
+    assert {locale: by_page(browser, name, {"locale": locale}) for locale in given} == given
+    assert (list(given["en"]), given["de"]["code"], weak["code"]) == (
+        ["statement"],
+        "invalid_input",
+        "missing_scope",
+    )
+
+
 def test_both_channels_refuse_an_unknown_action(
     browser: TestClient, provider: FakeProvider, migrated: str, family: str
 ) -> None:
@@ -121,7 +142,9 @@ def test_the_tools_are_the_actions_that_the_tutor_can_call_with_these_rights(
 
     assert talk(assistant(migrated, provider), provider.assistant_token(scope="openid"), all_pages) == []
     tools = talk(assistant(migrated, provider), provider.assistant_token(), all_pages)
-    expected = [action.contract() for action in create_catalog(EveryProfile()) if action.agent_callable]
+    expected = [
+        action.contract() for action in create_catalog(EveryProfile(), SameStart()) if action.agent_callable
+    ]
     assert expected
     assert [(t.name, t.description, t.input_schema, t.output_schema) for t in tools] == [
         (a["name"], a["summary"], a["input_schema"], a["output_schema"]) for a in expected
