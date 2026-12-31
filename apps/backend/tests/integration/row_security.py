@@ -4,8 +4,8 @@ from collections.abc import Sequence
 
 from sqlalchemy import Connection, text
 
-# Read before anybody is known, or without any personal data.
-NOT_IN_A_WORKSPACE = ["ops.alembic_version", "iam.users", "iam.sessions"]
+# Read before anybody is known, without any personal data, or out of reach of the application.
+NOT_IN_A_WORKSPACE = ["ops.alembic_version", "iam.users", "iam.sessions", "ops.refusals"]
 # Who belongs where, and the child that an adult opened to assistants. Their rules are their own.
 # The tests attack them directly.
 OWN_RULES = ["iam.workspaces", "iam.memberships", "iam.assistants"]

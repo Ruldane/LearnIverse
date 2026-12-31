@@ -19,7 +19,7 @@ Only the owner writes to its tables. Others use `public.py`, a typed port or an 
 | media | Audio, illustrations, transcripts | Validated asset and retention | T16 |
 | exports | Printing and downloads | Identified, authorized export | T07 |
 | classrooms | Groups, review, assignment | Frozen copy per recipient | T19 |
-| operations | Quotas, jobs, audit, cost | Available budget, trace identifiers | T03, T05 |
+| operations | Refused calls, quotas, jobs, audit, cost | Available budget, trace identifiers | T03, T05 |
 | marketplace | Public catalog and licenses | Publication manifest without private data | T24 |
 
 Shared code outside modules: `kernel` (ids, clock, errors, auth context, events), `actions` (catalog,

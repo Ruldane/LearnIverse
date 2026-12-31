@@ -12,6 +12,7 @@ from learniverse.adapters.postgres.transactions import Transactions
 from learniverse.bootstrap.catalog import create_catalog
 from learniverse.kernel.access import Actor
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
+from tests.fakes.actions import Trace
 from tests.integration.conftest import url
 from tests.integration.families import Families
 
@@ -22,8 +23,8 @@ def get(families: Families, *who: UUID) -> dict[str, object] | str:
     async def call() -> dict[str, object]:
         engine = async_engine(url("learniverse_app", families.database))
         try:
-            dispatcher = Dispatcher(create_catalog(PostgresProfiles(Transactions(engine))))
-            caller = Caller(Actor(*who), frozenset({"profile:read"}))
+            dispatcher = Dispatcher(create_catalog(PostgresProfiles(Transactions(engine))), Trace())
+            caller = Caller(Actor(*who), frozenset({"profile:read"}), "http")
             return (await dispatcher.invoke(caller, "profile_get", {})).model_dump()
         finally:
             await engine.dispose()

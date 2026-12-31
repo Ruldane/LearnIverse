@@ -108,7 +108,7 @@ def test_a_token_without_the_right_is_refused_like_a_session(
         assert call(assistant(migrated, provider), token, "profile_get", {})["code"] == "missing_scope"
 
 
-def test_the_tools_are_the_actions_that_the_tutor_can_call(
+def test_the_tools_are_the_actions_that_the_tutor_can_call_with_these_rights(
     browser: TestClient, provider: FakeProvider, migrated: str, family: str
 ) -> None:
     async def all_pages(client: Client) -> list[Tool]:
@@ -119,6 +119,7 @@ def test_the_tools_are_the_actions_that_the_tutor_can_call(
             tools += page.tools
         return tools
 
+    assert talk(assistant(migrated, provider), provider.assistant_token(scope="openid"), all_pages) == []
     tools = talk(assistant(migrated, provider), provider.assistant_token(), all_pages)
     expected = [action.contract() for action in create_catalog(EveryProfile()) if action.agent_callable]
     assert expected

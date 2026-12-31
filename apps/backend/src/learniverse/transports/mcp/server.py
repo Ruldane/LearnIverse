@@ -31,7 +31,7 @@ from starlette.routing import Route
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from learniverse.actions.catalog import Action, Catalog
-from learniverse.actions.dispatcher import ActionRefused, Caller, Dispatcher, FieldError
+from learniverse.actions.dispatcher import ActionRefused, Caller, Dispatcher, FieldError, Refusals
 from learniverse.kernel.access import Actor
 from learniverse.kernel.errors import Unavailable
 from learniverse.modules.identity.public import Refused
@@ -58,7 +58,9 @@ class Tokens:
         except Refused as reason:
             log.warning("token refused: %s", reason)
             return None
-        return Recognised(token=token, client_id="", scopes=sorted(scopes), caller=Caller(actor, scopes))
+        return Recognised(
+            token=token, client_id="", scopes=sorted(scopes), caller=Caller(actor, scopes, "mcp")
+        )
 
 
 class SayUnavailable:
@@ -78,6 +80,7 @@ class SayUnavailable:
 
 def create_server(
     catalog: Catalog,
+    refusals: Refusals,
     recognise: Recognise,
     is_ready: Callable[[], Awaitable[bool]],
     public_url: str,
@@ -85,15 +88,15 @@ def create_server(
 ) -> Starlette:
     # Others do not exist on this channel, even for somebody who knows their name.
     actions = {action.name: action for action in catalog if action.agent_callable}
-    dispatcher = Dispatcher(Catalog(actions.values()))
+    dispatcher = Dispatcher(Catalog(actions.values()), refusals)
 
-    async def list_tools(_: Context, __: PaginatedRequestParams | None) -> ListToolsResult:
-        return ListToolsResult(tools=[_tool(action) for action in actions.values()])
+    async def list_tools(context: Context, _: PaginatedRequestParams | None) -> ListToolsResult:
+        tools = [_tool(action) for action in dispatcher.visible(_caller(context))]
+        # It depends on the token: nobody between us and the client may give it to somebody else.
+        return ListToolsResult(tools=tools, cache_scope="private", ttl_ms=0)
 
     async def call_tool(context: Context, asked: CallToolRequestParams) -> CallToolResult:
-        assert context.request is not None
-        token: Recognised = context.request.user.access_token
-        return await _call(dispatcher, token.caller, asked)
+        return await _call(dispatcher, _caller(context), asked)
 
     async def ready(_: Request) -> Response:
         return Response(status_code=200 if await is_ready() else 503)
@@ -121,6 +124,12 @@ def create_server(
     )
     app.add_middleware(SayUnavailable)
     return app
+
+
+def _caller(context: Context) -> Caller:
+    assert context.request is not None
+    token: Recognised = context.request.user.access_token
+    return token.caller
 
 
 def _tool(action: Action[Any, Any]) -> Tool:

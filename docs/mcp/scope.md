@@ -9,6 +9,9 @@ Source: blueprint card [s08b](../../references/blueprint/v1/s08b.md).
 Every action the tutor can call has an MCP tool with the same name, schema, rights, consent, budget, result and
 refusal. A merge is blocked when an action marked `agent_callable` has no tool or no parity test.
 
+A client sees only the tools whose rights its token has. The dispatcher checks the same rights again at each call, and
+[counts each refusal](../adr/0012-refusals-are-counted.md) on both channels.
+
 ## Deliberately excluded from every channel
 
 | Operation | Reason |
@@ -26,7 +29,7 @@ There is none today.
 ## Add an action
 
 1. Declare it in `modules/<module>/actions/<name>.py` and add it to `bootstrap/catalog.py`.
-2. If it needs a consent, a budget, an approval, a job or an audit, the process refuses to start: write that protection
+2. If it needs a consent, a budget, an approval, a job or a trace of its successes, the process refuses to start: write that protection
    first, then widen `ENFORCED` in `actions/catalog.py`.
 3. Run `backend-checks`. The failing test shows the contract to record in `contracts/actions/`. Once others use it, a
    change that breaks them needs a new version, and the old file stays.

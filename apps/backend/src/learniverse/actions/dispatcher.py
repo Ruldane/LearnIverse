@@ -1,13 +1,17 @@
 """The only way to an action, whatever the channel. A rule written anywhere else would not hold everywhere."""
 
 import json
+import logging
 from collections.abc import Mapping
 from dataclasses import dataclass
+from typing import Any, Literal, Protocol
 
 from pydantic import ValidationError
 
-from learniverse.actions.catalog import Catalog, Contract
+from learniverse.actions.catalog import Action, Catalog, Contract
 from learniverse.kernel.access import Actor
+
+log = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -17,6 +21,7 @@ class Caller:
     # None: a token that no child is open to. It never acts for the adult instead.
     actor: Actor | None
     scopes: frozenset[str]
+    channel: Literal["http", "mcp"]
 
 
 @dataclass(frozen=True)
@@ -40,12 +45,36 @@ class BrokenResult(Exception):
     """A defect of an action. Its result stays here."""
 
 
+class Refusals(Protocol):
+    async def record(self, actor: Actor | None, channel: str, action: str | None, code: str) -> None:
+        """Leave a trace. `action` is None when the catalog does not know the name: it could say anything."""
+        ...
+
+
 class Dispatcher:
-    def __init__(self, catalog: Catalog) -> None:
-        self._catalog = catalog
+    def __init__(self, catalog: Catalog, refusals: Refusals) -> None:
+        self._catalog, self._refusals = catalog, refusals
+
+    def visible(self, caller: Caller) -> list[Action[Any, Any]]:
+        """What this caller has the right to ask for. Hiding protects nothing: `invoke` checks again."""
+        return [action for action in self._catalog if action.required_scopes <= caller.scopes]
 
     async def invoke(self, caller: Caller, name: str, raw: Mapping[str, object]) -> Contract:
         """Raise `ActionRefused`, or `Unavailable` when something does not answer."""
+        try:
+            return await self._invoke(caller, name, raw)
+        except ActionRefused as refused:
+            await self._leave_a_trace(caller, name if self._catalog.find(name) else None, refused.code)
+            raise
+
+    async def _leave_a_trace(self, caller: Caller, action: str | None, code: str) -> None:
+        try:
+            await self._refusals.record(caller.actor, caller.channel, action, code)
+        except Exception as error:
+            # The answer does not depend on the trace. What is lost there is said here.
+            log.warning("refusal not recorded: %s %s %s", caller.channel, code, type(error).__name__)
+
+    async def _invoke(self, caller: Caller, name: str, raw: Mapping[str, object]) -> Contract:
         action = self._catalog.find(name)
         if action is None:
             raise ActionRefused("unknown_action")

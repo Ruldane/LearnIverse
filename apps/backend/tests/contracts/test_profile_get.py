@@ -9,14 +9,15 @@ from learniverse.actions.dispatcher import ActionRefused, Caller, Dispatcher
 from learniverse.bootstrap.catalog import create_catalog
 from learniverse.kernel.access import Actor
 from learniverse.modules.learners.public import Profile
+from tests.fakes.actions import Trace
 from tests.fakes.profiles import LEO, MIA, EveryProfile
 
 ADULT, SPACE = UUID(int=8), UUID(int=9)
 
 
 def get(actor: Actor, **raw: object) -> dict[str, object]:
-    dispatcher = Dispatcher(create_catalog(EveryProfile()))
-    caller = Caller(actor, frozenset({"profile:read"}))
+    dispatcher = Dispatcher(create_catalog(EveryProfile()), Trace())
+    caller = Caller(actor, frozenset({"profile:read"}), "http")
     return asyncio.run(dispatcher.invoke(caller, "profile_get", raw)).model_dump()
 
 

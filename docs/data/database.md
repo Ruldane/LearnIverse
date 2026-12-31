@@ -2,7 +2,7 @@
 
 Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.md) for the roles,
 [ADR 0008](../adr/0008-workspaces-refused-by-the-database.md) for the workspaces,
-[ADR 0009](../adr/0009-one-session-one-child.md) for the children.
+[ADR 0009](../adr/0009-one-session-one-child.md) for the children, [ADR 0012](../adr/0012-refusals-are-counted.md) for the refusals.
 
 | Database | Owner | Holds |
 |---|---|---|
@@ -13,18 +13,19 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 |---|---|---|---|
 | `postgres` | The operator, inside the container | Everything | Sign in from a service: none has its password |
 | `learniverse_owner` | `migrate` | Change the structure | Open `identity`, bypass row security |
-| `learniverse_app` | `api` | What a migration grants by name | Create, own or alter anything, open `identity` |
+| `learniverse_app` | `api`, `mcp` | What a migration grants by name | Create, own or alter anything, open `identity` |
 | `learniverse_identity` | `identity` | Everything in `identity` | Open `learniverse` |
 
 | Table | Owner module | Readers | Retention |
 |---|---|---|---|
 | `ops.alembic_version` | operations | `api`, for `/health/ready` | One row, no personal data |
+| `ops.refusals` | operations | The operator. `api` and `mcp` can only add | 30 days, or the account. See [identity](identity.md) |
 | `iam.users`, `iam.sessions`, `iam.workspaces`, `iam.memberships`, `iam.assistants` | identity | `api`, `mcp` | See [identity](identity.md) |
 | `learn.profiles` | learners | `api`, `mcp` | See [identity](identity.md#profiles) |
 
 ## Add a migration
 
-1. Add `apps/backend/migrations/versions/r0005_<what>.py` with `revision = "0005"` and `down_revision = "0004"`.
+1. Add `apps/backend/migrations/versions/r0007_<what>.py` with `revision = "0007"` and `down_revision = "0006"`.
 2. Create a schema when the first table needs it. Grant each right to `learniverse_app` by name: nothing is granted by default.
 3. Keep the previous release working. Never edit a migration that was shared.
 4. The step from each previous revision is tested on an empty schema. When a table holds rows, add a test with rows.
@@ -63,6 +64,17 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON learn.drafts TO learniverse_app;
   from a request, `actor.at(workspace_id)`, because PostgreSQL checks it. The profile never does.
 
 A person who belongs to no workspace, or names a wrong one, sees zero rows and no error.
+
+## Read the refusals
+
+How many calls were refused, for each hour. The times are in UTC, `user_id` is `iam.users.id`:
+
+```bash
+docker compose exec postgres psql --dbname learniverse --command "TABLE ops.refusals ORDER BY hour DESC, times DESC LIMIT 50"
+```
+
+`missing_scope` many times: an application insists on what it was not given. `unknown_action`: it uses a name that does not
+exist. The meaning of each code is with [its action](../mcp/tools/profile.md).
 
 ## Repair a role or change a password
 

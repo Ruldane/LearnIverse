@@ -24,7 +24,7 @@ def create_router(sign_in: SignIn, dispatcher: Dispatcher) -> APIRouter:
         name: str, arguments: Annotated[dict[str, Any], Body()], actor: Person
     ) -> dict[str, Any]:
         try:
-            result = await dispatcher.invoke(Caller(actor, SESSION_SCOPES), name, arguments)
+            result = await dispatcher.invoke(Caller(actor, SESSION_SCOPES, "http"), name, arguments)
         except ActionRefused as refused:
             raise ApiError(STATUS.get(refused.code, 409), refused.code, refused.field_errors) from None
         return result.model_dump(mode="json")

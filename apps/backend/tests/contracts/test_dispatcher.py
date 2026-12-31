@@ -12,17 +12,17 @@ from learniverse.actions.catalog import Action, Catalog, Contract
 from learniverse.actions.dispatcher import ActionRefused, BrokenResult, Caller, Dispatcher, FieldError
 from learniverse.kernel.access import Actor
 from learniverse.kernel.errors import Unavailable
-from tests.fakes.actions import ECHO, EchoInput, EchoResult
+from tests.fakes.actions import ECHO, EchoInput, EchoResult, Trace
 
 LESSON = "019b0000-0000-7000-8000-000000000001"
 SOMEBODY = Actor(UUID(int=9))
-READER = Caller(SOMEBODY, frozenset({"profile:read"}))
+READER = Caller(SOMEBODY, frozenset({"profile:read"}), "http")
 
 
 def call(
     raw: Mapping[str, object], caller: Caller = READER, name: str = "echo", action: Action[Any, Any] = ECHO
 ) -> Contract:
-    return asyncio.run(Dispatcher(Catalog([action])).invoke(caller, name, raw))
+    return asyncio.run(Dispatcher(Catalog([action]), Trace()).invoke(caller, name, raw))
 
 
 def refusal(raw: Mapping[str, object], caller: Caller = READER, name: str = "echo") -> ActionRefused:
@@ -41,7 +41,7 @@ def test_an_unknown_action_is_refused() -> None:
 
 @pytest.mark.parametrize("scopes", [frozenset(), frozenset({"profile:write"})], ids=["none", "another"])
 def test_the_right_is_checked_before_the_input_is_read(scopes: Any) -> None:
-    refused = refusal({"lesson": "wrong"}, Caller(SOMEBODY, scopes))
+    refused = refusal({"lesson": "wrong"}, Caller(SOMEBODY, scopes, "http"))
     assert (refused.code, refused.field_errors) == ("missing_scope", ())
 
 
@@ -99,3 +99,56 @@ def test_a_stopped_dependency_is_not_a_refusal() -> None:
 
     with pytest.raises(Unavailable):
         call({"lesson": LESSON}, action=replace(ECHO, handler=stopped))
+
+
+def test_a_caller_sees_the_actions_that_all_their_rights_open() -> None:
+    both: Any = frozenset({"profile:read", "profile:write"})
+    catalog = Catalog([replace(ECHO, name="write", required_scopes=both), ECHO])
+
+    def seen(*scopes: str) -> list[str]:
+        caller = Caller(None, frozenset(scopes), "mcp")
+        return [action.name for action in Dispatcher(catalog, Trace()).visible(caller)]
+
+    assert seen() == seen("profile:write") == seen("profile") == []
+    assert seen("profile:read") == ["echo"]
+    assert seen("profile:write", "profile:read") == ["echo", "write"]
+
+
+def traced(raw: Mapping[str, object], caller: Caller, name: str, trace: Trace) -> str:
+    with pytest.raises(ActionRefused) as refused:
+        asyncio.run(Dispatcher(Catalog([ECHO]), trace).invoke(caller, name, raw))
+    return refused.value.code
+
+
+def test_each_refusal_leaves_a_trace_without_what_was_sent() -> None:
+    trace = Trace()
+    nobody, weak = Caller(None, READER.scopes, "mcp"), Caller(SOMEBODY, frozenset(), "mcp")
+    traced({}, READER, "private words", trace)
+    traced({"lesson": LESSON}, weak, "echo", trace)
+    traced({"lesson": "private words"}, READER, "echo", trace)
+    traced({"lesson": LESSON}, nobody, "echo", trace)
+    assert trace.kept == [
+        (SOMEBODY, "http", None, "unknown_action"),
+        (SOMEBODY, "mcp", "echo", "missing_scope"),
+        (SOMEBODY, "http", "echo", "invalid_input"),
+        (None, "mcp", "echo", "no_active_profile"),
+    ]
+
+
+def test_a_refusal_of_the_action_itself_leaves_a_trace_and_an_answer_none() -> None:
+    async def refuse(_: Actor, __: EchoInput) -> EchoResult:
+        raise ActionRefused("too_late")
+
+    trace = Trace()
+    late = Dispatcher(Catalog([replace(ECHO, handler=refuse)]), trace)
+    with pytest.raises(ActionRefused, match="too_late"):
+        asyncio.run(late.invoke(READER, "echo", {"lesson": LESSON}))
+    asyncio.run(Dispatcher(Catalog([ECHO]), trace).invoke(READER, "echo", {"lesson": LESSON}))
+    assert trace.kept == [(SOMEBODY, "http", "echo", "too_late")]
+
+
+def test_a_refusal_is_given_even_when_its_trace_is_lost(caplog: pytest.LogCaptureFixture) -> None:
+    lost = Trace(Unavailable("database: a private name"))
+    assert traced({}, READER, "private words", lost) == "unknown_action"
+    assert "unknown_action" in caplog.text
+    assert "private words" not in caplog.text

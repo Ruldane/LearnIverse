@@ -12,7 +12,7 @@ from learniverse.kernel.access import Actor
 from learniverse.kernel.errors import Unavailable
 from learniverse.modules.identity.public import Refused
 from learniverse.transports.mcp.server import create_server
-from tests.fakes.actions import ECHO, EchoInput, EchoResult
+from tests.fakes.actions import ECHO, EchoInput, EchoResult, Trace
 from tests.fakes.assistant import call, post, talk
 from tests.fakes.oidc import ISSUER, PUBLIC
 
@@ -27,6 +27,8 @@ async def recognise(token: str) -> tuple[Actor | None, frozenset[str]]:
         raise Unavailable("sign-in service: a private address")
     if token == "nobody":
         return None, frozenset({"profile:read"})
+    if token == "weak":
+        return Actor(UUID(int=1), UUID(int=2), UUID(int=3)), frozenset({"openid"})
     if token != "child":
         raise Refused("a private reason")
     return Actor(UUID(int=1), UUID(int=2), UUID(int=3)), frozenset({"profile:read"})
@@ -37,7 +39,7 @@ async def ready() -> bool:
 
 
 def server(*actions: Action[Any, Any]) -> Starlette:
-    return create_server(Catalog(actions), recognise, ready, PUBLIC, ISSUER)
+    return create_server(Catalog(actions), Trace(), recognise, ready, PUBLIC, ISSUER)
 
 
 def failing(error: Exception) -> Action[Any, Any]:
@@ -53,6 +55,15 @@ def test_an_action_that_the_tutor_cannot_call_does_not_exist_here() -> None:
 
     assert talk(server(HIDDEN, ECHO_CALLABLE), "child", names) == ["echo"]
     assert call(server(HIDDEN, ECHO_CALLABLE), "child", "hidden", LESSON) == {"code": "unknown_action"}
+
+
+def test_a_tool_without_its_right_is_hidden_and_still_refused() -> None:
+    async def listed(client: Any) -> Any:
+        return await client.list_tools()
+
+    seen = talk(server(ECHO_CALLABLE), "weak", listed)
+    assert (seen.tools, seen.cache_scope, seen.ttl_ms) == ([], "private", 0)
+    assert call(server(ECHO_CALLABLE), "weak", "echo", LESSON)["code"] == "missing_scope"
 
 
 def test_a_token_that_no_child_is_open_to_can_do_nothing() -> None:

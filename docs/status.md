@@ -6,8 +6,8 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 
 | | |
 |---|---|
-| Active lot | T03, catalog of actions and MCP |
-| Next eligible ticket | T03-c, tools listed by right, and what a refusal leaves behind. Its sheet is to be written. |
+| Active lot | T04, learning brief and minimal teacher |
+| Next eligible ticket | T04-a, what an adult says about how a child learns. It starts with the decision asked by risk R2. Its sheet is to be written. |
 | Handoff | [T03](handoffs/T03.md) |
 | Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, opens the profile of one, and opens one to an MCP client. Nothing to learn yet |
 
@@ -30,12 +30,13 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | [T02-d](tickets/T02/T02-d.md) | done | 67 tests on profiles, real journey with Keycloak. 31 protections removed one at a time, all noticed. No content of a child exists yet |
 | [T03-a](tickets/T03/T03-a.md) | done | 41 tests on the contract and 2 on the real tables. 28 protections removed one at a time, all noticed |
 | [T03-b](tickets/T03/T03-b.md) | done | The page and a real MCP client get the same answers and refusals. Real journey with a second client and Keycloak. 54 protections removed, all noticed. Claude Code, VS Code and Copilot not tried |
+| [T03-c](tickets/T03/T03-c.md) | done | A client sees only the tools of its rights. Refusals are counted the same way on both channels, without a child or what was sent. 24 protections removed, all noticed |
 
-T03-c to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
+T04 to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 
-None of these blocks T03. The full list is in [risks](architecture/risks.md).
+None of these blocks T04. The full list is in [risks](architecture/risks.md).
 
 | Decision | Needed before |
 |---|---|

@@ -1,4 +1,4 @@
-"""An action that only exists for the tests of the catalog and the dispatcher."""
+"""An action and a trace that only exist for the tests of the catalog, the dispatcher and the channels."""
 
 from uuid import UUID
 
@@ -14,6 +14,19 @@ class EchoInput(Contract):
 class EchoResult(Contract):
     lesson: UUID
     minutes: int
+
+
+class Trace:
+    """Keeps what the dispatcher says about a refusal. `broken` raises instead."""
+
+    def __init__(self, broken: Exception | None = None) -> None:
+        self.kept: list[tuple[Actor | None, str, str | None, str]] = []
+        self._broken = broken
+
+    async def record(self, actor: Actor | None, channel: str, action: str | None, code: str) -> None:
+        if self._broken:
+            raise self._broken
+        self.kept.append((actor, channel, action, code))
 
 
 async def _echo(_: Actor, asked: EchoInput) -> EchoResult:

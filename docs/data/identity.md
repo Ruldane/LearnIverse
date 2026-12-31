@@ -32,6 +32,7 @@ this computer. Copy it without showing it:
 | `learn.profiles.alias` | Tell the children apart. A nickname, the page asks not to write the real name | With the space, deletion of one profile comes in T18 |
 | `learn.profiles.created_at` | Keep the list in the same order | Same |
 | `iam.assistants.*` | Know which child the assistants of an adult act for, and since when | With the choice, the profile or the account |
+| `ops.refusals.*` | See an application that insists: hour, channel, action, code, adult, count. No child, nothing of what was sent | At the first refusal after 30 days, or with the account |
 | Database `identity` | User name and password hash, managed by Keycloak | With the account |
 
 | Exit | What leaves |
@@ -44,8 +45,8 @@ this computer. Copy it without showing it:
 
 Consequence: a failed sign-in leaves no trace. Ten failures in a row still block the account for a while.
 
-Apart from an application that the adult connects, nothing about a space or a profile leaves this computer. No nickname is written in a log. The browser receives the
-identifier, kind and role of the person's own spaces.
+Apart from an application that the adult connects, nothing about a space or a profile leaves this computer. No nickname is
+written in a log or in the count of refusals. The browser receives the identifier, kind and role of the person's own spaces.
 
 `learniverse_app` can read and add users, not change or delete them. Disabling an account is done by the owner role today.
 
