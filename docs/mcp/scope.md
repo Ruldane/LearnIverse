@@ -23,6 +23,7 @@ A client sees only the tools whose rights its token has. The dispatcher checks t
 | Obtain a shell, a file system path or a database query | Not an educational action |
 | Call development agents or repository tools | Different team, different trust boundary |
 | Read or write what an adult says about how a child learns | It can sound like a label, and it leaves this computer with an application. [ADR 0013](../adr/0013-a-brief-is-closed-choices.md) |
+| Follow a job (`job_get`, `job_cancel`) | Nobody can ask for a job yet. Both come with the first one. [ADR 0018](../adr/0018-the-history-of-a-job.md) |
 
 An action that exists in the product and is not callable by the tutor is added here with its reason.
 

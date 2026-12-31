@@ -1,9 +1,11 @@
-"""What a worker needs from the place that keeps the jobs."""
+"""What a worker, and a person who waits, need from the place that keeps the jobs."""
 
 from collections.abc import Sequence
 from typing import Protocol
+from uuid import UUID
 
-from learniverse.modules.operations.domain import Job
+from learniverse.kernel.access import Actor
+from learniverse.modules.operations.domain import Job, JobNews
 
 
 class JobQueue[Effect](Protocol):
@@ -18,3 +20,8 @@ class JobQueue[Effect](Protocol):
 
     async def give_up(self, job: Job, failure: str, retry_in: float | None, /) -> None:
         """End the attempt. Nothing happens when another worker has the job."""
+
+
+class JobEvents(Protocol):
+    async def since(self, actor: Actor, job: UUID, number: int, /) -> JobNews | None:
+        """What happened after this number. None when this person has no such job."""

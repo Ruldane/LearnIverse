@@ -22,6 +22,7 @@ from learniverse.modules.identity.public import SignIn
 from learniverse.modules.learners.adapters.briefs import PostgresBriefs
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
 from learniverse.modules.learners.adapters.starting_paces import PostgresStartingPaces
+from learniverse.modules.operations.adapters.job_events import PostgresJobEvents
 from learniverse.modules.operations.adapters.receipts import PostgresReceipts
 from learniverse.modules.operations.adapters.refusals import PostgresRefusals
 from learniverse.modules.teachers.adapters.chosen import PostgresChosenTeachers
@@ -32,6 +33,7 @@ from learniverse.transports.http import (
     briefs,
     errors,
     health,
+    jobs,
     me,
     profiles,
     workspaces,
@@ -72,6 +74,7 @@ def build(database: URL, oidc: OidcSettings, transport: httpx2.AsyncBaseTranspor
     catalog = create_catalog(children, PostgresStartingPaces(begin), PostgresChosenTeachers(begin))
     dispatcher = Dispatcher(catalog, PostgresRefusals(begin), PostgresReceipts(begin))
     business.include_router(actions.create_router(sign_in, dispatcher))
+    business.include_router(jobs.create_router(sign_in, PostgresJobEvents(begin)))
     app.include_router(business)
     return app
 

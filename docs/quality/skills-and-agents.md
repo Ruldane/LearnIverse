@@ -8,7 +8,7 @@ here, incomplete, or that preloads an unknown skill. A valid shape does not prov
 | Skill | Open it when | Behavior test |
 |---|---|---|
 | `architecture-audit` | An audit or a health check is requested | Yes, see [audit-skill-evaluation.md](audit-skill-evaluation.md) |
-| `learniverse-system-design` | A boundary, service, storage or dependency changes | Used in T01, T01-d, T02-b and T05-a, effect not measured |
+| `learniverse-system-design` | A boundary, service, storage or dependency changes | Used in T01, T01-d, T02-b, T05-a and T05-c, effect not measured |
 | `ai-system-design` | A model call, prompt, tool or agent graph changes | Not yet, first use in T11 |
 | `context-engineering` | Something enters or leaves a model context | Not yet, first use in T10 |
 | `interaction-design` | A screen, universe or activity block changes | Used in T01-c and T04-a to T04-c, effect not measured |
@@ -16,7 +16,7 @@ here, incomplete, or that preloads an unknown skill. A valid shape does not prov
 | `data-architecture` | A table, policy, migration or job queue changes | Used in T02-a to T02-d, T04-a to T04-c, T05-a and T05-b, effect not measured |
 | `curriculum-review` | A source, country, program or alignment changes | Used in T04-b, effect not measured |
 | `small-diff-review` | A slice is ready | Used in T01-b, effect not measured |
-| `privacy-review` | A child, consent, provider or export is concerned | Used in T01-a, T02-b to T04-c, effect not measured |
+| `privacy-review` | A child, consent, provider or export is concerned | Used in T01-a, T02-b to T04-c and T05-c, effect not measured |
 
 ## Project agents
 

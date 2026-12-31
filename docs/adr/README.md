@@ -21,5 +21,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0015](0015-a-child-chooses-a-written-teacher.md) | A child chooses a written teacher | Accepted |
 | [0016](0016-a-job-is-finished-by-its-last-claim.md) | A job is finished by its last claim, in the transaction that writes its effect | Accepted |
 | [0017](0017-one-request-one-effect.md) | A change and its receipt are one transaction, for every channel | Accepted |
+| [0018](0018-the-history-of-a-job.md) | The database writes the history of a job, and a reader comes back by number | Accepted |
 
 Template: [0000-template.md](0000-template.md).

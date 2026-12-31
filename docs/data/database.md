@@ -5,7 +5,7 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 [ADR 0009](../adr/0009-one-session-one-child.md) for the children, [ADR 0012](../adr/0012-refusals-are-counted.md) for the refusals,
 [ADR 0013](../adr/0013-a-brief-is-closed-choices.md) for what adults say,
 [ADR 0016](../adr/0016-a-job-is-finished-by-its-last-claim.md) for the jobs, [ADR 0017](../adr/0017-one-request-one-effect.md) for
-the receipts.
+the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of a job.
 
 | Database | Owner | Holds |
 |---|---|---|
@@ -23,7 +23,8 @@ the receipts.
 |---|---|---|---|
 | `ops.alembic_version` | operations | `api`, for `/health/ready` | One row, no personal data |
 | `ops.refusals` | operations | The operator. `api` and `mcp` can only add | 30 days, or the account. See [identity](identity.md) |
-| `ops.jobs` | operations | The operator. The application has five functions and no right on the table | With the child, the account or the space. No other end yet |
+| `ops.jobs` | operations | The operator. The application has six functions and no right on the table | With the child, the account or the space. No other end yet |
+| `ops.job_events` | operations | The person who asked for the job, through `ops.follow_job` | With the job. A trigger writes it, nobody changes it |
 | `ops.receipts` | operations | `api`, `mcp`, for the child of the session only | One day, then erased at the next change of the same child. With the child or the account |
 | `iam.users`, `iam.sessions`, `iam.workspaces`, `iam.memberships`, `iam.assistants` | identity | `api`, `mcp` | See [identity](identity.md) |
 | `learn.briefs` | learners | `api`, for adults only. `api` and `mcp` learn where the child of the session starts from `learn.starting_pace` | With the profile, or when an adult erases it. See [identity](identity.md#profiles) |
@@ -98,6 +99,28 @@ three times on this job. `broken`: a defect, the log of the worker has the same 
 
 A module that asks for a job calls `ops.ask_job(kind, target)` in the transaction that writes what the job is about. The target
 is the identifier of that row.
+
+## Follow a job
+
+`GET /api/v1/jobs/{id}/events`, for the person who asked for it, as a stream of events:
+
+```text
+data: {"number": 2, "state": "running", "attempt": 1, "failure": null, "at": "2026-12-31T12:00:00+00:00"}
+id: 2
+retry: 1000
+```
+
+States: `queued`, `running`, `completed`, `failed`. `queued` with a `failure` means that it will be tried again.
+
+| Answer | When |
+|---|---|
+| 200 | The events after `Last-Event-ID`, then the next ones, for a minute at most |
+| 204 | The job has ended and everything was seen. A browser stops coming back |
+| 401 `not_signed_in`, 404 `no_such_job` | Also ends a stream that is open. A job of somebody else does not exist |
+| 422 `invalid_request` | `Last-Event-ID` is not a number that we give |
+
+A page that uses it opens the stream again after a wait when the browser gives up (`readyState` 2 before the end of the job), and
+ignores the numbers that it already showed.
 
 ## Repair a role or change a password
 

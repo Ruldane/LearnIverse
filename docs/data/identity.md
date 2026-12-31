@@ -37,6 +37,7 @@ this computer. Copy it without showing it:
 | `iam.assistants.*` | Know which child the assistants of an adult act for, and since when | With the choice, the profile or the account |
 | `ops.refusals.*` | See an application that insists: hour, channel, action, code, adult, count. No child, nothing of what was sent | At the first refusal after 30 days, or with the account |
 | `ops.jobs.*` | Finish long work once: who asked, for which child, kind, an identifier, state, times. No content | With the child, the account or the space |
+| `ops.job_events.*` | Say where the work is: a number, a state, an attempt, a code, a time. No content | With the job |
 | `ops.receipts.*` | Make a change once: child, adult, action, identifier, a digest of the request, the answer in codes, time | One day, then at the next change of the same child. With the child or the account |
 | Database `identity` | User name and password hash, managed by Keycloak | With the account |
 

@@ -1,7 +1,7 @@
 """Who sends this request, and what a child cannot do."""
 
 from collections.abc import Awaitable, Callable
-from typing import Annotated
+from typing import Annotated, Protocol
 
 from fastapi import Cookie
 
@@ -14,7 +14,11 @@ SessionCookie = Annotated[str, Cookie(alias=SESSION)]
 Check = Callable[[str], Awaitable[Actor]]
 
 
-def anybody(sign_in: SignIn) -> Check:
+class Sessions(Protocol):
+    async def actor_of(self, token: str, /) -> Actor | None: ...
+
+
+def anybody(sign_in: Sessions) -> Check:
     async def signed_in(session: SessionCookie = "") -> Actor:
         actor = await sign_in.actor_of(session)
         if actor is None:
