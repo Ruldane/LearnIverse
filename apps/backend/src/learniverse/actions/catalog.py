@@ -1,0 +1,106 @@
+"""The closed list of what a page, an MCP client or the tutor can ask for."""
+
+import re
+from collections.abc import Awaitable, Callable, Iterable, Iterator
+from dataclasses import dataclass
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict
+
+from learniverse.kernel.access import Actor
+
+type Scope = Literal["profile:read"]
+
+# The narrowest rule of the channels: MCP clients and model providers both accept it.
+NAME = re.compile(r"[a-z][a-z0-9_]{0,63}")
+# What the dispatcher can guarantee today. Write the protection first, then widen this.
+ENFORCED = {
+    "risk": "read",
+    "consent_purposes": frozenset(),
+    "cost_class": "free",
+    "supports_async": False,
+    "audit_kind": "none",
+}
+
+
+class Contract(BaseModel):
+    """What enters or leaves an action. An unknown field is an error, never ignored.
+
+    The text under each class is public: MCP clients and models read it in the schema.
+    """
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True, revalidate_instances="always")
+
+
+class InvalidAction(Exception):
+    """A mistake of a developer, found when the process starts."""
+
+
+@dataclass(frozen=True, kw_only=True)
+class Action[Asked: Contract, Given: Contract]:
+    """No default: whoever adds an action answers each question."""
+
+    name: str
+    version: int
+    summary: str
+    input_model: type[Asked]
+    output_model: type[Given]
+    required_scopes: frozenset[Scope]
+    risk: Literal["read", "write", "sensitive"]
+    consent_purposes: frozenset[str]
+    cost_class: str
+    supports_async: bool
+    audit_kind: str
+    agent_callable: bool
+    handler: Callable[[Actor, Asked], Awaitable[Given]]
+
+    def contract(self) -> dict[str, Any]:
+        """What others rely on, in JSON types. The recorded copy is in `contracts/actions/`."""
+        return {
+            "name": self.name,
+            "version": self.version,
+            "summary": self.summary,
+            "input_schema": self.input_model.model_json_schema(mode="validation"),
+            "output_schema": self.output_model.model_json_schema(mode="serialization"),
+            "required_scopes": sorted(self.required_scopes),
+            "risk": self.risk,
+            "consent_purposes": sorted(self.consent_purposes),
+            "cost_class": self.cost_class,
+            "supports_async": self.supports_async,
+            "audit_kind": self.audit_kind,
+            "agent_callable": self.agent_callable,
+        }
+
+
+class Catalog:
+    """Built by hand when the process starts. Nothing is discovered."""
+
+    def __init__(self, actions: Iterable[Action[Any, Any]]) -> None:
+        self._actions: dict[str, Action[Any, Any]] = {}
+        for action in actions:
+            _check(action)
+            if action.name in self._actions:
+                raise InvalidAction(f"{action.name}: declared twice")
+            self._actions[action.name] = action
+
+    def __iter__(self) -> Iterator[Action[Any, Any]]:
+        return iter(sorted(self._actions.values(), key=lambda action: action.name))
+
+    def find(self, name: str) -> Action[Any, Any] | None:
+        return self._actions.get(name)
+
+
+def _check(action: Action[Any, Any]) -> None:
+    clear = {
+        "name": NAME.fullmatch(action.name),
+        "version": action.version >= 1,
+        "summary": action.summary.strip(),
+        # An action open to everybody would be a decision: none was taken.
+        "required_scopes": action.required_scopes,
+    }
+    for field, value in clear.items():
+        if not value:
+            raise InvalidAction(f"{action.name}: {field} is missing or not possible")
+    for field, limit in ENFORCED.items():
+        if getattr(action, field) != limit:
+            raise InvalidAction(f"{action.name}: nothing enforces this {field} yet")

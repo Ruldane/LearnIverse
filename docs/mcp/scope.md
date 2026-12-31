@@ -1,6 +1,6 @@
 # MCP scope
 
-State: no MCP server exists. The first tool is `profile_get`, delivered by T03.
+State: no MCP server exists. The first action, [`profile_get`](tools/profile.md), is in the catalog. Its tool comes with T03-b.
 Source: blueprint card [s08b](../../references/blueprint/v1/s08b.md).
 
 ## Parity rule
@@ -19,3 +19,16 @@ refusal. A merge is blocked when an action marked `agent_callable` has no tool o
 | Call development agents or repository tools | Different team, different trust boundary |
 
 An action that exists in the product and is not callable by the tutor is added here with its reason.
+
+| Action | Reason |
+|---|---|
+| `profile_get` | For now only: `agent_callable` becomes true with its MCP tool and its parity test, T03-b |
+
+## Add an action
+
+1. Declare it in `modules/<module>/actions/<name>.py` and add it to `bootstrap/catalog.py`.
+2. If it needs a consent, a budget, an approval, a job or an audit, the process refuses to start: write that protection
+   first, then widen `ENFORCED` in `actions/catalog.py`.
+3. Run `backend-checks`. The failing test shows the contract to record in `contracts/actions/`. Once others use it, a
+   change that breaks them needs a new version, and the old file stays.
+4. Describe it in `tools/<family>.md`. The text under an input or a result class is public.

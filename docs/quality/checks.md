@@ -22,7 +22,8 @@ Three files written by a package manager are exempt from `lines`, by exact path,
 ## Backend
 
 `docker compose run --rm --build backend-checks` runs the types and tests of `apps/backend`, offline, with the locked
-dependencies. Keep `--build`: the image holds a copy of the code, so without it an old copy is tested.
+dependencies. It also compares each action with its recorded contract in `contracts/actions/`. Keep `--build`: the image
+holds a copy of the code, so without it an old copy is tested.
 
 ```bash
 docker compose -f infra/compose/integration.yaml up --build --exit-code-from integration
@@ -52,7 +53,7 @@ docker compose start identity
 through the proxy. It plays the role of the `smoke` check of the blueprint. It signs in with the fictional
 accounts, at the address of `PUBLIC_URL`. Always choose one group: `@up`, `@down` (API stopped) or `@identity-down`.
 
-Checks named in the blueprint and not built yet: `mcp-parity` (T03).
+Checks named in the blueprint and not built yet: `mcp-parity` (T03-b).
 
 ## On GitHub
 

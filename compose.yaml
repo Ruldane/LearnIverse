@@ -172,6 +172,7 @@ services:
     image: learniverse-backend-checks
     profiles: [tools]
     network_mode: none
+    volumes: ["./contracts:/contracts:ro"]
 
   # Format, lint, types, import rules and component tests of the web application.
   web-checks:

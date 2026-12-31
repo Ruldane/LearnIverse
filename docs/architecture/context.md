@@ -28,7 +28,7 @@ flowchart TD
 |---|---|---|
 | Browser to api | Session cookie, CSRF check, identity resolved on the server | Done, [ADR 0007](../adr/0007-sign-in-through-the-api.md) |
 | MCP client to mcp | OAuth, audience of this resource, scopes | T03-b |
-| Any channel to an action | One dispatcher: rights, consent, budget, idempotency | T03 |
+| Any channel to an action | One dispatcher: rights, consent, budget, idempotency | Rights, input and result done, [ADR 0010](../adr/0010-one-contract-per-action.md). The rest comes with the first action that needs it |
 | Worker to a learner document | Rights checked again when the job starts and before it publishes | T05 |
 | Extractor | Receives one byte stream. No key, no database, no outgoing network | T08 |
 | Worker to gateway | Minimized payload, purpose and budget. Keys stay in the gateway | T11 |

@@ -18,7 +18,8 @@ Open the row that matches your question. Do not read the whole table of contents
 | Which skill or agent applies? | [quality/skills-and-agents.md](quality/skills-and-agents.md) |
 | What does each check prove? | [quality/checks.md](quality/checks.md) |
 | How does the AI decide? | [ai/INDEX.md](ai/INDEX.md) |
-| What is exposed over MCP, what is excluded? | [mcp/scope.md](mcp/scope.md) |
+| What is exposed over MCP, what is excluded, how to add an action? | [mcp/scope.md](mcp/scope.md) |
+| What does an action take, return and refuse? | [mcp/tools/](mcp/tools/profile.md) |
 | Where is the original specification? | [../references/INDEX.md](../references/INDEX.md) |
 | Which roles and tables exist, who reads them? | [data/database.md](data/database.md) |
 | Who can sign in, what is kept about them and the children? | [data/identity.md](data/identity.md) |
