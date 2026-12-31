@@ -7,9 +7,13 @@ git clone <repository-url> learniverse
 cd learniverse
 git status --short --branch
 docker compose version
+docker compose -f infra/compose/bootstrap.yaml run --rm bootstrap init
 docker compose build checks
 docker compose run --rm checks all
 ```
+
+`bootstrap init` creates `.env` and the local passwords in `.secrets/`. Run it as often as you want: it never changes an
+existing value. On Linux with a user id other than 1000, export `LOCAL_UID` and `LOCAL_GID` first.
 
 Expected result: every check prints `ok` and the last line says `all checks passed`.
 The build needs Internet access once. The checks run without network.
@@ -20,8 +24,8 @@ Then read, in this order: `AGENTS.md`, `docs/status.md`, the handoff of the acti
 
 - The original `LEARNIVERSE_MASTER_PLAN.md`. The versioned cards in `references/blueprint/v1/` replace it.
 - Any key, document, database volume or model weight.
-- The application itself. The bootstrap, `model-init`, `doctor` and `seed-demo` commands of blueprint card
-  [s19](../../references/blueprint/v1/s19.md) are targets of T01 and later. They do not exist yet.
+- The application itself. The `model-init`, `doctor` and `seed-demo` commands of blueprint card
+  [s19](../../references/blueprint/v1/s19.md) are targets of later tickets. They do not exist yet.
 
 ## Known problems
 

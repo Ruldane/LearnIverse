@@ -17,10 +17,12 @@ Git and Docker with Compose v2. Python and Node are not needed on the host.
 ## Commands available today
 
 ```bash
+docker compose -f infra/compose/bootstrap.yaml run --rm bootstrap init
 docker compose build checks
 docker compose run --rm checks all
 ```
 
+`bootstrap init` creates the missing local settings and passwords, and never changes an existing one.
 `checks` has no network access and reads the repository in read-only mode.
 Run `docker compose run --rm checks --help` for the list of individual checks.
 

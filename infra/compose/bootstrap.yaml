@@ -1,0 +1,18 @@
+# Stands alone on purpose: it must work before .env and .secrets exist.
+name: learniverse-bootstrap
+
+services:
+  bootstrap:
+    image: python:3.13-slim@sha256:2d44738ebf4ce5f63b9d9ea871e9c7cfdc0426f7b0c97cac915fd88ded1d86bb
+    # On Linux, set LOCAL_UID and LOCAL_GID when your user id is not 1000.
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    working_dir: /repo
+    volumes:
+      - ../..:/repo
+    entrypoint: ["python", "-m", "scripts.bootstrap"]
