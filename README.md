@@ -1,45 +1,189 @@
-# Learniverse
+<p align="center">
+  <img src="docs/images/cover.webp" width="100%" alt="A school sheet on a cutting mat with Learniverse written by hand, next to the start page in English and in French.">
+</p>
 
-An international AI tutor. A family photographs a worksheet, a child works with a teacher they chose,
-the teacher separates reading difficulty from math level, proposes an activity, watches the answer and adapts.
-A teacher can inspect every objective, its source and its answer key, then publish a version to a class.
-An adult can use the same product without any school.
+<p align="center">
+  <b>A child photographs a worksheet. A teacher they chose explains it, proposes an activity, watches the answer and adapts.</b>
+</p>
 
-## State of the project
+<p align="center">
+  <a href="#start-it">Start it</a> ·
+  <a href="#what-works-today">What works today</a> ·
+  <a href="#how-it-is-built">How it is built</a> ·
+  <a href="#rules-that-protect-learners">Protection of learners</a> ·
+  <a href="#the-road-ahead">Road ahead</a> ·
+  <a href="docs/INDEX.md">Documentation</a>
+</p>
 
-Foundations, and a start page that shows whether the server answers. There is nothing to learn in it yet.
-[docs/status.md](docs/status.md) is the only place that says what works, with its evidence.
+<p align="center">
+  <img alt="Under construction" src="https://img.shields.io/badge/state-under_construction-c2185b">
+  <img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-23306b">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-23306b">
+  <img alt="TypeScript 6" src="https://img.shields.io/badge/TypeScript-6-23306b">
+  <img alt="PostgreSQL 18" src="https://img.shields.io/badge/PostgreSQL-18-23306b">
+  <img alt="Keycloak 26.8" src="https://img.shields.io/badge/Keycloak-26.8-23306b">
+  <img alt="Only Docker is needed" src="https://img.shields.io/badge/you_need-only_Docker-1f46c7">
+</p>
 
-## Requirements
+> [!IMPORTANT]
+> **There is nothing to learn here yet.** The foundations are built: you can start the application, sign in with a
+> fictional account and sign out. No AI model is connected. Never enter real information about anyone.
 
-Git and Docker with Compose v2. Python and Node are not needed on the host.
+## The idea
 
-## Commands available today
+A wrong answer in math is not always a math problem. Sometimes the child did not understand the sentence.
+Learniverse is designed to tell the two apart, and to change the way it explains instead of repeating itself louder.
+
+| Who | What Learniverse is meant to do for them |
+|---|---|
+| **A family** | Photograph the worksheet, choose a teacher, and get an activity that fits the child, not the average |
+| **A teacher** | See every objective, its source and its answer key, then publish a version to a class |
+| **An adult** | Learn with the same tools, without any school |
+
+This is the goal. The next section is the truth.
+
+## What works today
+
+<p align="center">
+  <img src="docs/images/sign-in.webp" width="720" alt="Animation: the start page writes its answers by hand, a fictional parent signs in, and the page then answers: yes, you are.">
+</p>
+
+<p align="center"><sub>Recorded in the real application. The page looks like a school sheet, and answers by hand.</sub></p>
+
+| | State |
+|---|---|
+| Start page in English and French, usable with a keyboard and on a small phone | ✅ Works |
+| Sign in and sign out, with fictional accounts | ✅ Works |
+| Database with one restricted role per process, and migrations | ✅ Works |
+| Private spaces that cannot see each other | ⬜ Next |
+| Profiles, teachers, lessons, worksheets, photos, any AI | ⬜ Not written |
+
+[docs/status.md](docs/status.md) is the only place that says "done", always with evidence that can be replayed.
+
+## Start it
+
+You need Git and Docker with Compose v2. No Python, no Node, no provider key.
 
 ```bash
+git clone https://github.com/Ruldane/LearnIverse.git learniverse
+cd learniverse
 docker compose -f infra/compose/bootstrap.yaml run --rm bootstrap init
+docker compose up --detach --wait --build
+```
+
+Open <http://127.0.0.1:8080>. The first answer should be "Yes, it answers."
+
+`bootstrap init` makes the settings and passwords of your computer. They stay in `.env` and `.secrets/`, which Git ignores.
+
+**Sign in** as `demo-parent` or `demo-teacher`. Their password was made on your computer. Copy it without showing it:
+
+| System | Command |
+|---|---|
+| Windows, in PowerShell | `Get-Content .secrets/identity_demo_password \| Set-Clipboard` |
+| macOS | `pbcopy < .secrets/identity_demo_password` |
+| Linux | `xclip -selection clipboard < .secrets/identity_demo_password` |
+
+**Stop** with `docker compose stop`. Your data stays.
+
+Port 8080 busy? Change `EDGE_PORT` in `.env`, then start again. Any other problem:
+[known problems](docs/runbooks/fresh-clone.md#known-problems).
+
+## How it is built
+
+This is what runs today. One door is open, on your computer only.
+
+```mermaid
+flowchart LR
+    You(["Your browser"]) -->|"127.0.0.1:8080"| Edge["edge<br/>the only open port"]
+    Edge --> Web["web<br/>React page"]
+    Edge --> API["api<br/>FastAPI"]
+    Edge -->|"sign-in pages only"| ID["identity<br/>Keycloak"]
+    API --> ID
+    API --> DB[("PostgreSQL<br/>no way out")]
+    ID --> DB
+    Migrate["migrate<br/>runs once"] --> DB
+```
+
+- **One application, clear modules.** A module reaches another one through its public file only. A test refuses the rest.
+- **One catalog of actions.** The website, the tutor and MCP clients will all go through the same door, with the same rights.
+- **The model proposes, the server decides.** No text written by a model will choose a right, a budget or a tool.
+
+The first rule is checked today. The two others shape the code to come.
+See the [target design](docs/architecture/context.md) and [why each choice was made](docs/adr/README.md).
+
+## Rules that protect learners
+
+Learniverse is designed for children too, so protection comes before features.
+
+| Already enforced | Comes with the feature that needs it |
+|---|---|
+| Sign-in keeps an opaque identifier, no name and no email | Rights checked again by the database, row by row |
+| No token is stored in the browser, and scripts cannot read the session | Answer keys never sent to a learner |
+| Every process reads its own passwords only | Provider keys readable by one process only |
+| The database has no way out to the Internet | Documents and web pages treated as data, never as orders |
+
+One question is still open on purpose: what the tutor must do when a child reveals distress or danger. It has to be answered
+before a real model speaks to anyone. It is the first line of the [open risks](docs/architecture/risks.md).
+
+## How a step becomes "done"
+
+1. A test fails first, for the expected reason.
+2. The smallest change makes it pass.
+3. Protections are removed one at a time in a copy, to see whether a test notices.
+4. The result is started again from a new clone.
+5. The ticket says what was proven, **and what was not tested**.
+
+For sign-in, twenty protections were removed that way. Nineteen were noticed at once. The twentieth showed a weak test, which
+was then made stronger. The whole story is in [ticket T02-b](docs/tickets/T02/T02-b.md).
+
+<details>
+<summary><b>Run every check yourself</b></summary>
+
+```bash
 docker compose build checks
 docker compose run --rm checks all
 docker compose run --rm --build backend-checks
 docker compose run --rm --build web-checks
 docker compose -f infra/compose/integration.yaml up --build --exit-code-from integration
 docker compose -f infra/compose/integration.yaml down
-docker compose up --detach --wait --build
 ```
 
-Then open <http://127.0.0.1:8080>. When this port is busy, change `EDGE_PORT` in `.env`.
+With the application running, the tests in a real browser:
 
-`bootstrap init` creates the missing local settings and passwords, and never changes an existing one.
-`checks` has no network access and reads the repository in read-only mode.
-`backend-checks` and `web-checks` run the types and tests of each application. `docker compose stop` stops it.
-Run `docker compose run --rm checks --help` for the list of individual checks.
+```bash
+docker compose run --rm --build e2e --grep @up
+```
 
-## Where to go next
+[What each check proves](docs/quality/checks.md)
 
-| You want to | Open |
+</details>
+
+## The road ahead
+
+```mermaid
+flowchart LR
+    A["Foundations<br/>T00 to T02"] --> B["First lesson on fractions<br/>and its worksheet<br/>T03 to T07"]
+    B --> C["Lessons from your own<br/>documents, with AI<br/>T08 to T13"]
+    C --> D["Voice, family space,<br/>classroom<br/>T14 to T22"]
+    D --> E["Pilot, then marketplace<br/>T23 and T24"]
+    style A fill:#bfe3d3,stroke:#23306b,color:#23306b
+```
+
+We are in the first box. The first lesson will work without any AI key. There is no date: a step ends when it is proven.
+The full order is in the [roadmap](docs/tickets/roadmap.md).
+
+## Find your way
+
+| Folder | What is inside |
 |---|---|
-| Contribute, as a human or an agent | [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Find a document | [docs/INDEX.md](docs/INDEX.md) |
-| Resume work on a new computer | [docs/runbooks/fresh-clone.md](docs/runbooks/fresh-clone.md) |
-| Understand the design | [docs/architecture/context.md](docs/architecture/context.md) |
-| Report a vulnerability | [SECURITY.md](SECURITY.md) |
+| [`apps/web`](apps/web) | The page, in React |
+| [`apps/backend`](apps/backend) | The API and the database migrations, in Python |
+| [`infra`](infra) | The proxy, the database roles, the sign-in service |
+| [`docs`](docs/INDEX.md) | Decisions, tickets, evidence, design |
+| [`references/blueprint`](references/INDEX.md) | The original plan, in short cards, in French |
+| [`.claude`](.claude) | Skills and roles for the coding agents that work here |
+
+People and coding agents follow the same contract: [AGENTS.md](AGENTS.md). To contribute, start with
+[CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, read [SECURITY.md](SECURITY.md) first, and open no public issue.
+
+**License:** none has been chosen yet. Until then, the code can be read here, but no permission to reuse it is given.

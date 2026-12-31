@@ -3,7 +3,7 @@
 You need Git and Docker with Compose v2. Nothing else, and no provider key.
 
 ```bash
-git clone <repository-url> learniverse
+git clone https://github.com/Ruldane/LearnIverse.git learniverse
 cd learniverse
 git status --short --branch
 docker compose version
