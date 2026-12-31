@@ -26,7 +26,7 @@ flowchart TD
 
 | Boundary | Rule | Proof expected |
 |---|---|---|
-| Browser to api | Session cookie, CSRF check, identity resolved on the server | T02-b |
+| Browser to api | Session cookie, CSRF check, identity resolved on the server | Done, [ADR 0007](../adr/0007-sign-in-through-the-api.md) |
 | MCP client to mcp | OAuth, audience of this resource, scopes | T03-b |
 | Any channel to an action | One dispatcher: rights, consent, budget, idempotency | T03 |
 | Worker to a learner document | Rights checked again when the job starts and before it publishes | T05 |

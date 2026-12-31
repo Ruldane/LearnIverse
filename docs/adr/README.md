@@ -10,5 +10,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0004](0004-checks-container.md) | Checks run in one offline, read-only container | Accepted |
 | [0005](0005-one-local-entry.md) | One local entry, declared networks, web tooling | Accepted |
 | [0006](0006-database-roles-and-migrations.md) | One database role per purpose, migrations that only go forward | Accepted |
+| [0007](0007-sign-in-through-the-api.md) | Sign-in goes through the API, sessions live in our database | Accepted |
 
 Template: [0000-template.md](0000-template.md).

@@ -16,14 +16,14 @@ Reviewed on 2026-12-31 against blueprint edition 1.0. A row leaves the table onl
 | Id | Severity | Risk | Early test |
 |---|---|---|---|
 | R5 | High | Filtering rights after an approximate vector search returns too few rows, or tempts someone to widen access | T10: exact search under row level security first. Index only after a recall comparison |
-| R6 | High | MCP authorization depends on what Keycloak really supports for resource audiences and client registration. Not verified | Spike at the start of T03-b with a real MCP client, before the transport is written |
+| R6 | High | MCP authorization depends on what Keycloak really supports for resource audiences and client registration. Not verified | Spike at the start of T03-b with a real MCP client, before the transport is written. `edge` must then open the discovery and token addresses, closed since T02-b |
 | R7 | High | A provider call that times out may have been billed. Exactly once is impossible across a remote call | T11: durable receipt, and an explicit "unknown receipt" state instead of a silent retry |
 | R8 | Medium | The Deep Agents SDK adds default capabilities such as a general purpose subagent and a file system | T17: startup probe that lists effective tools per role and refuses to start on an unexpected one |
 | R9 | Medium | The initial embedding model is small. Recall may be weak in less represented languages | T10: recall per language, never one global figure |
 | R10 | Medium | Five Compose networks per stack can exhaust the default Docker address pools on a busy machine. 33 networks were present on the first one | Handled since T01-c: small declared ranges, started next to the other projects ([ADR 0005](../adr/0005-one-local-entry.md)). Each new network needs a declared range |
 | R11 | Medium | CI is described for GitHub, and the repository has no remote yet | T01-d writes the workflow. It stays "never executed" until the owner chooses a host |
 | R12 | Medium | No security contact and no software license are defined | Owner, before the repository is shared |
-| R13 | High | Restoring a backup is planned in T23, but real accounts can exist from T02-b. A lost volume would lose them | Before the first real family uses the application: a backup and one tested restore. Synthetic accounts only until then |
+| R13 | High | Restoring a backup is planned in T23, but real accounts can exist from T02-b. A lost volume would lose them | Before the first real family uses the application: a backup and one tested restore. Synthetic accounts only until then, said on the start page |
 
 ## Decisions of the plan that were changed
 

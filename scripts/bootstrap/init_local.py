@@ -11,6 +11,8 @@ LOCAL_SECRETS = (
     "postgres_app_password",
     "postgres_identity_password",
     "identity_admin_password",
+    "identity_client_secret",
+    "identity_demo_password",
     "session_key",
 )
 

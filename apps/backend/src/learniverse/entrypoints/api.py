@@ -4,29 +4,45 @@ import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+import httpx2
+from fastapi import APIRouter, Depends, FastAPI
+from sqlalchemy.engine import URL
 
+from learniverse.adapters.oidc.provider import OidcProvider
+from learniverse.adapters.oidc.settings import OidcSettings, oidc_settings
 from learniverse.adapters.postgres.connection import async_engine, database_url
 from learniverse.adapters.postgres.readiness import schema_is_ready
-from learniverse.transports.http import health
+from learniverse.modules.identity.adapters.repository import PostgresSessions
+from learniverse.modules.identity.public import SignIn
+from learniverse.transports.http import auth, errors, health
 
 
 def create_app(is_ready: health.Probe) -> FastAPI:
     # The schema is generated into contracts/, never served by the running process.
     app = FastAPI(title="Learniverse API", openapi_url=None)
+    errors.install(app)
     app.include_router(health.create_router(is_ready))
     return app
 
 
-def from_environment() -> FastAPI:
-    """Starts even when the database is down: the probe says so, and the process recovers alone."""
-    engine = async_engine(database_url(os.environ))
+def build(database: URL, oidc: OidcSettings, transport: httpx2.AsyncBaseTransport | None = None) -> FastAPI:
+    """Starts even when the database or the sign-in service is down, and recovers alone."""
+    engine = async_engine(database)
+    provider = OidcProvider(oidc, transport)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         yield
+        await provider.aclose()
         await engine.dispose()
 
     app = create_app(lambda: schema_is_ready(engine))
     app.router.lifespan_context = lifespan
+    business = APIRouter(prefix="/api/v1", dependencies=[Depends(errors.business_rules(oidc.public_url))])
+    business.include_router(auth.create_router(SignIn(provider, PostgresSessions(engine)), oidc.public_url))
+    app.include_router(business)
     return app
+
+
+def from_environment() -> FastAPI:
+    return build(database_url(os.environ), oidc_settings(os.environ))

@@ -15,7 +15,7 @@ This is the entry of the product, not one of its learning universes. Those are d
 | Structure | Verdict |
 |---|---|
 | Status page with one card per service | Rejected: a dashboard, it speaks to an operator |
-| Worksheet with three numbered questions | Chosen: one reading order, no layout change on a phone |
+| Worksheet with numbered questions | Chosen: one reading order, no layout change on a phone |
 
 ## States
 
@@ -25,13 +25,20 @@ This is the entry of the product, not one of its learning universes. Those are d
 | Server answers | "Yes, it answers." in pen |
 | Server stopped, slow or replaced by another page | "No, it cannot be reached." in red, what to do, and the button |
 
-The answer is announced to screen readers. Color is never the only sign.
+| Signed out | "Not yet." and the link to sign in |
+| Signed in | "Yes, you are." and the button to sign out |
+| Session unknown | "Impossible to say." in red, and no action |
+| Sign-in failed, service down, sign-out incomplete | One sentence with a red line, with what to do |
+
+The answer about the server is announced to screen readers. Color is never the only sign.
 
 ## Rules to keep
 
 - Handwriting for short answers only. Its baseline sits on a strong line: change `--u`, never the font size alone.
 - Fonts are served by the application. The content security policy refuses any other origin and any inline style.
 - The language is in the address (`?lang=fr`), then taken from the browser. Nothing is stored on the device.
+- Signing in is a link and signing out a form: both work without our script.
+- The page of Keycloak takes our colors, `infra/identity/theme/`. No template is copied.
 - Light theme only for now.
 
 ## Not checked

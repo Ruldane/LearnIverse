@@ -5,12 +5,15 @@ import { expect, test, vi } from 'vitest'
 import { App } from '../../src/app/App'
 
 const live = () => Response.json({ status: 'ok' })
+const down = () => new Response('', { status: 502 })
 
-function server(...answers: (() => Response | Promise<Response>)[]) {
-  const fetch = vi.fn<typeof globalThis.fetch>()
-  for (const answer of answers) fetch.mockImplementationOnce(async () => answer())
+/** The probe gets the answers in order. Nobody is signed in. */
+function server(...probe: (() => Response | Promise<Response>)[]) {
+  const fetch = vi.fn<typeof globalThis.fetch>(async (address) => {
+    if (address === '/api/v1/auth/session') return Response.json({ signed_in: false })
+    return (address === '/api/health/live' && probe.shift()?.()) || down()
+  })
   vi.stubGlobal('fetch', fetch)
-  return fetch
 }
 
 test('says that the server cannot be reached when the probe fails', async () => {
@@ -22,7 +25,7 @@ test('says that the server cannot be reached when the probe fails', async () => 
 })
 
 test.each([
-  ['the proxy answers that the server is down', () => new Response('', { status: 502 })],
+  ['the proxy answers that the server is down', down],
   ['a page answers in place of the server', () => new Response('<!doctype html>')],
   ['the server answers something unknown', () => Response.json({ status: 'broken' })],
 ])('is not fooled when %s', async (_case, answer) => {
@@ -33,15 +36,14 @@ test.each([
 })
 
 test('says that the server answers when the probe succeeds', async () => {
-  const fetch = server(live)
+  server(live)
   render(<App locale="en" />)
 
   expect(await screen.findByText('Yes, it answers.')).toBeVisible()
-  expect(fetch.mock.calls[0]?.[0]).toBe('/api/health/live')
 })
 
 test('checks again on demand and announces the new answer', async () => {
-  server(() => new Response('', { status: 502 }), live)
+  server(down, live)
   render(<App locale="en" />)
   await screen.findByText('No, it cannot be reached.')
 

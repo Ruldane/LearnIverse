@@ -111,17 +111,56 @@ services:
       <<: *database-client
       DATABASE_USER: learniverse_app
       DATABASE_PASSWORD_FILE: /run/secrets/postgres_app_password
-    secrets: [postgres_app_password]
+      # A browser and this process reach the sign-in service at two addresses, for the same issuer. See ADR 0007.
+      PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:8080}
+      OIDC_ISSUER_PATH: /identity/realms/learniverse
+      OIDC_INTERNAL_ORIGIN: http://identity:8080
+      OIDC_CLIENT_ID: learniverse-web
+      OIDC_CLIENT_SECRET_FILE: /run/secrets/identity_client_secret
+    secrets: [postgres_app_password, identity_client_secret]
     depends_on:
       migrate:
         condition: service_completed_successfully
-    command: ["uvicorn", "learniverse.entrypoints.api:from_environment", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
+    # No access log: the address of a sign-in answer holds its one-time code.
+    command: ["uvicorn", "learniverse.entrypoints.api:from_environment", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-server-header", "--no-access-log"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health/ready', timeout=2)"]
       interval: 10s
       timeout: 3s
       start_period: 20s
       start_interval: 1s
+      retries: 3
+
+  # Keycloak. Nothing waits for it: when it is down the page opens, says so, and open sessions continue.
+  identity:
+    build: ./infra/identity
+    image: learniverse-identity
+    read_only: true
+    tmpfs: ["/tmp:uid=1000", "/opt/keycloak/data:uid=1000"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    networks: [app_net, data_net]
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:8080}
+      DEMO_ACCOUNTS: ${DEMO_FIXTURES:-false}
+      KC_DB_URL: jdbc:postgresql://postgres:5432/identity
+      KC_DB_USERNAME: learniverse_identity
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_HOSTNAME: ${PUBLIC_URL:-http://127.0.0.1:8080}/identity
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+    secrets: [postgres_identity_password, identity_admin_password, identity_client_secret, identity_demo_password]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "[ -e /tmp/applied ] && { printf 'HEAD /identity/health/ready HTTP/1.0\\r\\n\\r\\n' >&3; grep -q ' 200 ' <&3; } 3<>/dev/tcp/127.0.0.1/9000"]
+      interval: 10s
+      timeout: 3s
+      start_period: 180s
+      start_interval: 2s
       retries: 3
 
   # Types and tests of the backend, with the locked dependencies and without network.
@@ -157,6 +196,10 @@ services:
     image: learniverse-e2e
     profiles: [tools]
     networks: [app_net]
+    environment:
+      BASE_URL: ${PUBLIC_URL:-http://127.0.0.1:8080}
+    # The password of the fictional accounts.
+    secrets: [identity_demo_password]
     init: true
     shm_size: 256m
     cap_drop: [ALL]
@@ -211,3 +254,9 @@ secrets:
     file: .secrets/postgres_app_password
   postgres_identity_password:
     file: .secrets/postgres_identity_password
+  identity_admin_password:
+    file: .secrets/identity_admin_password
+  identity_client_secret:
+    file: .secrets/identity_client_secret
+  identity_demo_password:
+    file: .secrets/identity_demo_password

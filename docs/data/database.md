@@ -5,25 +5,26 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 | Database | Owner | Holds |
 |---|---|---|
 | `learniverse` | `learniverse_owner` | The application |
-| `identity` | `learniverse_identity` | The sign-in service. Empty until T02-b |
+| `identity` | `learniverse_identity` | The sign-in service. Its tables belong to Keycloak |
 
 | Role | Used by | Can | Cannot |
 |---|---|---|---|
 | `postgres` | The operator, inside the container | Everything | Sign in from a service: none has its password |
 | `learniverse_owner` | `migrate` | Change the structure | Open `identity`, bypass row security |
 | `learniverse_app` | `api` | What a migration grants by name | Create, own or alter anything, open `identity` |
-| `learniverse_identity` | T02-b | Everything in `identity` | Open `learniverse` |
+| `learniverse_identity` | `identity` | Everything in `identity` | Open `learniverse` |
 
 | Table | Owner module | Readers | Retention |
 |---|---|---|---|
 | `ops.alembic_version` | operations | `api`, for `/health/ready` | One row, no personal data |
+| `iam.users`, `iam.sessions` | identity | `api` | See [identity](identity.md) |
 
 ## Add a migration
 
-1. Add `apps/backend/migrations/versions/r0002_<what>.py` with `revision = "0002"` and `down_revision = "0001"`.
+1. Add `apps/backend/migrations/versions/r0003_<what>.py` with `revision = "0003"` and `down_revision = "0002"`.
 2. Create a schema when the first table needs it. Grant each right to `learniverse_app` by name: nothing is granted by default.
 3. Keep the previous release working. Never edit a migration that was shared.
-4. From `0002` on, test the step from the previous revision as well as from an empty database.
+4. The step from each previous revision is tested on an empty schema. When a table holds rows, add a test with rows.
 5. Run the integration tests, see [checks](../quality/checks.md#backend).
 
 ## Repair a role or change a password

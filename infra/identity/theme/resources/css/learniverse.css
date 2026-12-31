@@ -1,0 +1,32 @@
+/* Same colors as apps/web/src/design/base.css: a white sheet on a cutting mat. Light only. */
+:root {
+  --keycloak-bg-logo-url: none;
+  --keycloak-logo-url: none;
+  --pf-v5-global--primary-color--100: #23306b;
+  --pf-v5-global--primary-color--200: #1f46c7;
+  --pf-v5-global--link--Color: #1f46c7;
+  --pf-v5-global--link--Color--hover: #23306b;
+}
+
+.login-pf body {
+  background:
+    linear-gradient(#a5d3c0 1px, transparent 1px) 0 0 / 100% 3rem,
+    linear-gradient(90deg, #a5d3c0 1px, transparent 1px) 0 0 / 3rem 100% #bfe3d3;
+}
+
+#kc-header-wrapper {
+  /* Keycloak writes the title in white, for its dark picture. */
+  --pf-v5-global--Color--light-100: #23306b;
+
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.pf-v5-c-login__main {
+  border-top-color: #c2185b;
+  color: #23306b;
+}
+
+.pf-v5-c-login__main-header {
+  border-top-color: #c2185b;
+}

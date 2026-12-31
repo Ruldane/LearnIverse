@@ -7,10 +7,13 @@ test.describe('with the API running', { tag: '@up' }, () => {
     await expect(page.getByText('Yes, it answers.')).toBeVisible()
   })
 
-  test('the browser contacts nothing but this application and logs no error', async ({ page }) => {
+  test('the browser contacts nothing but this application and logs no error', async ({
+    page,
+    baseURL,
+  }) => {
     const problems: string[] = []
     page.on('request', (request) => {
-      if (new URL(request.url()).host !== 'edge:8080') problems.push(request.url())
+      if (!request.url().startsWith(`${baseURL}/`)) problems.push(request.url())
     })
     page.on('console', (message) => {
       if (message.type() === 'error') problems.push(message.text())
@@ -41,7 +44,7 @@ test.describe('with the API running', { tag: '@up' }, () => {
   test('handwriting on two lines is entirely visible once written', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 })
     await page.goto('/?lang=fr')
-    const answer = page.getByText('Vérifier qu’il démarre.')
+    const answer = page.getByText('Entrer et sortir.')
     await answer.evaluate((node) => Promise.all(node.getAnimations().map((play) => play.finished)))
     await expect(answer).toHaveCSS('clip-path', 'none')
   })

@@ -7,9 +7,9 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T02, database, sign-in and workspaces |
-| Next eligible ticket | T02-b, sign-in with OIDC. Its sheet is to be written. [T01-d](tickets/T01/T01-d.md) waits for a host (R11) |
+| Next eligible ticket | T02-c, access between workspaces. Its sheet is to be written. [T01-d](tickets/T01/T01-d.md) waits for a host (R11) |
 | Handoff | [T02](handoffs/T02.md) |
-| Application | A start page on `127.0.0.1:8080` that shows whether the server answers. Nothing to learn yet |
+| Application | A start page on `127.0.0.1:8080` where a fictional person signs in and out. Nothing to learn yet |
 
 ## Tickets
 
@@ -25,8 +25,9 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | [T01-c](tickets/T01/T01-c.md) | done | 19 component tests, 13 browser tests with the API running then stopped |
 | [T01-d](tickets/T01/T01-d.md) | not started | Continuous integration. Written without being executed until R11 is decided |
 | [T02-a](tickets/T02/T02-a.md) | done | 35 tests on a real PostgreSQL. Stop, restart and change of a password tried on the real stack |
+| [T02-b](tickets/T02/T02-b.md) | done | 45 tests on sign-in and sessions, real journey with Keycloak in Chromium. Safari and Firefox not tried |
 
-T02-b to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
+T02-c to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 

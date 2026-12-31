@@ -21,6 +21,7 @@ Open the row that matches your question. Do not read the whole table of contents
 | What is exposed over MCP, what is excluded? | [mcp/scope.md](mcp/scope.md) |
 | Where is the original specification? | [../references/INDEX.md](../references/INDEX.md) |
 | Which roles and tables exist, who reads them? | [data/database.md](data/database.md) |
+| Who can sign in, what is kept about them? | [data/identity.md](data/identity.md) |
 | Which routes and errors exist? | `docs/api/`, planned by T03-b |
 | How does the start page behave? | [design/start-page.md](design/start-page.md) |
 | How does a learner screen or block behave? | `docs/design/`, planned by T04 |

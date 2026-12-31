@@ -4,23 +4,37 @@
   "language": "Langue",
   "date": "Date",
   "server": {
-    "question": "Le serveur répond-il ?",
+    "question": "Le serveur répond-il ?",
     "checking": "Vérification…",
     "available": "Oui, il répond.",
     "unreachable": "Non, il est injoignable.",
-    "help": "Démarrez-le avec « docker compose up », attendez quelques secondes, puis vérifiez à nouveau.",
+    "help": "Démarrez-le avec « docker compose up », attendez quelques secondes, puis vérifiez à nouveau.",
     "retry": "Vérifier à nouveau"
   },
+  "account": {
+    "question": "Êtes-vous connecté ?",
+    "checking": "Vérification…",
+    "signedIn": "Oui, vous l’êtes.",
+    "signedOut": "Pas encore.",
+    "unknown": "Impossible à dire.",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "problems": {
+      "failed": "La connexion n’a pas marché. Rien n’a été ouvert. Réessayez.",
+      "unavailable": "Le service de connexion ne répond pas. Attendez une minute, puis réessayez.",
+      "sign_out_incomplete": "Vous êtes déconnecté ici, mais le service de connexion ne répond pas. Sur un ordinateur partagé, fermez le navigateur."
+    }
+  },
   "today": {
-    "question": "Que peut-on faire ici aujourd’hui ?",
-    "answer": "Vérifier qu’il démarre.",
-    "detail": "Il n’y a encore rien à apprendre ici. Cette page ne demande ni compte, ni clé, ni donnée personnelle."
+    "question": "Que peut-on faire ici aujourd’hui ?",
+    "answer": "Entrer et sortir.",
+    "detail": "Il n’y a encore rien à apprendre ici. Les comptes sont ceux de personnes fictives : n’entrez jamais de vraies informations sur quelqu’un."
   },
   "next": {
-    "question": "Qu’est-ce qui vient ensuite, dans cet ordre ?",
+    "question": "Qu’est-ce qui vient ensuite, dans cet ordre ?",
     "empty": "pas encore écrit",
     "steps": {
-      "signIn": "Se connecter à un espace privé",
+      "space": "Garder son travail dans un espace privé",
       "teacher": "Choisir un professeur et une façon d’apprendre",
       "session": "Faire une première séance sur les fractions",
       "print": "Imprimer une fiche et son corrigé",

@@ -5,9 +5,14 @@ from pathlib import Path
 from uuid import uuid4
 
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.engine import URL
 from sqlalchemy.pool import NullPool
+
+from learniverse.adapters.postgres.migrations import upgrade
+from tests.fakes.oidc import FakeProvider
+from tests.fakes.visitor import visit
 
 SECRETS = Path("/run/secrets")
 PASSWORD_FILES = {
@@ -37,3 +42,20 @@ def database() -> Iterator[str]:
     yield name
     with admin.connect() as connection:
         connection.execute(text(f"DROP DATABASE {name} WITH (FORCE)"))
+
+
+@pytest.fixture
+def migrated(database: str) -> str:
+    upgrade(connect("learniverse_owner", database))
+    return database
+
+
+@pytest.fixture
+def provider() -> FakeProvider:
+    return FakeProvider()
+
+
+@pytest.fixture
+def browser(migrated: str, provider: FakeProvider) -> Iterator[TestClient]:
+    with visit(url("learniverse_app", migrated), provider) as client:
+        yield client

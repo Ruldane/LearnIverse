@@ -1,0 +1,23 @@
+{
+  "clientId": "learniverse-web",
+  "name": "Learniverse",
+  "enabled": true,
+  "protocol": "openid-connect",
+  "publicClient": false,
+  "clientAuthenticatorType": "client-secret",
+  "secret": "@SECRET@",
+  "standardFlowEnabled": true,
+  "implicitFlowEnabled": false,
+  "directAccessGrantsEnabled": false,
+  "serviceAccountsEnabled": false,
+  "fullScopeAllowed": false,
+  "consentRequired": false,
+  "redirectUris": ["@PUBLIC_URL@/api/v1/auth/callback"],
+  "webOrigins": [],
+  "defaultClientScopes": ["basic"],
+  "optionalClientScopes": [],
+  "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "@PUBLIC_URL@/?lang=en##@PUBLIC_URL@/?lang=fr"
+  }
+}

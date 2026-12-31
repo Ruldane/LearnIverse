@@ -1,5 +1,8 @@
 import { defineConfig } from '@playwright/test'
 
+// The browser opens the public address, as a person does. Inside Docker, that address leads to the proxy.
+const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:8080'
+
 export default defineConfig({
   testDir: 'tests/e2e',
   outputDir: '/tmp/test-results',
@@ -7,5 +10,9 @@ export default defineConfig({
   fullyParallel: true,
   workers: 4,
   reporter: 'list',
-  use: { baseURL: process.env.BASE_URL ?? 'http://edge:8080', locale: 'en-US' },
+  use: {
+    baseURL,
+    locale: 'en-US',
+    launchOptions: { args: [`--host-resolver-rules=MAP ${new URL(baseURL).host} edge:8080`] },
+  },
 })

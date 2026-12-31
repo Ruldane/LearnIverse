@@ -7,11 +7,20 @@
 
 :8080 {
 	header {
-		Content-Security-Policy "default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
 		X-Content-Type-Options nosniff
-		Referrer-Policy no-referrer
+		# `no-referrer` would also hide the origin of our own forms, and the API refuses a form without origin.
+		Referrer-Policy same-origin
 		-Server
 	}
+
+	# The pages of Keycloak contain inline scripts and styles, ours never do. Two rules that exclude each other:
+	# the last one applied would win over the other.
+	@keycloak path /identity/*
+	header @keycloak Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'" {
+		defer
+	}
+	@ours not path /identity/*
+	header @ours Content-Security-Policy "default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
 
 	# The probe has no version. Only this path is rewritten, business routes keep /api/v1.
 	handle /api/health/live {
@@ -29,6 +38,19 @@
 				dial_timeout 2s
 			}
 		}
+	}
+
+	# Only the pages that a person sees. Tokens, administration and the other realms are reached from inside only.
+	@identity path /identity/realms/learniverse/protocol/openid-connect/auth /identity/realms/learniverse/protocol/openid-connect/logout /identity/realms/learniverse/protocol/openid-connect/logout/* /identity/realms/learniverse/login-actions/* /identity/resources/*
+	handle @identity {
+		reverse_proxy identity:8080 {
+			transport http {
+				dial_timeout 2s
+			}
+		}
+	}
+	handle /identity* {
+		respond 404
 	}
 
 	handle {

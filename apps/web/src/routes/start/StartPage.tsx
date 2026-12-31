@@ -1,5 +1,6 @@
 import { Answer } from '../../design/sheet/Answer'
 import { Exercise } from '../../design/sheet/Exercise'
+import { Account } from '../../features/account/public'
 import { ServerStatus } from '../../features/server-status/public'
 import { useI18n } from '../../shared/i18n/I18n'
 import { LanguageLinks } from '../../shared/i18n/LanguageLinks'
@@ -24,11 +25,14 @@ export function StartPage() {
           <Exercise number={1} question={texts.server.question}>
             <ServerStatus />
           </Exercise>
-          <Exercise number={2} question={texts.today.question}>
+          <Exercise number={2} question={texts.account.question}>
+            <Account />
+          </Exercise>
+          <Exercise number={3} question={texts.today.question}>
             <Answer>{texts.today.answer}</Answer>
             <p className="note">{texts.today.detail}</p>
           </Exercise>
-          <Exercise number={3} question={texts.next.question}>
+          <Exercise number={4} question={texts.next.question}>
             <ol className="blanks">
               {Object.entries(texts.next.steps).map(([key, step]) => (
                 <li key={key}>

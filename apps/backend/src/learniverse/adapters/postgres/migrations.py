@@ -20,7 +20,7 @@ def latest_revision() -> str:
     return head
 
 
-def upgrade(engine: Engine, migrations: Path = MIGRATIONS) -> None:
+def upgrade(engine: Engine, migrations: Path = MIGRATIONS, target: str = "head") -> None:
     """Everything happens in one transaction: all pending migrations are applied, or none."""
     config = Config()
     config.set_main_option("script_location", str(migrations))
@@ -31,4 +31,4 @@ def upgrade(engine: Engine, migrations: Path = MIGRATIONS) -> None:
         connection.execute(text("SET LOCAL lock_timeout = '10s'"))
         connection.execute(text("CREATE SCHEMA IF NOT EXISTS ops"))
         config.attributes["connection"] = connection
-        command.upgrade(config, "head")
+        command.upgrade(config, target)

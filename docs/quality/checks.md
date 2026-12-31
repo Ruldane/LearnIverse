@@ -29,8 +29,9 @@ docker compose -f infra/compose/integration.yaml up --build --exit-code-from int
 docker compose -f infra/compose/integration.yaml down
 ```
 
-`integration` tests roles, migrations and readiness on a real PostgreSQL, prepared by the same `infra/db/roles.sql` as the
-application. This database lives in memory, has no network and synthetic passwords. It never touches the data of the
+`integration` tests roles, migrations, readiness and sign-in on a real PostgreSQL, prepared by the same
+`infra/db/roles.sql` as the application. There, the sign-in service is a fake that signs real tokens and can lie. The real
+Keycloak is tested by `e2e`. This database lives in memory, has no network and synthetic passwords. It never touches the data of the
 application. It runs `roles.sql` twice, because an operator can do so.
 
 ## Web
@@ -42,11 +43,14 @@ docker compose run --rm --build e2e --grep @up
 docker compose stop api
 docker compose run --rm e2e --grep @down
 docker compose start api
+docker compose stop identity
+docker compose run --rm e2e --grep @identity-down
+docker compose start identity
 ```
 
 `web-checks` runs formatting, lint, types, import rules and component tests, offline. `e2e` opens the real page in Chromium
-through the proxy. It plays the role of the `smoke` check of the blueprint. Always choose `@up` or `@down`: each group
-needs the API in that state, and the other group would fail.
+through the proxy. It plays the role of the `smoke` check of the blueprint. It signs in with the fictional
+accounts, at the address of `PUBLIC_URL`. Always choose one group: `@up`, `@down` (API stopped) or `@identity-down`.
 
 Checks named in the blueprint and not built yet: `mcp-parity` (T03).
 

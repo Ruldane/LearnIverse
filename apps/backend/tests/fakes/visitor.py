@@ -1,0 +1,22 @@
+"""A browser that talks to the real API, and a person who knows the right password."""
+
+from fastapi.testclient import TestClient
+from sqlalchemy.engine import URL
+
+from learniverse.adapters.oidc.settings import OidcSettings
+from learniverse.entrypoints.api import build
+from tests.fakes.oidc import CLIENT_ID, CLIENT_SECRET, INTERNAL, ISSUER, PUBLIC, FakeProvider
+
+LOGIN, CALLBACK = "/api/v1/auth/login", "/api/v1/auth/callback"
+LOGOUT, SESSION, ME = "/api/v1/auth/logout", "/api/v1/auth/session", "/api/v1/me"
+
+
+def visit(database: URL, provider: FakeProvider, address: str = PUBLIC) -> TestClient:
+    settings = OidcSettings(address, ISSUER, INTERNAL, CLIENT_ID, CLIENT_SECRET)
+    return TestClient(build(database, settings, provider.transport), address, follow_redirects=False)
+
+
+def sign_in(browser: TestClient, provider: FakeProvider, subject: str = "subject-1") -> str:
+    """Return the address where the person lands."""
+    answer = provider.approve(browser.get(LOGIN).headers["location"], subject)
+    return browser.get(CALLBACK, params=answer).headers["location"]

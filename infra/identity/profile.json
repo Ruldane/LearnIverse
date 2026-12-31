@@ -1,0 +1,16 @@
+{
+  "attributes": [
+    {
+      "name": "username",
+      "displayName": "${username}",
+      "permissions": { "view": ["admin", "user"], "edit": ["admin"] },
+      "validations": { "length": { "min": 3, "max": 64 } }
+    },
+    {
+      "name": "email",
+      "displayName": "${email}",
+      "permissions": { "view": ["admin"], "edit": ["admin"] },
+      "validations": { "email": {} }
+    }
+  ]
+}
