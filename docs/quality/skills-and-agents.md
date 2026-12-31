@@ -12,11 +12,11 @@ here, incomplete, or that preloads an unknown skill. A valid shape does not prov
 | `ai-system-design` | A model call, prompt, tool or agent graph changes | Not yet, first use in T11 |
 | `context-engineering` | Something enters or leaves a model context | Not yet, first use in T10 |
 | `interaction-design` | A screen, universe or activity block changes | Used in T01-c and T04-a to T04-c, effect not measured |
-| `mcp-contracts` | An action, tool, scope or approval changes | Used in T03-a to T03-c, T04-b, T04-c and T05-b, effect not measured |
-| `data-architecture` | A table, policy, migration or job queue changes | Used in T02-a to T02-d, T04-a to T04-c, T05-a and T05-b, effect not measured |
-| `curriculum-review` | A source, country, program or alignment changes | Used in T04-b, effect not measured |
+| `mcp-contracts` | An action, tool, scope or approval changes | Used in T03-a to T03-c, T04-b, T04-c, T05-b and T06-a, effect not measured |
+| `data-architecture` | A table, policy, migration or job queue changes | Used in T02-a to T02-d, T04-a to T04-c, T05-a to T06-a, effect not measured |
+| `curriculum-review` | A source, country, program or alignment changes | Used in T04-b and T06-a, effect not measured |
 | `small-diff-review` | A slice is ready | Used in T01-b, effect not measured |
-| `privacy-review` | A child, consent, provider or export is concerned | Used in T01-a, T02-b to T04-c and T05-c, effect not measured |
+| `privacy-review` | A child, consent, provider or export is concerned | Used in T01-a, T02-b to T04-c, T05-c and T06-a, effect not measured |
 
 ## Project agents
 

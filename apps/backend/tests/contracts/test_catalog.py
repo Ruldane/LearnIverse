@@ -9,11 +9,8 @@ from typing import Any
 import pytest
 
 from learniverse.actions.catalog import Action, Catalog, InvalidAction
-from learniverse.bootstrap.catalog import create_catalog
 from tests.fakes.actions import CHANGE, ECHO
-from tests.fakes.chosen import SameTeacher
-from tests.fakes.profiles import EveryProfile
-from tests.fakes.starts import SameStart
+from tests.fakes.catalog import fake_catalog
 
 CONTRACTS = Path("/contracts/actions")
 
@@ -71,21 +68,18 @@ def test_actions_are_listed_in_the_same_order_whatever_the_registration() -> Non
 
 
 def test_no_contract_sends_the_reader_to_another_place() -> None:
-    for action in create_catalog(EveryProfile(), SameStart(), SameTeacher()):
+    for action in fake_catalog():
         assert not {"$ref", "$defs"} & set(re.findall(r"\$\w+", json.dumps(action.contract())))
 
 
 def test_a_contract_keeps_the_words_written_beside_a_shared_part() -> None:
-    [choose] = [a for a in create_catalog(EveryProfile(), SameStart(), SameTeacher()) if a.risk == "write"]
+    [choose] = [a for a in fake_catalog() if a.name == "teacher_choose"]
     assert "teacher_list" in choose.contract()["input_schema"]["properties"]["teacher"]["description"]
 
 
 def test_every_contract_is_the_recorded_one() -> None:
     """A change that others can keep using: record it. Any other: raise the version, keep the old file."""
-    written = {
-        f"{action.name}.v{action.version}.json": action.contract()
-        for action in create_catalog(EveryProfile(), SameStart(), SameTeacher())
-    }
+    written = {f"{action.name}.v{action.version}.json": action.contract() for action in fake_catalog()}
     recorded = {path.name: json.loads(path.read_text(encoding="utf-8")) for path in CONTRACTS.glob("*.json")}
 
     assert written, "an empty catalog would prove nothing"

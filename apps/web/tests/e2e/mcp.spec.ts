@@ -20,8 +20,29 @@ async function signInAgain(page: Page, address: string) {
   await expect(page.getByText('Go back to the application.')).toBeVisible()
 }
 
+type Client = Awaited<ReturnType<Assistant['connect']>>
+
+async function readAboutLeo(client: Client) {
+  expect((await client.listTools()).tools.map(({ name }) => name)).toEqual([
+    'attempt_submit',
+    'first_activity_get',
+    'lesson_get',
+    'lesson_start',
+    'profile_get',
+    'teacher_choose',
+    'teacher_list',
+  ])
+  const answer = await client.callTool({ name: 'profile_get', arguments: {} })
+  expect(answer.structuredContent).toEqual({ alias: 'Leo' })
+  const problem = await client.callTool({
+    name: 'first_activity_get',
+    arguments: { locale: 'fr' },
+  })
+  expect(Object.keys(problem.structuredContent ?? {})).toEqual(['statement'])
+}
+
 /** Pico, then Bo, then the first request again: Bo stays. */
-async function chooseTwice(client: Awaited<ReturnType<Assistant['connect']>>) {
+async function chooseTwice(client: Client) {
   const pico = { teacher: 'pico', request_id: crypto.randomUUID() }
   for (const wish of [pico, { teacher: 'bo', request_id: crypto.randomUUID() }, pico]) {
     const kept = await client.callTool({ name: 'teacher_choose', arguments: wish })
@@ -30,6 +51,27 @@ async function chooseTwice(client: Awaited<ReturnType<Assistant['connect']>>) {
   const listed = await client.callTool({ name: 'teacher_list', arguments: { locale: 'fr' } })
   const { teachers } = listed.structuredContent as { teachers: { id: string; chosen: boolean }[] }
   expect(teachers.filter(({ chosen }) => chosen).map(({ id }) => id)).toEqual(['bo'])
+}
+
+interface Lesson {
+  session_id: string
+  turn: number
+  last: string | null
+}
+
+/** The lesson of a former run may be open, so the test says "I don't know" and looks at what follows. */
+async function answerOnce(client: Client) {
+  const ask = async (name: string, more: Record<string, unknown>) => {
+    const given = await client.callTool({ name, arguments: { locale: 'fr', ...more } })
+    return given.structuredContent
+  }
+  const wish = { lesson: 'unit_fractions', request_id: crypto.randomUUID() }
+  const { session_id, turn } = (await ask('lesson_start', wish)) as unknown as Lesson
+  const answer = { session_id, turn, answer: 'unsure', request_id: crypto.randomUUID() }
+  const after = (await ask('attempt_submit', answer)) as unknown as Lesson
+  expect([after.turn, after.last]).toEqual([turn + 1, 'not_observed'])
+  expect(await ask('attempt_submit', answer)).toEqual(after)
+  expect(await ask('lesson_get', {})).toEqual({ session: after })
 }
 
 test.describe('an assistant of the family', { tag: '@up' }, () => {
@@ -56,20 +98,9 @@ test.describe('an assistant of the family', { tag: '@up' }, () => {
     await assistant.finish()
 
     const client = await assistant.connect()
-    expect((await client.listTools()).tools.map(({ name }) => name)).toEqual([
-      'first_activity_get',
-      'profile_get',
-      'teacher_choose',
-      'teacher_list',
-    ])
-    const answer = await client.callTool({ name: 'profile_get', arguments: {} })
-    expect(answer.structuredContent).toEqual({ alias: 'Leo' })
-    const problem = await client.callTool({
-      name: 'first_activity_get',
-      arguments: { locale: 'fr' },
-    })
-    expect(Object.keys(problem.structuredContent ?? {})).toEqual(['statement'])
+    await readAboutLeo(client)
     await chooseTwice(client)
+    await answerOnce(client)
     const refused = await client.callTool({ name: 'profile_get', arguments: { profile: 'Mia' } })
     expect(refused.isError).toBe(true)
     expect(JSON.stringify(refused.content)).toContain('invalid_input')

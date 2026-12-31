@@ -1,6 +1,6 @@
 """What other parts of the application may use."""
 
-from learniverse.modules.lessons.domain import ActivityName
-from learniverse.modules.lessons.ports import Statements
+from learniverse.modules.lessons.domain import UNIT_FRACTIONS, ActivityName, Part, Question, Scene
+from learniverse.modules.lessons.ports import QuestionTexts, Statements
 
-__all__ = ["ActivityName", "Statements"]
+__all__ = ["UNIT_FRACTIONS", "ActivityName", "Part", "Question", "QuestionTexts", "Scene", "Statements"]

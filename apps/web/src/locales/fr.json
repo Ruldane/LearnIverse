@@ -65,7 +65,7 @@
       "unknown": "Impossible de dire ce que vos assistants peuvent lire.",
       "address": "Adresse à ajouter dans l’application",
       "client": "Identifiant client à donner",
-      "detail": "L’application demande ensuite votre mot de passe, et reçoit ce qu’elle lit sur cet enfant. Ouvrir un autre enfant, ou fermer, met fin aux accès donnés avant.",
+      "detail": "L’application demande ensuite votre mot de passe, et reçoit ce qu’elle lit sur cet enfant : surnom, professeur, problèmes, réponses dans une leçon. Elle peut aussi changer de professeur et répondre à la place de l’enfant. Ouvrir un autre enfant, ou fermer, met fin aux accès donnés avant.",
       "failed": "Il n’y a pas eu de réponse claire. Regardez ce qui est écrit ici, puis réessayez si besoin."
     },
     "problems": {

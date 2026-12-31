@@ -14,18 +14,16 @@ from learniverse.adapters.oidc.settings import OidcSettings, oidc_settings
 from learniverse.adapters.postgres.connection import async_engine, database_url
 from learniverse.adapters.postgres.readiness import schema_is_ready
 from learniverse.adapters.postgres.transactions import Transactions
-from learniverse.bootstrap.catalog import create_catalog
+from learniverse.bootstrap.catalog import postgres_catalog
 from learniverse.modules.identity.adapters.assistants import PostgresAssistants
 from learniverse.modules.identity.adapters.repository import PostgresSessions
 from learniverse.modules.identity.adapters.workspaces import PostgresWorkspaces
 from learniverse.modules.identity.public import SignIn
 from learniverse.modules.learners.adapters.briefs import PostgresBriefs
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
-from learniverse.modules.learners.adapters.starting_paces import PostgresStartingPaces
 from learniverse.modules.operations.adapters.job_events import PostgresJobEvents
 from learniverse.modules.operations.adapters.receipts import PostgresReceipts
 from learniverse.modules.operations.adapters.refusals import PostgresRefusals
-from learniverse.modules.teachers.adapters.chosen import PostgresChosenTeachers
 from learniverse.transports.http import (
     actions,
     assistant,
@@ -71,8 +69,7 @@ def build(database: URL, oidc: OidcSettings, transport: httpx2.AsyncBaseTranspor
     business.include_router(profiles.create_router(sign_in, children, oidc.public_url))
     business.include_router(briefs.create_router(sign_in, children, PostgresBriefs(begin)))
     business.include_router(assistant.create_router(sign_in, children, PostgresAssistants(begin)))
-    catalog = create_catalog(children, PostgresStartingPaces(begin), PostgresChosenTeachers(begin))
-    dispatcher = Dispatcher(catalog, PostgresRefusals(begin), PostgresReceipts(begin))
+    dispatcher = Dispatcher(postgres_catalog(begin), PostgresRefusals(begin), PostgresReceipts(begin))
     business.include_router(actions.create_router(sign_in, dispatcher))
     business.include_router(jobs.create_router(sign_in, PostgresJobEvents(begin)))
     app.include_router(business)

@@ -1,0 +1,47 @@
+"""The child of the session starts a lesson, or goes on with the one that is open."""
+
+from pydantic import Field
+
+from learniverse.actions.catalog import Action, Change
+from learniverse.actions.dispatcher import ActionRefused
+from learniverse.kernel.access import Actor
+from learniverse.kernel.errors import NoActiveProfile
+from learniverse.kernel.language import Language
+from learniverse.modules.assessment.public import Attempts
+from learniverse.modules.lessons.public import QuestionTexts
+from learniverse.modules.tutoring.actions.state import LessonName, LessonState, describe
+from learniverse.modules.tutoring.ports import Sessions
+
+
+class LessonStartInput(Change):
+    """The lesson and the language: the session says which child."""
+
+    lesson: LessonName = Field(description="`unit_fractions`: compare one part of two equal wholes.")
+    locale: Language = Field(description="Language of the question.")
+
+
+def lesson_start(
+    sessions: Sessions, attempts: Attempts, texts: QuestionTexts
+) -> Action[LessonStartInput, LessonState]:
+    async def handler(actor: Actor, asked: LessonStartInput) -> LessonState:
+        try:
+            session = await sessions.open(actor)
+        except NoActiveProfile:
+            raise ActionRefused("no_active_profile") from None
+        return describe(session, await attempts.of(actor, session), texts, asked.locale)
+
+    return Action(
+        name="lesson_start",
+        version=1,
+        summary="Start a lesson for the child of this session, or go on with the one that is open.",
+        input_model=LessonStartInput,
+        output_model=LessonState,
+        required_scopes=frozenset({"practice:use"}),
+        risk="write",
+        consent_purposes=frozenset(),
+        cost_class="free",
+        supports_async=False,
+        audit_kind="none",
+        agent_callable=True,
+        handler=handler,
+    )

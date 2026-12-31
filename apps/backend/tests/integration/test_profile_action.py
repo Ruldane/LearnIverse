@@ -9,12 +9,10 @@ from sqlalchemy import text
 from learniverse.actions.dispatcher import ActionRefused, Caller, Dispatcher
 from learniverse.adapters.postgres.connection import async_engine
 from learniverse.adapters.postgres.transactions import Transactions
-from learniverse.bootstrap.catalog import create_catalog
 from learniverse.kernel.access import Actor
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
 from tests.fakes.actions import Receipts, Trace
-from tests.fakes.chosen import SameTeacher
-from tests.fakes.starts import SameStart
+from tests.fakes.catalog import fake_catalog
 from tests.integration.conftest import url
 from tests.integration.families import Families
 
@@ -26,7 +24,7 @@ def get(families: Families, *who: UUID) -> dict[str, object] | str:
         engine = async_engine(url("learniverse_app", families.database))
         try:
             dispatcher = Dispatcher(
-                create_catalog(PostgresProfiles(Transactions(engine)), SameStart(), SameTeacher()),
+                fake_catalog(PostgresProfiles(Transactions(engine))),
                 Trace(),
                 Receipts(),
             )

@@ -1,7 +1,8 @@
 # Lesson actions
 
 Code: `apps/backend/src/learniverse/modules/lessons/actions/`. Why it is built this way:
-[ADR 0014](../../adr/0014-the-server-applies-a-brief-without-showing-it.md).
+[ADR 0014](../../adr/0014-the-server-applies-a-brief-without-showing-it.md) for the first problem,
+[ADR 0019](../../adr/0019-the-place-in-a-lesson-is-computed.md) for the lesson.
 
 ## `first_activity_get`, version 1
 
@@ -18,7 +19,37 @@ The first maths problem of the child who is learning. Contract: `contracts/actio
 The server chooses from what an adult said for maths. The caller cannot choose, and is not told.
 Refusals: the same four as [`profile_get`](profile.md), with `lesson:read` for `missing_scope`.
 
+## `lesson_start`, `lesson_get` and `attempt_submit`, version 1
+
+A lesson where the child compares one part of two equal wholes. Code: `modules/tutoring/actions/`. Contracts: the file of each
+name in `contracts/actions/`.
+
+| | |
+|---|---|
+| Channels | `POST /api/v1/actions/<name>`, and the MCP tools of the same names. No page uses them yet, T06-b |
+| Scope | `practice:use` |
+| `lesson_start` | `lesson`: `unit_fractions`. `locale`. `request_id`. Starts a lesson, or gives the one that is open |
+| `lesson_get` | `locale`. Gives `session`: the lesson that is open or the last one, null before the first |
+| `attempt_submit` | `session_id` and `turn` as given with the question, `answer`: `first`, `second` or `unsure`, `locale`, `request_id` |
+| Effect, cost, consent | The first and the last keep a lesson and an answer of the child. Costs nothing, sends nothing outside |
+
+All three describe the lesson with the same words:
+
+| Field | Meaning |
+|---|---|
+| `turn` | Number of the answer that is expected |
+| `state` | `asking`, `done` (found without help), `to_see_again` (the lesson ended before that) |
+| `last` | `independent_correct`, `assisted_correct`, `incorrect`, or `not_observed` when the child did not know |
+| `question` | `scene` (`strips` or `pizzas`), the number of equal parts of the `first` and the `second`, the `statement`, and `help`. Null at the end |
+
+With `help` at `strips`, show two strips of the same length, cut into these parts, one above the other. No field says which answer
+is right.
+
+Refusals: the same four as [`profile_get`](profile.md), with `practice:use` for `missing_scope`. `request_reused`, 409.
+`question_changed`, 409: this lesson does not wait for this answer, read `lesson_get`. It is also the answer for the lesson of
+somebody else.
+
 ## Add a language
 
-Add `content/<language>.json` in the module, with the same names, then the language in `domain.py`. A test compares the numbers
+Add `content/<language>.json` in the module, with the same names, then the language in `kernel/language.py`. A test compares the numbers
 of each problem between languages. The contract gets a new value: record it.

@@ -65,7 +65,7 @@
       "unknown": "Impossible to say what your assistants can read.",
       "address": "Address to add in the application",
       "client": "Client ID to give",
-      "detail": "The application then asks for your password, and receives what it reads about this child. Opening another child, or closing, ends the access given before.",
+      "detail": "The application then asks for your password, and receives what it reads about this child: nickname, teacher, problems, answers in a lesson. It can also change the teacher and answer for the child. Opening another child, or closing, ends the access given before.",
       "failed": "There was no clear answer. Look at what is written here, then try again if needed."
     },
     "problems": {

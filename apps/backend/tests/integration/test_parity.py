@@ -11,13 +11,10 @@ from sqlalchemy import text
 from starlette.applications import Starlette
 
 from learniverse.adapters.oidc.settings import IssuerSettings
-from learniverse.bootstrap.catalog import create_catalog
 from learniverse.entrypoints.mcp import build
 from tests.fakes.assistant import call, talk
-from tests.fakes.chosen import SameTeacher
+from tests.fakes.catalog import fake_catalog
 from tests.fakes.oidc import INTERNAL, ISSUER, PUBLIC, FakeProvider
-from tests.fakes.profiles import EveryProfile
-from tests.fakes.starts import SameStart
 from tests.fakes.visitor import sign_in
 from tests.integration.conftest import connect, url
 from tests.integration.test_briefs import CHALLENGE, write
@@ -185,11 +182,7 @@ def test_the_tools_are_the_actions_that_the_tutor_can_call_with_these_rights(
 
     assert talk(assistant(migrated, provider), provider.assistant_token(scope="openid"), all_pages) == []
     tools = talk(assistant(migrated, provider), provider.assistant_token(), all_pages)
-    expected = [
-        action.contract()
-        for action in create_catalog(EveryProfile(), SameStart(), SameTeacher())
-        if action.agent_callable
-    ]
+    expected = [action.contract() for action in fake_catalog() if action.agent_callable]
     assert expected
     assert [(t.name, t.description, t.input_schema, t.output_schema) for t in tools] == [
         (a["name"], a["summary"], a["input_schema"], a["output_schema"]) for a in expected

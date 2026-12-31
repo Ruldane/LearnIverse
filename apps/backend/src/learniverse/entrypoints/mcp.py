@@ -13,14 +13,11 @@ from learniverse.adapters.oidc.settings import IssuerSettings, issuer_settings
 from learniverse.adapters.postgres.connection import async_engine, database_url
 from learniverse.adapters.postgres.readiness import schema_is_ready
 from learniverse.adapters.postgres.transactions import Transactions
-from learniverse.bootstrap.catalog import create_catalog
+from learniverse.bootstrap.catalog import postgres_catalog
 from learniverse.modules.identity.adapters.assistants import PostgresAssistants
 from learniverse.modules.identity.public import AssistantAccess
-from learniverse.modules.learners.adapters.profiles import PostgresProfiles
-from learniverse.modules.learners.adapters.starting_paces import PostgresStartingPaces
 from learniverse.modules.operations.adapters.receipts import PostgresReceipts
 from learniverse.modules.operations.adapters.refusals import PostgresRefusals
-from learniverse.modules.teachers.adapters.chosen import PostgresChosenTeachers
 from learniverse.transports.mcp.server import PATH, create_server
 
 
@@ -33,7 +30,7 @@ def build(
     tokens = OidcAssistantTokens(issuer, f"{issuer.public_url}{PATH}", transport)
     access = AssistantAccess(tokens, PostgresAssistants(begin))
     app = create_server(
-        create_catalog(PostgresProfiles(begin), PostgresStartingPaces(begin), PostgresChosenTeachers(begin)),
+        postgres_catalog(begin),
         PostgresRefusals(begin),
         PostgresReceipts(begin),
         access.recognise,

@@ -3,7 +3,6 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from contextvars import ContextVar
-from dataclasses import asdict
 
 from sqlalchemy import text
 from sqlalchemy.exc import InterfaceError, OperationalError
@@ -38,7 +37,10 @@ class Transactions:
         try:
             async with self._engine.begin() as connection:
                 if actor:
-                    who = {name: str(value or "") for name, value in asdict(actor).items()}
+                    who = {
+                        name: str(getattr(actor, name) or "")
+                        for name in ("user_id", "workspace_id", "profile_id")
+                    }
                     await connection.execute(ACT_AS, who)
                 yield connection
         except (OperationalError, InterfaceError, PoolTimeout, OSError) as error:

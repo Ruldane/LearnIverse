@@ -1,5 +1,7 @@
 {
   "biscuits": "Four people share 12 biscuits equally. Draw the share of one person. Then write how you found it.",
   "chocolate": "A recipe for 4 people uses 100 g of chocolate. How much chocolate do you need for 6 people? Explain how you found it.",
-  "flour": "A recipe for 4 people uses 300 g of flour. You have 675 g of flour. For how many people can you cook? Explain it in your own way."
+  "flour": "A recipe for 4 people uses 300 g of flour. You have 675 g of flour. For how many people can you cook? Explain it in your own way.",
+  "strips": "Two strips have the same length. You take 1/{first} of the first one and 1/{second} of the second one. Which piece is longer?",
+  "pizzas": "Two pizzas have the same size. {first} friends share the first one equally, {second} friends share the second one equally. With which pizza is each share bigger?"
 }

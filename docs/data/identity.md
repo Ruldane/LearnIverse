@@ -34,6 +34,8 @@ this computer. Copy it without showing it:
 | `learn.briefs.subject`, `pace`, `first_help`, `minutes` | Start a lesson at the right place. Today only `pace` in maths is used. Choices from closed lists, no text | When an adult erases it, or with the profile |
 | `learn.briefs.version` | Refuse a change made on an old page | Same |
 | `learn.chosen_teachers.teacher` | Show the child the teacher that they chose. A name from a closed list | With the profile |
+| `tutor.sessions.*` | Find a lesson again: which one, its version, start, end | With the profile |
+| `assessment.attempts.*` | Choose the next question: the question, the answer from a closed list, with help or not, what was observed, sent by an assistant or not, time. No text of the child | With the profile |
 | `iam.assistants.*` | Know which child the assistants of an adult act for, and since when | With the choice, the profile or the account |
 | `ops.refusals.*` | See an application that insists: hour, channel, action, code, adult, count. No child, nothing of what was sent | At the first refusal after 30 days, or with the account |
 | `ops.jobs.*` | Finish long work once: who asked, for which child, kind, an identifier, state, times. No content | With the child, the account or the space |
@@ -46,7 +48,7 @@ this computer. Copy it without showing it:
 | Browser | Two random cookies, out of reach of scripts. The ID token passes once in an address at sign-out |
 | API log | The kind of a failure. No access log, because an address can hold a one-time code |
 | Keycloak log | No sign-in event: a person can type a password in the field of the name |
-| Application connected by an adult | What its actions read: today the nickname of the child who is open, the text of their first problem and the teacher that they chose. It may send it to its own provider |
+| Application connected by an adult | What its actions read: today the nickname of the child who is open, the text of their first problem, the teacher that they chose, and in their last lesson the question and whether the last answer was right. It may send it to its own provider |
 | Outside this computer | Nothing else |
 
 Consequence: a failed sign-in leaves no trace. Ten failures in a row still block the account for a while.

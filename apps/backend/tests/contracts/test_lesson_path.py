@@ -1,0 +1,129 @@
+"""Where answers lead in the lesson on unit fractions, without a database."""
+
+from collections.abc import Callable, Iterator
+from fractions import Fraction
+from itertools import cycle
+
+import pytest
+
+from learniverse.modules.assessment.public import Answer, Observation, observe
+from learniverse.modules.labs.public import longer_part
+from learniverse.modules.lessons.public import UNIT_FRACTIONS, Question
+from learniverse.modules.tutoring.application import Place, place_after
+
+type Child = Callable[[Question, bool], Answer]
+
+
+def right(question: Question, _: bool = False) -> Answer:
+    return longer_part(question.first, question.second)
+
+
+def biggest_number(question: Question, helped: bool) -> Answer:
+    """The usual idea: 6 is more than 3. The picture says otherwise."""
+    if helped:
+        return right(question)
+    return "first" if question.first > question.second else "second"
+
+
+def learn(child: Child) -> tuple[list[Place], Place]:
+    """Every place where this child was, and the end."""
+    seen: list[Place] = []
+    observed: list[Observation] = []
+    while (place := place_after(UNIT_FRACTIONS, observed)).question:
+        seen.append(place)
+        assert len(seen) <= 16, "a session must end"
+        answer = child(place.question, place.helped)
+        observed.append(observe(answer, right(place.question), helped=place.helped))
+    return seen, place
+
+
+def test_five_right_answers_without_help_are_enough() -> None:
+    seen, end = learn(right)
+    assert [(place.question.scene, place.helped) for place in seen if place.question] == [
+        *[("strips", False)] * 3,
+        *[("pizzas", False)] * 2,
+    ]
+    assert end.reached
+    assert seen[0].question == Question("strips", 3, 6)
+
+
+@pytest.mark.parametrize("first", ["wrong", "unsure"])
+def test_after_a_difficulty_the_same_question_comes_with_help_then_another_one(first: str) -> None:
+    observed: list[Observation] = ["incorrect" if first == "wrong" else "not_observed"]
+    start, helped = place_after(UNIT_FRACTIONS, []), place_after(UNIT_FRACTIONS, observed)
+    assert (helped.question, helped.helped) == (start.question, True)
+    after = place_after(UNIT_FRACTIONS, [*observed, "assisted_correct"])
+    assert after.question != start.question
+    assert not after.helped
+
+
+def test_a_right_answer_with_help_does_not_count_as_one_without() -> None:
+    seen, end = learn(biggest_number)
+    assert {place.question.scene for place in seen if place.question} == {"strips"}
+    assert not end.reached
+
+
+@pytest.mark.parametrize("button", ["first", "second", "unsure"])
+def test_the_same_button_is_never_a_success(button: Answer) -> None:
+    _, end = learn(lambda _, __: button)
+    assert not end.reached
+
+
+def test_changing_the_button_each_time_is_never_a_success() -> None:
+    orders: tuple[tuple[Answer, Answer], ...] = (("first", "second"), ("second", "first"))
+    for order in orders:
+        buttons = cycle(order)
+
+        def next_button(_: Question, __: bool, buttons: Iterator[Answer] = buttons) -> Answer:
+            return next(buttons)
+
+        _, end = learn(next_button)
+        assert not end.reached
+
+
+def test_chance_alone_rarely_succeeds() -> None:
+    """Two buttons: half of the guesses are right. Help does not count, so it is left out."""
+
+    def success(observed: list[Observation]) -> Fraction:
+        place = place_after(UNIT_FRACTIONS, observed)
+        if place.question is None:
+            return Fraction(place.reached)
+        after_a_mistake: list[Observation] = [*observed, "incorrect", "assisted_correct"]
+        return (success([*observed, "independent_correct"]) + success(after_a_mistake)) / 2
+
+    assert 0 < success([]) < Fraction(1, 10)
+
+
+def test_right_answers_must_follow_each_other() -> None:
+    alone: list[Observation] = ["independent_correct"] * 2
+    place = place_after(UNIT_FRACTIONS, [*alone, "incorrect", "assisted_correct", "independent_correct"])
+    assert place.question
+    assert place.question.scene == "strips"
+
+
+def test_the_end_does_not_move() -> None:
+    done: list[Observation] = ["independent_correct"] * 5
+    assert place_after(UNIT_FRACTIONS, done) == Place(None, False, True)
+
+
+def test_every_question_can_be_judged_and_none_comes_twice() -> None:
+    questions = [question for part in UNIT_FRACTIONS for question in part.questions]
+    assert (
+        len({frozenset((question.first, question.second)) for question in questions}) == len(questions) == 8
+    )
+    assert {right(question) for question in questions} == {"first", "second"}
+
+
+@pytest.mark.parametrize(
+    ("answer", "helped", "observation"),
+    [
+        ("first", False, "independent_correct"),
+        ("first", True, "assisted_correct"),
+        ("second", False, "incorrect"),
+        ("second", True, "incorrect"),
+        ("unsure", False, "not_observed"),
+        ("unsure", True, "not_observed"),
+    ],
+)
+def test_what_is_observed(answer: Answer, helped: bool, observation: str) -> None:
+    assert observe(answer, "first", helped=helped) == observation

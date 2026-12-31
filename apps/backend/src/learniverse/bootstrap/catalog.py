@@ -1,22 +1,54 @@
 """Every action of the product, by name. Each process that offers actions builds this same catalog."""
 
 from learniverse.actions.catalog import Catalog
+from learniverse.adapters.postgres.transactions import Transactions
+from learniverse.modules.assessment.adapters.attempts import PostgresAttempts
+from learniverse.modules.assessment.public import Attempts
 from learniverse.modules.learners.actions.profile_get import profile_get
+from learniverse.modules.learners.adapters.profiles import PostgresProfiles
+from learniverse.modules.learners.adapters.starting_paces import PostgresStartingPaces
 from learniverse.modules.learners.public import Profiles, StartingPaces
 from learniverse.modules.lessons.actions.first_activity_get import first_activity_get
+from learniverse.modules.lessons.adapters.questions import WrittenQuestions
 from learniverse.modules.lessons.adapters.statements import WrittenStatements
 from learniverse.modules.teachers.actions.teacher_choose import teacher_choose
 from learniverse.modules.teachers.actions.teacher_list import teacher_list
+from learniverse.modules.teachers.adapters.chosen import PostgresChosenTeachers
 from learniverse.modules.teachers.adapters.written import WrittenTeachers
 from learniverse.modules.teachers.public import ChosenTeachers
+from learniverse.modules.tutoring.actions.attempt_submit import attempt_submit
+from learniverse.modules.tutoring.actions.lesson_get import lesson_get
+from learniverse.modules.tutoring.actions.lesson_start import lesson_start
+from learniverse.modules.tutoring.adapters.sessions import PostgresSessions
+from learniverse.modules.tutoring.public import Sessions
 
 
-def create_catalog(profiles: Profiles, paces: StartingPaces, chosen: ChosenTeachers) -> Catalog:
+def postgres_catalog(begin: Transactions) -> Catalog:
+    return create_catalog(
+        PostgresProfiles(begin),
+        PostgresStartingPaces(begin),
+        PostgresChosenTeachers(begin),
+        PostgresSessions(begin),
+        PostgresAttempts(begin),
+    )
+
+
+def create_catalog(
+    profiles: Profiles,
+    paces: StartingPaces,
+    chosen: ChosenTeachers,
+    sessions: Sessions,
+    attempts: Attempts,
+) -> Catalog:
+    questions = WrittenQuestions()
     return Catalog(
         [
             profile_get(profiles),
             first_activity_get(paces, WrittenStatements()),
             teacher_list(WrittenTeachers(), chosen),
             teacher_choose(chosen),
+            lesson_get(sessions, attempts, questions),
+            lesson_start(sessions, attempts, questions),
+            attempt_submit(sessions, attempts, questions),
         ]
     )

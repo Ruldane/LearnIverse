@@ -56,4 +56,4 @@ class PostgresAssistants:
             return None
         if not child.chosen_before:
             raise Refused("token: older than the choice of the child")
-        return Actor(person.id, child.workspace_id, child.profile_id)
+        return Actor(person.id, child.workspace_id, child.profile_id, by_assistant=True)

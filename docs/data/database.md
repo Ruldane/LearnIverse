@@ -5,7 +5,8 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 [ADR 0009](../adr/0009-one-session-one-child.md) for the children, [ADR 0012](../adr/0012-refusals-are-counted.md) for the refusals,
 [ADR 0013](../adr/0013-a-brief-is-closed-choices.md) for what adults say,
 [ADR 0016](../adr/0016-a-job-is-finished-by-its-last-claim.md) for the jobs, [ADR 0017](../adr/0017-one-request-one-effect.md) for
-the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of a job.
+the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of a job,
+[ADR 0019](../adr/0019-the-place-in-a-lesson-is-computed.md) for the lessons.
 
 | Database | Owner | Holds |
 |---|---|---|
@@ -30,6 +31,8 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `learn.briefs` | learners | `api`, for adults only. `api` and `mcp` learn where the child of the session starts from `learn.starting_pace` | With the profile, or when an adult erases it. See [identity](identity.md#profiles) |
 | `learn.chosen_teachers` | teachers | `api`, `mcp`, for the child of the session only | With the profile |
 | `learn.profiles` | learners | `api`, `mcp` | See [identity](identity.md#profiles) |
+| `tutor.sessions` | tutoring | `api`, `mcp`, for the child of the session only | With the profile |
+| `assessment.attempts` | assessment | `api`, `mcp`, for the child of the session only. Added, never changed | With the profile |
 
 ## Add a migration
 
