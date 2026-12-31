@@ -16,6 +16,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Ruldane/LearnIverse/actions/workflows/checks.yml"><img alt="Result of the checks on main" src="https://github.com/Ruldane/LearnIverse/actions/workflows/checks.yml/badge.svg?branch=main"></a>
   <img alt="Under construction" src="https://img.shields.io/badge/state-under_construction-c2185b">
   <img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-23306b">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-23306b">
@@ -121,7 +122,8 @@ before a real model speaks to anyone. It is the first line of the [open risks](d
 2. The smallest change makes it pass.
 3. Protections are removed one at a time in a copy, to see whether a test notices.
 4. The result is started again from a new clone.
-5. The ticket says what was proven, **and what was not tested**.
+5. GitHub runs the same checks after every push.
+6. The ticket says what was proven, **and what was not tested**.
 
 For sign-in, twenty protections were removed that way. Nineteen were noticed at once. The twentieth showed a weak test, which
 was then made stronger. The whole story is in [ticket T02-b](docs/tickets/T02/T02-b.md).

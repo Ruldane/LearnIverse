@@ -8,7 +8,7 @@ here, incomplete, or that preloads an unknown skill. A valid shape does not prov
 | Skill | Open it when | Behavior test |
 |---|---|---|
 | `architecture-audit` | An audit or a health check is requested | Yes, see [audit-skill-evaluation.md](audit-skill-evaluation.md) |
-| `learniverse-system-design` | A boundary, service, storage or dependency changes | Used in T01 and T02-b, effect not measured |
+| `learniverse-system-design` | A boundary, service, storage or dependency changes | Used in T01, T01-d and T02-b, effect not measured |
 | `ai-system-design` | A model call, prompt, tool or agent graph changes | Not yet, first use in T11 |
 | `context-engineering` | Something enters or leaves a model context | Not yet, first use in T10 |
 | `interaction-design` | A screen, universe or activity block changes | Used in T01-c, effect not measured |

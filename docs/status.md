@@ -7,7 +7,7 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T02, database, sign-in and workspaces |
-| Next eligible ticket | T02-c, access between workspaces. Its sheet is to be written. [T01-d](tickets/T01/T01-d.md) can also start: the host is GitHub |
+| Next eligible ticket | T02-c, access between workspaces. Its sheet is to be written. |
 | Handoff | [T02](handoffs/T02.md) |
 | Application | A start page on `127.0.0.1:8080` where a fictional person signs in and out. Nothing to learn yet |
 
@@ -23,7 +23,7 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | [T01-a](tickets/T01/T01-a.md) | done | Run twice for real on Windows, digests identical |
 | [T01-b](tickets/T01/T01-b.md) | done | 4 tests. Real container healthy, read-only, non root, no published port |
 | [T01-c](tickets/T01/T01-c.md) | done | 19 component tests, 13 browser tests with the API running then stopped |
-| [T01-d](tickets/T01/T01-d.md) | not started | Continuous integration. The host is known since 2026-12-31, nothing is written yet |
+| [T01-d](tickets/T01/T01-d.md) | done | Every push is checked on GitHub. One real [green run](https://github.com/Ruldane/LearnIverse/actions/runs/52975263872), one real [red run](https://github.com/Ruldane/LearnIverse/actions/runs/52975314069) |
 | [T02-a](tickets/T02/T02-a.md) | done | 35 tests on a real PostgreSQL. Stop, restart and change of a password tried on the real stack |
 | [T02-b](tickets/T02/T02-b.md) | done | 45 tests on sign-in and sessions, real journey with Keycloak in Chromium. Safari and Firefox not tried |
 

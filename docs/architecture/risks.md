@@ -21,7 +21,7 @@ Reviewed on 2026-12-31 against blueprint edition 1.0. A row leaves the table onl
 | R8 | Medium | The Deep Agents SDK adds default capabilities such as a general purpose subagent and a file system | T17: startup probe that lists effective tools per role and refuses to start on an unexpected one |
 | R9 | Medium | The initial embedding model is small. Recall may be weak in less represented languages | T10: recall per language, never one global figure |
 | R10 | Medium | Five Compose networks per stack can exhaust the default Docker address pools on a busy machine. 33 networks were present on the first one | Handled since T01-c: small declared ranges, started next to the other projects ([ADR 0005](../adr/0005-one-local-entry.md)). Each new network needs a declared range |
-| R11 | Medium | The repository is public on GitHub since 2026-12-31, and no check runs there yet | T01-d. The owner chose the host, so the workflow can now be executed |
+| R11 | Low | GitHub checks every push since T01-d, but it reports after the push. Nothing prevents a red change from reaching `main` | Read the result after a push. Owner: a rule that protects `main`, when several people contribute |
 | R12 | Medium | No security contact and no software license are defined | Owner. Urgent: the repository is public since 2026-12-31. The README says that no permission to reuse is given |
 | R13 | High | Restoring a backup is planned in T23, but real accounts can exist from T02-b. A lost volume would lose them | Before the first real family uses the application: a backup and one tested restore. Synthetic accounts only until then, said on the start page |
 
