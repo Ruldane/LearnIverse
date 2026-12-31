@@ -1,0 +1,30 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.secrets/
+
+# Learner or operator data must never enter Git
+/uploads/
+/ocr-output/
+/private-captures/
+/backups/
+
+# The delivery document is imported as short cards in references/blueprint/v1.
+# See docs/adr/0003-import-the-master-plan-as-cards.md.
+/LEARNIVERSE_MASTER_PLAN.md
+
+# Tool output
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+node_modules/
+dist/
+coverage/
+
+# Personal agent settings
+.claude/settings.local.json
+.claude/worktrees/

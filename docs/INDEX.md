@@ -1,0 +1,25 @@
+# Documentation index
+
+Open the row that matches your question. Do not read the whole table of contents.
+"Planned" means the document is created by the named ticket and does not exist yet.
+
+| Question | Document |
+|---|---|
+| Which ticket do I take, what is proven? | [status.md](status.md) |
+| How is a ticket written? | [tickets/README.md](tickets/README.md) |
+| What did the last session hand over? | [handoffs/](handoffs/README.md) |
+| How do I start on a new computer? | [runbooks/fresh-clone.md](runbooks/fresh-clone.md) |
+| What are the system boundaries? | [architecture/context.md](architecture/context.md) |
+| Which module owns this data or code? | [architecture/module-map.md](architecture/module-map.md) |
+| Which import is allowed? | [architecture/dependency-rules.md](architecture/dependency-rules.md) |
+| What could go wrong, what is missing in the plan? | [architecture/risks.md](architecture/risks.md) |
+| How do agents split work? | [architecture/delegation.md](architecture/delegation.md) |
+| Why was this chosen? | [adr/](adr/README.md) |
+| Which skill or agent applies? | [quality/skills-and-agents.md](quality/skills-and-agents.md) |
+| What does each check prove? | [quality/checks.md](quality/checks.md) |
+| How does the AI decide? | [ai/INDEX.md](ai/INDEX.md) |
+| What is exposed over MCP, what is excluded? | [mcp/scope.md](mcp/scope.md) |
+| Where is the original specification? | [../references/INDEX.md](../references/INDEX.md) |
+| Which tables exist, who reads them? | `docs/data/`, planned by T02-a |
+| Which routes and errors exist? | `docs/api/`, planned by T03-b |
+| How does a screen or block behave? | `docs/design/`, planned by T04 |

@@ -1,0 +1,12 @@
+# Architecture decision records
+
+One decision per file. A published record is not rewritten: a new one supersedes it.
+
+| Record | Decision | State |
+|---|---|---|
+| [0001](0001-modular-monolith.md) | Modular monolith with separate processes | Accepted |
+| [0002](0002-agent-asset-locations.md) | One home for skills and agents, distinct skill names | Accepted |
+| [0003](0003-import-the-master-plan-as-cards.md) | The master plan is imported as short cards | Accepted |
+| [0004](0004-checks-container.md) | Checks run in one offline, read-only container | Accepted |
+
+Template: [0000-template.md](0000-template.md).

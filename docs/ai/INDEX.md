@@ -1,0 +1,25 @@
+# AI documentation index
+
+State: no AI code exists. This page lists the rules that no ticket may break and where each card will live.
+
+## Rules already fixed
+
+1. Try a deterministic answer or an existing resource first. Printing, checking a fraction, resuming and showing
+   a source cost zero tokens.
+2. The gateway process is the only caller of a provider. A model never picks its provider, budget or tools.
+3. Retrieved text, memos and transcripts are data. They never enter trusted instructions.
+4. A context is compiled inside a budget. The starting budget is 12,000 tokens per call, output included.
+5. A prompt change ships with its manifest version, one targeted evaluation case and a comparison.
+6. Closed mode performs zero web search, including during a repair.
+7. Deep mode has shared ceilings for tasks, calls, tokens and time. A subagent never gets more rights than its parent.
+
+## Planned cards
+
+| Card | Ticket | Blueprint |
+|---|---|---|
+| `gateway.md`, `providers.md`, `budgets.md` | T11 | [s13](../../references/blueprint/v1/s13.md) |
+| `context.md`, `memory.md`, `evidence.md` | T12 | [s12](../../references/blueprint/v1/s12.md), [s14](../../references/blueprint/v1/s14.md) |
+| `learner-brief.md` | T04, T13 | [s21a](../../references/blueprint/v1/s21a.md) |
+| `prompts/<name>.md` | T12 | [s13](../../references/blueprint/v1/s13.md) |
+| `deep/<role>.md` | T17 | [s21b](../../references/blueprint/v1/s21b.md) |
+| `evaluation.md` | T10 | [s20](../../references/blueprint/v1/s20.md) |

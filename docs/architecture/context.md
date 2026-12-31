@@ -1,0 +1,42 @@
+# System context
+
+State: target design. Nothing in this page is implemented unless [status](../status.md) says so.
+Source: blueprint cards [s03](../../references/blueprint/v1/s03.md), [s13](../../references/blueprint/v1/s13.md)
+and [s19](../../references/blueprint/v1/s19.md).
+
+```mermaid
+flowchart TD
+    UI["React app"] --> Edge["Edge proxy, only published port"]
+    Client["MCP client"] --> Edge
+    Edge --> API["api"]
+    Edge --> MCP["mcp"]
+    Edge --> ID["identity, OIDC"]
+    API --> DB["PostgreSQL and pgvector"]
+    MCP --> DB
+    DB -. "claimed jobs" .-> Worker["worker, deep-worker"]
+    Worker --> DB
+    Worker --> ML["embeddings, local"]
+    Worker --> Render["renderer, no network"]
+    Worker --> Parser["extractor, no keys"]
+    Worker --> Gateway["gateway, only holder of provider keys"]
+    Gateway --> Providers["Anthropic, OpenAI"]
+```
+
+## Trust boundaries
+
+| Boundary | Rule | Proof expected |
+|---|---|---|
+| Browser to api | Session cookie, CSRF check, identity resolved on the server | T02-b |
+| MCP client to mcp | OAuth, audience of this resource, scopes | T03-b |
+| Any channel to an action | One dispatcher: rights, consent, budget, idempotency | T03 |
+| Worker to a learner document | Rights checked again when the job starts and before it publishes | T05 |
+| Extractor | Receives one byte stream. No key, no database, no outgoing network | T08 |
+| Worker to gateway | Minimized payload, purpose and budget. Keys stay in the gateway | T11 |
+| Model output to a lesson | Schema, computations and evidence handles validated before saving | T12 |
+
+## Two rules that shape everything
+
+1. **One action catalog.** HTTP, MCP and the tutor call the same dispatcher. A business rule written in a
+   route or in a tool binding is a defect.
+2. **The model proposes, the server decides.** Rights, budget, provider, tools and transitions are never
+   chosen by model output or by text found in a document.

@@ -1,0 +1,29 @@
+# Module map
+
+State: ownership contract. A module folder is created by the first ticket that needs it.
+Only the owner writes to its tables. Others use `public.py`, a typed port or an event.
+
+| Module | Owns | Offers to others | First ticket |
+|---|---|---|---|
+| identity | Session, external identity, workspace, role | Authenticated principal, access decision | T02 |
+| learners | Profile, languages, preferences, grants, learning briefs | Minimal projection for one session | T02, T04 |
+| teachers | Persona, allowed tools, libraries | Frozen configuration resolved by the server | T04 |
+| curriculum | Jurisdictions, programs, expected skills | Dated alignment with its justification | T09 |
+| sources | Registry, rights, versions, review | Set of admissible versions | T09 |
+| ingest | Import, extraction, OCR corrections | Reference to validated content | T08 |
+| retrieval | Chunks, vectors, ranking | Authorized passages, opaque references | T10 |
+| tutoring | Sessions, runs, orchestration, messages | Path state and events | T05, T06 |
+| lessons | Objectives, blocks, versions, evidence | Validated document per role | T06 |
+| assessment | Items, answers, rubrics, mastery | Observation and next action | T06 |
+| labs | Activities and evaluators | Versioned capability catalog | T06, T20 |
+| media | Audio, illustrations, transcripts | Validated asset and retention | T16 |
+| exports | Printing and downloads | Identified, authorized export | T07 |
+| classrooms | Groups, review, assignment | Frozen copy per recipient | T19 |
+| operations | Quotas, jobs, audit, cost | Available budget, trace identifiers | T03, T05 |
+| marketplace | Public catalog and licenses | Publication manifest without private data | T24 |
+
+Shared code outside modules: `kernel` (ids, clock, errors, auth context, events), `actions` (catalog,
+dispatcher, approvals, projection), `ai` (gateway, context, policies, workflows, deep), `adapters`,
+`transports`, `bootstrap` (the only place that assembles implementations).
+
+Allowed imports: [dependency-rules.md](dependency-rules.md).

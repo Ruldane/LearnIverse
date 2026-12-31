@@ -1,0 +1,33 @@
+# Risks, gaps and challenged decisions
+
+Reviewed on 2026-12-31 against blueprint edition 1.0. A row leaves the table only with a link to its proof.
+
+## Missing in the specification
+
+| Id | Severity | Gap | Consequence | Handled by |
+|---|---|---|---|---|
+| R1 | High | No protocol when a learner discloses distress, abuse or danger to the tutor | The product would improvise with a minor. A refusal or a generic answer can harm | Owner decision before T12 reaches a real model, and before any pilot |
+| R2 | High | Encryption is required for guardian notes and agent checkpoints, but no key ownership, rotation or recovery is described | Unreadable data after a restore, or keys stored next to the data | ADR required in T04 (briefs), reused by T17 |
+| R3 | Medium | No way to invite a second guardian, a teacher or a class is described | Families and classes cannot be formed without an operator | Ticket to add between T02 and T18 |
+| R4 | Medium | Evaluation asks for qualified human reviewers and curriculum validators. Nobody is named | "Validated" states cannot be reached honestly | Owner, before T09 closes. Until then the state stays "unreviewed" |
+
+## Technical risks
+
+| Id | Severity | Risk | Early test |
+|---|---|---|---|
+| R5 | High | Filtering rights after an approximate vector search returns too few rows, or tempts someone to widen access | T10: exact search under row level security first. Index only after a recall comparison |
+| R6 | High | MCP authorization depends on what Keycloak really supports for resource audiences and client registration. Not verified | Spike at the start of T03-b with a real MCP client, before the transport is written |
+| R7 | High | A provider call that times out may have been billed. Exactly once is impossible across a remote call | T11: durable receipt, and an explicit "unknown receipt" state instead of a silent retry |
+| R8 | Medium | The Deep Agents SDK adds default capabilities such as a general purpose subagent and a file system | T17: startup probe that lists effective tools per role and refuses to start on an unexpected one |
+| R9 | Medium | The initial embedding model is small. Recall may be weak in less represented languages | T10: recall per language, never one global figure |
+| R10 | Medium | Five Compose networks per stack can exhaust the default Docker address pools on a busy machine. 33 networks were present on the first one | T01: explicit small subnets or fewer networks, tested next to other projects |
+| R11 | Medium | CI is described for GitHub, and the repository has no remote yet | T01-d writes the workflow. It stays "never executed" until the owner chooses a host |
+| R12 | Medium | No security contact and no software license are defined | Owner, before the repository is shared |
+
+## Decisions of the plan that were changed
+
+| Plan | Change | Reason |
+|---|---|---|
+| Skills in `.github/skills` | One copy in `.claude/skills` | [ADR 0002](../adr/0002-agent-asset-locations.md) |
+| Skill named `system-design` | `learniverse-system-design` | A personal skill with the same name would hide it |
+| Import Linter or AST tests | AST tests | "Only through `public.py`" is a rule about names inside modules, direct to state in a small checker |
