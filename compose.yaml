@@ -1,4 +1,4 @@
-# Application services arrive with T01. Today this file only holds the repository tooling.
+# Application services first, repository tooling after. Tooling has the profile `tools`.
 name: learniverse
 
 x-checks: &checks
@@ -10,7 +10,41 @@ x-checks: &checks
   cap_drop: [ALL]
   security_opt: ["no-new-privileges:true"]
 
+x-backend: &backend
+  build:
+    context: ./apps/backend
+    target: runtime
+  image: learniverse-backend
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
 services:
+  # No port and no network yet: its first caller is the proxy of T01-c.
+  api:
+    <<: *backend
+    init: true
+    network_mode: none
+    command: ["uvicorn", "learniverse.entrypoints.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-server-header"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health/live', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      start_period: 20s
+      start_interval: 1s
+      retries: 3
+
+  # Types and tests of the backend, with the locked dependencies and without network.
+  backend-checks:
+    <<: *backend
+    build:
+      context: ./apps/backend
+      target: checks
+    image: learniverse-backend-checks
+    profiles: [tools]
+    network_mode: none
+
   # Reads the repository, writes nothing.
   checks:
     <<: *checks

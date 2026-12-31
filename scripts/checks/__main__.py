@@ -20,8 +20,8 @@ FILE_CHECKS: dict[str, tuple[Check, str, str]] = {
     "boundaries": (boundaries.check, f"{boundaries.PACKAGE_ROOT}/", "backend dependency rules"),
 }
 TOOL_CHECKS: dict[str, tuple[list[str], str]] = {
-    "format": (["ruff", "format", "--check", "scripts"], "Python formatting"),
-    "lint": (["ruff", "check", "scripts"], "Python lint"),
+    "format": (["ruff", "format", "--check", "scripts", "apps/backend"], "Python formatting"),
+    "lint": (["ruff", "check", "scripts", "apps/backend"], "Python lint"),
     "types": (["mypy"], "Python types"),
     "unit": ([sys.executable, "-m", "pytest"], "tests of the tooling"),
 }

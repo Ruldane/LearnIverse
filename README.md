@@ -7,7 +7,7 @@ An adult can use the same product without any school.
 
 ## State of the project
 
-Foundations only. No application code exists yet: there is nothing to open in a browser.
+Foundations, and an API that only answers its health probe. There is nothing to open in a browser yet.
 [docs/status.md](docs/status.md) is the only place that says what works, with its evidence.
 
 ## Requirements
@@ -20,10 +20,13 @@ Git and Docker with Compose v2. Python and Node are not needed on the host.
 docker compose -f infra/compose/bootstrap.yaml run --rm bootstrap init
 docker compose build checks
 docker compose run --rm checks all
+docker compose run --rm --build backend-checks
+docker compose up --detach --wait --build api
 ```
 
 `bootstrap init` creates the missing local settings and passwords, and never changes an existing one.
 `checks` has no network access and reads the repository in read-only mode.
+`backend-checks` runs the types and tests of the backend. `api` publishes no port until T01-c brings the proxy.
 Run `docker compose run --rm checks --help` for the list of individual checks.
 
 ## Where to go next

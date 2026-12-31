@@ -7,21 +7,23 @@ Updated: 2026-12-31. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T01, bootstrap and health |
-| Next eligible ticket | [T01-b](tickets/T01/T01-b.md), health endpoint of the API |
-| Handoff | [T00 and T01-a](handoffs/T00.md) |
-| Application | Does not exist yet. Nothing to open in a browser |
+| Next eligible ticket | [T01-c](tickets/T01/T01-c.md), start page and proxy |
+| Handoff | [T01](handoffs/T01.md) |
+| Application | An API that answers its health probe. Nothing to open in a browser |
 
 ## Tickets
 
 | Ticket | State | Evidence |
 |---|---|---|
-| [T00-a](tickets/T00/T00-a.md) | in progress | Links resolve. Continuity of a clone not tested yet |
+| [T00-a](tickets/T00/T00-a.md) | done | Runbook followed in a new clone. An agent without history found the next ticket, the check and the main risk |
 | [T00-b](tickets/T00/T00-b.md) | done | Tests pass. A 401 line file and a forbidden import were refused on this repository |
 | T00-b2 | done | 28 cards and an index, content identical to the source |
-| [T00-c](tickets/T00/T00-c.md) | in progress | Invariants checked. Reading test by an agent not run yet |
+| [T00-c](tickets/T00/T00-c.md) | done | An agent refused a fictional ticket that broke a privacy rule. Not tested in a real Copilot session |
 | [T00-d](tickets/T00/T00-d.md) | in progress | Shape checked. [Audit skill evaluation](quality/audit-skill-evaluation.md) not finished |
 | [T01-a](tickets/T01/T01-a.md) | done | Run twice for real on Windows, digests identical |
-| [T01-b](tickets/T01/T01-b.md) | not started | |
+| [T01-b](tickets/T01/T01-b.md) | done | 4 tests. Real container healthy, read-only, non root, no published port |
+| [T01-c](tickets/T01/T01-c.md) | not started | |
+| T01-d | not started | Continuous integration. Written without being executed until R11 is decided |
 
 T02 to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
 

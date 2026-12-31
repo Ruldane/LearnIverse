@@ -9,21 +9,33 @@ Design: [ADR 0004](../adr/0004-checks-container.md).
 | `links` | A relative link to a missing or untracked file, or to a missing heading | That external links work |
 | `assets` | A skill or agent with a missing section, a wrong name, an unknown skill, or a write scope that contradicts its tools. An entry file that lost an invariant | That an agent obeys |
 | `boundaries` | A forbidden import, a vendor SDK outside its adapter, an import cycle, a catch-all file name | Dynamic imports, rules between React features (T01-c) |
-| `format`, `lint`, `types` | Badly formatted, suspicious or untyped tooling code | |
+| `format`, `lint` | Badly formatted or suspicious Python, tooling and backend | |
+| `types` | Untyped tooling code | Backend types: see below |
 | `unit` | A regression of the checks themselves | |
-| `all` | Any of the above | |
+| `all` | Any of the above | That the application works |
 
 Three files written by a package manager are exempt from `lines`, by exact path, in `scripts/checks/file_size.py`:
 `pnpm-lock.yaml`, `apps/backend/uv.lock` and `infra/checks/requirements.txt`. A folder is never exempt.
 
 `nothing to check yet` means that the check ran on zero files. It is not a proof.
 
-Checks named in the blueprint and not built yet: `smoke` and `integration` (T01, T02), `mcp-parity` (T03).
+## Backend
 
-## Change a tool version
+`docker compose run --rm --build backend-checks` runs the types and tests of `apps/backend`, offline, with the locked
+dependencies. Keep `--build`: the image holds a copy of the code, so without it an old copy is tested.
+
+Checks named in the blueprint and not built yet: `smoke` (T01-c), `integration` (T02), `mcp-parity` (T03).
+
+## Change a version
 
 ```bash
 docker run --rm -v ./infra/checks:/w -w /w ghcr.io/astral-sh/uv:0.13.7-python3.13-trixie-slim uv pip compile --upgrade --generate-hashes --python-version 3.13 --universal requirements.in -o requirements.txt
 docker compose build checks
 docker compose run --rm checks all
+```
+
+For the backend, edit `apps/backend/pyproject.toml`, then rebuild its lockfile:
+
+```bash
+docker run --rm -v ./apps/backend:/app -w /app ghcr.io/astral-sh/uv:0.13.7-python3.13-trixie-slim uv lock
 ```

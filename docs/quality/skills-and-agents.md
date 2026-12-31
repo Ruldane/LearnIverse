@@ -8,15 +8,15 @@ here, incomplete, or that preloads an unknown skill. A valid shape does not prov
 | Skill | Open it when | Behavior test |
 |---|---|---|
 | `architecture-audit` | An audit or a health check is requested | Yes, see [audit-skill-evaluation.md](audit-skill-evaluation.md) |
-| `learniverse-system-design` | A boundary, service, storage or dependency changes | Not yet, first use in T01 |
+| `learniverse-system-design` | A boundary, service, storage or dependency changes | Used in T01, effect not measured |
 | `ai-system-design` | A model call, prompt, tool or agent graph changes | Not yet, first use in T11 |
 | `context-engineering` | Something enters or leaves a model context | Not yet, first use in T10 |
 | `interaction-design` | A screen, universe or activity block changes | Not yet, first use in T04 |
 | `mcp-contracts` | An action, tool, scope or approval changes | Not yet, first use in T03 |
 | `data-architecture` | A table, policy, migration or job queue changes | Not yet, first use in T02 |
 | `curriculum-review` | A source, country, program or alignment changes | Not yet, first use in T09 |
-| `small-diff-review` | A slice is ready | Not yet, first use in T01 |
-| `privacy-review` | A child, consent, provider or export is concerned | Not yet, first use in T02 |
+| `small-diff-review` | A slice is ready | Used in T01-b, effect not measured |
+| `privacy-review` | A child, consent, provider or export is concerned | Used in T01-a, effect not measured |
 
 ## Project agents
 

@@ -4,11 +4,11 @@
 
 ## One slice
 
-1. Take the earliest unblocked ticket in [docs/status.md](docs/status.md). If it has no sheet,
+1. Take the "next eligible ticket" of [docs/status.md](docs/status.md). If it has no sheet,
    write one from the [ticket template](docs/tickets/README.md).
 2. Write a test that fails for the expected reason. Keep the failing output for the ticket.
 3. Implement the smallest change that makes it pass.
-4. Run `docker compose run --rm checks all`.
+4. Run `docker compose run --rm checks all`, and `docker compose run --rm --build backend-checks` for the backend.
 5. Read your own diff: `git diff --stat`, then `git diff --check`.
 6. Update the ticket evidence, `docs/status.md` and, at the end of a session, the handoff.
 7. Commit with the ticket id: `T03-b: expose profile_get over MCP`.
