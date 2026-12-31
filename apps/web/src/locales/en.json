@@ -75,6 +75,43 @@
       "unavailable": "The profile could not be opened. Nothing changed. Try again."
     }
   },
+  "brief": {
+    "title": "How should a lesson start?",
+    "child": "Child",
+    "subject": "Subject",
+    "subjects": {
+      "mathematics": "Maths",
+      "reading": "Reading and writing",
+      "foreign_language": "A foreign language",
+      "science": "Science"
+    },
+    "pace": "Start with",
+    "paces": {
+      "rebuild": "What was missed",
+      "steady": "The class lesson",
+      "accelerate": "A challenge"
+    },
+    "help": "When stuck, first give",
+    "helps": {
+      "question": "A question",
+      "example": "An example",
+      "picture": "A drawing"
+    },
+    "minutes": "Time for a session",
+    "choose": "Choose…",
+    "save": "Write it down",
+    "erase": "Erase",
+    "checking": "Checking…",
+    "unknown": "Impossible to say.",
+    "nothing": "Nothing written yet.",
+    "pending": "Not written down yet.",
+    "written": "Written down.",
+    "detail": "Only the adults of the family can read this. A child and your assistants never see it. Nothing uses it yet: the lessons are not written.",
+    "problems": {
+      "changed": "This was changed somewhere else. Here is what is written now. Choose again if needed.",
+      "failed": "There was no clear answer. Your choices are still here. Try again."
+    }
+  },
   "today": {
     "question": "What can you do here today?",
     "answer": "Open a profile for each child.",

@@ -2,9 +2,16 @@
 
 import unicodedata
 from dataclasses import dataclass
+from typing import Literal
 from uuid import UUID
 
 ALIAS_LENGTH = 30
+
+# Closed lists: a text about a child cannot enter, and each choice can be obeyed by a program.
+type Subject = Literal["mathematics", "reading", "foreign_language", "science"]
+type Pace = Literal["rebuild", "steady", "accelerate"]
+type FirstHelp = Literal["question", "example", "picture"]
+type Minutes = Literal[10, 15, 20, 30]
 
 
 class InvalidAlias(Exception):
@@ -19,10 +26,29 @@ class NoSuchSpace(Exception):
     """This person cannot add a profile there. Never say whether the space exists."""
 
 
+class BriefChanged(Exception):
+    """Somebody wrote or erased these answers since they were read."""
+
+
 @dataclass(frozen=True)
 class Profile:
     id: UUID
     alias: str
+
+
+@dataclass(frozen=True)
+class Brief:
+    """What an adult says about how a child learns one subject. For adults: it can sound like a label."""
+
+    subject: Subject
+    pace: Pace
+    first_help: FirstHelp
+    minutes: Minutes
+
+
+@dataclass(frozen=True)
+class SavedBrief(Brief):
+    version: UUID
 
 
 def clean_alias(text: str) -> str:

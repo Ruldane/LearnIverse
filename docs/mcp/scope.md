@@ -21,10 +21,9 @@ A client sees only the tools whose rights its token has. The dispatcher checks t
 | Grant an approval on behalf of a human | An approval is a human act |
 | Obtain a shell, a file system path or a database query | Not an educational action |
 | Call development agents or repository tools | Different team, different trust boundary |
+| Read or write what an adult says about how a child learns | It can sound like a label, and it leaves this computer with an application. [ADR 0013](../adr/0013-a-brief-is-closed-choices.md) |
 
 An action that exists in the product and is not callable by the tutor is added here with its reason.
-
-There is none today.
 
 ## Add an action
 

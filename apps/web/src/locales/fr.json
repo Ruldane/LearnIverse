@@ -75,6 +75,43 @@
       "unavailable": "Le profil n’a pas pu être ouvert. Rien n’a changé. Réessayez."
     }
   },
+  "brief": {
+    "title": "Comment commencer une leçon ?",
+    "child": "Enfant",
+    "subject": "Matière",
+    "subjects": {
+      "mathematics": "Maths",
+      "reading": "Lecture et écriture",
+      "foreign_language": "Une langue étrangère",
+      "science": "Sciences"
+    },
+    "pace": "Commencer par",
+    "paces": {
+      "rebuild": "Ce qui manque",
+      "steady": "Le cours en classe",
+      "accelerate": "Un défi"
+    },
+    "help": "En cas de blocage, donner d’abord",
+    "helps": {
+      "question": "Une question",
+      "example": "Un exemple",
+      "picture": "Un dessin"
+    },
+    "minutes": "Durée d’une séance",
+    "choose": "Choisir…",
+    "save": "Noter",
+    "erase": "Effacer",
+    "checking": "Vérification…",
+    "unknown": "Impossible à dire.",
+    "nothing": "Rien de noté encore.",
+    "pending": "Pas encore noté.",
+    "written": "C’est noté.",
+    "detail": "Seuls les adultes de la famille peuvent lire ceci. Un enfant et vos assistants ne le voient jamais. Rien ne s’en sert encore : les leçons ne sont pas écrites.",
+    "problems": {
+      "changed": "Ceci a été changé ailleurs. Voici ce qui est noté maintenant. Choisissez à nouveau si besoin.",
+      "failed": "Il n’y a pas eu de réponse claire. Vos choix sont toujours là. Réessayez."
+    }
+  },
   "today": {
     "question": "Que peut-on faire ici aujourd’hui ?",
     "answer": "Ouvrir un profil par enfant.",

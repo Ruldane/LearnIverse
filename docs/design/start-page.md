@@ -17,6 +17,9 @@ This is the entry of the product, not one of its learning universes. Those are d
 | Status page with one card per service | Rejected: a dashboard, it speaks to an operator |
 | Worksheet with numbered questions | Chosen: one reading order, no layout change on a phone |
 
+The answers of an adult about a child are a sentence to complete, one child and one subject at a time. A table of all children
+and all subjects was rejected: it compares children, and it does not fit a phone.
+
 ## States
 
 | State | What the person sees |
@@ -35,6 +38,8 @@ This is the entry of the product, not one of its learning universes. Those are d
 | Children | One handwritten line per child and the button to open their profile |
 | Nickname already used, or not possible | One sentence with a red line. What was written stays in the field |
 | Assistants | Next to each child, a button that opens them to the assistants of the adult. The page says which child is open and shows the two values to copy. When the server gives no exact answer, only stopping is offered |
+| How a lesson starts, for adults | A sentence to complete under the children: child, subject, then three choices. "Nothing written yet", "Not written down yet" or "Written down" |
+| Changed somewhere else | One sentence with a red line, and what is written now |
 | In a child's profile | Their nickname only, and the way back to the adult, with the password |
 | Profile out of reach | "This profile is closed." in red, and the way back |
 | Opening without a clear answer | One sentence with a red line. Trying again never makes two spaces |

@@ -1,10 +1,13 @@
 import { UnauthorizedError } from '@modelcontextprotocol/client'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 import { Assistant, openRelay } from './mcp-client'
 import { haveChildren, openSpace, password, signIn, who } from './person'
 
 const REALM = '/identity/realms/learniverse'
+
+/** What the page says about the assistants, not about how a lesson starts. */
+const assistants = (page: Page) => who(page).getByText(/^(Your assistants|Impossible to say what)/)
 
 test.describe('an assistant of the family', { tag: '@up' }, () => {
   test('signs in from the address alone, reads one child, and loses the access', async ({
@@ -17,11 +20,11 @@ test.describe('an assistant of the family', { tag: '@up' }, () => {
     await openSpace(page)
     await haveChildren(page, 'Leo', 'Mia')
     // The choice stays between two runs too.
-    await expect(who(page).getByRole('status')).toBeVisible()
+    await expect(assistants(page)).toBeVisible()
     const close = who(page).getByRole('button', { name: /^Stop my assistants/ })
     if (await close.isVisible()) await close.click()
     await who(page).getByRole('button', { name: 'Open to my assistants Leo', exact: true }).click()
-    await expect(who(page).getByRole('status')).toContainText('Leo')
+    await expect(assistants(page)).toContainText('Leo')
     // A token made in the same second as the choice is refused.
     await page.waitForTimeout(1_100)
 
@@ -47,7 +50,7 @@ test.describe('an assistant of the family', { tag: '@up' }, () => {
     expect(JSON.stringify(refused.content)).toContain('invalid_input')
 
     await who(page).getByRole('button', { name: 'Open to my assistants Mia', exact: true }).click()
-    await expect(who(page).getByRole('status')).toContainText('Mia')
+    await expect(assistants(page)).toContainText('Mia')
     await expect(client.callTool({ name: 'profile_get', arguments: {} })).rejects.toThrow(
       UnauthorizedError,
     )

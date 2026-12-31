@@ -2,7 +2,8 @@
 
 Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.md) for the roles,
 [ADR 0008](../adr/0008-workspaces-refused-by-the-database.md) for the workspaces,
-[ADR 0009](../adr/0009-one-session-one-child.md) for the children, [ADR 0012](../adr/0012-refusals-are-counted.md) for the refusals.
+[ADR 0009](../adr/0009-one-session-one-child.md) for the children, [ADR 0012](../adr/0012-refusals-are-counted.md) for the refusals,
+[ADR 0013](../adr/0013-a-brief-is-closed-choices.md) for what adults say.
 
 | Database | Owner | Holds |
 |---|---|---|
@@ -21,11 +22,12 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 | `ops.alembic_version` | operations | `api`, for `/health/ready` | One row, no personal data |
 | `ops.refusals` | operations | The operator. `api` and `mcp` can only add | 30 days, or the account. See [identity](identity.md) |
 | `iam.users`, `iam.sessions`, `iam.workspaces`, `iam.memberships`, `iam.assistants` | identity | `api`, `mcp` | See [identity](identity.md) |
+| `learn.briefs` | learners | `api`, for adults only | With the profile, or when an adult erases it. See [identity](identity.md#profiles) |
 | `learn.profiles` | learners | `api`, `mcp` | See [identity](identity.md#profiles) |
 
 ## Add a migration
 
-1. Add `apps/backend/migrations/versions/r0007_<what>.py` with `revision = "0007"` and `down_revision = "0006"`.
+1. Add `apps/backend/migrations/versions/r0008_<what>.py` with `revision = "0008"` and `down_revision = "0007"`.
 2. Create a schema when the first table needs it. Grant each right to `learniverse_app` by name: nothing is granted by default.
 3. Keep the previous release working. Never edit a migration that was shared.
 4. The step from each previous revision is tested on an empty schema. When a table holds rows, add a test with rows.
@@ -60,6 +62,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON learn.drafts TO learniverse_app;
 - Without `WITH CHECK`, the same condition applies to what is written.
 - A table that a whole family shares refers to `iam.workspaces` and leaves the profile out. Declare it in
   `SHARED_IN_A_FAMILY`, `tests/integration/row_security.py`, with the reason: every child will read it.
+- A table that only adults may read replaces the profile condition with `(SELECT iam.acting_profile()) IS NULL`, like
+  `learn.briefs`.
 - In the code, open the transaction with the `Actor` of the session: `kernel/access.py`. For an adult, the workspace can come
   from a request, `actor.at(workspace_id)`, because PostgreSQL checks it. The profile never does.
 

@@ -31,6 +31,8 @@ this computer. Copy it without showing it:
 | `iam.sessions.workspace_id`, `profile_id` | Keep this browser in one child's profile. Empty for an adult | With the session |
 | `learn.profiles.alias` | Tell the children apart. A nickname, the page asks not to write the real name | With the space, deletion of one profile comes in T18 |
 | `learn.profiles.created_at` | Keep the list in the same order | Same |
+| `learn.briefs.subject`, `pace`, `first_help`, `minutes` | Start a lesson at the right place, from T04-b. Choices from closed lists, no text | When an adult erases it, or with the profile |
+| `learn.briefs.version` | Refuse a change made on an old page | Same |
 | `iam.assistants.*` | Know which child the assistants of an adult act for, and since when | With the choice, the profile or the account |
 | `ops.refusals.*` | See an application that insists: hour, channel, action, code, adult, count. No child, nothing of what was sent | At the first refusal after 30 days, or with the account |
 | Database `identity` | User name and password hash, managed by Keycloak | With the account |
@@ -68,6 +70,9 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 |---|---|
 | `GET P` | The profiles of the space: `id`, `alias`. Empty for a space of somebody else. 403 `adult_only` for a child |
 | `POST P` with `alias` | 201 and the profile. 409 `alias_taken`, 422 `alias_invalid`, 404 `no_such_space`, 403 `adult_only` |
+| `GET P/{profile_id}/briefs` | How a lesson starts, one for each subject that has answers. 403 `adult_only`, 404 `no_such_profile` |
+| `PUT P/{profile_id}/briefs/{subject}` with `after`, `pace`, `first_help`, `minutes` | The answers and their new `version`. `after` is the version that was read, or null. 409 `brief_changed` |
+| `DELETE P/{profile_id}/briefs/{subject}` | 204, even when there was nothing |
 | `POST P/{profile_id}/enter` | For a form: back to the page as this child, or with `profile=unavailable` in the address |
 
 To leave a profile, sign in again: `GET /api/v1/auth/login` always asks for the password. Nobody can rename or delete a

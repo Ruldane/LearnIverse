@@ -59,6 +59,7 @@ This is the goal. The next section is the truth.
 | Database with one restricted role per process, and migrations | ✅ Works |
 | Private family spaces: the database itself refuses the rows of another family | ✅ Works |
 | A profile per child: the database refuses the work of a brother or a sister | ✅ Works, still empty |
+| An adult says how a lesson should start for each child, and only adults can read it | ✅ Works, no lesson uses it yet |
 | Teachers, lessons, worksheets, photos, any AI | ⬜ Not written |
 
 [docs/status.md](docs/status.md) is the only place that says "done", always with evidence that can be replayed.

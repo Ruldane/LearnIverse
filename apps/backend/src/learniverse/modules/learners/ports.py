@@ -1,9 +1,10 @@
 """What this module needs from outside. Every method can raise `Unavailable`."""
 
 from typing import Protocol
+from uuid import UUID
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.learners.domain import Profile
+from learniverse.modules.learners.domain import Brief, Profile, SavedBrief, Subject
 
 
 class Profiles(Protocol):
@@ -14,3 +15,17 @@ class Profiles(Protocol):
     async def add(self, actor: Actor, alias: str) -> Profile:
         """Raise `AliasTaken` or `NoSuchSpace`. The nickname went through `clean_alias`."""
         ...
+
+
+class Briefs(Protocol):
+    """For an adult and one of the children they see. A child, or somebody else, finds nothing."""
+
+    async def of(self, actor: Actor, profile_id: UUID) -> list[SavedBrief]:
+        """One for each subject that has answers."""
+        ...
+
+    async def write(self, actor: Actor, profile_id: UUID, brief: Brief, after: UUID | None) -> SavedBrief:
+        """`after` is the version that was read, None for a first answer. Raise `BriefChanged`."""
+        ...
+
+    async def erase(self, actor: Actor, profile_id: UUID, subject: Subject) -> None: ...
