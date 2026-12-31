@@ -66,4 +66,4 @@ gesture, and something that covers the pieces. Before a choice, the place stays 
 
 ## Not checked
 
-A child, a teacher, a real screen reader, a real phone, zoom at 200 percent, print, right to left.
+A child, a teacher, a real screen reader, a real phone, zoom at 200 percent, right to left. The lesson page is not made to be printed: the [worksheet](worksheet.md) is.

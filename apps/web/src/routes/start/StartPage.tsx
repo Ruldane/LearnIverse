@@ -7,6 +7,7 @@ import { LessonDoor } from '../../features/lesson/public'
 import { FamilyProfiles, LearnerProfile } from '../../features/profiles/public'
 import { ServerStatus } from '../../features/server-status/public'
 import { Teacher } from '../../features/teacher/public'
+import { WorksheetDoor } from '../../features/worksheet/public'
 import { useI18n } from '../../shared/i18n/I18n'
 import { LanguageLinks } from '../../shared/i18n/LanguageLinks'
 
@@ -72,7 +73,10 @@ export function StartPage() {
           <Exercise number={7} question={texts.lesson.door.question}>
             <LessonDoor learner={session === 'signedIn' && family.state.step === 'learner'} />
           </Exercise>
-          <Exercise number={8} question={texts.next.question}>
+          <Exercise number={8} question={texts.worksheet.door.question}>
+            <WorksheetDoor reader={session === 'signedIn' ? readerOf(family.state) : 'nobody'} />
+          </Exercise>
+          <Exercise number={9} question={texts.next.question}>
             <ol className="blanks">
               {Object.entries(texts.next.steps).map(([key, step]) => (
                 <li key={key}>
@@ -87,6 +91,9 @@ export function StartPage() {
     </div>
   )
 }
+
+const readerOf = ({ step }: FamilyState) =>
+  step === 'learner' ? 'learner' : step === 'none' || step === 'open' ? 'adult' : 'nobody'
 
 function SignInFirst({ state }: { state: Exclude<SessionState, 'signedIn'> }) {
   const { family } = useI18n().texts

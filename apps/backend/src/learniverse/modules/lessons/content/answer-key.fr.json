@@ -1,0 +1,7 @@
+{
+  "title": "Corrigé : Quel morceau est le plus grand ?",
+  "strips": "1/{bigger}. {bigger} parts égales, c’est moins que {smaller}, donc chaque part est plus longue.",
+  "share": "1/{bigger}. Avec {bigger} amis au lieu de {smaller}, chaque part est plus grande.",
+  "activity": "1/4. Deux pliages font quatre parts égales.",
+  "together": "Quand une réponse est différente, mettez d’abord les deux bandes côte à côte, et demandez comment le choix a été fait. Beaucoup de gens comparent 3 et 4 et choisissent le plus grand nombre : les bandes montrent ce que les nombres comptent."
+}

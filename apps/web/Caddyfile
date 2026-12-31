@@ -11,7 +11,8 @@
 	# File names under /assets hold a hash of their content. Everything else is checked again.
 	header Cache-Control "no-cache"
 	header /assets/* Cache-Control "public, max-age=31536000, immutable"
-	# The one other page of the application. A wrong address still finds nothing.
-	rewrite /learn /index.html
+	# The other pages of the application. A wrong address still finds nothing.
+	@pages path /learn /print /print/answers
+	rewrite @pages /index.html
 	file_server
 }

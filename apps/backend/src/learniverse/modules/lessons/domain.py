@@ -40,3 +40,39 @@ UNIT_FRACTIONS = (
     ),
     Part(2, (Question("pizzas", 6, 4), Question("pizzas", 3, 8), Question("pizzas", 10, 2))),
 )
+
+# What the child does on paper: colour strips that are cut, cut whole strips, think without a drawing, share.
+How = Literal["colour", "cut", "think", "share"]
+
+
+@dataclass(frozen=True)
+class PaperExercise:
+    """Two unit fractions to compare. The solution is computed for the answer key only."""
+
+    how: How
+    first: int
+    second: int
+
+
+@dataclass(frozen=True)
+class PaperLesson:
+    """`example` is solved on the paper, so no exercise uses its numbers again."""
+
+    version: int
+    example: tuple[int, int]
+    exercises: tuple[PaperExercise, ...]
+
+
+# From what is drawn to what is thought. No pair comes from the lesson on the screen.
+UNIT_FRACTIONS_ON_PAPER = PaperLesson(
+    version=1,
+    example=(3, 4),
+    exercises=(
+        PaperExercise("colour", 5, 3),
+        PaperExercise("colour", 6, 9),
+        PaperExercise("cut", 2, 4),
+        PaperExercise("think", 7, 5),
+        PaperExercise("share", 3, 2),
+        PaperExercise("share", 4, 7),
+    ),
+)

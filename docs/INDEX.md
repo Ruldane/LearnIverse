@@ -27,3 +27,4 @@ Open the row that matches your question. Do not read the whole table of contents
 | Which routes and errors exist? | [data/identity.md](data/identity.md), and [mcp/tools/](mcp/tools/profile.md) for the actions |
 | How does the start page behave? | [design/start-page.md](design/start-page.md) |
 | How does the lesson page behave? | [design/lesson.md](design/lesson.md) |
+| How are the worksheet and its answer key printed? | [design/worksheet.md](design/worksheet.md) |

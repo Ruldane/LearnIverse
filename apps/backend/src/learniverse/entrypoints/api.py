@@ -22,6 +22,8 @@ from learniverse.modules.identity.adapters.workspaces import PostgresWorkspaces
 from learniverse.modules.identity.public import SignIn
 from learniverse.modules.learners.adapters.briefs import PostgresBriefs
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
+from learniverse.modules.lessons.adapters.worksheets import WrittenWorksheets
+from learniverse.modules.lessons.public import Worksheets
 from learniverse.modules.operations.adapters.job_events import PostgresJobEvents
 from learniverse.modules.operations.adapters.receipts import PostgresReceipts
 from learniverse.modules.operations.adapters.refusals import PostgresRefusals
@@ -38,6 +40,7 @@ from learniverse.transports.http import (
     lessons,
     me,
     profiles,
+    worksheets,
     workspaces,
 )
 
@@ -74,6 +77,7 @@ def build(database: URL, oidc: OidcSettings, transport: httpx2.AsyncBaseTranspor
     business.include_router(briefs.create_router(sign_in, children, PostgresBriefs(begin)))
     records = LessonRecords(PostgresPastSessions(begin), PostgresGivenAnswers(begin))
     business.include_router(lessons.create_router(sign_in, children, records))
+    business.include_router(worksheets.create_router(sign_in, Worksheets(WrittenWorksheets())))
     business.include_router(assistant.create_router(sign_in, children, PostgresAssistants(begin)))
     dispatcher = Dispatcher(postgres_catalog(begin), PostgresRefusals(begin), PostgresReceipts(begin))
     business.include_router(actions.create_router(sign_in, dispatcher))

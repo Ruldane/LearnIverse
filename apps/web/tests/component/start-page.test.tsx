@@ -69,5 +69,7 @@ test('promises nothing that does not exist', async () => {
 
   expect(screen.getByText(/first maths problem/i)).toBeVisible()
   expect(screen.getByText('A lesson waits in each profile.')).toBeVisible()
-  expect(screen.getAllByText('not written yet')).toHaveLength(2)
+  expect(screen.getByText('One worksheet on fractions, and its answer key apart.')).toBeVisible()
+  expect(screen.queryByRole('link', { name: 'Open the worksheet' })).toBeNull()
+  expect(screen.getAllByText('not written yet')).toHaveLength(1)
 })

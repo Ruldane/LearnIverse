@@ -1,0 +1,11 @@
+{
+  "title": "Quel morceau est le plus grand ?",
+  "goal": "Après cette fiche, je sais dire quelle fraction est la plus grande, par exemple entre 1/3 et 1/4, et montrer pourquoi.",
+  "idea": "Prends deux bandes de même longueur. Coupe chacune en parts égales. Plus tu fais de parts, plus chaque part est petite.",
+  "example": "{first} parts, c’est moins que {second} parts, donc chaque part est plus longue. 1/{first} est plus grand que 1/{second}.",
+  "colour": "Colorie une part de chaque bande. Puis entoure la plus grande fraction.",
+  "cut": "Avec un crayon, coupe la première bande en {first} parts égales et la deuxième en {second} parts égales. Colorie une part de chaque bande. Puis entoure la plus grande fraction.",
+  "think": "Pas de dessin cette fois. Imagine deux bandes de même longueur. Entoure la plus grande fraction, puis écris comment tu le sais.",
+  "share": "Deux pizzas ont la même taille. {first} amis partagent la première en parts égales. {second} amis partagent la deuxième en parts égales. Entoure la fraction qui donne la plus grande part, puis écris comment tu le sais.",
+  "activity": "Prends une bande de papier. Plie-la en deux parts égales, puis encore en deux. Ouvre-la et colorie une part. Quelle fraction de la bande est-ce ? Écris-la sur cette part."
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Answer key: Which piece is bigger?",
+  "strips": "1/{bigger}. {bigger} equal parts are fewer than {smaller}, so each part is longer.",
+  "share": "1/{bigger}. With {bigger} friends instead of {smaller}, each share is bigger.",
+  "activity": "1/4. Two folds make four equal parts.",
+  "together": "When an answer is different, put the two strips side by side first, and ask how the choice was made. Many people compare 3 and 4 and choose the bigger number: the strips show what the numbers count."
+}

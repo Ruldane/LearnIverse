@@ -228,11 +228,41 @@
       "adultDetail": "A child compares two pieces, such as 1/3 and 1/6. Each answer is checked by the application, without AI. No teacher has reviewed the questions yet."
     }
   },
+  "worksheet": {
+    "paper": "Paper",
+    "print": "Print",
+    "checking": "Checking…",
+    "unknown": {
+      "says": "The worksheet cannot be shown.",
+      "todo": "Go back to your sheet and check that you are signed in, then try again."
+    },
+    "keyUnknown": {
+      "says": "The answer key cannot be shown.",
+      "todo": "It is for an adult who is signed in. In the profile of a child, only the worksheet opens."
+    },
+    "name": "First name:",
+    "date": "Date:",
+    "idea": "One idea",
+    "exercises": "Exercises",
+    "activity": "One more thing to try",
+    "answers": "Answers",
+    "between": "1/{first} or 1/{second}:",
+    "together": "Look at it together",
+    "foot": "Learniverse, unit fractions, version {version}. No teacher has reviewed it, and it follows no official program.",
+    "door": {
+      "question": "Do you want it on paper?",
+      "learner": "One worksheet on fractions.",
+      "learnerDetail": "You need a pencil, a colour and a strip of paper.",
+      "adult": "One worksheet on fractions, and its answer key apart.",
+      "adultDetail": "On A4 or Letter. A child never receives the answer key here. No teacher has reviewed them yet.",
+      "open": "Open the worksheet",
+      "openKey": "Open the answer key"
+    }
+  },
   "next": {
     "question": "What comes next, in this order?",
     "empty": "not written yet",
     "steps": {
-      "print": "Print a worksheet and its answer key",
       "photo": "Photograph a worksheet from school"
     }
   }

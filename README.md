@@ -64,7 +64,8 @@ This is the goal. The next section is the truth.
 | A child chooses one of three written teachers, drawn like things of a pencil case | ✅ Works, one sentence each, no conversation |
 | A child compares unit fractions, gets paper strips after a difficulty or when they ask, stops and finds the lesson again | ✅ Works, eight questions, no teacher has reviewed them |
 | An adult reads what each child did in the lesson, as facts, and the child is told | ✅ Works, no level and no advice |
-| Other lessons, worksheets, photos, any AI | ⬜ Not written |
+| One worksheet to print on A4 or Letter, and its answer key for an adult only | ✅ Works, no teacher has reviewed them |
+| Other lessons and worksheets, photos, any AI | ⬜ Not written |
 
 [docs/status.md](docs/status.md) is the only place that says "done", always with evidence that can be replayed.
 

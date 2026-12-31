@@ -228,11 +228,41 @@
       "adultDetail": "L’enfant compare deux morceaux, par exemple 1/3 et 1/6. Chaque réponse est vérifiée par l’application, sans IA. Aucun enseignant n’a encore relu les questions."
     }
   },
+  "worksheet": {
+    "paper": "Papier",
+    "print": "Imprimer",
+    "checking": "Vérification…",
+    "unknown": {
+      "says": "La fiche ne peut pas être affichée.",
+      "todo": "La connexion est peut-être fermée. Il faut revenir à la feuille, ouvrir la connexion, puis essayer encore."
+    },
+    "keyUnknown": {
+      "says": "Le corrigé ne peut pas être affiché.",
+      "todo": "Il est pour un adulte connecté. Dans le profil d’un enfant, seule la fiche s’ouvre."
+    },
+    "name": "Prénom :",
+    "date": "Date :",
+    "idea": "Une idée",
+    "exercises": "Exercices",
+    "activity": "À essayer aussi",
+    "answers": "Réponses",
+    "between": "1/{first} ou 1/{second} :",
+    "together": "À regarder ensemble",
+    "foot": "Learniverse, fractions unitaires, version {version}. Aucun enseignant n’a relu cette page, et elle ne suit aucun programme officiel.",
+    "door": {
+      "question": "Et sur papier ?",
+      "learner": "Une fiche sur les fractions.",
+      "learnerDetail": "Il faut un crayon, une couleur et une bande de papier.",
+      "adult": "Une fiche sur les fractions, et son corrigé à part.",
+      "adultDetail": "En A4 ou en Letter. Un enfant ne reçoit jamais le corrigé ici. Aucun enseignant ne les a encore relus.",
+      "open": "Ouvrir la fiche",
+      "openKey": "Ouvrir le corrigé"
+    }
+  },
   "next": {
     "question": "Qu’est-ce qui vient ensuite, dans cet ordre ?",
     "empty": "pas encore écrit",
     "steps": {
-      "print": "Imprimer une fiche et son corrigé",
       "photo": "Photographier une fiche de l’école"
     }
   }

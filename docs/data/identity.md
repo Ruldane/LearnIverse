@@ -82,6 +82,8 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 | `DELETE P/{profile_id}/briefs/{subject}` | 204, even when there was nothing |
 | `GET P/{profile_id}/lessons` | The last five lessons of the child, the newest first: `started_at`, `state`, `answers`. 403 `adult_only`, 404 `no_such_profile` |
 | `POST /api/v1/actions/teacher_choose` | For a child, in their own profile. See [the action](../mcp/tools/teacher.md) |
+| `GET /api/v1/worksheets/unit_fractions` with `locale` | The worksheet, the same for everybody, without a solution. 401 `not_signed_in` |
+| The same address with `/answers` | The answer key. 403 `adult_only` for a child |
 | `POST P/{profile_id}/enter` | For a form: back to the page as this child, or with `profile=unavailable` in the address |
 
 To leave a profile, sign in again: `GET /api/v1/auth/login` always asks for the password. Nobody can rename or delete a

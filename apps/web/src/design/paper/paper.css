@@ -1,0 +1,176 @@
+/* A sheet to print. Black on white: nothing here is said by a colour. */
+@page a4 {
+  size: A4 portrait;
+  margin: 15mm;
+}
+
+@page letter {
+  size: letter portrait;
+  margin: 15mm;
+}
+
+.printing > main > button {
+  margin-block: 0.5rem 1rem;
+}
+
+.printing .papers {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.printing .papers a {
+  display: grid;
+  min-height: 3rem;
+  align-items: center;
+  color: var(--ink);
+}
+
+.printing .papers a[aria-current] {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.printed {
+  max-width: 52rem;
+  padding: clamp(1rem, 5vw, 3.5rem);
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(35 48 107 / 25%);
+}
+
+.bench .printed h1 {
+  margin-block: 0 0.75rem;
+}
+
+.printed h2 {
+  margin-block: 1.25rem 0.25rem;
+  font-size: 1.1875rem;
+}
+
+.printed .by-hand {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  gap: 1rem 2rem;
+}
+
+.printed .by-hand span {
+  flex: 1 1 12rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.printed .solved {
+  margin-top: 1rem;
+  padding: 0.75rem 0 0.75rem 1rem;
+  border-inline-start: 4px solid var(--ink);
+}
+
+.printed .solved h2 {
+  margin-top: 0;
+}
+
+.printed ol {
+  padding-inline-start: 1.75rem;
+}
+
+.printed li {
+  padding-block: 0.5rem 0.75rem;
+}
+
+.printed li::marker {
+  font-weight: 700;
+}
+
+.labelled {
+  display: grid;
+  align-items: center;
+  margin-top: 0.375rem;
+  gap: 0.5rem;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+}
+
+.labelled .strip {
+  height: 2.5rem;
+  margin: 0;
+}
+
+.fraction {
+  font-size: 1.25rem;
+}
+
+.to-circle {
+  display: flex;
+  padding-block: 0.75rem;
+  gap: 5rem;
+  padding-inline-start: 2rem;
+}
+
+/* Two lines to write on. */
+.lines {
+  height: 4rem;
+  border-block: 1px solid var(--ink-soft);
+  margin-top: 1.5rem;
+  background: linear-gradient(var(--ink-soft), var(--ink-soft)) center / 100% 1px no-repeat;
+}
+
+.bench .printed footer {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+@media print {
+  .printing {
+    display: block;
+    padding: 0;
+  }
+
+  .printing > header,
+  .printing > main > button {
+    display: none;
+  }
+
+  .printed {
+    max-width: none;
+    padding: 0;
+    box-shadow: none;
+    color: #000;
+    font-size: 11.5pt;
+  }
+
+  .printed.a4 {
+    page: a4;
+  }
+
+  .printed.letter {
+    page: letter;
+  }
+
+  /* An exercise and its strips are never on two pages, and a title is never alone at the end of one. */
+  .printed li,
+  .printed section {
+    break-inside: avoid;
+  }
+
+  .printed h2 {
+    break-after: avoid;
+  }
+
+  /* The same length on both papers, everywhere on the sheet: 15 cm can also be measured. */
+  .labelled {
+    grid-template-columns: 1.1cm 15cm;
+  }
+
+  .labelled .strip {
+    height: 1.1cm;
+  }
+
+  .printed ol {
+    padding-inline-start: 0.8cm;
+  }
+
+  /* The thick edge takes a part of the same 8 mm. */
+  .printed .solved {
+    padding-inline-start: calc(0.8cm - 4px);
+  }
+}

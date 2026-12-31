@@ -1,12 +1,19 @@
 import { useEffect, useState } from 'react'
 
 import { LearnPage } from '../routes/learn/LearnPage'
+import { PrintPage } from '../routes/print/PrintPage'
 import { StartPage } from '../routes/start/StartPage'
 import { I18nProvider } from '../shared/i18n/I18n'
 import type { Locale } from '../shared/i18n/locale'
 
+const PAGES: Record<string, typeof StartPage> = {
+  '/learn': LearnPage,
+  '/print': PrintPage,
+  '/print/answers': PrintPage,
+}
+
 export function App({ locale }: { locale: Locale }) {
-  const Page = location.pathname === '/learn' ? LearnPage : StartPage
+  const Page = PAGES[location.pathname] ?? StartPage
   return (
     <I18nProvider locale={locale}>
       <Page key={useRestorations()} />
