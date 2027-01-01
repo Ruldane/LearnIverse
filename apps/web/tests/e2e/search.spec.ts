@@ -1,7 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-import { openMat } from './library'
+import { emptyFolder, openMat } from './library'
 import { outOfScreen } from './person'
 import { printedPdf } from './school-page'
 
@@ -92,7 +92,7 @@ test(
     await look(page, 'weather')
     await expect(says(page)).toHaveText('No page that was read holds all these words.')
 
-    await page.getByRole('radio', { name: 'Paula', exact: true }).check()
+    await emptyFolder(page, 'Paula')
     await keepBooklet(page, 'Paula')
     await look(page, 'thunderstorm')
     await expect(says(page)).toContainText('No page that was read holds all these words.')

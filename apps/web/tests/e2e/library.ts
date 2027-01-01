@@ -8,8 +8,13 @@ export async function openMat(page: Page, ...names: [string, ...string[]]) {
   await openSpace(page)
   await haveChildren(page, ...names)
   await page.getByRole('link', { name: 'Open the folders' }).click()
-  await page.getByRole('radio', { name: names[0], exact: true }).check()
-  const kept = page.getByRole('region', { name: `Kept for ${names[0]}` })
+  return emptyFolder(page, names[0])
+}
+
+/** The folder of this child, without what the last run kept. */
+export async function emptyFolder(page: Page, name: string) {
+  await page.getByRole('radio', { name, exact: true }).check()
+  const kept = page.getByRole('region', { name: `Kept for ${name}` })
   await expect(kept.getByText('Checking…')).toHaveCount(0)
   while (await kept.getByRole('listitem').count()) {
     const before = await kept.getByRole('listitem').count()
