@@ -45,5 +45,7 @@ three closest: it is the same page in another language.
 
 ## Change them
 
-A lower figure stops the check. A higher one is recorded in `RECORDED`, with its date here. Never change a question to get a better figure:
-add new ones.
+A figure lower than `RECORDED` stops the check. The table above is from a recent processor. An older one finds 20 questions in French and 13 in
+Arabic: seen on GitHub, whose computers change from one push to the next, and again here by imitating one. `RECORDED` holds these, so that the
+same code is never red on one computer and green on another.
+A higher one is recorded there, with its date here. Never change a question to get a better figure: add new ones.
