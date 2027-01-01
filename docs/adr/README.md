@@ -33,5 +33,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0027](0027-documents-in-the-database.md) | The documents of a child are kept in PostgreSQL, without what a photo hides | Accepted |
 | [0028](0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md) | A document is opened by a process with nothing to lose, and a worker writes what it says | Accepted |
 | [0029](0029-a-picture-of-each-page-is-kept-with-its-text.md) | A picture of each page of a PDF is made when it is read, and kept with its text | Accepted |
+| [0030](0030-the-registry-of-sources-is-a-file-of-the-repository.md) | The registry of official sources is a file of the repository | Accepted |
 
 Template: [0000-template.md](0000-template.md).

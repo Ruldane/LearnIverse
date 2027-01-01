@@ -1,0 +1,175 @@
+[
+  {
+    "id": "fr-maths-cycle-2-2024",
+    "authority": "Ministère de l’Éducation nationale",
+    "jurisdiction": "FR",
+    "languages": [
+      "fr"
+    ],
+    "kind": "program",
+    "title": "Programme de mathématiques de cycle 2, Bulletin officiel n° 41 du 31 octobre 2024",
+    "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+    "edition": null,
+    "published_on": null,
+    "applies_from": null,
+    "applies_until": null,
+    "read_on": null,
+    "sha256": null,
+    "depends_on": [],
+    "replaced_by": null,
+    "rights": {
+      "uses": {
+        "fetch": "unknown",
+        "store": "unknown",
+        "index": "unknown",
+        "send_cloud": "unknown",
+        "quote": "unknown",
+        "adapt": "unknown",
+        "redistribute": "unknown"
+      },
+      "licence": null,
+      "stated_at": null,
+      "read_on": null
+    },
+    "review": null
+  },
+  {
+    "id": "fr-fractions-guide-2025",
+    "authority": "Éduscol, ministère de l’Éducation nationale",
+    "jurisdiction": "FR",
+    "languages": [
+      "fr"
+    ],
+    "kind": "guidance",
+    "title": "Exemples de mise en œuvre pour l’enseignement des fractions du CE1 au CM2 dans le cadre des nouveaux programmes de mathématiques : recommandations",
+    "url": "https://eduscol.education.gouv.fr/sites/default/files/document/les-fractionsv2pdf-111831.pdf",
+    "edition": "File of 16 July 2025",
+    "published_on": null,
+    "applies_from": null,
+    "applies_until": null,
+    "read_on": "2027-01-01",
+    "sha256": "03708bd40b2685e2cc30ec68fab97fe0f871d6c504c2f55fa27a2c3908ac2d12",
+    "depends_on": [
+      "fr-maths-cycle-2-2024"
+    ],
+    "replaced_by": null,
+    "rights": {
+      "uses": {
+        "fetch": "unknown",
+        "store": "unknown",
+        "index": "unknown",
+        "send_cloud": "unknown",
+        "quote": "unknown",
+        "adapt": "unknown",
+        "redistribute": "unknown"
+      },
+      "licence": null,
+      "stated_at": null,
+      "read_on": null
+    },
+    "review": null
+  },
+  {
+    "id": "gb-eng-maths-2013",
+    "authority": "Department for Education",
+    "jurisdiction": "GB-ENG",
+    "languages": [
+      "en"
+    ],
+    "kind": "program",
+    "title": "National curriculum in England: mathematics programmes of study",
+    "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+    "edition": "Updated 28 September 2021",
+    "published_on": "2013-09-11",
+    "applies_from": "2016-09-01",
+    "applies_until": null,
+    "read_on": "2027-01-01",
+    "sha256": null,
+    "depends_on": [],
+    "replaced_by": null,
+    "rights": {
+      "uses": {
+        "fetch": "unknown",
+        "store": "unknown",
+        "index": "unknown",
+        "send_cloud": "unknown",
+        "quote": "unknown",
+        "adapt": "unknown",
+        "redistribute": "unknown"
+      },
+      "licence": "Open Government Licence v3.0",
+      "stated_at": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+      "read_on": "2027-01-01"
+    },
+    "review": null
+  },
+  {
+    "id": "ca-bc-maths-2016",
+    "authority": "Government of British Columbia",
+    "jurisdiction": "CA-BC",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "kind": "program",
+    "title": "Area of Learning: Mathematics, Kindergarten to Grade 9",
+    "url": "https://curriculum.gov.bc.ca/sites/curriculum.gov.bc.ca/files/curriculum/mathematics/en_mathematics_k-9.pdf",
+    "edition": "June 2016",
+    "published_on": null,
+    "applies_from": null,
+    "applies_until": null,
+    "read_on": "2027-01-01",
+    "sha256": "462eb86b35100231054f7d53bcc2cb433b51a2aefed1fbcd17cebbf2c823d9c5",
+    "depends_on": [],
+    "replaced_by": null,
+    "rights": {
+      "uses": {
+        "fetch": "unknown",
+        "store": "refused",
+        "index": "unknown",
+        "send_cloud": "unknown",
+        "quote": "refused",
+        "adapt": "refused",
+        "redistribute": "refused"
+      },
+      "licence": null,
+      "stated_at": "https://www2.gov.bc.ca/gov/content?id=1AAACC9C65754E4D89A118B875E0FBDA",
+      "read_on": "2027-01-01"
+    },
+    "review": null
+  },
+  {
+    "id": "us-ca-maths-3-nf-3-d",
+    "authority": "California Department of Education",
+    "jurisdiction": "US-CA",
+    "languages": [
+      "en"
+    ],
+    "kind": "program",
+    "title": "3.NF.3.d (Mathematics)",
+    "url": "https://www2.cde.ca.gov/cacs/id/web/350",
+    "edition": null,
+    "published_on": null,
+    "applies_from": null,
+    "applies_until": null,
+    "read_on": null,
+    "sha256": null,
+    "depends_on": [],
+    "replaced_by": null,
+    "rights": {
+      "uses": {
+        "fetch": "unknown",
+        "store": "unknown",
+        "index": "unknown",
+        "send_cloud": "unknown",
+        "quote": "unknown",
+        "adapt": "unknown",
+        "redistribute": "unknown"
+      },
+      "licence": null,
+      "stated_at": null,
+      "read_on": null
+    },
+    "review": null
+  }
+]

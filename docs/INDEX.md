@@ -26,6 +26,7 @@ Open the row that matches your question. Do not read the whole table of contents
 | Who can sign in, what is kept about them and the children? | [data/identity.md](data/identity.md) |
 | Which routes and errors exist? | [data/identity.md](data/identity.md), and [mcp/tools/](mcp/tools/profile.md) for the actions |
 | What happens to a photo or a PDF that an adult sends? | [data/documents.md](data/documents.md) |
+| Which official programs were read, what may be done with them? | [data/sources.md](data/sources.md) |
 | How does the start page behave? | [design/start-page.md](design/start-page.md) |
 | How does the lesson page behave? | [design/lesson.md](design/lesson.md) |
 | How does an adult put a page from school in a folder? | [design/pages-from-school.md](design/pages-from-school.md) |

@@ -84,6 +84,7 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 | `GET P/{profile_id}/lessons` | The last five lessons of the child, the newest first: `started_at`, `state`, `answers`. 403 `adult_only`, 404 `no_such_profile` |
 | `P/{profile_id}/documents` | See [documents](documents.md) |
 | `POST /api/v1/actions/teacher_choose` | For a child, in their own profile. See [the action](../mcp/tools/teacher.md) |
+| `GET /api/v1/sources` | The official sources, for an adult: see [sources](sources.md). 401 `not_signed_in`, 403 `adult_only` |
 | `GET /api/v1/worksheets/unit_fractions` with `locale` | The worksheet, the same for everybody, without a solution. 401 `not_signed_in` |
 | The same address with `/answers` | The answer key. 403 `adult_only` for a child |
 | One of these two with `/pdf`, `locale` and `paper` | The file, `a4` or `letter`, with the same right. 503 `unavailable` when it cannot be made |

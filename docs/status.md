@@ -6,9 +6,9 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 
 | | |
 |---|---|
-| Active lot | T08, import of documents, is complete. Then T09 |
-| Next eligible ticket | T09: its first sheet is to be written from the [roadmap](tickets/roadmap.md) |
-| Handoff | [T08](handoffs/T08.md) |
+| Active lot | T09, official sources and programs |
+| Next eligible ticket | T09-b: which passage of a source asks for the skill of a lesson, and how an adult sees it. Its sheet is to be written |
+| Handoff | [T09](handoffs/T09.md) |
 | Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code. `/print` gives one worksheet to print or to download as a PDF, and its answer key to an adult only. On `/library/import`, an adult puts photos and PDFs from school in the folder of one child. Their text is read, shown under strips of the page, and corrected line by line |
 
 ## Tickets
@@ -51,12 +51,13 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | [T08-c](tickets/T08/T08-c.md) | done | A page is opened by a process without a secret, a database or a way out, and a worker that reads no table writes its text once. Both were stopped in the middle of 40 pages. 90 rules removed, all noticed, 17 only after tests were completed. An answer that left before the place was free was a real defect, repaired. No real school page tried |
 | [T08-d](tickets/T08/T08-d.md) | done | In a real browser, a page was read, then corrected under its own strips, and two adults on one line were both heard. 103 rules removed, all noticed, 14 only after tests were completed. On a narrow screen the strips covered the words: seen on a picture, repaired. No real parent tried it, and the pages of a PDF came with T08-e |
 | [T08-e](tickets/T08/T08-e.md) | done | In a real browser, each page of a PDF is shown in strips above its words, from a picture that the extractor makes and that the worker writes once. 67 rules removed: three noticed only after tests were completed, one is not and the sheet says why. No real school PDF tried |
+| [T09-a](tickets/T09/T09-a.md) | done | Five official sources of four territories are in a registry: three were opened and read, two refused. No right is allowed without the page that says it, and none is allowed today. 39 rules removed, all noticed, one only after a test was completed. No qualified person has reviewed a source |
 
-T09 to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
+T10 to T24: not started. The rest of T09 is being cut into sheets. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 
-None of these blocks the start of T09. The full list is in [risks](architecture/risks.md).
+None of these blocks T09-b. The full list is in [risks](architecture/risks.md).
 
 | Decision | Needed before |
 |---|---|
