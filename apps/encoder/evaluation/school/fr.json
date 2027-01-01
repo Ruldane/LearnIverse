@@ -3,122 +3,170 @@
     {
       "id": "share-cake",
       "page": "Léa coupe un gâteau rond en huit parts égales et en mange deux. Quelle fraction reste-t-il ?",
-      "question": "Diviser une tarte entre amis"
+      "question": "Diviser une tarte entre amis",
+      "remembered": "gâteau rond huit",
+      "mixed": "exercice du gâteau fraction"
     },
     {
       "id": "compare-fractions",
       "page": "Écris le signe < ou > entre 1/3 et 1/5. Explique avec un dessin de deux bandes de même longueur.",
-      "question": "Lequel est plus grand, un tiers ou un cinquième ?"
+      "question": "Lequel est plus grand, un tiers ou un cinquième ?",
+      "remembered": "deux bandes longueur",
+      "mixed": "comparer 1/3 et 1/5"
     },
     {
       "id": "times-table",
       "page": "Apprends par cœur les résultats de 7 : 7, 14, 21, 28, 35, 42, 49, 56, 63, 70.",
-      "question": "Table de multiplication à mémoriser"
+      "question": "Table de multiplication à mémoriser",
+      "remembered": "cœur résultats 7",
+      "mixed": "table de 7"
     },
     {
       "id": "perimeter",
       "page": "Un jardin est un rectangle de 12 m sur 8 m. Combien de mètres de clôture faut-il pour en faire le tour ?",
-      "question": "Longueur du contour d'une figure"
+      "question": "Longueur du contour d'une figure",
+      "remembered": "jardin rectangle clôture",
+      "mixed": "périmètre du jardin"
     },
     {
       "id": "clock",
       "page": "Le train part à neuf heures et quart et arrive à onze heures moins dix. Combien de temps dure le voyage ?",
-      "question": "Calculer une durée en heures et minutes"
+      "question": "Calculer une durée en heures et minutes",
+      "remembered": "train neuf heures quart",
+      "mixed": "problème du train horaires"
     },
     {
       "id": "money",
       "page": "Sami achète deux cahiers à 1,50 € pièce et paie avec un billet de 10 €. Combien le magasin lui rend-il ?",
-      "question": "La monnaie après un achat"
+      "question": "La monnaie après un achat",
+      "remembered": "Sami deux cahiers",
+      "mixed": "problème d'achat de cahiers"
     },
     {
       "id": "water-cycle",
       "page": "Le soleil chauffe la mer. La vapeur monte, forme des nuages, et retombe sur les montagnes en pluie ou en neige.",
-      "question": "D'où vient l'eau des rivières ?"
+      "question": "D'où vient l'eau des rivières ?",
+      "remembered": "vapeur nuages montagnes",
+      "mixed": "cycle de l'eau nuages"
     },
     {
       "id": "plant-needs",
       "page": "Nous avons mis un haricot dans le noir et un autre près de la fenêtre. Après dix jours, le premier est pâle et faible.",
-      "question": "Une plante a-t-elle besoin de lumière pour grandir ?"
+      "question": "Une plante a-t-elle besoin de lumière pour grandir ?",
+      "remembered": "haricot noir fenêtre",
+      "mixed": "faire pousser un haricot"
     },
     {
       "id": "teeth",
       "page": "Brosse de la gencive vers la pointe, matin et soir, pendant deux minutes. Les bonbons nourrissent les bactéries qui font des trous.",
-      "question": "Comment éviter les caries"
+      "question": "Comment éviter les caries",
+      "remembered": "gencive deux minutes",
+      "mixed": "se brosser les dents"
     },
     {
       "id": "electric",
       "page": "Relie la pile, les deux fils et l'ampoule. Si un fil se détache, l'ampoule s'éteint.",
-      "question": "Faire briller une lampe avec un circuit simple"
+      "question": "Faire briller une lampe avec un circuit simple",
+      "remembered": "pile fils ampoule",
+      "mixed": "expérience électricité ampoule"
     },
     {
       "id": "float",
       "page": "Un bouchon reste à la surface de la bassine, une pièce va au fond. Essaie avec un crayon, un caillou et une clé.",
-      "question": "Les objets qui coulent ou non"
+      "question": "Les objets qui coulent ou non",
+      "remembered": "bouchon bassine pièce",
+      "mixed": "est-ce que le bouchon flotte"
     },
     {
       "id": "seasons",
       "page": "La Terre est penchée. En juin, le nord est tourné vers le Soleil et les jours y sont longs. En décembre, c'est le contraire.",
-      "question": "Pourquoi fait-il plus chaud en été ?"
+      "question": "Pourquoi fait-il plus chaud en été ?",
+      "remembered": "Terre penchée juin",
+      "mixed": "les saisons et le Soleil"
     },
     {
       "id": "castle",
       "page": "Un fossé rempli d'eau, des murs épais et un pont-levis mettaient le seigneur et les villageois à l'abri pendant une attaque.",
-      "question": "Comment on se protégeait au Moyen Âge"
+      "question": "Comment on se protégeait au Moyen Âge",
+      "remembered": "fossé pont-levis",
+      "mixed": "château avec pont-levis"
     },
     {
       "id": "map",
       "page": "La ligne bleue est la rivière, les petits carrés noirs sont des maisons. Un centimètre représente un kilomètre.",
-      "question": "Lire la légende et l'échelle"
+      "question": "Lire la légende et l'échelle",
+      "remembered": "ligne bleue rivière",
+      "mixed": "carte avec carrés noirs"
     },
     {
       "id": "vote",
       "page": "Les élèves de la classe écrivent un nom sur un papier, le plient et le mettent dans la boîte. Celui qui a le plus de papiers parle pour tous.",
-      "question": "Élire un délégué"
+      "question": "Élire un délégué",
+      "remembered": "élèves nom papier boîte",
+      "mixed": "vote dans la classe"
     },
     {
       "id": "past-tense",
       "page": "Récris le texte en commençant par : Hier. Exemple : je marche vers l'école devient j'ai marché vers l'école.",
-      "question": "Conjugaison des verbes pour ce qui est terminé"
+      "question": "Conjugaison des verbes pour ce qui est terminé",
+      "remembered": "récris texte hier",
+      "mixed": "passé composé hier"
     },
     {
       "id": "plural",
       "page": "Un cheval, des chevaux. Un bijou, des bijoux. Complète la liste avec journal, genou et gâteau.",
-      "question": "Écrire les noms quand il y en a plusieurs"
+      "question": "Écrire les noms quand il y en a plusieurs",
+      "remembered": "journal genou gâteau",
+      "mixed": "pluriel de cheval"
     },
     {
       "id": "dictation",
       "page": "Écoute chaque phrase deux fois et écris-la. Mots à préparer : cuisine, voisin, mercredi, parce que.",
-      "question": "Orthographe de la semaine"
+      "question": "Orthographe de la semaine",
+      "remembered": "cuisine voisin mercredi",
+      "mixed": "dictée voisin parce que"
     },
     {
       "id": "fable",
       "page": "Le corbeau ouvre son bec pour montrer sa belle voix et laisse tomber le fromage. Le renard l'attrape et se moque.",
-      "question": "Une histoire sur la flatterie"
+      "question": "Une histoire sur la flatterie",
+      "remembered": "corbeau fromage renard",
+      "mixed": "fable du renard"
     },
     {
       "id": "letter",
       "page": "Chère Mamie, nous sommes arrivés à la mer. J'ai trouvé trois coquillages. Il y a du vent mais je nage chaque jour. Bisous, Tom.",
-      "question": "Carte postale de vacances"
+      "question": "Carte postale de vacances",
+      "remembered": "Mamie trois coquillages",
+      "mixed": "lettre à Mamie"
     },
     {
       "id": "bus-safety",
       "page": "Reste assis pendant que le car roule. Attends qu'il soit parti avant de traverser la rue. Attache ta ceinture.",
-      "question": "Les règles du transport scolaire"
+      "question": "Les règles du transport scolaire",
+      "remembered": "assis car ceinture",
+      "mixed": "sécurité dans le car"
     },
     {
       "id": "recipe",
       "page": "Mélange 200 g de farine, deux œufs et un demi-litre de lait. Laisse reposer une heure, puis verse une fine couche dans la poêle chaude.",
-      "question": "Comment faire des crêpes"
+      "question": "Comment faire des crêpes",
+      "remembered": "farine œufs lait",
+      "mixed": "recette de crêpes farine"
     },
     {
       "id": "outing",
       "page": "Vendredi, nous visitons le musée. Apportez un pique-nique, une bouteille d'eau et un vêtement de pluie. Retour à 16 h 30.",
-      "question": "Mot aux parents pour une sortie"
+      "question": "Mot aux parents pour une sortie",
+      "remembered": "vendredi musée pique-nique",
+      "mixed": "sortie scolaire musée"
     },
     {
       "id": "rhythm",
       "page": "Frappe dans tes mains sur les notes longues et du pied sur les courtes. Commence lentement, puis plus vite.",
-      "question": "Apprendre à suivre la mesure en musique"
+      "question": "Apprendre à suivre la mesure en musique",
+      "remembered": "mains notes longues",
+      "mixed": "rythme dans les mains"
     }
   ],
   "nothing": [

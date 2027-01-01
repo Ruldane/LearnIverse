@@ -3,122 +3,170 @@
     {
       "id": "share-cake",
       "page": "Lea corta un pastel redondo en ocho partes iguales y se come dos. ¿Qué fracción queda?",
-      "question": "Dividir una tarta entre amigos"
+      "question": "Dividir una tarta entre amigos",
+      "remembered": "pastel redondo ocho",
+      "mixed": "ejercicio del pastel fracción"
     },
     {
       "id": "compare-fractions",
       "page": "Escribe el signo < o > entre 1/3 y 1/5. Explica con un dibujo de dos tiras de la misma longitud.",
-      "question": "¿Qué es mayor, un tercio o un quinto?"
+      "question": "¿Qué es mayor, un tercio o un quinto?",
+      "remembered": "dos tiras longitud",
+      "mixed": "comparar 1/3 y 1/5"
     },
     {
       "id": "times-table",
       "page": "Aprende de memoria los resultados del 7: 7, 14, 21, 28, 35, 42, 49, 56, 63, 70.",
-      "question": "Tabla de multiplicar para recordar"
+      "question": "Tabla de multiplicar para recordar",
+      "remembered": "memoria resultados 7",
+      "mixed": "tabla del 7"
     },
     {
       "id": "perimeter",
       "page": "Un jardín es un rectángulo de 12 m por 8 m. ¿Cuántos metros de valla hacen falta para rodearlo?",
-      "question": "Longitud del contorno de una figura"
+      "question": "Longitud del contorno de una figura",
+      "remembered": "jardín rectángulo valla",
+      "mixed": "perímetro del jardín"
     },
     {
       "id": "clock",
       "page": "El tren sale a las nueve y cuarto y llega a las once menos diez. ¿Cuánto tiempo dura el viaje?",
-      "question": "Calcular una duración en horas y minutos"
+      "question": "Calcular una duración en horas y minutos",
+      "remembered": "tren nueve cuarto",
+      "mixed": "problema del tren horarios"
     },
     {
       "id": "money",
       "page": "Sami compra dos cuadernos a 1,50 € cada uno y paga con un billete de 10 €. ¿Cuánto le devuelve la tienda?",
-      "question": "El cambio después de pagar"
+      "question": "El cambio después de pagar",
+      "remembered": "Sami dos cuadernos",
+      "mixed": "problema de compra de cuadernos"
     },
     {
       "id": "water-cycle",
       "page": "El sol calienta el mar. El vapor sube, forma nubes y vuelve a caer sobre las montañas como lluvia o nieve.",
-      "question": "¿De dónde viene el agua de los ríos?"
+      "question": "¿De dónde viene el agua de los ríos?",
+      "remembered": "vapor nubes montañas",
+      "mixed": "ciclo del agua nubes"
     },
     {
       "id": "plant-needs",
       "page": "Pusimos una judía en la oscuridad y otra cerca de la ventana. Después de diez días, la primera está pálida y débil.",
-      "question": "¿Necesita luz una planta para crecer?"
+      "question": "¿Necesita luz una planta para crecer?",
+      "remembered": "judía oscuridad ventana",
+      "mixed": "cultivar una judía"
     },
     {
       "id": "teeth",
       "page": "Cepilla desde la encía hasta la punta, mañana y noche, durante dos minutos. Los caramelos alimentan a las bacterias que hacen agujeros.",
-      "question": "Cómo evitar las caries"
+      "question": "Cómo evitar las caries",
+      "remembered": "encía dos minutos",
+      "mixed": "cepilla los dientes"
     },
     {
       "id": "electric",
       "page": "Conecta la pila, los dos cables y la bombilla. Si un cable se suelta, la bombilla se apaga.",
-      "question": "Encender una lámpara con un circuito sencillo"
+      "question": "Encender una lámpara con un circuito sencillo",
+      "remembered": "pila cables bombilla",
+      "mixed": "experimento electricidad bombilla"
     },
     {
       "id": "float",
       "page": "Un corcho se queda en la superficie del barreño, una moneda va al fondo. Prueba con un lápiz, una piedra y una llave.",
-      "question": "Objetos que se hunden o no"
+      "question": "Objetos que se hunden o no",
+      "remembered": "corcho barreño moneda",
+      "mixed": "flota el corcho"
     },
     {
       "id": "seasons",
       "page": "La Tierra está inclinada. En junio el norte mira hacia el Sol y allí los días son largos. En diciembre ocurre lo contrario.",
-      "question": "¿Por qué hace más calor en verano?"
+      "question": "¿Por qué hace más calor en verano?",
+      "remembered": "Tierra inclinada junio",
+      "mixed": "las estaciones y el Sol"
     },
     {
       "id": "castle",
       "page": "Un foso lleno de agua, muros gruesos y un puente levadizo protegían al señor y a los aldeanos durante un ataque.",
-      "question": "Cómo se defendía la gente en la Edad Media"
+      "question": "Cómo se defendía la gente en la Edad Media",
+      "remembered": "foso puente levadizo",
+      "mixed": "castillo con puente levadizo"
     },
     {
       "id": "map",
       "page": "La línea azul es el río, los cuadraditos negros son casas. Un centímetro representa un kilómetro.",
-      "question": "Leer la leyenda y la escala"
+      "question": "Leer la leyenda y la escala",
+      "remembered": "línea azul río",
+      "mixed": "mapa con cuadraditos negros"
     },
     {
       "id": "vote",
       "page": "Los alumnos de la clase escriben un nombre en un papel, lo doblan y lo meten en la caja. Quien tiene más papeles habla por todos.",
-      "question": "Elegir un delegado"
+      "question": "Elegir un delegado",
+      "remembered": "alumnos nombre papel caja",
+      "mixed": "votación en la clase"
     },
     {
       "id": "past-tense",
       "page": "Vuelve a escribir el texto empezando por: Ayer. Ejemplo: camino a la escuela se convierte en caminé a la escuela.",
-      "question": "Conjugación de verbos para lo que ya terminó"
+      "question": "Conjugación de verbos para lo que ya terminó",
+      "remembered": "escribir texto ayer",
+      "mixed": "pasado verbos ayer"
     },
     {
       "id": "plural",
       "page": "Un pez, dos peces. Una luz, dos luces. Completa la lista con lápiz, flor y voz.",
-      "question": "Escribir los nombres cuando hay varios"
+      "question": "Escribir los nombres cuando hay varios",
+      "remembered": "lápiz flor voz",
+      "mixed": "plural de pez"
     },
     {
       "id": "dictation",
       "page": "Escucha cada frase dos veces y escríbela. Palabras para preparar: cocina, vecino, miércoles, porque.",
-      "question": "Ortografía de la semana"
+      "question": "Ortografía de la semana",
+      "remembered": "cocina vecino miércoles",
+      "mixed": "dictado vecino porque"
     },
     {
       "id": "fable",
       "page": "El cuervo abre el pico para mostrar su hermosa voz y deja caer el queso. El zorro lo atrapa y se ríe.",
-      "question": "Una historia sobre los halagos"
+      "question": "Una historia sobre los halagos",
+      "remembered": "cuervo queso zorro",
+      "mixed": "fábula del zorro"
     },
     {
       "id": "letter",
       "page": "Querida abuela: llegamos al mar. Encontré tres conchas. Hace viento, pero nado cada día. Besos, Tom.",
-      "question": "Postal de las vacaciones"
+      "question": "Postal de las vacaciones",
+      "remembered": "abuela tres conchas",
+      "mixed": "carta a la abuela"
     },
     {
       "id": "bus-safety",
       "page": "Quédate sentado mientras el autobús se mueve. Espera a que se haya ido antes de cruzar la calle. Abróchate el cinturón.",
-      "question": "Normas del transporte escolar"
+      "question": "Normas del transporte escolar",
+      "remembered": "sentado autobús cinturón",
+      "mixed": "seguridad en el autobús"
     },
     {
       "id": "recipe",
       "page": "Mezcla 200 g de harina, dos huevos y medio litro de leche. Deja reposar una hora y vierte una capa fina en la sartén caliente.",
-      "question": "Cómo hacer crepes"
+      "question": "Cómo hacer crepes",
+      "remembered": "harina huevos leche",
+      "mixed": "receta de crepes harina"
     },
     {
       "id": "outing",
       "page": "El viernes visitamos el museo. Traed un almuerzo, una botella de agua y un impermeable. Regreso a las 16:30.",
-      "question": "Nota a los padres sobre una excursión"
+      "question": "Nota a los padres sobre una excursión",
+      "remembered": "viernes museo almuerzo",
+      "mixed": "salida escolar museo"
     },
     {
       "id": "rhythm",
       "page": "Da palmadas en las notas largas y golpea con el pie en las cortas. Empieza despacio y luego más rápido.",
-      "question": "Aprender a llevar el compás en la música"
+      "question": "Aprender a llevar el compás en la música",
+      "remembered": "palmadas notas largas",
+      "mixed": "ritmo con palmadas"
     }
   ],
   "nothing": [
