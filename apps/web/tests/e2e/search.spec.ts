@@ -5,9 +5,6 @@ import { emptyFolder, openMat } from './library'
 import { outOfScreen } from './person'
 import { printedPdf } from './school-page'
 
-// One after the other, like the corrections: one person sends one file at a time.
-test.describe.configure({ mode: 'default' })
-
 const ink = '#111111'
 const filler = Array.from(
   { length: 12 },

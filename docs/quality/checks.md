@@ -84,6 +84,8 @@ docker compose start identity
 `web-checks` runs formatting, lint, types, import rules and component tests, offline. `e2e` opens the real page in Chromium
 through the proxy. It plays the role of the `smoke` check of the blueprint. It signs in with the fictional
 accounts, at the address of `PUBLIC_URL`. Always choose one group: `@up`, `@down` (API stopped) or `@identity-down`.
+A file of tests that sends pages goes in `SEND_FILES` of `apps/web/playwright.config.ts`. They share one account, and the server takes one file at a
+time from one person: run together, they fail now and then on a slow machine.
 
 Pictures of reference are in `apps/web/tests/e2e/references/`. A sheet that differs from them is refused. To change them:
 [worksheet](../design/worksheet.md#change-the-pictures-of-reference).

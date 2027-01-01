@@ -5,9 +5,6 @@ import { openMat } from './library'
 import { outOfScreen, signIn } from './person'
 import { printedPage, printedPdf } from './school-page'
 
-// One after the other: the server takes one file at a time from one person, and one reading at a time.
-test.describe.configure({ mode: 'default' })
-
 const LINES = [
   'Exercise 4. Sharing a cake.',
   'Lea cuts a round cake into eight equal parts and eats two of them.',

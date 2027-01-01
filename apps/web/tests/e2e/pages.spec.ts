@@ -7,9 +7,6 @@ import { openMat } from './library'
 import { outOfScreen, who } from './person'
 import { heldOnItsSide, schoolPage } from './school-page'
 
-// One after the other: the server takes one file at a time from one person, and they share one account.
-test.describe.configure({ mode: 'default' })
-
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name })
 const edge = (page: Page, name: string) => page.getByRole('slider', { name: `${name} edge` })
 
