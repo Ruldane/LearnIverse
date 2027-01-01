@@ -48,6 +48,17 @@ each language, how many of 24 invented pages are found by other words. Less than
 huggingface.co. To change the model: [ADR 0034](../adr/0034-a-local-model-chosen-by-measure.md), then `infra/models.lock.json`, the
 `Dockerfile`, `SPACE` in `model.py` and `tests/known.json` together.
 
+## Search
+
+```bash
+docker compose -f infra/compose/evaluation.yaml up --build --exit-code-from evaluation
+docker compose -f infra/compose/evaluation.yaml down
+```
+
+`evaluation` asks 308 questions to the real API, with the real worker, database and model, on invented pages and without network. It stops
+when a language finds fewer pages than recorded, or when one page of another child is in an answer. Less than one minute after the build.
+Run it when the search, the encoder or the questions change. What the figures say: [evaluation](../ai/evaluation.md).
+
 ## Web
 
 ```bash
@@ -75,7 +86,7 @@ the same questions on the same tables. `mcp.spec.ts`, part of `e2e`, signs in fo
 ## On GitHub
 
 Every push and every pull request runs the commands of the [runbook](../runbooks/fresh-clone.md) and of this page on new
-machines, in seven groups side by side: `.github/workflows/checks.yml`. A group that fails does not hide the others. No
+machines, in eight groups side by side: `.github/workflows/checks.yml`. A group that fails does not hide the others. No
 check exists only there: the check `unit` refuses a command that the documents do not have, and the opposite. It also
 refuses an action without its commit, a right to write, and a secret.
 

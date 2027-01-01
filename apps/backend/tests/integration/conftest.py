@@ -1,6 +1,7 @@
 """Real PostgreSQL, prepared by the script of the application. Started by infra/compose/integration.yaml."""
 
 from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
 
@@ -35,9 +36,9 @@ def connect(role: str, database: str = "learniverse") -> Engine:
     return create_engine(url(role, database), poolclass=NullPool)
 
 
-@pytest.fixture
-def database() -> Iterator[str]:
-    """An empty base, copied from the one that `roles.sql` prepared. Never migrate `learniverse` itself."""
+@contextmanager
+def empty_database() -> Iterator[str]:
+    """Copied from the one that `roles.sql` prepared. Never migrate `learniverse` itself."""
     name = f"test_{uuid4().hex}"
     admin = connect("postgres", "postgres").execution_options(isolation_level="AUTOCOMMIT")
     with admin.connect() as connection:
@@ -45,6 +46,12 @@ def database() -> Iterator[str]:
     yield name
     with admin.connect() as connection:
         connection.execute(text(f"DROP DATABASE {name} WITH (FORCE)"))
+
+
+@pytest.fixture
+def database() -> Iterator[str]:
+    with empty_database() as name:
+        yield name
 
 
 @pytest.fixture

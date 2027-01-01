@@ -70,6 +70,17 @@ jobs:
       - run: docker compose -f infra/compose/integration.yaml up --build --exit-code-from integration
       - run: docker compose -f infra/compose/integration.yaml down
 
+  search:
+    name: Search in four languages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - *clone
+      - *user
+      - *bootstrap
+      - run: docker compose -f infra/compose/evaluation.yaml up --build --exit-code-from evaluation
+      - run: docker compose -f infra/compose/evaluation.yaml down
+
   web:
     name: Web
     runs-on: ubuntu-24.04

@@ -1,0 +1,45 @@
+# The whole search on invented pages: the real API, worker, database and model. Nothing has a network, and nothing is kept.
+# docker compose -f infra/compose/evaluation.yaml up --build --exit-code-from evaluation
+name: learniverse-evaluation
+
+services:
+  postgres:
+    extends:
+      file: integration.yaml
+      service: postgres
+
+  encoder:
+    extends:
+      file: ../../compose.yaml
+      service: encoder
+    networks: !reset []
+    # On the loopback of the database, where the tests are too.
+    network_mode: "service:postgres"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  evaluation:
+    extends:
+      file: integration.yaml
+      service: integration
+    network_mode: "service:postgres"
+    command: ["pytest", "tests/evaluation", "-s"]
+    volumes: !override
+      - ../../apps/encoder/evaluation/school:/school:ro
+    depends_on:
+      encoder:
+        condition: service_healthy
+
+# Synthetic values, as in integration.yaml.
+secrets:
+  postgres_admin_password:
+    file: integration-secrets/postgres_admin_password
+  postgres_owner_password:
+    file: integration-secrets/postgres_owner_password
+  postgres_app_password:
+    file: integration-secrets/postgres_app_password
+  postgres_worker_password:
+    file: integration-secrets/postgres_worker_password
+  postgres_identity_password:
+    file: integration-secrets/postgres_identity_password

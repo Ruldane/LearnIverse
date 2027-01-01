@@ -1,7 +1,8 @@
 # AI documentation index
 
 State: one local model reads the meaning of a page, so that an adult finds it again:
-[ADR 0034](../adr/0034-a-local-model-chosen-by-measure.md) for the model, [ADR 0035](../adr/0035-the-meaning-of-a-page-belongs-to-one-version-of-its-text.md) for its use.
+[ADR 0034](../adr/0034-a-local-model-chosen-by-measure.md) for the model, [ADR 0035](../adr/0035-the-meaning-of-a-page-belongs-to-one-version-of-its-text.md) for its use,
+[evaluation](evaluation.md) for what it finds in each language.
 No model writes. This page lists the rules that no ticket may break and where each card will live.
 
 ## Rules already fixed
@@ -24,4 +25,3 @@ No model writes. This page lists the rules that no ticket may break and where ea
 | `learner-brief.md` | T04, T13 | [s21a](../../references/blueprint/v1/s21a.md) |
 | `prompts/<name>.md` | T12 | [s13](../../references/blueprint/v1/s13.md) |
 | `deep/<role>.md` | T17 | [s21b](../../references/blueprint/v1/s21b.md) |
-| `evaluation.md` | T10 | [s20](../../references/blueprint/v1/s20.md) |
