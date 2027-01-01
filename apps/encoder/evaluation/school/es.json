@@ -1,0 +1,131 @@
+{
+  "pages": [
+    {
+      "id": "share-cake",
+      "page": "Lea corta un pastel redondo en ocho partes iguales y se come dos. ¿Qué fracción queda?",
+      "question": "Dividir una tarta entre amigos"
+    },
+    {
+      "id": "compare-fractions",
+      "page": "Escribe el signo < o > entre 1/3 y 1/5. Explica con un dibujo de dos tiras de la misma longitud.",
+      "question": "¿Qué es mayor, un tercio o un quinto?"
+    },
+    {
+      "id": "times-table",
+      "page": "Aprende de memoria los resultados del 7: 7, 14, 21, 28, 35, 42, 49, 56, 63, 70.",
+      "question": "Tabla de multiplicar para recordar"
+    },
+    {
+      "id": "perimeter",
+      "page": "Un jardín es un rectángulo de 12 m por 8 m. ¿Cuántos metros de valla hacen falta para rodearlo?",
+      "question": "Longitud del contorno de una figura"
+    },
+    {
+      "id": "clock",
+      "page": "El tren sale a las nueve y cuarto y llega a las once menos diez. ¿Cuánto tiempo dura el viaje?",
+      "question": "Calcular una duración en horas y minutos"
+    },
+    {
+      "id": "money",
+      "page": "Sami compra dos cuadernos a 1,50 € cada uno y paga con un billete de 10 €. ¿Cuánto le devuelve la tienda?",
+      "question": "El cambio después de pagar"
+    },
+    {
+      "id": "water-cycle",
+      "page": "El sol calienta el mar. El vapor sube, forma nubes y vuelve a caer sobre las montañas como lluvia o nieve.",
+      "question": "¿De dónde viene el agua de los ríos?"
+    },
+    {
+      "id": "plant-needs",
+      "page": "Pusimos una judía en la oscuridad y otra cerca de la ventana. Después de diez días, la primera está pálida y débil.",
+      "question": "¿Necesita luz una planta para crecer?"
+    },
+    {
+      "id": "teeth",
+      "page": "Cepilla desde la encía hasta la punta, mañana y noche, durante dos minutos. Los caramelos alimentan a las bacterias que hacen agujeros.",
+      "question": "Cómo evitar las caries"
+    },
+    {
+      "id": "electric",
+      "page": "Conecta la pila, los dos cables y la bombilla. Si un cable se suelta, la bombilla se apaga.",
+      "question": "Encender una lámpara con un circuito sencillo"
+    },
+    {
+      "id": "float",
+      "page": "Un corcho se queda en la superficie del barreño, una moneda va al fondo. Prueba con un lápiz, una piedra y una llave.",
+      "question": "Objetos que se hunden o no"
+    },
+    {
+      "id": "seasons",
+      "page": "La Tierra está inclinada. En junio el norte mira hacia el Sol y allí los días son largos. En diciembre ocurre lo contrario.",
+      "question": "¿Por qué hace más calor en verano?"
+    },
+    {
+      "id": "castle",
+      "page": "Un foso lleno de agua, muros gruesos y un puente levadizo protegían al señor y a los aldeanos durante un ataque.",
+      "question": "Cómo se defendía la gente en la Edad Media"
+    },
+    {
+      "id": "map",
+      "page": "La línea azul es el río, los cuadraditos negros son casas. Un centímetro representa un kilómetro.",
+      "question": "Leer la leyenda y la escala"
+    },
+    {
+      "id": "vote",
+      "page": "Los alumnos de la clase escriben un nombre en un papel, lo doblan y lo meten en la caja. Quien tiene más papeles habla por todos.",
+      "question": "Elegir un delegado"
+    },
+    {
+      "id": "past-tense",
+      "page": "Vuelve a escribir el texto empezando por: Ayer. Ejemplo: camino a la escuela se convierte en caminé a la escuela.",
+      "question": "Conjugación de verbos para lo que ya terminó"
+    },
+    {
+      "id": "plural",
+      "page": "Un pez, dos peces. Una luz, dos luces. Completa la lista con lápiz, flor y voz.",
+      "question": "Escribir los nombres cuando hay varios"
+    },
+    {
+      "id": "dictation",
+      "page": "Escucha cada frase dos veces y escríbela. Palabras para preparar: cocina, vecino, miércoles, porque.",
+      "question": "Ortografía de la semana"
+    },
+    {
+      "id": "fable",
+      "page": "El cuervo abre el pico para mostrar su hermosa voz y deja caer el queso. El zorro lo atrapa y se ríe.",
+      "question": "Una historia sobre los halagos"
+    },
+    {
+      "id": "letter",
+      "page": "Querida abuela: llegamos al mar. Encontré tres conchas. Hace viento, pero nado cada día. Besos, Tom.",
+      "question": "Postal de las vacaciones"
+    },
+    {
+      "id": "bus-safety",
+      "page": "Quédate sentado mientras el autobús se mueve. Espera a que se haya ido antes de cruzar la calle. Abróchate el cinturón.",
+      "question": "Normas del transporte escolar"
+    },
+    {
+      "id": "recipe",
+      "page": "Mezcla 200 g de harina, dos huevos y medio litro de leche. Deja reposar una hora y vierte una capa fina en la sartén caliente.",
+      "question": "Cómo hacer crepes"
+    },
+    {
+      "id": "outing",
+      "page": "El viernes visitamos el museo. Traed un almuerzo, una botella de agua y un impermeable. Regreso a las 16:30.",
+      "question": "Nota a los padres sobre una excursión"
+    },
+    {
+      "id": "rhythm",
+      "page": "Da palmadas en las notas largas y golpea con el pie en las cortas. Empieza despacio y luego más rápido.",
+      "question": "Aprender a llevar el compás en la música"
+    }
+  ],
+  "nothing": [
+    "Horario de la piscina",
+    "Reparar una rueda de bicicleta",
+    "El precio de un billete de avión",
+    "Cómo entra en erupción un volcán",
+    "Las reglas del ajedrez"
+  ]
+}

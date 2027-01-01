@@ -18,7 +18,7 @@ services:
 
   integration:
     extends:
-      file: ../../compose.yaml
+      file: checks.yaml
       service: backend-checks
     profiles: !reset []
     network_mode: "service:postgres"

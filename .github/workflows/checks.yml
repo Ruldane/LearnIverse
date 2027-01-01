@@ -49,6 +49,16 @@ jobs:
       - *bootstrap
       - run: docker compose run --rm --build extractor-checks
 
+  encoder:
+    name: Encoder
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - *clone
+      - *user
+      - *bootstrap
+      - run: docker compose run --rm --build encoder-checks
+
   integration:
     name: Real database
     runs-on: ubuntu-24.04

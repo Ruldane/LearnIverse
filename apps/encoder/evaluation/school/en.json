@@ -1,0 +1,131 @@
+{
+  "pages": [
+    {
+      "id": "share-cake",
+      "page": "Lea cuts a round cake into eight equal parts and eats two of them. What fraction is left?",
+      "question": "Dividing a tart between friends"
+    },
+    {
+      "id": "compare-fractions",
+      "page": "Write the sign < or > between 1/3 and 1/5. Explain with a drawing of two strips of the same length.",
+      "question": "Which is bigger, a third or a fifth?"
+    },
+    {
+      "id": "times-table",
+      "page": "Learn by heart the results of 7: 7, 14, 21, 28, 35, 42, 49, 56, 63, 70.",
+      "question": "Multiplication table to memorise"
+    },
+    {
+      "id": "perimeter",
+      "page": "A garden is a rectangle of 12 m by 8 m. How many metres of fence are needed to go all around it?",
+      "question": "Length of the outline of a shape"
+    },
+    {
+      "id": "clock",
+      "page": "The train leaves at a quarter past nine and arrives at ten to eleven. How long does the journey last?",
+      "question": "Working out a duration with hours and minutes"
+    },
+    {
+      "id": "money",
+      "page": "Sami buys two notebooks at 1.50 each and pays with a note of 10. How much does the shop give back?",
+      "question": "Change after paying"
+    },
+    {
+      "id": "water-cycle",
+      "page": "The sun heats the sea. Vapour rises, makes clouds, and falls again on the mountains as rain or snow.",
+      "question": "Where does the water in rivers come from?"
+    },
+    {
+      "id": "plant-needs",
+      "page": "We put one bean in the dark and one near the window. After ten days, the first one is pale and weak.",
+      "question": "Do seedlings need light to grow?"
+    },
+    {
+      "id": "teeth",
+      "page": "Brush from the gum to the tip, morning and evening, for two minutes. Sweets feed the bacteria that make holes.",
+      "question": "How to avoid cavities"
+    },
+    {
+      "id": "electric",
+      "page": "Connect the battery, the two wires and the bulb. If one wire is loose, the bulb goes out.",
+      "question": "Making a lamp light up with a simple circuit"
+    },
+    {
+      "id": "float",
+      "page": "A cork stays on the surface of the basin, a coin goes to the bottom. Try with a pencil, a stone and a key.",
+      "question": "Objects that sink or not"
+    },
+    {
+      "id": "seasons",
+      "page": "The Earth is tilted. In June the north leans toward the Sun, so days are long there. In December it is the opposite.",
+      "question": "Why is it warmer in summer?"
+    },
+    {
+      "id": "castle",
+      "page": "A moat full of water, thick walls and a drawbridge kept the lord and the villagers safe during an attack.",
+      "question": "How people were protected in the Middle Ages"
+    },
+    {
+      "id": "map",
+      "page": "The blue line is the river, the small black squares are houses. One centimetre stands for one kilometre.",
+      "question": "Reading the legend and the scale"
+    },
+    {
+      "id": "vote",
+      "page": "The pupils of the class write a name on a paper, fold it and put it in the box. The one with the most papers speaks for all.",
+      "question": "Electing a class representative"
+    },
+    {
+      "id": "past-tense",
+      "page": "Rewrite the text and begin with: Yesterday. Example: I walk to school becomes I walked to school.",
+      "question": "Conjugation of verbs for what is finished"
+    },
+    {
+      "id": "plural",
+      "page": "One horse, two horses. One child, two children. Complete the list with mouse, box and baby.",
+      "question": "Writing nouns when there are several"
+    },
+    {
+      "id": "dictation",
+      "page": "Listen to each sentence twice and write it. Words to prepare: kitchen, neighbour, Wednesday, because.",
+      "question": "Spelling list for the week"
+    },
+    {
+      "id": "fable",
+      "page": "The crow opens its beak to show its fine voice and drops the cheese. The fox catches it and laughs.",
+      "question": "A story about flattery"
+    },
+    {
+      "id": "letter",
+      "page": "Dear Grandmother, we arrived at the sea. I found three shells. It is windy but I swim each day. Kisses, Tom.",
+      "question": "Postcard from the holidays"
+    },
+    {
+      "id": "bus-safety",
+      "page": "Stay seated while the bus moves. Wait until it has gone before you cross the street. Fasten your belt.",
+      "question": "Rules for school transport"
+    },
+    {
+      "id": "recipe",
+      "page": "Mix 200 g of flour, two eggs and half a litre of milk. Let it rest for an hour, then pour a thin layer in the hot pan.",
+      "question": "How to make pancakes"
+    },
+    {
+      "id": "outing",
+      "page": "On Friday we visit the museum. Bring a picnic, a bottle of water and a raincoat. Back at 4:30 pm.",
+      "question": "Letter to parents about a trip"
+    },
+    {
+      "id": "rhythm",
+      "page": "Clap your hands on the long notes and tap your foot on the short ones. Begin slowly, then faster.",
+      "question": "Learning to keep time in music"
+    }
+  ],
+  "nothing": [
+    "Opening hours of the swimming pool",
+    "Repairing a bicycle tyre",
+    "The price of a plane ticket",
+    "How a volcano erupts",
+    "The rules of chess"
+  ]
+}

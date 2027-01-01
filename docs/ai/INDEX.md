@@ -1,6 +1,7 @@
 # AI documentation index
 
-State: no AI code exists. This page lists the rules that no ticket may break and where each card will live.
+State: one local model reads the meaning of a page, and nothing calls it yet: [ADR 0034](../adr/0034-a-local-model-chosen-by-measure.md).
+No model writes. This page lists the rules that no ticket may break and where each card will live.
 
 ## Rules already fixed
 

@@ -179,6 +179,7 @@ The full order is in the [roadmap](docs/tickets/roadmap.md).
 | [`apps/web`](apps/web) | The page, in React |
 | [`apps/backend`](apps/backend) | The API, the worker and the database migrations, in Python |
 | [`apps/extractor`](apps/extractor) | Opens the documents that people send, in a process with nothing to lose |
+| [`apps/encoder`](apps/encoder) | Reads the meaning of a page with a local model, without network. Nothing uses it yet |
 | [`infra`](infra) | The proxy, the database roles, the sign-in service |
 | [`docs`](docs/INDEX.md) | Decisions, tickets, evidence, design |
 | [`references/blueprint`](references/INDEX.md) | The original plan, in short cards, in French |

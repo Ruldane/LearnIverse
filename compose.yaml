@@ -1,14 +1,7 @@
-# Application services first, repository tooling after. Tooling has the profile `tools`.
+# The application, then its browser tests. The checks that need no network are in the file below.
 name: learniverse
 
-x-checks: &checks
-  build:
-    context: ./infra/checks
-  image: learniverse-checks
-  profiles: [tools]
-  network_mode: none
-  cap_drop: [ALL]
-  security_opt: ["no-new-privileges:true"]
+include: [infra/compose/checks.yaml]
 
 x-backend: &backend
   build:
@@ -255,45 +248,6 @@ services:
       start_interval: 2s
       retries: 3
 
-  # Types and tests of the backend, with the locked dependencies and without network.
-  backend-checks:
-    <<: *backend
-    build:
-      context: ./apps/backend
-      target: checks
-    image: learniverse-backend-checks
-    profiles: [tools]
-    network_mode: none
-    volumes: ["./contracts:/contracts:ro"]
-
-  # Types and tests of the extractor, with the real programs, on invented pages.
-  extractor-checks:
-    build:
-      context: ./apps/extractor
-      target: checks
-    image: learniverse-extractor-checks
-    profiles: [tools]
-    network_mode: none
-    init: true
-    read_only: true
-    tmpfs: [/tmp]
-    cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
-
-  # Format, lint, types, import rules and component tests of the web application.
-  web-checks:
-    build:
-      context: .
-      dockerfile: apps/web/Dockerfile
-      target: checks
-    image: learniverse-web-checks
-    profiles: [tools]
-    network_mode: none
-    read_only: true
-    tmpfs: [/tmp, /repo/apps/web/node_modules/.vite, /repo/apps/web/node_modules/.vite-temp]
-    cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
-
   # Browser tests through the proxy. `edge` must run. See docs/quality/checks.md.
   e2e:
     build:
@@ -311,20 +265,6 @@ services:
     shm_size: 256m
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-
-  # Reads the repository, writes nothing.
-  checks:
-    <<: *checks
-    read_only: true
-    tmpfs: [/tmp]
-    volumes:
-      - .:/repo:ro
-
-  # The only tooling service allowed to write in the working tree.
-  tools:
-    <<: *checks
-    volumes:
-      - .:/repo
 
 # Small declared ranges: a busy computer runs out of the ranges that Docker chooses by itself (risk R10).
 # Change them in .env when they collide with a VPN or an office network.

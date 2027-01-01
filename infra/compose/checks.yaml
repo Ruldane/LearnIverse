@@ -1,0 +1,71 @@
+# The checks of each part, with the profile `tools`. None of them has a network, a secret or the data of the application.
+# compose.yaml includes this file: docker compose run --rm checks all
+
+x-checks: &checks
+  build:
+    context: ../../infra/checks
+  image: learniverse-checks
+  profiles: [tools]
+  network_mode: none
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-offline: &offline
+  profiles: [tools]
+  network_mode: none
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  # Types and tests of the backend, with the locked dependencies and without network.
+  backend-checks:
+    <<: *offline
+    build:
+      context: ../../apps/backend
+      target: checks
+    image: learniverse-backend-checks
+    volumes: ["../../contracts:/contracts:ro"]
+
+  # Types and tests of the extractor, with the real programs, on invented pages.
+  extractor-checks:
+    <<: *offline
+    build:
+      context: ../../apps/extractor
+      target: checks
+    image: learniverse-extractor-checks
+
+  # Types and tests of the encoder, with the real model, then what it finds in invented pages.
+  encoder-checks:
+    <<: *offline
+    build:
+      context: ../../apps/encoder
+      target: checks
+    image: learniverse-encoder-checks
+    mem_limit: 2g
+
+  # Format, lint, types, import rules and component tests of the web application.
+  web-checks:
+    <<: *offline
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+      target: checks
+    image: learniverse-web-checks
+    tmpfs: [/tmp, /repo/apps/web/node_modules/.vite, /repo/apps/web/node_modules/.vite-temp]
+
+  # Reads the repository, writes nothing.
+  checks:
+    <<: *checks
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - ../..:/repo:ro
+
+  # The only tooling service allowed to write in the working tree.
+  tools:
+    <<: *checks
+    volumes:
+      - ../..:/repo

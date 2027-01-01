@@ -12,6 +12,7 @@ docker compose build checks
 docker compose run --rm checks all
 docker compose run --rm --build backend-checks
 docker compose run --rm --build extractor-checks
+docker compose run --rm --build encoder-checks
 docker compose run --rm --build web-checks
 docker compose -f infra/compose/integration.yaml up --build --exit-code-from integration
 docker compose -f infra/compose/integration.yaml down
@@ -21,18 +22,18 @@ docker compose up --detach --wait --build
 `bootstrap init` creates `.env` and the local passwords in `.secrets/`. Run it as often as you want: it never changes an
 existing value. On Linux with a user id other than 1000, export `LOCAL_UID` and `LOCAL_GID` first.
 
-Expected result: every check prints `ok` and `checks` ends with `all checks passed`. `backend-checks`, `extractor-checks` and
-`web-checks` report their tests as passed. `integration`
+Expected result: every check prints `ok` and `checks` ends with `all checks passed`. `backend-checks`, `extractor-checks`,
+`encoder-checks` and `web-checks` report their tests as passed. `integration`
 ends with code 0. `postgres`, `identity`, `edge`, `web`, `renderer`, `extractor`, `worker`, `api` and `mcp` are reported `Healthy`, and `migrate` as `Exited`: its work is done. <http://127.0.0.1:8080> shows a
 page whose first answer is "Yes, it answers." To sign in: [identity](../data/identity.md#sign-in-with-a-fictional-account). `docker compose stop` stops the application.
-The build needs Internet access once. The checks run without network.
+The build needs Internet access once, also to take the files of a local model (330 MB). The checks run without network.
 
 Then read, in this order: `AGENTS.md`, `docs/status.md`, the handoff of the active lot, and the current ticket.
 
 ## What a clone does not contain
 
 - The original `LEARNIVERSE_MASTER_PLAN.md`. The versioned cards in `references/blueprint/v1/` replace it.
-- Any key, document, database volume or model weight.
+- Any key, document, database volume or model weight. The image of the encoder takes its model when it is built.
 - A usable application. The `model-init`, `doctor` and `seed-demo` commands of blueprint card
   [s19](../../references/blueprint/v1/s19.md) are targets of later tickets. They do not exist yet.
 

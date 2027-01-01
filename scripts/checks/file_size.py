@@ -11,7 +11,13 @@ MAX_BYTES = 100_000
 
 # Exact paths of files written by a package manager. A folder is never exempt.
 LOCKFILES = frozenset(
-    {"pnpm-lock.yaml", "apps/backend/uv.lock", "apps/extractor/uv.lock", "infra/checks/requirements.txt"}
+    {
+        "pnpm-lock.yaml",
+        "apps/backend/uv.lock",
+        "apps/encoder/uv.lock",
+        "apps/extractor/uv.lock",
+        "infra/checks/requirements.txt",
+    }
 )
 BINARY_SUFFIXES = frozenset({".png", ".jpg", ".webp", ".ico", ".woff2", ".pdf", ".mp3", ".wav"})
 
