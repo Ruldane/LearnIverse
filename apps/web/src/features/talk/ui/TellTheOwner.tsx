@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import { raiseAlert, type Reason } from '../api/alert'
@@ -48,7 +48,7 @@ export function TellTheOwner() {
 function Kept() {
   const { talk } = useI18n().texts
   const answer = useRef<HTMLParagraphElement>(null)
-  useEffect(() => answer.current?.focus(), [])
+  useLayoutEffect(() => answer.current?.focus(), [])
   return (
     <section className="slip">
       <p ref={answer} tabIndex={-1} className="kept">

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useLayoutEffect, useId, useRef } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import { permissionsOf, type PageSeen, type Permission, type Permissions } from '../api/permissions'
@@ -18,7 +18,7 @@ export function PermissionSlip({ workspaceId, child, seen }: Props) {
   const title = useId()
   const place = useRef<HTMLElement>(null)
   // The button that was pressed is gone: the keyboard continues on what changed.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (gestures) place.current?.focus()
   }, [gestures])
   return (

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Alert } from '../api/alerts'
@@ -41,7 +41,7 @@ function Waiting({ alerts, mark }: { alerts: Alert[]; mark: (id: string) => Prom
   const [step, setStep] = useState<'reading' | 'saving' | 'saved' | 'lost'>('reading')
   const title = useRef<HTMLHeadingElement>(null)
   // The button that was touched is gone.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (step === 'saved') title.current?.focus()
   }, [step])
 

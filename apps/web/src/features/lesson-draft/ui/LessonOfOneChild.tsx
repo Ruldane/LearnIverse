@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Draft } from '../api/drafts'
@@ -21,7 +21,7 @@ export function LessonOfOneChild({ address, child, asking }: Props) {
   const { draft, problem, gestures, ask, decide, lookAgain } = useDraft(address)
   const place = useRef<HTMLDivElement>(null)
   // The button that was pressed may be gone: the keyboard continues on what changed.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (gestures) place.current?.focus()
   }, [gestures])
 

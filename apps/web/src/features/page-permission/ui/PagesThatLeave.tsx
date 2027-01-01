@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import { permissionsOf, type Permission } from '../api/permissions'
@@ -20,7 +20,7 @@ export function PagesThatLeave({ workspaceId, child, children }: Props) {
     permissionsOf(workspaceId, child),
   )
   const place = useRef<HTMLElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (gestures) place.current?.focus()
   }, [gestures])
   const leaves = known?.pages.filter(({ ended }) => !ended) ?? []

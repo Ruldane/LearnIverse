@@ -86,6 +86,23 @@ test('a child does a whole lesson', { tag: '@up' }, async ({ page }) => {
   await goOn(page).click()
   await expect(page.locator('.taken')).toHaveCount(0)
 
+  // A key pressed as soon as the answer is on the page must start from the answer.
+  const focus = page.evaluate(
+    () =>
+      new Promise<string | undefined>((resolve) => {
+        new MutationObserver((_, observer) => {
+          const buttons = Array.from(document.querySelectorAll('main button'))
+          if (!buttons.some((button) => button.textContent === 'Go on')) return
+          observer.disconnect()
+          resolve(document.activeElement?.className)
+        }).observe(document.body, { childList: true, subtree: true })
+      }),
+  )
+  await (await sides(page)).right.check({ force: true })
+  await answer(page).click()
+  expect(await focus).toContain('slip')
+  await goOn(page).click()
+
   // From here, the keyboard alone.
   await page.getByRole('radio').first().focus()
   while (!(await again(page).isVisible())) {
