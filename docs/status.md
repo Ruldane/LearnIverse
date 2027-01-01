@@ -7,7 +7,7 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T12, a model writes a lesson, and code decides if it may be used. Cut in [seven tickets](tickets/T12/README.md) |
-| Next eligible ticket | T12-c: the prompt of the writer, its manifest, its cases of evaluation, and one repair. Its sheet is to be written. T10 is finished. T09 is closed by a person only: see R4 |
+| Next eligible ticket | T12-d: a job writes a draft and keeps it, under two ceilings in money that come from the settings. Its sheet is to be written. T10 is finished. T09 is closed by a person only: see R4 |
 | Handoff | [T12](handoffs/T12.md) |
 | Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code. `/print` gives one worksheet to print or to download as a PDF, and its answer key to an adult only. On `/library/import`, an adult puts photos and PDFs from school in the folder of one child. Their text is read, shown under strips of the page, and corrected line by line. They find a page by its words, or perhaps by its meaning. On `/programs`, an adult sees where official texts ask for what the lesson teaches, and says which program a child follows |
 
@@ -66,8 +66,9 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | [T11-f](tickets/T11/T11-f.md) | done | Ceilings in money. Each call has a cost in millionths of a dollar: the most before the answer, the price of the model after it. A model without a price never counts for nothing. 38 rules removed, all noticed but one, which the table repeats. The amounts are set with the first job that asks a model |
 | [T12-a](tickets/T12/T12-a.md) | done | What a model may write for a lesson is a closed shape: words, and pairs of numbers. Code places the answers, judges, and refuses a draft that shows an answer or invents its evidence. 87 rules removed, and the one that no test noticed has a test now. Nothing asks a model yet |
 | [T12-b](tickets/T12/T12-b.md) | done | The order for a lesson is compiled from closed choices and passages, under 12,000 tokens with its answer. It has no place for a name. What has no room is left out whole, and without evidence nothing is sent. 38 rules removed, all noticed. Nothing sends it yet |
+| [T12-c](tickets/T12/T12-c.md) | done | The writer has written rules with a version, five invented cases, and one chance to repair. What it wrote never comes back in our instructions. 34 rules removed, all noticed. Never run with a real model, and nothing calls it yet |
 
-T12-c to T12-g: not started. T13 to T24: not started. T11 is finished, except a key for OpenAI, which only the owner can give. Order and dependencies: [roadmap](tickets/roadmap.md).
+T12-d to T12-g: not started. T13 to T24: not started. T11 is finished, except a key for OpenAI, which only the owner can give. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 

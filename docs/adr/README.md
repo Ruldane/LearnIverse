@@ -48,5 +48,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0042](0042-a-ceiling-is-in-money.md) | A ceiling is in money | Accepted |
 | [0043](0043-a-model-proposes-words-and-pairs-of-numbers.md) | A model proposes words and pairs of numbers, and code makes the lesson | Accepted |
 | [0044](0044-what-is-sent-has-no-place-for-a-child.md) | What is sent to a model has no place for a child, and is counted in bytes | Accepted |
+| [0045](0045-a-refused-draft-is-asked-again-once.md) | A refused draft is asked again once, without what the model wrote | Accepted |
 
 Template: [0000-template.md](0000-template.md).

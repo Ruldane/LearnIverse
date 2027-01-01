@@ -99,7 +99,10 @@ def test_the_invented_provider_does_not_invent_what_it_was_not_given() -> None:
 
 @pytest.mark.parametrize("code", ["unknown_purpose", "too_many_tokens"])
 def test_a_refused_order_is_a_defect_of_who_asks(code: str) -> None:
-    asked = {"unknown_purpose": order(purpose="lesson"), "too_many_tokens": order(most_output_tokens=9999)}
+    asked = {
+        "unknown_purpose": order(purpose="unheard_of"),
+        "too_many_tokens": order(most_output_tokens=9999),
+    }
     with pytest.raises(OrderRefused) as refused:
         across(FakeProvider(), asked[code])
     assert refused.value.code == code
@@ -197,7 +200,7 @@ def test_a_refusal_gives_its_place_back() -> None:
         wire = wired(create_app(Doorkeeper(FakeProvider(), PURPOSES), PROOF, most_at_once=1))
         gateway = HttpGateway("http://gateway:8000", PROOF, wire)
         with pytest.raises(OrderRefused):
-            await gateway.ask(order(purpose="lesson"))
+            await gateway.ask(order(purpose="unheard_of"))
         assert (await gateway.ask(order())).outcome.state == "ok"
 
     asyncio.run(twice())

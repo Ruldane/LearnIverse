@@ -21,8 +21,10 @@ class Purpose:
 
 
 # `probe` is for who runs the application. What a model thinks counts as written, so it needs room.
-# T12 adds the first one that helps a child.
-PURPOSES: Mapping[str, Purpose] = {"probe": Purpose(most_letters=2_000, most_output_tokens=1_000, seconds=60)}
+PURPOSES: Mapping[str, Purpose] = {
+    "probe": Purpose(most_letters=2_000, most_output_tokens=1_000, seconds=60),
+    "lesson": Purpose(most_letters=8_000, most_output_tokens=3_000, seconds=120),
+}
 
 
 class Doorkeeper:

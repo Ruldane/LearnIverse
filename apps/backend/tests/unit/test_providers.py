@@ -16,7 +16,7 @@ from tests.fakes.provider import order
 from learniverse.adapters.providers.anthropic import AnthropicProvider
 from learniverse.adapters.providers.openai import OpenAIProvider
 from learniverse.ai.gateway.contracts import Order, OrderRefused, Outcome, Provider
-from learniverse.modules.lessons.public import LessonDraft
+from learniverse.ai.writer.writing import Written
 
 
 @dataclass(frozen=True)
@@ -74,7 +74,7 @@ def case(name: str) -> Case:
 def test_it_accepts_the_shape_of_a_lesson(case: Case) -> None:
     """What a provider cannot say in a shape is refused before anything is sent."""
     network = Network(case.answer())
-    assert case.ask(network, order(answer_schema=LessonDraft.model_json_schema())).state == "ok"
+    assert case.ask(network, order(answer_schema=Written.model_json_schema())).state == "ok"
 
 
 def test_it_says_its_name_and_its_model(name: str, case: Case) -> None:

@@ -6,7 +6,7 @@ Result to prove for the lot: from a page of school to a session, a correction an
 |---|---|---|
 | [T12-a](T12-a.md) | What a model may write is a closed shape. Code refuses what it cannot show, judge or trace | No |
 | [T12-b](T12-b.md) | What is sent is compiled inside a budget: closed choices of the adult and passages with a handle, never a name | No |
-| T12-c | The prompt of the writer, its manifest, its cases, and one repair | No |
+| [T12-c](T12-c.md) | The prompt of the writer, its manifest, its cases, and one repair | No |
 | T12-d | A job writes a draft and keeps it. Its two ceilings in money are read from the settings | No |
 | T12-e | An adult reads the draft and accepts it. Only then can the child do it, and it is judged as the first lesson is | No |
 | T12-f | An adult says yes before the pages of a child are sent to a provider, and can take it back | No |

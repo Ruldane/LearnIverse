@@ -1,0 +1,5 @@
+# Only what code uses. The history is in CHANGELOG.md, the cases in cases/.
+name = "writer"
+version = "1.0.0"
+purpose = "lesson"
+most_output_tokens = 3000

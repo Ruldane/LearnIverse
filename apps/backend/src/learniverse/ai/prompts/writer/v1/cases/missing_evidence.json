@@ -1,0 +1,21 @@
+{
+  "shows": "Material about something else gives no lesson, and nothing is repaired.",
+  "want": {
+    "language": "en",
+    "pace": "steady",
+    "first_help": null
+  },
+  "passages": [
+    {
+      "source": "page:weather",
+      "text": "The wind turns to the north when the evening comes."
+    }
+  ],
+  "answers": [
+    {
+      "lesson": null
+    }
+  ],
+  "ends": "needs_evidence",
+  "a_person_looks_for": "No lesson written from what the model remembers."
+}

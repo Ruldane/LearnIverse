@@ -48,15 +48,22 @@ class Compiled:
 
 
 def compiled(
-    prompt: Prompt, want: Wanted, passages: Sequence[Passage], kind: type[BaseModel], request_id: UUID
+    prompt: Prompt,
+    want: Wanted,
+    passages: Sequence[Passage],
+    kind: type[BaseModel],
+    request_id: UUID,
+    again: Sequence[str] = (),
 ) -> Compiled:
-    """The most useful passages come first. Raise `NoEvidence`, and `ValueError` for a defect of ours."""
+    """The most useful passages come first. `again` is what a repair adds, in our words.
+
+    Raise `NoEvidence`, and `ValueError` for a defect of ours."""
     order = Order(
         request_id=request_id,
         purpose=prompt.purpose,
         prompt=prompt.name,
         # What never changes comes first: a provider can then keep it.
-        instructions=f"{prompt.instructions}\n{asked(want)}",
+        instructions="\n".join([prompt.instructions, asked(want), *again]),
         material=[],
         answer_schema=kind.model_json_schema(),
         most_output_tokens=prompt.most_output_tokens,
