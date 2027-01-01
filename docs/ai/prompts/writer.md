@@ -23,7 +23,8 @@ told = await Writer().write(step, wanted("fr", "steady", None), passages)
 ## What is sent
 
 What goes in comes from closed choices and from passages: [context](../context.md). What may come back is in [lessons that a model writes](../lesson-drafts.md),
-inside one field, `lesson`, that can be null. With the four facts in French, an order takes 6,631 to 8,400 tokens at most, answer included.
+inside one field, `lesson`, that can be null. An order takes 8,688 tokens at most with our facts, and 12,387 with four pages
+and a repair, answer included.
 
 A repair is the same order with a few sentences at its end. They say which rules were broken, and never what the model wrote: a passage can have given it
 orders, and its words would then come back as ours.
@@ -39,5 +40,6 @@ orders, and its words would then come back as ours.
 
 - Invented answers show what code does. They do not show that the rules are good.
 - Code does not see a lesson in the wrong language, nor an explanation that talks about the child. A person looks for both.
+- The rules ask to repeat no name that a page holds. Code does not check it: it does not know what a name is.
 - The rules ask for one number at most in all the explanations. Code refuses only what gives an answer away.
 - What a model thinks counts in its 3,000 tokens. If real answers are cut, this is the first figure to look at.

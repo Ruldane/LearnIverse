@@ -14,7 +14,10 @@ speaks about.
 
 | State | What the person sees |
 |---|---|
-| No lesson yet | One sentence, the language, "Ask for a lesson", and what is sent: no name, no page from school |
+| No lesson yet | One sentence, then what leaves: no page from school, or each one whole, who receives it and "Take it back". Then the language and "Ask for a lesson" |
+| A page whose yes ended | Its words, why it no longer leaves, and "Remove it from this list" |
+| What leaves is not known | That it cannot be shown. There is no button to ask |
+| A page was taken back during the writing | That this lesson was thrown away, and another try |
 | Being written | That it can take a minute, and that the person can leave. The page follows the work, every 1 to 5 seconds |
 | It did not work | The writer cannot be reached, the limit of today is reached, or nothing usable. Then another try |
 | Written | That the child does not see it, who wrote it, what our program checked and what it cannot. Then the lesson, and two buttons |
@@ -27,6 +30,8 @@ speaks about.
 
 ## Rules to keep
 
+- Nobody asks before the pages that leave are on the screen. Their text is never cut, and never scrolls in a frame of its own.
+- In the margin, a page from school is not shown as one of our texts, and nobody says its language.
 - "Checked" is said about the form, the numbers and the answers, never about a sentence. The page says that no teacher has read it.
 - When no model wrote the lesson, the page says so. An adult never believes that they judge an AI when they do not.
 - What each button changes is written above it. A refusal is final, and that is said before.

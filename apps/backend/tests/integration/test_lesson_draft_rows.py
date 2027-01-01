@@ -34,7 +34,7 @@ def test_the_worker_opens_and_writes_only_the_draft_of_its_job(house: House) -> 
             assert worker.execute(OPEN, {"job": job, "attempt": attempt}).all() == [], who
     said = {"job": job, "lesson": '{"objective": "a"}'}
     with families.worker(ana, anas) as worker:
-        assert worker.execute(OPEN, {"job": job, "attempt": 1}).one() == ("fr", None, None)
+        assert worker.execute(OPEN, {"job": job, "attempt": 1}).one() == ("fr", None, None, [])
         assert not worker.execute(WRITE, said).scalar_one(), "not finished"
         assert worker.execute(FINISH, {"job": job, "attempt": 1}).scalar_one()
         assert worker.execute(OPEN, {"job": job, "attempt": 1}).all() == []
@@ -51,7 +51,7 @@ def test_two_jobs_of_one_family_do_not_open_or_write_each_other(house: House) ->
     jobs = [house.claim().id, house.claim().id]
     with house.families.worker(house.ana.user_id, house.ana.workspace_id) as worker:
         opened = [worker.execute(OPEN, {"job": job, "attempt": 1}).all() for job in jobs]
-        assert opened == [[("fr", None, None)], [("en", None, None)]]
+        assert opened == [[("fr", None, None, [])], [("en", None, None, [])]]
         for job in jobs:
             worker.execute(FINISH, {"job": job, "attempt": 1})
         assert worker.execute(WRITE, {"job": jobs[0], "lesson": '{"objective": "a"}'}).scalar_one()
@@ -101,6 +101,7 @@ def test_what_is_kept_has_a_shape_and_a_size(house: House, lesson: str) -> None:
         " SELECT workspace_id, uuidv7(), profile_id, job_id, language, '{}' FROM content.lesson_drafts",
         "SELECT content.open_draft(uuidv7(), 1)",
         "SELECT content.write_draft(uuidv7(), '{}', 'a', 'b')",
+        "SELECT content.keep_draft(uuidv7(), '{}', 'a', 'b')",
     ],
 )
 def test_the_api_cannot_write_a_lesson(house: House, attack: str) -> None:

@@ -75,13 +75,65 @@ class Lesson:
     parts: tuple[Part, ...]
 
 
+# All the pages that an adult agreed to for one child, together. They all fit in one order.
+MOST_AGREED, MOST_PAGE_BYTES = 4, 3_000
+
+
+class NoSuchPage(Exception):
+    """Not read, without a word, or not of this child."""
+
+
+class PageChanged(Exception):
+    """Another text than the one that the adult had in front of them."""
+
+
+class NoRoom(Exception):
+    """With the other pages, this one would not fit in a lesson."""
+
+
+@dataclass(frozen=True)
+class PageSeen:
+    """A page as an adult had it in front of them."""
+
+    document_id: UUID
+    reading_id: UUID
+    page: int
+    text: str
+
+
+@dataclass(frozen=True)
+class AgreedPage:
+    """An adult said yes to these words. `ended` says why they no longer leave."""
+
+    id: UUID
+    document_id: UUID
+    reading_id: UUID
+    page: int
+    text: str
+    agreed_at: datetime
+    ended: Literal["changed", "recipient"] | None
+
+
+@dataclass(frozen=True)
+class AgreedText:
+    """`id` is the yes. It is never sent."""
+
+    id: UUID
+    text: str
+
+
 @dataclass(frozen=True)
 class Asked:
-    """What an adult had chosen when they asked for a draft. None when they had said nothing."""
+    """What an adult had chosen when they asked for a draft. None when they had said nothing.
+
+    `pages` is None as soon as one of them is taken back, corrected or erased. `recipient` comes with pages.
+    """
 
     language: str
     pace: str | None
     first_help: str | None
+    pages: tuple[AgreedText, ...] | None = ()
+    recipient: str | None = None
 
 
 @dataclass(frozen=True)
@@ -106,6 +158,9 @@ class Draft:
     model: str | None
     prompt: str | None
     decision: Decision | None
+    # How many pages it was asked with, and the words of those that are still there.
+    pages: int
+    page_texts: Mapping[UUID, str]
 
 
 @dataclass(frozen=True)

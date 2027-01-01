@@ -51,9 +51,10 @@ def test_the_proof_is_read_by_who_asks_and_who_answers_only() -> None:
 
 
 def test_the_key_and_the_way_out_are_for_the_gateway_only() -> None:
-    """The second file changes one service, and is never taken by itself."""
+    """The second file changes one service, tells its name to another, and is never taken by itself."""
     real = _read(REAL)
-    assert set(real["services"]) == {"gateway"}
+    assert set(real["services"]) == {"gateway", "api"}
+    assert real["services"]["api"] == {"environment": {"AI_PROVIDER": "anthropic"}}
     assert set(real["services"]["gateway"]) == {"environment", "secrets", "networks"}
     assert (real["services"]["gateway"]["secrets"], list(real["secrets"])) == ([KEY], [KEY])
     assert real["services"]["gateway"]["networks"] == list(real["networks"]) == ["provider_net"]
@@ -83,6 +84,13 @@ def test_the_worker_has_two_ceilings_and_no_other_word_about_a_provider() -> Non
     )
     assert example == {"AI_CENTS_A_DAY_FOR_A_FAMILY": "30", "AI_CENTS_A_DAY_FOR_ALL": "100"}
     assert told == {name: f"${{{name}:-{value}}}" for name, value in example.items()}
+
+
+def test_an_adult_reads_the_name_of_who_really_receives() -> None:
+    """The gateway refuses a page for another one, so a difference here stops every lesson with a page."""
+    for services in (_services(), _read(REAL)["services"]):
+        told = [services[name]["environment"]["AI_PROVIDER"] for name in ("api", "gateway")]
+        assert told[0] == told[1]
 
 
 def test_the_application_includes_it() -> None:

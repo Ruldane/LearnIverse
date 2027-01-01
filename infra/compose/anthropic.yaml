@@ -10,6 +10,10 @@ services:
       ANTHROPIC_API_KEY_FILE: /run/secrets/anthropic_api_key
     secrets: [anthropic_api_key]
     networks: [provider_net]
+  # An adult reads this name before they agree to send a page.
+  api:
+    environment:
+      AI_PROVIDER: anthropic
 
 networks:
   provider_net:

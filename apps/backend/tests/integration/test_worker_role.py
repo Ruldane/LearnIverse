@@ -82,6 +82,7 @@ def test_it_has_thirteen_functions_and_the_api_has_none_of_them(migrated: str) -
         "content.open_document",
         "content.open_draft",
         "content.write_draft",
+        "content.keep_draft",
         "content.write_picture",
         "content.write_reading",
         "search.open_pages",

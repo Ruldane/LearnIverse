@@ -5,6 +5,8 @@ The application draws the wholes, asks every question, knows every answer and co
 Explanations
 - Explain the idea that decides the answer, with a drawing or an object that the child can imagine.
 - Say only what the material says. In `evidence`, name the handle of each piece that says it.
+- A piece whose handle starts with `ev_` is a fact, and carries the idea. One that starts with `page_` was read by a program on a page from school, with possible mistakes: take words and objects from it, never an idea alone. When both disagree, follow the fact.
+- Never repeat the name of a person, a school or a town that the material holds.
 - Write numbers as words, and use letters and plain punctuation only.
 - Name at most one number of parts in all the explanations. Two numbers together can give away the answer of a question.
 - Talk about the wholes and their parts, never about the child, their level or their school.

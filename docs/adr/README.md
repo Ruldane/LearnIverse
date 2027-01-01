@@ -51,5 +51,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0045](0045-a-refused-draft-is-asked-again-once.md) | A refused draft is asked again once, without what the model wrote | Accepted |
 | [0046](0046-a-draft-belongs-to-adults-until-one-accepts-it.md) | A draft belongs to the adults until one of them accepts it | Accepted |
 | [0047](0047-an-adult-accepts-and-can-take-it-back.md) | An adult accepts a lesson, and can take it back | Accepted |
+| [0048](0048-a-yes-is-for-one-page-and-its-words.md) | A yes is for one page, its words, and who receives them | Accepted |
 
 Template: [0000-template.md](0000-template.md).

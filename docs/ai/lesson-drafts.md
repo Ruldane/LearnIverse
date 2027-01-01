@@ -26,6 +26,7 @@ Code: `modules/lessons/application/drafts.py` checks, `ai/writer/drafting.py` is
 | `link` | Something that looks like an address |
 | `no_letter` | Nothing to read |
 | `unknown_evidence` | A handle that we did not give: it was invented |
+| `page_alone` | The explanation rests on a page from school only. A fact has to carry the idea |
 | `answer_shown` | Both numbers of a question are named in the same explanation, or across several |
 | `same_numbers`, `pair_used_twice` | Not a question, or one that was already answered |
 
@@ -36,15 +37,18 @@ What has the wrong shape (a field too many, six questions, a number of 13) is re
 `PostgresDrafts.ask(adult, child, language)` gives the last draft of the child, or adds one and its job `write_lesson` when there is none or when the last
 one failed or was refused. `last` only reads. Both give nothing to a child and to another family.
 
-1. The two choices of the adult, pace and first help, are copied in the draft at once. What they change later is for the next one.
+1. The two choices of the adult, pace and first help, and the [pages](pages-in-a-lesson.md) to which an adult agrees are fixed at once. A later choice is
+   for the next one. A yes that ends stops this one.
 2. The worker takes the job in a loop of its own, and sends each order through its [receipt](budgets.md).
-3. The lesson is written once, in the transaction that ends the job. Its explanations then name their source, such as `fact:more-parts`.
+3. The lesson is written once, in the transaction that ends the job. Its explanations then name their source, such as `fact:more-parts` or `page:` and the number of a yes.
 
 | `failure` | Why | What helps |
 |---|---|---|
 | `unavailable` | The gateway or the provider did not answer three times, in about half a minute | `docker compose ps gateway`, then [providers](providers.md) |
 | `needs_evidence`, `not_usable`, `refused`, `incomplete`, `unknown` | See [the writer](prompts/writer.md#what-comes-back) | Ask again. It is paid again |
 | `family_budget_spent`, `budget_spent` | A [ceiling](budgets.md#the-two-ceilings) is reached | Wait, or raise it |
+| `page_taken_back` | The yes for a page ended before the lesson was kept | Ask again: it is asked without that page |
+| `another_recipient` | The `api` and the gateway name two different providers | Start both with the same files |
 | `draft_gone` | The child was erased in the meantime | |
 | `access_ended`, `worker_lost`, `broken`, `order_changed` | See [the jobs](../data/database.md#read-the-jobs) and [the receipts](budgets.md) | |
 
@@ -59,7 +63,8 @@ For an adult of the family, under `/api/v1/workspaces/{workspace_id}/profiles/{p
 | `PUT` `/{draft_id}/decision` `{"decision"}` | `accepted` or `refused`, about this draft | `draft_changed`, 409: not written yet, refused before, or not of this child |
 
 A child gets `adult_only`, 403, and somebody of another family `no_such_profile`, 404. `invented` is true when no model wrote the lesson.
-The adult reads the right answer of each question, and under each explanation the passages on which it rests.
+The adult reads the right answer of each question, and under each explanation the passages on which it
+rests: `rests_on` for our facts, `pages` for pages from school. The `pages` of the draft says how many were given.
 
 | From | `accepted` | `refused` |
 |---|---|---|

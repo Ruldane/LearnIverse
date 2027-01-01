@@ -23,12 +23,13 @@ a lesson fails with `unavailable` and the rest works.
 | `material` | What was read, each piece with a handle such as `ev_1`. It is data, whatever it says |
 | `answer_schema` | The shape of the answer, made from the class that will check it |
 | `most_output_tokens` | A ceiling, never above the one of the purpose |
+| `only_for` | Empty, or the one provider to whom a family agreed. Another one refuses the order, `another_recipient`, and sends nothing |
 
 Who asks proves it with the secret of `.secrets/gateway_token`, made by `bootstrap init`. Without it, the order is not read.
 
 A job never calls the gateway alone: it goes through the [receipt and the ceilings](budgets.md).
 
-There is no field for a provider, a model, an address, a tool, a name, a child, a family or a file name. Adding one breaks a test.
+There is no field to choose a provider, and none for a model, an address, a tool, a name, a child, a family or a file name. Adding one breaks a test.
 Who writes an order must still keep such words out of `instructions` and `material`: the gateway cannot recognise them.
 
 The log has the purpose, the prompt, the model, the outcome, the tokens and the `request_id`. It has no word of an order or of an answer.

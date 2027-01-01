@@ -45,6 +45,15 @@ def test_an_order_reaches_the_provider_as_it_is_and_the_answer_says_who_gave_it(
     )
 
 
+def test_an_order_for_one_recipient_goes_to_no_other() -> None:
+    """A family said yes to one name. The settings can change after."""
+    provider = FakeProvider()
+    with pytest.raises(OrderRefused) as refusal:
+        ask(provider, order(only_for="anthropic"))
+    assert (refusal.value.code, provider.received) == ("another_recipient", [])
+    assert ask(provider, order(only_for="fake")).outcome.state == "ok"
+
+
 @pytest.mark.parametrize(
     "extra",
     [

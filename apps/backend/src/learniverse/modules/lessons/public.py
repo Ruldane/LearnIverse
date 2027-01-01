@@ -4,21 +4,30 @@ from learniverse.modules.lessons.application.drafts import BadDraft, LessonDraft
 from learniverse.modules.lessons.application.reading import DraftReading, ReadDraft
 from learniverse.modules.lessons.application.worksheets import AnswerKey, Worksheet, Worksheets
 from learniverse.modules.lessons.domain import (
+    MOST_AGREED,
+    MOST_PAGE_BYTES,
     UNIT_FRACTIONS,
     Accepted,
     ActivityName,
+    AgreedPage,
+    AgreedText,
     Asked,
     Decision,
     Draft,
     Fact,
     Kept,
     Lesson,
+    NoRoom,
+    NoSuchPage,
+    PageChanged,
+    PageSeen,
     Part,
     Question,
     Scene,
 )
 from learniverse.modules.lessons.ports import (
     AcceptedLessons,
+    AgreedPages,
     DraftDesk,
     Drafts,
     Facts,
@@ -27,10 +36,15 @@ from learniverse.modules.lessons.ports import (
 )
 
 __all__ = [
+    "MOST_AGREED",
+    "MOST_PAGE_BYTES",
     "UNIT_FRACTIONS",
     "Accepted",
     "AcceptedLessons",
     "ActivityName",
+    "AgreedPage",
+    "AgreedPages",
+    "AgreedText",
     "AnswerKey",
     "Asked",
     "BadDraft",
@@ -44,6 +58,10 @@ __all__ = [
     "Kept",
     "Lesson",
     "LessonDraft",
+    "NoRoom",
+    "NoSuchPage",
+    "PageChanged",
+    "PageSeen",
     "Part",
     "Question",
     "QuestionTexts",

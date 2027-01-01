@@ -30,6 +30,7 @@ from learniverse.modules.ingest.adapters.shelf import PostgresShelf
 from learniverse.modules.learners.adapters.briefs import PostgresBriefs
 from learniverse.modules.learners.adapters.followed_programs import PostgresFollowedPrograms
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
+from learniverse.modules.lessons.adapters.agreed_pages import PostgresAgreedPages
 from learniverse.modules.lessons.adapters.drafts import PostgresDrafts
 from learniverse.modules.lessons.adapters.facts import WrittenFacts
 from learniverse.modules.lessons.adapters.questions import WrittenQuestions
@@ -47,6 +48,7 @@ from learniverse.modules.tutoring.adapters.past_sessions import PostgresPastSess
 from learniverse.modules.tutoring.public import LessonRecords
 from learniverse.transports.http import (
     actions,
+    agreed_pages,
     assistant,
     auth,
     briefs,
@@ -81,9 +83,13 @@ def build(
     oidc: OidcSettings,
     renderer: Renderer,
     encoder: Encoder,
+    recipient: str,
     transport: httpx2.AsyncBaseTransport | None = None,
 ) -> FastAPI:
-    """Starts even when everything that it calls is down, and recovers alone."""
+    """Starts even when everything that it calls is down, and recovers alone.
+
+    `recipient` is the provider that the gateway asks: an adult reads its name before they agree.
+    """
     engine = async_engine(database)
     provider = OidcProvider(oidc, transport)
 
@@ -110,8 +116,10 @@ def build(
     business.include_router(search.create_router(sign_in, children, finder))
     records = LessonRecords(PostgresPastSessions(begin), PostgresGivenAnswers(begin))
     business.include_router(lessons.create_router(sign_in, children, records))
-    drafts = DraftReading(PostgresDrafts(begin), WrittenFacts(), WrittenQuestions())
+    drafts = DraftReading(PostgresDrafts(begin, recipient), WrittenFacts(), WrittenQuestions())
     business.include_router(lesson_drafts.create_router(sign_in, children, drafts))
+    agreed = PostgresAgreedPages(begin, recipient)
+    business.include_router(agreed_pages.create_router(sign_in, children, agreed, recipient))
     exports = Exports(PostgresFiles(begin), renderer)
     business.include_router(worksheets.create_router(sign_in, Worksheets(WrittenWorksheets()), exports))
     registry = Sources(WrittenSources())
@@ -132,4 +140,6 @@ def build(
 def from_environment() -> FastAPI:
     renderer = HttpRenderer(os.environ["RENDERER_ORIGIN"])
     encoder = HttpEncoder(os.environ["ENCODER_ORIGIN"])
-    return build(database_url(os.environ), oidc_settings(os.environ), renderer, encoder)
+    return build(
+        database_url(os.environ), oidc_settings(os.environ), renderer, encoder, os.environ["AI_PROVIDER"]
+    )

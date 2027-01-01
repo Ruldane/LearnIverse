@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { vi } from 'vitest'
 
 import { App } from '../../src/app/App'
-import { adult, PROFILES, type Reply } from './pages-from-school'
+import { adult, OF_MIA, PERMISSIONS, PROFILES, type Reply } from './pages-from-school'
 
 const leo = { id: '019b0000-0000-7000-8000-00000000000a', alias: 'Léo' }
 const mia = { id: '019b0000-0000-7000-8000-00000000000b', alias: 'Mia' }
@@ -22,8 +22,12 @@ const solved = (first: number, second: number, scene = 'strips') => ({
 export const LESSON = {
   objective: 'Dire quelle part est la plus grande.',
   explanations: [
-    { text: 'Plus de parts, des parts plus petites.', rests_on: ['Le fait que nous avons écrit.'] },
-    { text: 'Regarde une seule part.', rests_on: [] },
+    {
+      text: 'Plus de parts, des parts plus petites.',
+      rests_on: ['Le fait que nous avons écrit.'],
+      pages: [],
+    },
+    { text: 'Regarde une seule part.', rests_on: [], pages: [] },
   ],
   example: solved(5, 11),
   parts: [[solved(3, 6), solved(8, 4)], [solved(6, 2, 'pizzas')]],
@@ -36,6 +40,7 @@ export const draft = (over: object = {}) => ({
   failure: null,
   decision: null,
   invented: false,
+  pages: 0,
   lesson: LESSON,
   ...over,
 })
@@ -47,6 +52,7 @@ export const says =
   (body: unknown, status = 200): Reply =>
   () =>
     Response.json(body, { status })
+export const NO_PAGE = { recipient: 'fixture', pages: [] }
 export const none = says({ code: 'no_draft' }, 404)
 export const cut: Reply = () => Promise.reject(new TypeError('network'))
 
@@ -61,6 +67,8 @@ export function open(
     [`GET ${PROFILES}`]: [says(over.children ?? [leo, mia])],
     [`GET ${LEO}`]: [none],
     [`GET ${MIA}`]: [none],
+    [`GET ${PERMISSIONS}`]: [says(NO_PAGE)],
+    [`GET ${OF_MIA}`]: [says(NO_PAGE)],
     ...replies,
   }
   const asked: { what: string; body: unknown }[] = []

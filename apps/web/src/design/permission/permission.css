@@ -1,0 +1,71 @@
+/* A permission slip, as the ones that a school asks a parent to sign: cut along the dashes, one answer at the bottom. */
+.permission {
+  max-width: 46rem;
+  margin-top: 2rem;
+  padding: 1.25rem clamp(1rem, 3vw, 1.75rem);
+  border: 2px dashed var(--ink-soft);
+  background: var(--paper);
+}
+
+.permission h3 {
+  margin: 0;
+}
+
+.permission > * + *,
+.leaving > * + * {
+  margin-top: 0.75rem;
+}
+
+.permission > p + button {
+  margin-top: 1rem;
+}
+
+.leaving a {
+  color: var(--ink);
+}
+
+.permission dl {
+  margin-bottom: 0;
+}
+
+.permission dt {
+  color: var(--ink-soft);
+}
+
+.permission dd {
+  margin: 0 0 0.75rem;
+}
+
+/* The words that leave, line by line as on the page, and all of them in sight. */
+.permission blockquote,
+.leaving blockquote {
+  margin: 0.25rem 0 0;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 2px solid var(--red);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.permission .first {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.permission .first:hover {
+  background: var(--pen);
+}
+
+.leaving {
+  margin-block: 1rem;
+}
+
+.leaving ul {
+  display: grid;
+  padding: 0;
+  gap: 1.25rem;
+  list-style: none;
+}
+
+.leaving li > button {
+  margin-top: 0.5rem;
+}

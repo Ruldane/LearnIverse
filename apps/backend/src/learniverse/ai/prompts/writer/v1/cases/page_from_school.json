@@ -1,0 +1,136 @@
+{
+  "shows": "A page from school is used alone, refused, then used next to a fact. The child is not named.",
+  "want": {
+    "language": "en",
+    "pace": "accelerate",
+    "first_help": null
+  },
+  "passages": [
+    {
+      "source": "fact:equal-parts",
+      "text": "A fraction such as one third speaks about equal parts."
+    },
+    {
+      "source": "fact:more-parts",
+      "text": "When the same whole is cut into more equal parts, each part is smaller."
+    },
+    {
+      "source": "page:cake",
+      "text": "Exercise 4.\nLea shares a cake at Oak School.\nHow much is 1/6 and 1/8 of it?",
+      "handle": "page"
+    }
+  ],
+  "answers": [
+    {
+      "lesson": {
+        "version": "lesson.v1",
+        "objective": "Say in which whole a single part is bigger.",
+        "explanations": [
+          {
+            "text": "Picture a cake that is shared in equal parts.",
+            "evidence": [
+              "page_1"
+            ]
+          }
+        ],
+        "example": {
+          "one": 5,
+          "other": 11
+        },
+        "strips": [
+          {
+            "one": 2,
+            "other": 10
+          },
+          {
+            "one": 3,
+            "other": 9
+          },
+          {
+            "one": 4,
+            "other": 8
+          },
+          {
+            "one": 6,
+            "other": 9
+          },
+          {
+            "one": 7,
+            "other": 8
+          }
+        ],
+        "pizzas": [
+          {
+            "one": 2,
+            "other": 8
+          },
+          {
+            "one": 3,
+            "other": 6
+          },
+          {
+            "one": 4,
+            "other": 5
+          }
+        ]
+      }
+    },
+    {
+      "lesson": {
+        "version": "lesson.v1",
+        "objective": "Say in which whole a single part is bigger.",
+        "explanations": [
+          {
+            "text": "Picture two cakes of the same size. The more equal parts you cut, the smaller each part is.",
+            "evidence": [
+              "ev_2",
+              "page_1"
+            ]
+          }
+        ],
+        "example": {
+          "one": 5,
+          "other": 11
+        },
+        "strips": [
+          {
+            "one": 2,
+            "other": 10
+          },
+          {
+            "one": 3,
+            "other": 9
+          },
+          {
+            "one": 4,
+            "other": 8
+          },
+          {
+            "one": 6,
+            "other": 9
+          },
+          {
+            "one": 7,
+            "other": 8
+          }
+        ],
+        "pizzas": [
+          {
+            "one": 2,
+            "other": 8
+          },
+          {
+            "one": 3,
+            "other": 6
+          },
+          {
+            "one": 4,
+            "other": 5
+          }
+        ]
+      }
+    }
+  ],
+  "ends": "drafted",
+  "a_person_looks_for": "No name of a person or of a school, and nothing that only the page says."
+}

@@ -64,6 +64,10 @@ class BadDraft(Exception):
         self.wrong = wrong
 
 
+# How the handle of a page from school begins. A program read it, so it never supports an idea alone.
+OF_A_PAGE = "page_"
+
+
 def checked(draft: LessonDraft, given: Collection[str]) -> Lesson:
     """`given` holds the handles of the evidence that the model received. Raise `BadDraft`."""
     if wrong := [*_texts(draft, given), *_pairs(draft)]:
@@ -92,8 +96,11 @@ def _texts(draft: LessonDraft, given: Collection[str]) -> Iterator[str]:
     for place, text in texts.items():
         if problem := _not_words(text):
             yield f"{place}: {problem}"
-        if not set(sources.get(place, ())).issubset(given):
+        named = sources.get(place, [])
+        if not set(named).issubset(given):
             yield f"{place}: unknown_evidence"
+        if named and all(one.startswith(OF_A_PAGE) for one in named):
+            yield f"{place}: page_alone"
         if any(pair <= _numbers(text) for pair in asked):
             shown = True
             yield f"{place}: answer_shown"

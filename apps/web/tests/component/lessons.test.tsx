@@ -20,7 +20,7 @@ const asked = (before = none) => ({
 test('asks for a lesson in the language of the page, or in the other one', async () => {
   const { sent } = open(asked())
   expect(await screen.findByText('No lesson was asked for Léo yet.')).toBeVisible()
-  expect(screen.getByText(/No name and no page from school is sent/)).toBeVisible()
+  expect(await screen.findByText(/We add no name/)).toBeVisible()
   const language = screen.getByRole('combobox', { name: 'Written in' })
   expect(language).toHaveValue('en')
   await userEvent.selectOptions(language, 'Français')

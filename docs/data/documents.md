@@ -103,6 +103,8 @@ A browser does not open a PDF here. The extractor draws each page when it reads 
 - To put a line back, send what was read. Only the last correction is kept, without who wrote it.
 - An adult can correct after another one without a warning when they saw the other text. That is the intent.
 
+A correction also ends the yes of an adult to [send this page with a lesson](../ai/pages-in-a-lesson.md).
+
 ## Find a page
 
 `POST D/search` with `{ "words": "gâteau 1/6" }`. Nothing is changed by it: the words are in the body because an address is written in logs.

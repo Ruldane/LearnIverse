@@ -17,6 +17,10 @@ ONE_AT_A_TIME = text("SELECT pg_advisory_xact_lock(hashtextextended('content.les
 # A lesson was written, or the job says where it is. Between two attempts there is no failure yet.
 LAST = text("""
     SELECT draft.id, draft.language, draft.asked_at, draft.lesson, draft.model, draft.prompt, draft.decision,
+           cardinality(draft.agreements) AS pages,
+           (SELECT coalesce(jsonb_object_agg(yes.id, yes.text), '{}')
+            FROM content.page_agreements AS yes
+            WHERE yes.workspace_id = draft.workspace_id AND yes.id = ANY (draft.agreements)) AS page_texts,
            CASE WHEN draft.lesson IS NULL THEN coalesce(job.state, 'failed') ELSE 'completed' END AS state,
            CASE WHEN draft.lesson IS NULL AND coalesce(job.state, 'failed') = 'failed'
                 THEN coalesce(job.failure, 'worker_lost') END AS failure
@@ -25,12 +29,20 @@ LAST = text("""
     WHERE draft.profile_id = :profile_id
     ORDER BY draft.id DESC LIMIT 1
 """)
+# The pages are those to which an adult agrees at this moment. A later yes is for the next lesson.
 # A child sees their own profile, so this says by itself that only an adult asks.
 ASK = text("""
     WITH new AS (SELECT uuidv7() AS id)
-    INSERT INTO content.lesson_drafts (workspace_id, id, profile_id, job_id, language, pace, first_help)
+    INSERT INTO content.lesson_drafts
+        (workspace_id, id, profile_id, job_id, language, pace, first_help, agreements)
     SELECT profile.workspace_id, new.id, profile.id, ops.ask_job(:kind, new.id),
-           :language, brief.pace, brief.first_help
+           :language, brief.pace, brief.first_help, ARRAY(
+               SELECT yes.id FROM content.page_agreements AS yes
+               WHERE yes.workspace_id = profile.workspace_id AND yes.profile_id = profile.id
+                 AND yes.taken_back_at IS NULL AND yes.recipient = :recipient
+                 AND yes.text = search.text_of(yes.workspace_id, yes.reading_id, yes.page)
+               ORDER BY yes.id
+           )
     FROM new, learn.profiles AS profile
     LEFT JOIN learn.briefs AS brief ON brief.workspace_id = profile.workspace_id
         AND brief.profile_id = profile.id AND brief.subject = 'mathematics'
@@ -48,8 +60,9 @@ TOLD = TypeAdapter(Draft)
 
 
 class PostgresDrafts:
-    def __init__(self, begin: Begin) -> None:
-        self._begin = begin
+    def __init__(self, begin: Begin, recipient: str) -> None:
+        """`recipient`: the provider that would receive a page today."""
+        self._begin, self._recipient = begin, recipient
 
     async def ask(self, actor: Actor, profile_id: UUID, language: Language) -> Draft | None:
         """The one that is there, whatever its language, unless it failed or was refused."""
@@ -58,7 +71,8 @@ class PostgresDrafts:
             last = await _last(connection, profile_id)
             if last and last.state != "failed" and last.decision != "refused":
                 return last
-            await connection.execute(ASK, {"profile_id": profile_id, "language": language, "kind": KIND})
+            said = {"profile_id": profile_id, "language": language, "kind": KIND}
+            await connection.execute(ASK, {**said, "recipient": self._recipient})
             return await _last(connection, profile_id)
 
     async def decide(

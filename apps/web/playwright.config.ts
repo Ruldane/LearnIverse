@@ -4,7 +4,9 @@ import { defineConfig } from '@playwright/test'
 const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:8080'
 
 // They send files with one account, and the server takes one file at a time from one person.
-const SEND_FILES = ['pages', 'corrections', 'search', 'reading'].map((name) => `**/${name}.spec.ts`)
+const SEND_FILES = ['pages', 'corrections', 'search', 'reading', 'permission'].map(
+  (name) => `**/${name}.spec.ts`,
+)
 
 export default defineConfig({
   testDir: 'tests/e2e',

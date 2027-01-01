@@ -226,7 +226,14 @@ def child(migrated: str, browser: TestClient, provider: FakeProvider) -> Child:
 @pytest.fixture
 def address(migrated: str, provider: FakeProvider) -> Iterator[str]:
     settings = OidcSettings(PUBLIC, ISSUER, INTERNAL, CLIENT_ID, CLIENT_SECRET)
-    app = build(url("learniverse_app", migrated), settings, FakeRenderer(), FakeEncoder(), provider.transport)
+    app = build(
+        url("learniverse_app", migrated),
+        settings,
+        FakeRenderer(),
+        FakeEncoder(),
+        "fixture",
+        provider.transport,
+    )
     server = uvicorn.Server(uvicorn.Config(app, port=0, log_level="warning", timeout_graceful_shutdown=1))
     thread = threading.Thread(target=server.run)
     thread.start()

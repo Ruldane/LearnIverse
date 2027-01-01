@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { Line } from '../../../design/sheet/Line'
 import { useI18n } from '../../../shared/i18n/I18n'
@@ -14,9 +14,11 @@ interface Child {
 export function ChildLesson(props: {
   workspaceId: string
   learners: readonly [Child, ...Child[]]
+  /** What comes around the form that asks for a lesson, for the child of this number. */
+  asking: (child: string, form: ReactNode) => ReactNode
 }) {
   const { lessons: texts } = useI18n().texts
-  const { workspaceId, learners } = props
+  const { workspaceId, learners, asking } = props
   const [chosen, setChosen] = useState<string>()
   const child = learners.find(({ id }) => id === chosen) ?? learners[0]
   return (
@@ -34,6 +36,7 @@ export function ChildLesson(props: {
         key={child.id}
         address={draftOf(workspaceId, child.id)}
         child={child.alias}
+        asking={(form) => asking(child.id, form)}
       />
     </>
   )

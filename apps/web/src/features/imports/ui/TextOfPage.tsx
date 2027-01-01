@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Kept } from '../api/documents'
@@ -9,6 +9,14 @@ import { useReading } from '../model/useReading'
 import type { At } from './FoundPages'
 import { ReadLine } from './ReadLine'
 
+/** One page as it is on the screen: its words today, with the corrections and without the lines that were left out. */
+export interface ShownPage {
+  document: string
+  reading: string
+  page: number
+  text: string
+}
+
 /** A kept page comes back on the mat, cut in strips, with what was read under each of them. */
 export function TextOfPage(props: {
   folder: string
@@ -18,9 +26,11 @@ export function TextOfPage(props: {
   waiting: number
   drafts: Drafts
   close: () => void
+  /** What comes under the words of a page. */
+  under: (page: ShownPage) => ReactNode
 }) {
   const { text: words, folder: kept } = useI18n().texts.pages
-  const { folder, page, at, waiting, drafts, close } = props
+  const { folder, page, at, waiting, drafts, close, under } = props
   const { reading, again, correct } = useReading(folder, page.id)
   const place = useRef<HTMLElement>(null)
   useEffect(() => place.current?.focus(), [])
@@ -40,7 +50,7 @@ export function TextOfPage(props: {
       {reading === null && <Problem text={words.unknown} again={again} />}
       {reading?.state === 'failed' && <Failure code={reading.failure} again={again} />}
       {reading?.state === 'completed' && (
-        <Sheets {...{ folder, page, drafts, correct }} start={at} reading={reading} />
+        <Sheets {...{ folder, page, drafts, correct, under }} start={at} reading={reading} />
       )}
     </section>
   )
@@ -82,6 +92,7 @@ interface Shown {
   reading: Extract<Reading, { state: 'completed' }>
   drafts: Drafts
   correct: ReturnType<typeof useReading>['correct']
+  under: (page: ShownPage) => ReactNode
 }
 
 /** One page of the document at a time: a booklet can have 150. */
@@ -117,11 +128,12 @@ function Sheets({ start, ...props }: Shown & { start: At | undefined }) {
 }
 
 function Sheet(props: Shown & { at: number; found: number | undefined }) {
-  const { folder, page, reading, drafts, correct, at, found } = props
+  const { folder, page, reading, drafts, correct, under, at, found } = props
   const { text: words, folder: kept } = useI18n().texts.pages
   const picture = useKeptPicture(folder, page, { reading: reading.id, at })
   const [wide, measure] = useWidth()
   const lines = reading.pages[at] ?? []
+  const text = wordsOf(reading, at)
   return (
     <>
       {picture === 'none' && <p>{words.noPicture}</p>}
@@ -155,8 +167,20 @@ function Sheet(props: Shown & { at: number; found: number | undefined }) {
       ) : (
         <p>{words.nothing}</p>
       )}
+      {text && under({ document: page.id, reading: reading.id, page: at, text })}
     </>
   )
+}
+
+/** The same words as the server has, or it refuses them: a line that was left out is not there. */
+function wordsOf({ pages, corrections }: Shown['reading'], at: number) {
+  return (pages[at] ?? [])
+    .map(({ text }, number) => {
+      const fixed = corrections.find(({ page, line }) => page === at && line === number)
+      return fixed ? fixed.text : text
+    })
+    .filter((text) => text !== null)
+    .join('\n')
 }
 
 /** Zero before it is known. */

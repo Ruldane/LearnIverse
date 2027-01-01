@@ -1,0 +1,40 @@
+{
+  "title": "Permission slip for this page",
+  "checking": "Checking…",
+  "unknown": "We cannot tell if this page may leave.",
+  "lookAgain": "Look again",
+  "who": "Who receives it:",
+  "recipients": {
+    "fixture": "nobody. Here an invented answer takes the place of the AI.",
+    "anthropic": "Anthropic, the company that makes the AI Claude.",
+    "openai": "OpenAI, the company that makes ChatGPT."
+  },
+  "why": "Why:",
+  "reason": "The AI can then use words and objects that your child knows, in a lesson that you read first.",
+  "what": "What leaves, and nothing else of the page:",
+  "names": "Look for names.",
+  "final": "A first name or a school that is written here leaves too. Correct its line above to take it out. What has left cannot be called back.",
+  "yes": "Yes, this page may leave",
+  "given": "An adult said yes on {day}.",
+  "next": "This page leaves with the next lesson that is asked for.",
+  "takeBack": "Take it back",
+  "ended": {
+    "changed": "This text was corrected after the yes. It no longer leaves.",
+    "recipient": "The yes was for somebody else. It no longer leaves."
+  },
+  "said": {
+    "takenBack": "Taken back. This page leaves no more. What had already left cannot be called back.",
+    "changed": "This is no longer the same page. Load it again, then read it.",
+    "full": "There is no room. A child can have four pages in a lesson, about 3,000 letters in all. Take another page back, or leave some lines out.",
+    "failed": "There was no clear answer. Try again."
+  },
+  "leaving": {
+    "title": "What leaves with your request",
+    "none": "No page from school leaves.",
+    "some": "These pages leave with your request, word for word.",
+    "who": "Who receives them:",
+    "unknown": "We cannot show which pages would leave, so you cannot ask for now.",
+    "choose": "Choose pages from school",
+    "remove": "Remove it from this list"
+  }
+}

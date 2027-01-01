@@ -136,6 +136,24 @@ def test_a_passage_without_room_is_left_out_whole_and_a_smaller_one_can_enter() 
     assert result.trace.handles == {"ev_1": "p:a", "ev_2": "p:c"}
 
 
+def test_a_page_has_a_handle_of_its_own() -> None:
+    """The rules can then speak of pages, and code can tell them from facts."""
+    page, other = Passage("page:one", "Un gâteau.", "page"), Passage("page:two", "Une tarte.", "page")
+    result = made(IDEA, page, SAME_SIZE, other)
+    assert result.trace.handles == {
+        "ev_1": IDEA.source,
+        "page_1": "page:one",
+        "ev_2": SAME_SIZE.source,
+        "page_2": "page:two",
+    }
+    assert [one.handle for one in result.order.material] == [*result.trace.handles]
+
+
+def test_an_order_says_for_whom_it_is() -> None:
+    assert made().order.only_for is None
+    assert compiled(PROMPT, ANY, [IDEA], LessonDraft, REQUEST, only_for="fixture").order.only_for == "fixture"
+
+
 def test_evidence_is_counted_in_bytes() -> None:
     """A letter of Arabic is two bytes, and can be more than one token."""
     with pytest.raises(NoEvidence):
@@ -149,13 +167,13 @@ def test_eight_passages_at_most() -> None:
     assert result.trace.left_out == {"p:8": "no_room", "p:9": "no_room"}
 
 
-@pytest.mark.parametrize("length", [1_000, 4_000, 5_000])
+@pytest.mark.parametrize("length", [1_000, 6_000, 7_000])
 def test_an_order_and_its_answer_never_pass_the_budget(length: int) -> None:
     """Also when the rules are long: then it is the evidence that gives way."""
     prompt = Prompt("writer/1.0.0", "lesson", "a" * length, 3_000)
     quotes = (Passage(f"p:{place}", '"' * 300 + str(place)) for place in range(8))
     result = made(*quotes, prompt=prompt)
-    assert most_tokens(result.order) <= MOST_TOKENS == 12_000
+    assert most_tokens(result.order) <= MOST_TOKENS == 14_000
     assert result.trace.most_tokens == most_tokens(result.order)
     fits = len(result.order.material)
     assert (fits == 8) == (not result.trace.left_out)
@@ -171,8 +189,8 @@ def test_the_last_passage_that_fits_is_sent_and_not_one_more() -> None:
 
 
 def test_rules_are_never_cut() -> None:
-    with pytest.raises(ValueError, match="12000"):
-        made(prompt=Prompt("writer/1.0.0", "lesson", "a" * 9_000, 3_000))
+    with pytest.raises(ValueError, match="14000"):
+        made(prompt=Prompt("writer/1.0.0", "lesson", "a" * 11_000, 3_000))
 
 
 @pytest.mark.parametrize("passages", [[], [Passage("p:a", "  \n ")], [long("p:a", MOST_EVIDENCE + 1)]])

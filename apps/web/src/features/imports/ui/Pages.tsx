@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import { folderOf } from '../api/documents'
@@ -10,7 +10,7 @@ import { EmptyMat } from './EmptyMat'
 import { Folder } from './Folder'
 import type { At } from './FoundPages'
 import { OnTheMat } from './OnTheMat'
-import { TextOfPage } from './TextOfPage'
+import { TextOfPage, type ShownPage } from './TextOfPage'
 import { WithName } from './words'
 
 interface Child {
@@ -19,8 +19,13 @@ interface Child {
 }
 
 /** For an adult: one mat, and one folder for each child. */
-export function Pages(props: { workspaceId: string; learners: readonly [Child, ...Child[]] }) {
-  const { workspaceId, learners } = props
+export function Pages(props: {
+  workspaceId: string
+  learners: readonly [Child, ...Child[]]
+  /** What comes under the words of a page of this child. */
+  under: (child: string, page: ShownPage) => ReactNode
+}) {
+  const { workspaceId, learners, under } = props
   const [chosen, setChosen] = useState<string>()
   const child = learners.find(({ id }) => id === chosen) ?? learners[0]
   const folder = folderOf(workspaceId, child.id)
@@ -57,6 +62,7 @@ export function Pages(props: { workspaceId: string; learners: readonly [Child, .
           page={open}
           waiting={pile.length}
           drafts={drafts}
+          under={(page) => under(child.id, page)}
           close={() => drafts.leave(() => setRead(undefined))}
         />
       )}

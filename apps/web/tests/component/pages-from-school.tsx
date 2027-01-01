@@ -10,6 +10,8 @@ const leo = { id: '019b0000-0000-7000-8000-00000000000a', alias: 'Léo' }
 const mia = { id: '019b0000-0000-7000-8000-00000000000b', alias: 'Mia' }
 export const LEO = `${PROFILES}/${leo.id}/documents`
 export const MIA = `${PROFILES}/${mia.id}/documents`
+export const PERMISSIONS = `${PROFILES}/${leo.id}/lesson-pages`
+export const OF_MIA = `${PROFILES}/${mia.id}/lesson-pages`
 
 export const adult = {
   id: 'someone',
@@ -36,6 +38,7 @@ const START: Record<string, Reply> = {
   [`GET ${PROFILES}`]: () => Response.json([leo, mia]),
   [`GET ${LEO}`]: () => Response.json([]),
   [`GET ${MIA}`]: () => Response.json([]),
+  [`GET ${PERMISSIONS}`]: () => Response.json({ recipient: 'fixture', pages: [] }),
 }
 
 /** The page, and every request that it made: "POST /api/…". */

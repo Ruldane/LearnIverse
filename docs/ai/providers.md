@@ -20,6 +20,9 @@ Each call is paid. Nothing else starts it: no check, and not the usual command. 
 docker compose -f compose.yaml -f infra/compose/anthropic.yaml run --rm --build probe
 ```
 
+The second file also tells the `api` the name of the provider, `AI_PROVIDER`: an adult reads it before they agree to send a page, and each yes for
+another recipient ends.
+
 It prints `claude-opus-5-6, ready: 238 + 12 tokens`. `fixture/1` instead means that the second file was not taken.
 
 While it runs, the worker asks it too: each lesson that somebody asks for is paid, and written by a real model. Do not leave it running before the owner

@@ -92,7 +92,7 @@ def test_an_adult_reads_all_that_the_child_would_see(
     work(migrated)
     draft = last(browser, family, leo)
     assert set(draft) == {
-        "id", "language", "asked_at", "state", "failure", "decision", "invented", "lesson",
+        "id", "language", "asked_at", "state", "failure", "decision", "invented", "lesson", "pages",
     }  # fmt: skip
     assert (draft["id"], draft["state"], draft["decision"]) == (asked["id"], "completed", None)
     assert draft["invented"] is True, "the page says that no model wrote it"

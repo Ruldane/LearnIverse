@@ -13,20 +13,23 @@
     "failed": {
       "away": "The writer could not be reached. Try again in some minutes.",
       "spent": "The limit of today for AI is reached. Try again tomorrow.",
+      "takenBack": "A page from school was taken back or changed, so this lesson was thrown away. You can ask again.",
       "other": "There is nothing usable this time. You can ask again."
     }
   },
   "lookAgain": "Look again",
   "by": {
     "model": "An AI wrote these words and chose these numbers.",
-    "nobody": "Nobody asked an AI: this lesson was written by hand, for trials."
+    "nobody": "Nobody asked an AI: this lesson was written by hand, for trials.",
+    "onePage": "One page from school was given for it.",
+    "pages": "{count} pages from school were given for it."
   },
   "checked": "Our program checked the form, the numbers and the answers. It cannot tell if a sentence is true: that is your part. No teacher has read this lesson, nor the passages in the margin.",
   "ask": {
     "language": "Written in",
     "one": "Ask for a lesson",
     "another": "Ask for another lesson",
-    "detail": "It follows what you wrote for maths under “How should a lesson start?”. No name and no page from school is sent."
+    "detail": "It follows what you wrote for maths under “How should a lesson start?”. We add no name."
   },
   "copy": {
     "title": "The lesson, as {child} would read it",
@@ -34,6 +37,7 @@
     "margin": "For you",
     "objective": "What the lesson is for.",
     "restsOn": "This rests on a text that we gave:",
+    "fromPage": "And on your page from school:",
     "noPassage": "We no longer have the passage on which this rests.",
     "example": "An example, solved for the child. No question uses these two numbers together.",
     "solved": "{piece} is the longer piece.",

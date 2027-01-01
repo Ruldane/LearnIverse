@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Draft } from '../api/drafts'
@@ -8,8 +8,15 @@ import { Copy } from './Copy'
 import { Deciding } from './Deciding'
 import { withChild } from './words'
 
+interface Props {
+  address: string
+  child: string
+  /** Puts what leaves with a request before what sends it. */
+  asking: (form: ReactNode) => ReactNode
+}
+
 /** One sentence says where the lesson is. Then one thing to do, or the lesson to read. */
-export function LessonOfOneChild({ address, child }: { address: string; child: string }) {
+export function LessonOfOneChild({ address, child, asking }: Props) {
   const { lessons: texts } = useI18n().texts
   const { draft, problem, gestures, ask, decide, lookAgain } = useDraft(address)
   const place = useRef<HTMLDivElement>(null)
@@ -37,13 +44,21 @@ export function LessonOfOneChild({ address, child }: { address: string; child: s
           </button>
         )}
         {shown && <p>{shown.invented ? texts.by.nobody : texts.by.model}</p>}
-        {shown && <p>{texts.checked}</p>}
-        {canAsk(draft) && (
-          <Asking
-            label={written ? texts.ask.another : texts.ask.one}
-            ask={(one) => void ask(one)}
-          />
+        {shown && shown.pages > 0 && (
+          <p>
+            {shown.pages === 1
+              ? texts.by.onePage
+              : texts.by.pages.replace('{count}', String(shown.pages))}
+          </p>
         )}
+        {shown && <p>{texts.checked}</p>}
+        {canAsk(draft) &&
+          asking(
+            <Asking
+              label={written ? texts.ask.another : texts.ask.one}
+              ask={(one) => void ask(one)}
+            />,
+          )}
       </div>
       {shown && (
         <>
@@ -78,5 +93,6 @@ function whereIs(draft: Known, where: Where) {
 /** What helps is different. For the rest, asking again is the only thing to do. */
 function reasonOf(failure: string) {
   if (failure === 'unavailable') return 'away'
+  if (failure === 'page_taken_back') return 'takenBack'
   return failure.endsWith('budget_spent') ? 'spent' : 'other'
 }

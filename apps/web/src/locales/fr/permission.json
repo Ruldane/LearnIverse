@@ -1,0 +1,40 @@
+{
+  "title": "Autorisation de sortie pour cette page",
+  "checking": "Vérification…",
+  "unknown": "Nous ne savons pas dire si cette page peut partir.",
+  "lookAgain": "Regarder à nouveau",
+  "who": "Qui la reçoit :",
+  "recipients": {
+    "fixture": "personne. Ici, une réponse inventée remplace l’IA.",
+    "anthropic": "Anthropic, l’entreprise qui fabrique l’IA Claude.",
+    "openai": "OpenAI, l’entreprise qui fabrique ChatGPT."
+  },
+  "why": "Pourquoi :",
+  "reason": "L’IA peut alors utiliser des mots et des objets que votre enfant connaît, dans une leçon que vous lisez d’abord.",
+  "what": "Ce qui part, et rien d’autre de la page :",
+  "names": "Cherchez les noms.",
+  "final": "Un prénom ou une école écrits ici partent aussi. Corrigez leur ligne plus haut pour les enlever. Ce qui est parti ne peut pas être rappelé.",
+  "yes": "Oui, cette page peut partir",
+  "given": "Un adulte a dit oui le {day}.",
+  "next": "Cette page part avec la prochaine leçon demandée.",
+  "takeBack": "Retirer mon accord",
+  "ended": {
+    "changed": "Ce texte a été corrigé après l’accord. Il ne part plus.",
+    "recipient": "L’accord était pour quelqu’un d’autre. Ce texte ne part plus."
+  },
+  "said": {
+    "takenBack": "Accord retiré. Cette page ne part plus. Ce qui était déjà parti ne peut pas être rappelé.",
+    "changed": "Ce n’est plus la même page. Rechargez-la, puis relisez-la.",
+    "full": "Il n’y a plus de place. Un enfant peut avoir quatre pages dans une leçon, environ 3 000 lettres en tout. Retirez une autre page, ou laissez des lignes de côté.",
+    "failed": "Il n’y a pas eu de réponse claire. Réessayez."
+  },
+  "leaving": {
+    "title": "Ce qui part avec votre demande",
+    "none": "Aucune page d’école ne part.",
+    "some": "Ces pages partent avec votre demande, mot pour mot.",
+    "who": "Qui les reçoit :",
+    "unknown": "Nous ne pouvons pas montrer quelles pages partiraient. Vous ne pouvez donc pas demander de leçon pour le moment.",
+    "choose": "Choisir des pages d’école",
+    "remove": "Enlever de cette liste"
+  }
+}

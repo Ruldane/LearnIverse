@@ -9,11 +9,13 @@ from learniverse.kernel.language import Language
 from learniverse.modules.lessons.domain import (
     Accepted,
     ActivityName,
+    AgreedPage,
     Asked,
     Decision,
     Draft,
     Fact,
     Kept,
+    PageSeen,
     Question,
 )
 
@@ -52,6 +54,20 @@ class Drafts(Protocol):
         ...
 
 
+class AgreedPages(Protocol):
+    """For an adult and one child of their family. Each answer is all the pages that were not taken back."""
+
+    async def all(self, actor: Actor, profile_id: UUID, /) -> list[AgreedPage]: ...
+
+    async def agree(self, actor: Actor, profile_id: UUID, seen: PageSeen, /) -> list[AgreedPage]:
+        """Raise `NoSuchPage`, `PageChanged` or `NoRoom`."""
+        ...
+
+    async def take_back(self, actor: Actor, profile_id: UUID, agreement: UUID, /) -> list[AgreedPage]:
+        """Nothing happens when it was taken back before."""
+        ...
+
+
 class AcceptedLessons(Protocol):
     async def current(self, actor: Actor, /) -> UUID | None:
         """The accepted one of the child who is learning. There is one at most."""
@@ -69,8 +85,9 @@ class DraftDesk[Effect](Protocol):
         """None when the draft is gone, or when this attempt does not hold the job."""
         ...
 
-    def writing(self, job_id: UUID, kept: Kept, gone: Exception, /) -> Effect:
-        """Write the lesson once. The effect raises `gone` when the draft is no longer there."""
+    def writing(self, job_id: UUID, kept: Kept, gone: Exception, taken_back: Exception, /) -> Effect:
+        """Write the lesson once. The effect raises `gone` when the draft is no longer there, and
+        `taken_back` when it rests on a page that may no longer be used."""
         ...
 
 

@@ -112,6 +112,8 @@ services:
       OIDC_CLIENT_SECRET_FILE: /run/secrets/identity_client_secret
       RENDERER_ORIGIN: http://renderer:8000
       ENCODER_ORIGIN: http://encoder:8000
+      # The name that an adult reads before they agree to send a page. The same as in gateway.yaml, or nothing leaves.
+      AI_PROVIDER: fixture
     secrets: [postgres_app_password, identity_client_secret]
     depends_on:
       migrate:

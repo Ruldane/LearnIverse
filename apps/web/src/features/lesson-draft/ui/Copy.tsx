@@ -29,8 +29,8 @@ export function Copy({ lesson, language, child }: Props) {
           {objective}
         </p>
       </Row>
-      {explanations.map(({ text, rests_on }, place) => (
-        <Row key={place} note={<Passages texts={rests_on} language={language} />}>
+      {explanations.map(({ text, rests_on, pages }, place) => (
+        <Row key={place} note={<Passages {...{ facts: rests_on, pages, language }} />}>
           <p lang={language}>{text}</p>
         </Row>
       ))}
@@ -68,16 +68,21 @@ function Row({ children, note }: { children: ReactNode; note: ReactNode }) {
   )
 }
 
-function Passages({ texts, language }: { texts: readonly string[]; language: Locale }) {
+/** Nobody says in which language a page from school is. */
+function Passages(props: { facts: readonly string[]; pages: readonly string[]; language: Locale }) {
   const { copy } = useI18n().texts.lessons
-  if (!texts.length) return <p>{copy.noPassage}</p>
+  const { facts, pages, language } = props
   return (
     <>
-      <p>{copy.restsOn}</p>
-      {texts.map((text) => (
+      <p>{facts.length ? copy.restsOn : copy.noPassage}</p>
+      {facts.map((text) => (
         <blockquote key={text} lang={language}>
           {text}
         </blockquote>
+      ))}
+      {pages.length > 0 && <p>{copy.fromPage}</p>}
+      {pages.map((text) => (
+        <blockquote key={text}>{text}</blockquote>
       ))}
     </>
   )

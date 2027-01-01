@@ -13,7 +13,7 @@ from learniverse.ai.gateway.budgets import most_tokens
 from learniverse.ai.gateway.contracts import Material, Order
 
 # An order and its answer. Counted in bytes, so the real tokens are always under.
-MOST_TOKENS = 12_000
+MOST_TOKENS = 14_000
 MOST_EVIDENCE, MOST_PASSAGES = 3_800, 8
 
 type Reason = Literal["twice", "no_room"]
@@ -25,10 +25,11 @@ class NoEvidence(Exception):
 
 @dataclass(frozen=True)
 class Passage:
-    """`source` finds it again on our side. It is never sent."""
+    """`source` finds it again on our side, and is never sent. `handle`: how its name for the model begins."""
 
     source: str
     text: str
+    handle: str = "ev"
 
 
 @dataclass(frozen=True)
@@ -54,8 +55,10 @@ def compiled(
     kind: type[BaseModel],
     request_id: UUID,
     again: Sequence[str] = (),
+    only_for: str | None = None,
 ) -> Compiled:
     """The most useful passages come first. `again` is what a repair adds, in our words.
+    `only_for` is the one provider that may receive these passages.
 
     Raise `NoEvidence`, and `ValueError` for a defect of ours."""
     order = Order(
@@ -67,6 +70,7 @@ def compiled(
         material=[],
         answer_schema=kind.model_json_schema(),
         most_output_tokens=prompt.most_output_tokens,
+        only_for=only_for,
     )
     if most_tokens(order) > MOST_TOKENS:
         raise ValueError(f"{prompt.name} does not fit in {MOST_TOKENS} without any evidence")
@@ -81,7 +85,8 @@ def compiled(
             left_out[passage.source] = "twice"
             continue
         seen.add(same)
-        handle = f"ev_{len(handles) + 1}"
+        number = sum(one.startswith(f"{passage.handle}_") for one in handles) + 1
+        handle = f"{passage.handle}_{number}"
         longer = order.model_copy(
             update={"material": [*order.material, Material(handle=handle, text=passage.text)]}
         )

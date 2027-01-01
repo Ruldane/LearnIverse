@@ -23,7 +23,7 @@ class Purpose:
 # `probe` is for who runs the application. What a model thinks counts as written, so it needs room.
 PURPOSES: Mapping[str, Purpose] = {
     "probe": Purpose(most_letters=2_000, most_output_tokens=1_000, seconds=60),
-    "lesson": Purpose(most_letters=8_000, most_output_tokens=3_000, seconds=120),
+    "lesson": Purpose(most_letters=10_000, most_output_tokens=3_000, seconds=120),
 }
 
 
@@ -45,6 +45,8 @@ class Doorkeeper:
         )
 
     def _allowed(self, order: Order) -> Purpose:
+        if order.only_for not in (None, self._provider.name):
+            raise OrderRefused("another_recipient")
         purpose = self._purposes.get(order.purpose)
         if purpose is None:
             raise OrderRefused("unknown_purpose")

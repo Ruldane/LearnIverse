@@ -12,6 +12,7 @@ SENTENCES: Mapping[str, str] = {
     "link": "Write no address, and put a space after each full stop.",
     "no_letter": "The objective and each explanation are sentences.",
     "unknown_evidence": "In `evidence`, use only handles of the material.",
+    "page_alone": "In `evidence`, name a fact too. A page from school is never enough alone.",
     "answer_shown": "The explanations name both numbers of a question. Name one number at most.",
     "same_numbers": "In each pair, the two numbers are different.",
     "pair_used_twice": "The nine pairs are all different, even turned around. The example is one of them.",

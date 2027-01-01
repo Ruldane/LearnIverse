@@ -21,9 +21,11 @@ def visit(
     address: str = PUBLIC,
     renderer: Renderer | None = None,
     encoder: Encoder | None = None,
+    recipient: str = "fixture",
 ) -> TestClient:
     settings = OidcSettings(address, ISSUER, INTERNAL, CLIENT_ID, CLIENT_SECRET)
-    app = build(database, settings, renderer or FakeRenderer(), encoder or FakeEncoder(), provider.transport)
+    printer, meaning = renderer or FakeRenderer(), encoder or FakeEncoder()
+    app = build(database, settings, printer, meaning, recipient, provider.transport)
     return TestClient(app, address, follow_redirects=False)
 
 

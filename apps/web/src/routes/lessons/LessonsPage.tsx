@@ -1,6 +1,7 @@
 import { useSession } from '../../features/account/public'
 import { useFamily } from '../../features/family-space/public'
 import { ChildLesson } from '../../features/lesson-draft/public'
+import { PagesThatLeave } from '../../features/page-permission/public'
 import { useProfiles } from '../../features/profiles/public'
 import { useI18n } from '../../shared/i18n/I18n'
 import { LanguageLinks } from '../../shared/i18n/LanguageLinks'
@@ -41,7 +42,13 @@ function WithChildren({ workspaceId }: { workspaceId: string }) {
   return (
     <>
       <p className="about">{lessons.about}</p>
-      <ChildLesson workspaceId={workspaceId} learners={[first, ...others]} />
+      <ChildLesson
+        workspaceId={workspaceId}
+        learners={[first, ...others]}
+        asking={(child, form) => (
+          <PagesThatLeave {...{ workspaceId, child }}>{form}</PagesThatLeave>
+        )}
+      />
     </>
   )
 }

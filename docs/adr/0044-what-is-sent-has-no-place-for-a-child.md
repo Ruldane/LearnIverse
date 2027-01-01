@@ -33,7 +33,8 @@ To count: a library of the provider, one for each and out of date with each mode
 
 The first evidence is four facts written by an agent. No teacher has read them (risk R4).
 Two children with the same choices and the same passages get the same order. What a child did before comes with T13.
-A page of a child can hold their name. So pages are not evidence before T12-f, which has to look at this again.
+A page of a child can hold their name. So they were not evidence before T12-f: an adult now says yes to each one,
+[ADR 0048](0048-a-yes-is-for-one-page-and-its-words.md).
 Failure path: a defect of ours, or no evidence, and nothing is sent or paid. The written lesson is still there.
 
 ## Revisit when

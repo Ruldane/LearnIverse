@@ -33,4 +33,5 @@ Open the row that matches your question. Do not read the whole table of contents
 | How does an adult put a page from school in a folder? | [design/pages-from-school.md](design/pages-from-school.md) |
 | How does an adult see what schools ask for, and say what a child follows? | [design/programs.md](design/programs.md) |
 | How does an adult ask for a lesson, read it and decide? | [design/lessons.md](design/lessons.md) |
+| When can a page from school leave to a provider? | [ai/pages-in-a-lesson.md](ai/pages-in-a-lesson.md) |
 | How are the worksheet and its answer key printed? | [design/worksheet.md](design/worksheet.md) |

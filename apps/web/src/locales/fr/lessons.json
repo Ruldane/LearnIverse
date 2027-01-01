@@ -13,20 +13,23 @@
     "failed": {
       "away": "Impossible de joindre le rédacteur. Réessayez dans quelques minutes.",
       "spent": "La limite du jour pour l’IA est atteinte. Réessayez demain.",
+      "takenBack": "Une page d’école a été retirée ou a changé, cette leçon a donc été jetée. Vous pouvez demander à nouveau.",
       "other": "Rien d’utilisable cette fois. Vous pouvez demander à nouveau."
     }
   },
   "lookAgain": "Regarder à nouveau",
   "by": {
     "model": "Une IA a écrit ces mots et choisi ces nombres.",
-    "nobody": "Aucune IA n’a été sollicitée : cette leçon a été écrite à la main, pour des essais."
+    "nobody": "Aucune IA n’a été sollicitée : cette leçon a été écrite à la main, pour des essais.",
+    "onePage": "Une page d’école a été donnée pour l’écrire.",
+    "pages": "{count} pages d’école ont été données pour l’écrire."
   },
   "checked": "Notre programme a vérifié la forme, les nombres et les réponses. Il ne sait pas dire si une phrase est vraie : c’est à vous de le faire. Aucun enseignant n’a relu cette leçon, ni les passages de la marge.",
   "ask": {
     "language": "Écrite en",
     "one": "Demander une leçon",
     "another": "Demander une autre leçon",
-    "detail": "Elle suit ce que vous avez noté en maths sous « Comment commencer une leçon ? ». Aucun nom et aucune page d’école ne sont envoyés."
+    "detail": "Elle suit ce que vous avez noté en maths sous « Comment commencer une leçon ? ». Nous n’ajoutons aucun nom."
   },
   "copy": {
     "title": "La leçon, comme {child} la lirait",
@@ -34,6 +37,7 @@
     "margin": "Pour vous",
     "objective": "À quoi sert la leçon.",
     "restsOn": "Ceci s’appuie sur un texte que nous avons donné :",
+    "fromPage": "Et sur votre page d’école :",
     "noPassage": "Nous n’avons plus le passage sur lequel ceci s’appuie.",
     "example": "Un exemple, résolu pour l’enfant. Aucune question n’utilise ces deux nombres ensemble.",
     "solved": "{piece} est le morceau le plus long.",

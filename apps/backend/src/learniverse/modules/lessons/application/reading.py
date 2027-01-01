@@ -26,8 +26,10 @@ class SolvedQuestion:
 @dataclass(frozen=True)
 class ReadExplanation:
     text: str
-    # The passages that the model named. Empty when we no longer have them.
+    # The facts that the model named. Empty when we no longer have them.
     rests_on: list[str]
+    # The same for the pages to which an adult had agreed.
+    pages: list[str]
 
 
 @dataclass(frozen=True)
@@ -48,6 +50,8 @@ class ReadDraft:
     decision: Decision | None
     # No model wrote it: it is the answer that we invented for the trials. None before it is written.
     invented: bool | None
+    # How many pages from school it was asked with.
+    pages: int
     lesson: ReadLesson | None
 
 
@@ -81,15 +85,22 @@ class DraftReading:
             failure=draft.failure,
             decision=draft.decision,
             invented=draft.model.startswith("fixture/") if draft.model else None,
-            lesson=self._lesson(draft.lesson, draft.language) if draft.lesson else None,
+            pages=draft.pages,
+            lesson=self._lesson(draft.lesson, draft) if draft.lesson else None,
         )
 
-    def _lesson(self, lesson: Lesson, language: Language) -> ReadLesson:
-        passages = {f"fact:{fact.name}": fact.text for fact in self._facts.of(language)}
+    def _lesson(self, lesson: Lesson, draft: Draft) -> ReadLesson:
+        language = draft.language
+        facts = {f"fact:{fact.name}": fact.text for fact in self._facts.of(language)}
+        pages = {f"page:{agreement}": text for agreement, text in draft.page_texts.items()}
         return ReadLesson(
             objective=lesson.objective,
             explanations=[
-                ReadExplanation(one.text, [passages[name] for name in one.evidence if name in passages])
+                ReadExplanation(
+                    one.text,
+                    rests_on=[facts[name] for name in one.evidence if name in facts],
+                    pages=[pages[name] for name in one.evidence if name in pages],
+                )
                 for one in lesson.explanations
             ],
             example=self._solved(Question("strips", *lesson.example), language),

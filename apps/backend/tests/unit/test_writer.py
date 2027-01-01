@@ -12,6 +12,7 @@ import pytest
 from pydantic import JsonValue
 from tests.unit.test_lesson_drafts import draft
 
+from learniverse.adapters.providers.fixture import FixtureProvider
 from learniverse.ai.context.compiler import MOST_EVIDENCE, MOST_TOKENS, Passage, compiled
 from learniverse.ai.context.wanted import Wanted
 from learniverse.ai.gateway.budgets import OVERHEAD, most_tokens
@@ -28,11 +29,12 @@ from learniverse.ai.gateway.contracts import (
 )
 from learniverse.ai.gateway.doorkeeper import PURPOSES, Doorkeeper
 from learniverse.ai.prompts.loading import PROMPTS, prompt
-from learniverse.ai.writer.repairs import MOST_FAULTS, repairs
+from learniverse.ai.writer.repairs import MOST_FAULTS, SENTENCES, repairs
 from learniverse.ai.writer.writing import Drafted, NotWritten, Writer, Written
 from learniverse.kernel.language import Language
 from learniverse.modules.learners.public import FirstHelp, Pace
 from learniverse.modules.lessons.adapters.facts import WrittenFacts
+from learniverse.modules.lessons.public import MOST_AGREED, MOST_PAGE_BYTES
 
 V1 = PROMPTS / "writer" / "v1"
 CASES = {one.stem: json.loads(one.read_text("utf-8")) for one in sorted((V1 / "cases").glob("*.json"))}
@@ -85,10 +87,10 @@ def test_a_good_draft_is_a_lesson_after_one_order() -> None:
     told = write(script)
     assert isinstance(told, Drafted)
     assert told.lesson.objective == draft().objective
-    assert (told.model, told.prompt, told.repaired) == ("script/1", "writer/1.0.0", False)
+    assert (told.model, told.prompt, told.repaired) == ("script/1", "writer/1.1.0", False)
     assert told.trace.handles["ev_1"] == FACTS[0].source
     ((name, order),) = script.asked
-    assert (name, order.purpose, order.prompt) == ("write", "lesson", "writer/1.0.0")
+    assert (name, order.purpose, order.prompt) == ("write", "lesson", "writer/1.1.0")
     assert order.instructions.startswith((V1 / "system.md").read_text("utf-8").strip())
 
 
@@ -165,6 +167,7 @@ CODES = [
     "link",
     "no_letter",
     "unknown_evidence",
+    "page_alone",
     "answer_shown",
     "same_numbers",
     "pair_used_twice",
@@ -271,3 +274,47 @@ def test_a_manifest_says_nothing_that_nobody_reads(tmp_path: Path) -> None:
     (tmp_path / "manifest.toml").write_text(said + 'owner = "me"\n', "utf-8")
     with pytest.raises(ValueError, match="owner"):
         prompt(str(tmp_path))
+
+
+PAGE = Passage("page:cake", "Léo partage un gâteau.", "page")
+
+
+def test_a_page_helps_a_fact_and_keeps_its_source() -> None:
+    said = good(explanations=[{"text": "Coupe un gâteau.", "evidence": ["ev_3", "page_1"]}])
+    told = write(Script(said), passages=[*FACTS, PAGE])
+    assert isinstance(told, Drafted)
+    assert told.lesson.explanations[0].evidence == (FACTS[2].source, PAGE.source)
+
+
+def test_a_page_alone_is_never_enough() -> None:
+    """A program read it, and can have read it wrong."""
+    script = Script(bad("Coupe un gâteau.", "page_1"), good())
+    told = write(script, passages=[*FACTS, PAGE])
+    assert isinstance(told, Drafted)
+    assert told.repaired
+    assert SENTENCES["page_alone"] in script.asked[1][1].instructions
+
+
+def test_the_rules_speak_of_pages_and_of_names() -> None:
+    rules = (V1 / "system.md").read_text("utf-8")
+    assert "`page_`" in rules
+    assert "name of a person" in rules
+
+
+def test_both_orders_are_for_the_same_recipient() -> None:
+    script = Script(bad(), good())
+    asyncio.run(Writer().write(script.step, WANT, [*FACTS, PAGE], "fixture"))
+    assert [order.only_for for _, order in script.asked] == ["fixture", "fixture"]
+
+
+@pytest.mark.parametrize("want", EVERY)
+def test_all_the_room_for_pages_fits_with_the_facts_even_in_a_repair(want: Wanted) -> None:
+    """Otherwise a page that an adult agreed to would be left out without a word."""
+    facts = [Passage(f"fact:{one.name}", one.text) for one in WrittenFacts().of(want.language)]
+    size = MOST_PAGE_BYTES // MOST_AGREED
+    pages = [Passage(f"page:{one}", f"{one}" * (size - 20) + "\n" * 20, "page") for one in range(MOST_AGREED)]
+    again = repairs([f"a: {code}" for code in SENTENCES])
+    made = compiled(prompt("writer/v1"), want, [*facts, *pages], Written, UUID(int=1), again)
+    assert not made.trace.left_out
+    assert len(made.trace.handles) == len(facts) + MOST_AGREED
+    asyncio.run(Doorkeeper(FixtureProvider(), PURPOSES).ask(made.order))

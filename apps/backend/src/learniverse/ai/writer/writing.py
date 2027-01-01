@@ -49,13 +49,17 @@ class Writer:
         self._prompt = prompt("writer/v1")
 
     async def write(
-        self, step: Callable[[str], Gateway], want: Wanted, passages: Sequence[Passage]
+        self,
+        step: Callable[[str], Gateway],
+        want: Wanted,
+        passages: Sequence[Passage],
+        only_for: str | None = None,
     ) -> Drafted | NotWritten:
         """`step` gives the gateway for one order, by its name: each one has its own receipt."""
         again: list[str] = []
         for name in ("write", "repair"):
             try:
-                made = compiled(self._prompt, want, passages, Written, uuid4(), again)
+                made = compiled(self._prompt, want, passages, Written, uuid4(), again, only_for)
             except NoEvidence:
                 return NotWritten("needs_evidence")
             told = _judged(made, await asking(step(name), made.order, Written), repaired=name == "repair")

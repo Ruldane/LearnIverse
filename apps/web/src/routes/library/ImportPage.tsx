@@ -1,6 +1,7 @@
 import { useSession } from '../../features/account/public'
 import { useFamily } from '../../features/family-space/public'
 import { Pages } from '../../features/imports/public'
+import { PermissionSlip } from '../../features/page-permission/public'
 import { useProfiles } from '../../features/profiles/public'
 import { useI18n } from '../../shared/i18n/I18n'
 import { LanguageLinks } from '../../shared/i18n/LanguageLinks'
@@ -41,7 +42,11 @@ function WithChildren({ workspaceId }: { workspaceId: string }) {
   return (
     <>
       <p className="about">{pages.about}</p>
-      <Pages workspaceId={workspaceId} learners={[first, ...others]} />
+      <Pages
+        workspaceId={workspaceId}
+        learners={[first, ...others]}
+        under={(child, seen) => <PermissionSlip {...{ workspaceId, child, seen }} />}
+      />
     </>
   )
 }

@@ -60,6 +60,25 @@ every screen. Compared structures: see [T08-d](../tickets/T08/T08-d.md).
 | No line on the page | That nothing was read, and the two usual reasons |
 | A line without an answer | What was written stays, with "Try again" |
 
+## Let a page leave
+
+A permission slip under the text, cut along dashes like the ones that a school asks a parent to sign. Code: `features/page-permission`, `design/permission/`.
+What the server checks: [pages in a lesson](../ai/pages-in-a-lesson.md).
+
+Two places were compared. A list of all the pages with a box to tick is quick, and nobody reads what they tick. Under the text, the adult has just read and
+corrected these words, and can take out a name. The second one was chosen.
+
+| Moment | What the person sees |
+|---|---|
+| No yes yet | Who receives the page, why, the exact words that leave, "Look for names", and that what has left cannot be called back. Then one button |
+| Yes | The day, that it leaves with the next lesson, who receives it, and "Take it back" |
+| Corrected since, or another recipient | Why the yes ended, and the slip again with the new words |
+| Too many pages, or too long | The limit, and two ways to make room |
+| The page changed elsewhere | To load it again. No yes was kept |
+| Nothing certain | That we cannot tell. Never a yes nor a no |
+
+When the recipient is invented, the slip says that nobody receives the page. A page without a word has no slip.
+
 ## Find a page
 
 The search is on the folder itself. It takes out of it what was not found, and nothing else opens.

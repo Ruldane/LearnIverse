@@ -24,7 +24,10 @@ class Material(Exact):
 
 
 class Order(Exact):
-    """No place for a provider, a model, an address, a name or a child. Who asks does not choose them."""
+    """No place for a model, an address, a name or a child. Who asks does not choose them.
+
+    Nor does it choose a provider: `only_for` is the one to whom a family agreed, and another sends nothing.
+    """
 
     request_id: UUID
     purpose: Annotated[str, Field(pattern=r"^[a-z][a-z_]{0,39}$")]
@@ -33,6 +36,7 @@ class Order(Exact):
     material: Annotated[list[Material], Field(max_length=40)]
     answer_schema: dict[str, JsonValue]
     most_output_tokens: Annotated[int, Field(ge=1)]
+    only_for: Name | None = None
 
 
 class Usage(Exact):
