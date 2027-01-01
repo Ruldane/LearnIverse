@@ -33,6 +33,14 @@ def test_the_workflow_runs_exactly_the_documented_commands() -> None:
     assert _executed() == _documented()
 
 
+def test_an_agent_starts_a_clone_with_commands_that_are_executed_here() -> None:
+    steps = re.search(r"```bash\n(.*?)```", (ROOT / "AGENTS.md").read_text(encoding="utf-8"), re.DOTALL)
+    assert steps
+    told = {line.strip() for line in steps[1].strip().splitlines()}
+    assert len(told) == 2
+    assert told <= _executed()
+
+
 def test_every_docker_command_of_the_workflow_is_compared() -> None:
     assert _workflow().count("docker ") == len(
         re.findall(r"(?m)^\s*(?:- )?(?:run: )?docker compose ", _workflow())

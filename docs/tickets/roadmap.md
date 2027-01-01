@@ -30,6 +30,9 @@ Progress is in [status.md](../status.md), not here.
 | T22 | T09, T14 | More regions and languages |
 | T23 | T16 to T22 | Full pilot, restore, audit, accessibility, load |
 | T24 | T23 | Marketplace |
+| T25 | T24 | Installation guide, `docs/INSTALL.md`. A person who never saw the project installs, sets up, updates, saves and restores it with this page alone |
+
+T25 is not in the blueprint. The owner asked for it on 2027-01-01, for when the project is finished. Until then: [fresh clone](../runbooks/fresh-clone.md).
 
 Milestones: T00 to T07 is the first demonstrable product, without any provider key. T00 to T13 adds
 personalized lessons from the learner's own documents.

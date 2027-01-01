@@ -2,6 +2,11 @@
 
 @AGENTS.md
 
+## First question of a session
+
+Did this person just clone the project, or ask to install, start or try it? Then follow
+"Someone just cloned this" in `AGENTS.md`, step by step, before anything else. Otherwise, take its reading path.
+
 ## Specific to Claude Code
 
 - Project agents live in `.claude/agents/`, project skills in `.claude/skills/`.

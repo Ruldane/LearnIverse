@@ -28,13 +28,14 @@ ends with code 0. `postgres`, `identity`, `edge`, `web`, `renderer`, `extractor`
 page whose first answer is "Yes, it answers." To sign in: [identity](../data/identity.md#sign-in-with-a-fictional-account). `docker compose stop` stops the application.
 The build needs Internet access once, also to take the files of a local model (330 MB). The checks run without network.
 
-Then read, in this order: `AGENTS.md`, `docs/status.md`, the handoff of the active lot, and the current ticket.
+To only start and try it, the two commands with `bootstrap init` and `docker compose up` are enough. An AI agent follows
+[AGENTS.md](../../AGENTS.md#someone-just-cloned-this). To work on it, read in this order: `AGENTS.md`, `docs/status.md`, the handoff of the active lot, and the current ticket.
 
 ## What a clone does not contain
 
 - The original `LEARNIVERSE_MASTER_PLAN.md`. The versioned cards in `references/blueprint/v1/` replace it.
 - Any key, document, database volume or model weight. The image of the encoder takes its model when it is built.
-- A usable application. The `model-init`, `doctor` and `seed-demo` commands of blueprint card
+- A finished application: [what works today](../../README.md#what-works-today). The `model-init`, `doctor` and `seed-demo` commands of blueprint card
   [s19](../../references/blueprint/v1/s19.md) are targets of later tickets. They do not exist yet.
 
 ## Known problems
@@ -42,7 +43,8 @@ Then read, in this order: `AGENTS.md`, `docs/status.md`, the handoff of the acti
 | Symptom | Cause | Action |
 |---|---|---|
 | `port is already allocated` or `address already in use` | Another program holds 8080 | Set `EDGE_PORT` in `.env`, for example 8088, then start again |
-| `Pool overlaps with other one on this address space` | Another network uses the declared range | Set `APP_SUBNET`, `RENDER_SUBNET`, `READ_SUBNET`, `MEANING_SUBNET`, `GATEWAY_SUBNET`, `DATA_SUBNET` and `EDGE_SUBNET` in `.env` |
+| The data of another copy appears, or its containers are made again | Two clones on one computer have the same name, `learniverse` | Keep one. Or give the second one another `COMPOSE_PROJECT_NAME`, `EDGE_PORT` and other ranges in `.env`, before its first start |
+| `Pool overlaps with other one on this address space` | Another network uses the declared range | Set `APP_SUBNET`, `RENDER_SUBNET`, `READ_SUBNET`, `MEANING_SUBNET`, `GATEWAY_SUBNET`, `MAIL_SUBNET`, `MAIL_OUT_SUBNET`, `DATA_SUBNET` and `EDGE_SUBNET` in `.env` |
 | `bind source path does not exist` with a name in `.secrets` | A newer version needs a new password | Run `bootstrap init` again. It keeps the existing ones |
 | `identity` stays unhealthy, `docker compose logs identity` ends before `realm learniverse applied` | The administrator password in `.secrets/` is not the one of the first start | [Change a secret](../data/identity.md#change-a-secret) |
 | Signing in answers `Invalid parameter: redirect_uri` | `PUBLIC_URL` changed and `identity` kept running | `docker compose up --detach --wait` |

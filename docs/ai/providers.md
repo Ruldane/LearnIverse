@@ -13,7 +13,8 @@ and [ADR 0040](../adr/0040-a-refusal-keeps-its-name.md).
 
 Each call is paid. Nothing else starts it: no check, and not the usual command. Decision: [ADR 0041](../adr/0041-the-key-comes-with-a-second-file.md).
 
-1. Put the key, alone on one line, in `.secrets/anthropic_api_key`. Git ignores it. Set a spending limit for it at Anthropic.
+1. Put the key, alone on one line, in `.secrets/anthropic_api_key`. Git ignores it. On Windows, copy the key, then
+   `Get-Clipboard | Set-Content -NoNewline .secrets/anthropic_api_key`: an editor can add `.txt` to the name. Set a spending limit for it at Anthropic.
 2. Ask one question that holds nothing about anybody. It takes about 250 tokens and costs at most 2 cents:
 
 ```bash
@@ -27,6 +28,8 @@ It prints `claude-opus-5-6, ready: 238 + 12 tokens`. `fixture/1` instead means t
 
 While it runs, the worker asks it too: each lesson that somebody asks for is paid, and written by a real model. Do not leave it running before the owner
 has decided R1 and R15, see [risks](../architecture/risks.md).
+
+The whole application with a real model has not been tried yet: that is [T12-g](../tickets/T12/README.md).
 
 3. To go back: `docker compose run --rm probe`. The gateway is made again, without the key and without the way out.
 
