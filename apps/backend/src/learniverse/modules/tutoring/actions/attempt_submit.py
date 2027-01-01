@@ -12,7 +12,7 @@ from learniverse.modules.assessment.public import Answer, Answers, Attempt, Atte
 from learniverse.modules.labs.public import longer_part
 from learniverse.modules.lessons.public import AcceptedLessons, QuestionTexts
 from learniverse.modules.tutoring.actions.state import LessonState, describe
-from learniverse.modules.tutoring.application import SkillMemory, place_after, taught
+from learniverse.modules.tutoring.application.lessons import SkillMemory, place_after, taught
 from learniverse.modules.tutoring.ports import Sessions
 
 

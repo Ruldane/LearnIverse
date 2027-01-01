@@ -64,7 +64,8 @@ This is the goal. The next section is the truth.
 | The child answers that problem one question at a time. Code judges a number or a choice, and a smaller question follows a difficulty | ✅ Works, no teacher has reviewed the questions |
 | A child chooses one of three written teachers, drawn like things of a pencil case | ✅ Works, one sentence each, no conversation |
 | A child compares unit fractions, gets paper strips after a difficulty or when they ask, stops and finds the lesson again | ✅ Works, eight questions, no teacher has reviewed them |
-| An adult reads what each child did in the lesson, as facts, and the child is told | ✅ Works, no level and no advice |
+| An adult reads what each child did in the lesson and in the problem, as facts, and the child is told | ✅ Works, no level and no advice |
+| The child and the adult each read what is used today. The adult reads why, the child never does | ✅ Works |
 | One worksheet to print or download as a PDF, on A4 or Letter, and its answer key for an adult only | ✅ Works, no teacher has reviewed them |
 | An adult keeps photos and PDFs from school for one child, has their text read on this computer, and corrects it line by line | ✅ Works, no backup yet, so fictional documents only |
 | An adult finds a page of one child by its words, or perhaps by its meaning, and the text opens at the line | ✅ Works, weaker in Arabic |

@@ -58,5 +58,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0052](0052-the-start-of-a-lesson-is-chosen-once.md) | The start of a lesson is chosen once, from what an adult said and from days | Accepted |
 | [0053](0053-what-an-adult-said-can-end-wait-and-go-back.md) | What an adult said can end, wait, or go back to what it was | Accepted |
 | [0054](0054-a-problem-is-a-few-questions-that-code-judges.md) | A problem is a few short questions that code judges | Accepted |
+| [0055](0055-what-is-used-today-is-read-by-both.md) | What is used today is read by the child and by the adult, with the reason for the adult only | Accepted |
 
 Template: [0000-template.md](0000-template.md).

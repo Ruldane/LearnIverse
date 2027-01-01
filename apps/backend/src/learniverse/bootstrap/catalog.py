@@ -33,12 +33,14 @@ from learniverse.modules.tutoring.actions.lesson_get import lesson_get
 from learniverse.modules.tutoring.actions.lesson_start import lesson_start
 from learniverse.modules.tutoring.actions.problem_get import problem_get
 from learniverse.modules.tutoring.actions.problem_submit import problem_submit
+from learniverse.modules.tutoring.actions.today_get import today_get
 from learniverse.modules.tutoring.adapters.past_sessions import PostgresPastSessions
 from learniverse.modules.tutoring.adapters.sessions import PostgresSessions
-from learniverse.modules.tutoring.public import Problems, Sessions, SkillMemory, Starts
+from learniverse.modules.tutoring.public import PastSessions, Problems, Sessions, SkillMemory, Starts, Today
 
 
 def postgres_catalog(begin: Transactions, public_url: str) -> Catalog:
+    past = PostgresPastSessions(begin)
     return create_catalog(
         PostgresProfiles(begin),
         PostgresStartingPaces(begin),
@@ -48,7 +50,8 @@ def postgres_catalog(begin: Transactions, public_url: str) -> Catalog:
         PostgresProblemAnswers(begin),
         PostgresAcceptedLessons(begin),
         PostgresAlerts(begin),
-        SkillMemory(PostgresPastSessions(begin), PostgresGivenAnswers(begin)),
+        past,
+        SkillMemory(past, PostgresGivenAnswers(begin)),
         public_url,
     )
 
@@ -62,10 +65,11 @@ def create_catalog(
     problem_answers: ProblemAnswers,
     accepted: AcceptedLessons,
     alerts: Alerts,
+    past: PastSessions,
     memory: SkillMemory,
     public_url: str,
 ) -> Catalog:
-    questions = WrittenQuestions()
+    questions, starts = WrittenQuestions(), Starts(paces, memory, accepted)
     problems, problem_texts = Problems(paces, problem_answers), WrittenProblems()
     return Catalog(
         [
@@ -76,7 +80,8 @@ def create_catalog(
             teacher_choose(chosen),
             alert_raise(alerts),
             lesson_get(sessions, attempts, accepted, questions, memory),
-            lesson_start(sessions, attempts, accepted, questions, Starts(paces, memory)),
+            lesson_start(sessions, attempts, accepted, questions, starts),
+            today_get(Today(starts, memory, past)),
             hint_request(sessions, attempts, accepted, questions),
             attempt_submit(sessions, attempts, accepted, questions, memory),
             explanation_submit(sessions, attempts, accepted, questions),

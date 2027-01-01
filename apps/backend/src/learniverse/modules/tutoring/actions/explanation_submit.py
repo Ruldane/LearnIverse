@@ -12,7 +12,7 @@ from learniverse.kernel.language import Language
 from learniverse.modules.assessment.public import Attempts, Explanation
 from learniverse.modules.lessons.public import AcceptedLessons, QuestionTexts
 from learniverse.modules.tutoring.actions.state import LessonState, describe
-from learniverse.modules.tutoring.application import taught
+from learniverse.modules.tutoring.application.lessons import taught
 from learniverse.modules.tutoring.ports import Sessions
 
 

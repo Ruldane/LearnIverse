@@ -11,7 +11,7 @@ from learniverse.kernel.language import Language
 from learniverse.modules.assessment.public import ProblemAnswer, ProblemAnswers, Run, observe
 from learniverse.modules.lessons.public import Ask, ChoiceName, ProblemTexts
 from learniverse.modules.tutoring.actions.problem_state import ProblemName, ProblemState, describe_problem
-from learniverse.modules.tutoring.application import OpenProblem, Problems
+from learniverse.modules.tutoring.application.problems import OpenProblem, Problems
 
 MOST = 999_999
 

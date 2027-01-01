@@ -1,7 +1,7 @@
 {
   "name": "problem_get",
   "version": 1,
-  "summary": "Get the question that waits in the maths problem of the child of this session.",
+  "summary": "Get the question that waits in the maths problem of the child of this session. Tell the child first: the adults of the family can read the answers.",
   "input_schema": {
     "additionalProperties": false,
     "description": "The session says which child. The server chooses the problem.",

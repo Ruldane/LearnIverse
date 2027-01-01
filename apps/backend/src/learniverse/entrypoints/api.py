@@ -16,6 +16,7 @@ from learniverse.adapters.postgres.readiness import schema_is_ready
 from learniverse.adapters.postgres.transactions import Transactions
 from learniverse.bootstrap.catalog import postgres_catalog
 from learniverse.modules.assessment.adapters.given_answers import PostgresGivenAnswers
+from learniverse.modules.assessment.adapters.given_problem_answers import PostgresGivenProblemAnswers
 from learniverse.modules.curriculum.adapters.written import WrittenGrades, WrittenPassages
 from learniverse.modules.curriculum.public import Grades, Programs
 from learniverse.modules.exports.adapters.files import PostgresFiles
@@ -30,9 +31,12 @@ from learniverse.modules.ingest.adapters.shelf import PostgresShelf
 from learniverse.modules.learners.adapters.briefs import PostgresBriefs
 from learniverse.modules.learners.adapters.followed_programs import PostgresFollowedPrograms
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
+from learniverse.modules.learners.adapters.starting_paces import PostgresStartingPaces
+from learniverse.modules.lessons.adapters.accepted import PostgresAcceptedLessons
 from learniverse.modules.lessons.adapters.agreed_pages import PostgresAgreedPages
 from learniverse.modules.lessons.adapters.drafts import PostgresDrafts
 from learniverse.modules.lessons.adapters.facts import WrittenFacts
+from learniverse.modules.lessons.adapters.problems import WrittenProblems
 from learniverse.modules.lessons.adapters.questions import WrittenQuestions
 from learniverse.modules.lessons.adapters.worksheets import WrittenWorksheets
 from learniverse.modules.lessons.public import DraftReading, Worksheets
@@ -46,7 +50,13 @@ from learniverse.modules.safeguarding.adapters.alerts import PostgresAlertBook
 from learniverse.modules.sources.adapters.written import WrittenSources
 from learniverse.modules.sources.public import Sources
 from learniverse.modules.tutoring.adapters.past_sessions import PostgresPastSessions
-from learniverse.modules.tutoring.public import LessonRecords
+from learniverse.modules.tutoring.public import (
+    LessonRecords,
+    ProblemRecords,
+    SkillMemory,
+    Starts,
+    TodayForAdults,
+)
 from learniverse.transports.http import (
     actions,
     agreed_pages,
@@ -116,8 +126,12 @@ def build(
     business.include_router(readings.create_router(sign_in, children, PostgresReadings(begin)))
     finder = Finder(PostgresSearch(begin), encoder)
     business.include_router(search.create_router(sign_in, children, finder))
-    records = LessonRecords(PostgresPastSessions(begin), PostgresGivenAnswers(begin))
-    business.include_router(lessons.create_router(sign_in, children, records))
+    past, given = PostgresPastSessions(begin), PostgresGivenAnswers(begin)
+    records = LessonRecords(past, given)
+    problem_records = ProblemRecords(PostgresGivenProblemAnswers(begin), WrittenProblems())
+    starts = Starts(PostgresStartingPaces(begin), SkillMemory(past, given), PostgresAcceptedLessons(begin))
+    today = TodayForAdults(starts, PostgresBriefs(begin), past)
+    business.include_router(lessons.create_router(sign_in, children, records, problem_records, today))
     drafts = DraftReading(PostgresDrafts(begin, recipient), WrittenFacts(), WrittenQuestions())
     business.include_router(lesson_drafts.create_router(sign_in, children, drafts))
     agreed = PostgresAgreedPages(begin, recipient)

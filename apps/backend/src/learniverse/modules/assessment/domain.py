@@ -2,7 +2,7 @@
 
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Literal
 from uuid import UUID
 
@@ -81,6 +81,26 @@ class Run:
 
     number: int
     observed: Sequence[Observation] = ()
+
+
+@dataclass(frozen=True)
+class GivenProblemAnswer:
+    """As it was given, for an adult. A number is written as one."""
+
+    question: str
+    helped: bool
+    answer: str
+    observation: Observation
+    by_assistant: bool
+
+
+@dataclass(frozen=True)
+class GivenRun:
+    """The names can come from another release."""
+
+    problem: str
+    started_at: datetime
+    answers: Sequence[GivenProblemAnswer]
 
 
 @dataclass(frozen=True)

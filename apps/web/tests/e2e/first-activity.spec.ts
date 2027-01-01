@@ -48,6 +48,9 @@ test('two children of one family get two different problems', { tag: '@up' }, as
   await startWith(page, 'Ada', 'A challenge')
   await startWith(page, 'Tom', 'What was missed')
 
+  // The page of the adult has read everything: what comes from here on is for the child.
+  const used = page.getByRole('group', { name: 'Used today in maths' })
+  await expect(used.getByText(/“What was missed” is written above/).first()).toBeVisible()
   const received: Promise<string>[] = []
   page.on('response', (response) => {
     if (response.url().includes('/api/')) received.push(response.text().catch(() => ''))

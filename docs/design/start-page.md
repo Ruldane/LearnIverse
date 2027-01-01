@@ -42,7 +42,9 @@ was rejected: it hides the problem. The characters are things of a pencil case, 
 | Nickname already used, or not possible | One sentence with a red line. What was written stays in the field |
 | Assistants | Next to each child, a button that opens them to the assistants of the adult. The page says which child is open and shows the two values to copy. When the server gives no exact answer, only stopping is offered |
 | How a lesson starts, for adults | A sentence to complete under the children: child, subject, then three choices. "Nothing written yet", "Not written down yet" or "Written down" |
-| What was done in the lesson, for adults | One child at a time. One line for each lesson: the day, how it ended, the number of answers. The answers come after a gesture, as facts: "1/3 or 1/6: chose 1/6, not the bigger piece." What the child said is between quotation marks. Never a level |
+| Used today in maths, for adults | Under what is written for this child. The problem and the next lesson, each with one reason: "Because “A challenge” is written above." Asked again after each change. If a lesson is open, one sentence says that it goes on first |
+| What was done, for adults | One child at a time, the lesson then the problem. One line for each lesson: the day, how it ended, the number of answers. The answers come after a gesture, as facts: "1/3 or 1/6: chose 1/6, not the bigger piece." What the child said is between quotation marks. Never a level |
+| What was answered to the problem | One line for each time, like a lesson. After a gesture, the story once, then each question and what was said: "Answered “8”. This is not the answer." No answer is explained, and nothing is said about the child |
 | What is remembered, for adults | Above the lessons, once one is finished: what the skill is, on how many days it was found without help, and from which day to do it again. Then that earlier is fine, and that no teacher has checked these waits. Never a level, a colour or a bar. See [ADR 0051](../adr/0051-a-skill-is-remembered-from-days-apart.md) |
 | Lessons out of reach | "The lessons cannot be shown." in red. Never "No lesson yet." |
 | Changed somewhere else | One sentence with a red line, and what is written now |
@@ -56,6 +58,7 @@ was rejected: it hides the problem. The characters are things of a pencil case, 
 | A fair share, after a difficulty | Four plates with one biscuit each, and eight biscuits under them. The sentence above says the same |
 | End of the problem | "Finished. You found each answer." and the invitation to tell somebody how. Or "That's enough for this time." and one way to do it. Then "Do it again" |
 | Problem without a clear answer | One sentence with a red line, and the question where the problem is now |
+| Used today, for a child | Under the button of the lesson. One sentence on what the next lesson starts with, or that one is open. From which day to do it again. Then what counts in general, and to ask the adults. Out of reach: "This cannot be shown.", and the button stays |
 | Lesson, for a child | "A lesson on fractions." and the link to the [lesson page](lesson.md) |
 | Lesson, for an adult | "A lesson waits in each profile.", what it does, and that no teacher has reviewed it |
 | Worksheet, for a child | "One worksheet on fractions.", what to take, and the link to the [worksheet](worksheet.md) |

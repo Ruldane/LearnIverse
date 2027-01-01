@@ -10,7 +10,7 @@ from learniverse.kernel.language import Language
 from learniverse.modules.assessment.public import Attempts
 from learniverse.modules.lessons.public import AcceptedLessons, QuestionTexts
 from learniverse.modules.tutoring.actions.state import LessonName, LessonState, describe
-from learniverse.modules.tutoring.application import Starts, taught
+from learniverse.modules.tutoring.application.lessons import Starts, taught
 from learniverse.modules.tutoring.ports import Session, Sessions
 
 
@@ -25,8 +25,8 @@ def lesson_start(
     sessions: Sessions, attempts: Attempts, lessons: AcceptedLessons, texts: QuestionTexts, starts: Starts
 ) -> Action[LessonStartInput, LessonState]:
     async def open_one(actor: Actor) -> Session:
-        # The path counts without an accepted lesson only: that one is done as the adult read it.
-        return await sessions.open(actor, await lessons.current(actor), await starts.of(actor))
+        start = await starts.mine(actor)
+        return await sessions.open(actor, start.draft, start.path)
 
     async def handler(actor: Actor, asked: LessonStartInput) -> LessonState:
         try:

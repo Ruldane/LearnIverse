@@ -49,7 +49,7 @@ class OneSession:
         return self.ended
 
     async def last_of(self, actor: Actor, profile_id: UUID) -> list[PastSession]:
-        raise NotImplementedError
+        return [PastSession(self.last, datetime.now(UTC))] if self.last else []
 
 
 class OneAttemptList:
@@ -97,7 +97,7 @@ class NoDraft:
     def __init__(self, accepted: Accepted | None = None) -> None:
         self.accepted = accepted
 
-    async def current(self, actor: Actor) -> UUID | None:
+    async def current(self, actor: Actor, profile_id: UUID) -> UUID | None:
         return self.accepted.id if self.accepted else None
 
     async def of(self, actor: Actor, draft: UUID) -> Accepted | None:

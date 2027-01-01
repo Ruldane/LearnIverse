@@ -29,7 +29,7 @@ test(
     await page.getByRole('link', { name: 'Back to the adult' }).click()
     await page.locator('#password').fill(password())
     await page.locator('#kc-login').click()
-    const records = page.getByRole('region', { name: 'What was done in the lesson' })
+    const records = page.getByRole('region', { name: 'What was done' })
     await records.getByRole('combobox', { name: 'Child' }).selectOption('Nora')
     const last = records.getByRole('group').first()
     await expect(last).toContainText('Not finished yet')
@@ -64,7 +64,7 @@ test(
     await page.getByRole('link', { name: 'Back to the adult' }).click()
     await page.locator('#password').fill(password())
     await page.locator('#kc-login').click()
-    const records = page.getByRole('region', { name: 'What was done in the lesson' })
+    const records = page.getByRole('region', { name: 'What was done' })
     await records.getByRole('combobox', { name: 'Child' }).selectOption('Ines')
     await expect(records.getByText(/^Found without help on .* again from/)).toBeVisible()
     for (const width of [320, 1440]) {

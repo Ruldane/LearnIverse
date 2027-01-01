@@ -1,10 +1,11 @@
-import { useId, useState } from 'react'
+import { Fragment, useId, useState } from 'react'
 
 import { Answer } from '../../../design/sheet/Answer'
 import { Line } from '../../../design/sheet/Line'
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { GivenAnswer, LessonRecord, PractisedSkill } from '../api/records'
 import { useRecords } from '../model/useRecords'
+import { ProblemRecords } from './ProblemRecords'
 import { withNumbers } from './words'
 
 interface Child {
@@ -30,8 +31,13 @@ export function LessonRecords(props: { workspaceId: string; learners: readonly C
         choose={setChosen}
       />
       {/* Another child starts from nothing: no lesson passes from one to the other. */}
-      <OfOneChild key={child.id} workspaceId={workspaceId} profileId={child.id} />
-      <p className="note">{texts.detail}</p>
+      <Fragment key={child.id}>
+        <h4>{texts.problem.lesson}</h4>
+        <OfOneChild workspaceId={workspaceId} profileId={child.id} />
+        <p className="note">{texts.detail}</p>
+        <h4>{texts.problem.title}</h4>
+        <ProblemRecords workspaceId={workspaceId} profileId={child.id} />
+      </Fragment>
     </section>
   )
 }

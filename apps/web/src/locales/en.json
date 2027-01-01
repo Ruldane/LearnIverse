@@ -120,6 +120,32 @@
     "problems": {
       "changed": "This was changed somewhere else. Here is what is written now. Choose again if needed.",
       "failed": "There was no clear answer. Your choices are still here. Try again."
+    },
+    "used": {
+      "title": "Used today in maths",
+      "checking": "Checking…",
+      "unknown": "This cannot be shown.",
+      "problem": "The problem",
+      "problems": {
+        "biscuits": "Sharing biscuits, then chocolate for six people.",
+        "chocolate": "Chocolate for six people.",
+        "flour": "Flour, then fruit, for a recipe."
+      },
+      "lesson": "The next lesson",
+      "lessons": {
+        "strips": "It starts with strips.",
+        "pizzas": "It starts with pizzas and closer numbers.",
+        "accepted": "The lesson that was accepted for this child."
+      },
+      "because": {
+        "said": "Because “{pace}” is written above.",
+        "found_again": "Because the last lessons were found without help, on days far enough apart.",
+        "stopped": "Because the last lesson stopped before the end. That comes before a challenge.",
+        "usual": "Because nothing written is used today.",
+        "accepted": "Because it was accepted. That comes before all the rest."
+      },
+      "waiting": "A lesson is open. It goes on first, as it began.",
+      "detail": "The child reads what the next lesson starts with, never the reason."
     }
   },
   "teacher": {
@@ -141,7 +167,7 @@
     "checking": "Checking…",
     "unknown": "Your problem cannot be shown.",
     "reload": "Load the page again. If nothing changes, tell an adult.",
-    "detail": "Use paper if you like, in your own way. Your answers are kept: stop when you want.",
+    "detail": "Use paper if you like, in your own way. Your answers are kept, and the adults of your family can read them. Stop when you want.",
     "confirm": "This is my answer",
     "sending": "Checking…",
     "unsure": "I don’t know",
@@ -166,10 +192,10 @@
   "today": {
     "question": "What can you do here today?",
     "answer": "Open a profile for each child.",
-    "detail": "A first maths problem waits in each profile. It is not corrected yet. The accounts belong to fictional people: never enter real information about anyone."
+    "detail": "A first maths problem waits in each profile, and the application checks each answer. The accounts belong to fictional people: never enter real information about anyone."
   },
   "records": {
-    "title": "What was done in the lesson",
+    "title": "What was done",
     "child": "Child",
     "checking": "Checking…",
     "unknown": "The lessons cannot be shown.",
@@ -198,7 +224,26 @@
     "unsure": "{pieces}: said “I don’t know”.",
     "said": "Then said: “{words}”.",
     "assistant": "Sent by a connected application.",
-    "detail": "The last five lessons at most. These are answers given on one day, not a level. What a child says about a choice is their own word. The lesson tells them that you can read it."
+    "detail": "The last five lessons at most. These are answers given on one day, not a level. What a child says about a choice is their own word. The lesson tells them that you can read it.",
+    "problem": {
+      "title": "The problem",
+      "lesson": "The lesson",
+      "checking": "Checking…",
+      "unknown": "The answers to the problem cannot be shown.",
+      "none": "No answer to the problem yet.",
+      "states": {
+        "asking": "Not finished yet.",
+        "done": "Each answer was found.",
+        "to_see_again": "Stopped, to see again another day."
+      },
+      "answered": "Answered “{said}”.",
+      "answeredWithHelp": "With the help, answered “{said}”.",
+      "right": "This is the answer.",
+      "notRight": "This is not the answer.",
+      "unsure": "Said “I don’t know”.",
+      "unsureWithHelp": "With the help, said “I don’t know”.",
+      "detail": "The last five times at most. The page of the child says that you can read these answers."
+    }
   },
   "lesson": {
     "title": "Compare two pieces",
@@ -277,6 +322,19 @@
       "open": "Open the lesson",
       "adult": "A lesson waits in each profile.",
       "adultDetail": "A child compares two pieces, such as 1/3 and 1/6. Each answer is checked by the application, without AI. No teacher has reviewed the questions yet."
+    },
+    "used": {
+      "title": "Used today",
+      "checking": "Checking…",
+      "unknown": "This cannot be shown.",
+      "waiting": "Your lesson is open. It goes on where you stopped.",
+      "lessons": {
+        "strips": "Your next lesson starts with strips.",
+        "pizzas": "Your next lesson starts with pizzas.",
+        "accepted": "Your next lesson is one that somebody of your family read and kept for you."
+      },
+      "again": "From {day}, doing it again shows what stayed.",
+      "detail": "Your last lessons count, and what the adults of your family chose for your lesson and your problem. Ask them if you want to start somewhere else."
     }
   },
   "worksheet": {

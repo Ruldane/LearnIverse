@@ -99,6 +99,15 @@ test('a child writes a number, and the server judges it', async () => {
   expect(today.getByText('Yes, that’s it.').closest('[tabindex="-1"]')).toHaveFocus()
 })
 
+test.each([
+  ['en', /adults of your family can read them/],
+  ['fr', /adultes de ta famille peuvent les lire/],
+] as const)('a child is told who reads before they answer: %s', async (locale, words) => {
+  const { today, sent } = open(learner, { get: [says(FIRST)] }, locale)
+  expect(await today.findByText(words)).toBeVisible()
+  expect(sent.submit).toEqual([])
+})
+
 test('a choice is sent by its name, and only after it was confirmed', async () => {
   const { today, sent, user } = open(learner, {
     get: [says(at(2, 'independent_correct', CHOICES))],

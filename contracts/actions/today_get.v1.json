@@ -1,0 +1,62 @@
+{
+  "name": "today_get",
+  "version": 1,
+  "summary": "Get what the next lesson of the child of this session starts with.",
+  "input_schema": {
+    "additionalProperties": false,
+    "description": "Nothing to send: the session says which child.",
+    "properties": {},
+    "title": "TodayGetInput",
+    "type": "object"
+  },
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "What is used today for this child. Nothing says why.",
+    "properties": {
+      "lesson": {
+        "description": "What the next new lesson starts with. `accepted`: the one that somebody of the family read and kept for them.",
+        "enum": [
+          "strips",
+          "pizzas",
+          "accepted"
+        ],
+        "title": "Lesson",
+        "type": "string"
+      },
+      "waiting": {
+        "description": "`true`: a lesson is open. It goes on first, as it began.",
+        "title": "Waiting",
+        "type": "boolean"
+      },
+      "again_on": {
+        "anyOf": [
+          {
+            "format": "date",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "From this day, doing it again shows what stayed. None before the first finished lesson.",
+        "title": "Again On"
+      }
+    },
+    "required": [
+      "lesson",
+      "waiting",
+      "again_on"
+    ],
+    "title": "UsedForMe",
+    "type": "object"
+  },
+  "required_scopes": [
+    "practice:use"
+  ],
+  "risk": "read",
+  "consent_purposes": [],
+  "cost_class": "free",
+  "supports_async": false,
+  "audit_kind": "none",
+  "agent_callable": true
+}

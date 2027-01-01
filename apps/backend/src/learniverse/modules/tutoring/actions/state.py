@@ -11,7 +11,7 @@ from learniverse.kernel.language import Language
 from learniverse.modules.assessment.public import Answers, Explanation, Observation
 from learniverse.modules.labs.public import Side, longer_part
 from learniverse.modules.lessons.public import Accepted, QuestionTexts, Scene
-from learniverse.modules.tutoring.application import Taught, place_after
+from learniverse.modules.tutoring.application.lessons import Taught, place_after
 from learniverse.modules.tutoring.ports import Session
 
 LessonName = Literal["unit_fractions"]

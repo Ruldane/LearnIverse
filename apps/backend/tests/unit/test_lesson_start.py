@@ -7,7 +7,7 @@ import pytest
 
 from learniverse.modules.assessment.public import Memory
 from learniverse.modules.learners.public import Pace
-from learniverse.modules.tutoring.application import path_for
+from learniverse.modules.tutoring.application.lessons import start_for
 
 DAY = date(2027, 1, 4)
 NOTHING, ONCE = None, Memory("found_once", 1, DAY)
@@ -25,8 +25,22 @@ STRIPS, PIZZAS = "unit_fractions", "unit_fractions_in_pizzas"
     ],
 )
 def test_where_a_lesson_starts(pace: Pace | None, starts: list[str]) -> None:
-    assert [path_for(pace, memory) for memory in (NOTHING, ONCE, AGAIN, STOPPED)] == starts
+    assert [start_for(pace, memory).path for memory in (NOTHING, ONCE, AGAIN, STOPPED)] == starts
 
 
 def test_every_answer_of_an_adult_is_in_the_table() -> None:
     assert set(get_args(Pace.__value__)) == {"steady", "rebuild", "accelerate"}
+
+
+@pytest.mark.parametrize(
+    ("pace", "reasons"),
+    [
+        (None, ["usual", "usual", "found_again", "stopped"]),
+        ("steady", ["said", "said", "found_again", "stopped"]),
+        ("rebuild", ["said", "said", "said", "said"]),
+        ("accelerate", ["said", "said", "said", "stopped"]),
+    ],
+)
+def test_why_it_starts_there(pace: Pace | None, reasons: list[str]) -> None:
+    """For an adult only. It names what decided, so a lesson that stopped comes before a challenge."""
+    assert [start_for(pace, memory).because for memory in (NOTHING, ONCE, AGAIN, STOPPED)] == reasons

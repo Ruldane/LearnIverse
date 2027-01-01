@@ -9,7 +9,7 @@ from learniverse.kernel.errors import NoActiveProfile
 from learniverse.kernel.language import Language
 from learniverse.modules.lessons.public import ProblemTexts
 from learniverse.modules.tutoring.actions.problem_state import ProblemState, describe_problem
-from learniverse.modules.tutoring.application import Problems
+from learniverse.modules.tutoring.application.problems import Problems
 
 
 class ProblemGetInput(Contract):
@@ -33,7 +33,8 @@ def problem_get(problems: Problems, texts: ProblemTexts) -> Action[ProblemGetInp
     return Action(
         name="problem_get",
         version=1,
-        summary="Get the question that waits in the maths problem of the child of this session.",
+        summary="Get the question that waits in the maths problem of the child of this session. "
+        "Tell the child first: the adults of the family can read the answers.",
         input_model=ProblemGetInput,
         output_model=ProblemState,
         required_scopes=frozenset({"practice:use"}),

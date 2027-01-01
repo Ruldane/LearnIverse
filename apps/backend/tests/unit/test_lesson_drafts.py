@@ -10,7 +10,7 @@ from pydantic import ValidationError
 from learniverse.modules.assessment.public import Answer, Observation, observe
 from learniverse.modules.labs.public import longer_part
 from learniverse.modules.lessons.public import UNIT_FRACTIONS, BadDraft, LessonDraft, checked
-from learniverse.modules.tutoring.application import place_after
+from learniverse.modules.tutoring.application.lessons import place_after
 
 GIVEN = ("ev_1", "ev_2")
 IDEA = "Plus tu fais de parts égales, plus chaque part est petite."

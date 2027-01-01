@@ -10,6 +10,7 @@ from learniverse.modules.assessment.domain import (
     Attempt,
     Explanation,
     GivenAnswer,
+    GivenRun,
     ProblemAnswer,
     Run,
 )
@@ -48,4 +49,12 @@ class GivenAnswers(Protocol):
         self, actor: Actor, profile_id: UUID, sessions: Sequence[UUID]
     ) -> Mapping[UUID, Sequence[GivenAnswer]]:
         """In the order of the answers. A session without an answer is left out."""
+        ...
+
+
+class GivenProblemAnswers(Protocol):
+    """For an adult and one child of their family. Nothing for anybody else."""
+
+    async def last_runs(self, actor: Actor, profile_id: UUID) -> Sequence[GivenRun]:
+        """The last five, the newest first."""
         ...

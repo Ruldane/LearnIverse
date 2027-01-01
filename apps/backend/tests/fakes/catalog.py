@@ -36,6 +36,7 @@ def fake_catalog(
         OneProblemList(),
         accepted or NoDraft(),
         NoAlert(),
+        sessions,
         SkillMemory(sessions, attempts),
         PUBLIC,
     )

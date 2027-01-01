@@ -35,6 +35,7 @@ async function readAboutLeo(client: Client) {
     'profile_get',
     'teacher_choose',
     'teacher_list',
+    'today_get',
     'worksheet_get',
   ])
   const answer = await client.callTool({ name: 'profile_get', arguments: {} })

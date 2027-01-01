@@ -186,6 +186,29 @@ def test_a_lesson_taken_back_stops_and_its_answers_stay(
     assert [one["answer"] for one in old["answers"]] == ["unsure"]
 
 
+def test_both_read_that_the_accepted_lesson_is_used_today(
+    browser: TestClient, provider: FakeProvider, family: str, leo: str, migrated: str
+) -> None:
+    mia = add(browser, family, "Mia")
+
+    def today(child: str) -> tuple[Any, ...]:
+        found = told(browser.get(f"{family}/{child}/today"))
+        return found["lesson"], found["because"], found["waiting"]
+
+    draft = written(browser, family, leo, migrated)
+    assert today(leo) == ("strips", "usual", False), "not before a decision"
+    decide(browser, family, leo, draft["id"], "accepted")
+    assert today(leo) == ("accepted", "accepted", False)
+    assert today(mia) == ("strips", "usual", False)
+    enter(browser, family, leo)
+    start(browser)
+    assert by_page(browser, "today_get", {}) == {"lesson": "accepted", "waiting": True, "again_on": None}
+    as_adult(browser, provider)
+    assert today(leo) == ("accepted", "accepted", True)
+    decide(browser, family, leo, draft["id"], "refused")
+    assert today(leo) == ("strips", "usual", False), "the open one can no longer go on"
+
+
 def test_a_refusal_is_final_and_another_lesson_can_be_asked(
     browser: TestClient, family: str, leo: str, migrated: str
 ) -> None:

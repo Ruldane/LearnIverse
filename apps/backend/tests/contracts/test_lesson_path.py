@@ -9,7 +9,7 @@ import pytest
 from learniverse.modules.assessment.public import Answer, Observation, observe
 from learniverse.modules.labs.public import longer_part
 from learniverse.modules.lessons.public import UNIT_FRACTIONS, UNIT_FRACTIONS_IN_PIZZAS, Part, Question
-from learniverse.modules.tutoring.application import Place, place_after
+from learniverse.modules.tutoring.application.lessons import Place, place_after
 
 type Child = Callable[[Question, bool], Answer]
 

@@ -8,7 +8,7 @@ from learniverse.actions.catalog import Contract
 from learniverse.kernel.language import Language
 from learniverse.modules.assessment.public import Observation
 from learniverse.modules.lessons.public import ChoiceName, ProblemTexts
-from learniverse.modules.tutoring.application import OpenProblem
+from learniverse.modules.tutoring.application.problems import OpenProblem
 
 ProblemName = Literal["biscuits", "chocolate", "flour"]
 

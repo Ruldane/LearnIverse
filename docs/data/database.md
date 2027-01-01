@@ -53,7 +53,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `search.passages` | retrieval | `api`, for the adults of the family only. `worker` writes them for one version of a page, a correction erases them. Text can be guessed from them, so they are as private as the text | With the page, at its next correction, or with the document |
 | `exports.files` | exports | `api`, for whoever is signed in. An answer key is hidden from a child. Names nobody, see [ADR 0026](../adr/0026-a-file-is-kept-for-its-document.md) | Given for one day, then erased when the next file is kept |
 | `assessment.explanations` | assessment | `api`, `mcp`, for the child of the session. Added, never changed. The same adults read it | With the profile |
-| `assessment.problem_answers` | assessment | `api`, `mcp`, for the child of the session only. Added, never changed. See [ADR 0054](../adr/0054-a-problem-is-a-few-questions-that-code-judges.md) | With the profile |
+| `assessment.problem_answers` | assessment | `api`, `mcp`, for the child of the session. Added, never changed. The same adults read it, `api` only. See [ADR 0054](../adr/0054-a-problem-is-a-few-questions-that-code-judges.md) | With the profile |
 
 ## Add a migration
 

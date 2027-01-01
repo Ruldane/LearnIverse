@@ -51,7 +51,7 @@ async function open(replies: Record<string, Reply>, locale: 'en' | 'fr' = 'en') 
   })
   vi.stubGlobal('fetch', fetch)
   render(<App locale={locale} />)
-  const name = locale === 'en' ? 'What was done in the lesson' : 'Ce qui a été fait dans la leçon'
+  const name = locale === 'en' ? 'What was done' : 'Ce qui a été fait'
   return within(await screen.findByRole('region', { name }))
 }
 

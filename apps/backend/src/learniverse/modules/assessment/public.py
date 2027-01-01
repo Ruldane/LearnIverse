@@ -8,6 +8,8 @@ from learniverse.modules.assessment.domain import (
     Explanation,
     Finished,
     GivenAnswer,
+    GivenProblemAnswer,
+    GivenRun,
     Memory,
     Observation,
     ProblemAnswer,
@@ -15,7 +17,7 @@ from learniverse.modules.assessment.domain import (
     observe,
     remembered,
 )
-from learniverse.modules.assessment.ports import Attempts, GivenAnswers, ProblemAnswers
+from learniverse.modules.assessment.ports import Attempts, GivenAnswers, GivenProblemAnswers, ProblemAnswers
 
 __all__ = [
     "WAITS",
@@ -27,6 +29,9 @@ __all__ = [
     "Finished",
     "GivenAnswer",
     "GivenAnswers",
+    "GivenProblemAnswer",
+    "GivenProblemAnswers",
+    "GivenRun",
     "Memory",
     "Observation",
     "ProblemAnswer",

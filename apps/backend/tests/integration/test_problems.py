@@ -149,7 +149,7 @@ class TestTheTableAlone:
         ana, ben, anas, bens = families.ana, families.ben, families.anas, families.bens
         with families.api(ana, anas, self.leo) as child:
             assert child.execute(text(SEEN)).scalars().all() == [self.leo]
-        for nobody in ((), (ana, anas), (ana, bens, self.zoe), (ben, anas, self.leo), (ana, anas, self.zoe)):
+        for nobody in ((), (ana, bens, self.zoe), (ben, anas, self.leo), (ana, anas, self.zoe)):
             with families.api(*nobody) as api:
                 assert api.execute(text(SEEN)).all() == []
         values = {"space": anas, "child": self.mia, "answer": "9"}

@@ -120,6 +120,32 @@
     "problems": {
       "changed": "Ceci a été changé ailleurs. Voici ce qui est noté maintenant. Choisissez à nouveau si besoin.",
       "failed": "Il n’y a pas eu de réponse claire. Vos choix sont toujours là. Réessayez."
+    },
+    "used": {
+      "title": "Utilisé aujourd’hui en maths",
+      "checking": "Vérification…",
+      "unknown": "Impossible de l’afficher.",
+      "problem": "Le problème",
+      "problems": {
+        "biscuits": "Partager des biscuits, puis du chocolat pour six personnes.",
+        "chocolate": "Du chocolat pour six personnes.",
+        "flour": "De la farine, puis des fruits, pour une recette."
+      },
+      "lesson": "La prochaine leçon",
+      "lessons": {
+        "strips": "Elle commence par des bandes.",
+        "pizzas": "Elle commence par des pizzas et des nombres plus proches.",
+        "accepted": "La leçon acceptée pour cet enfant."
+      },
+      "because": {
+        "said": "Parce que « {pace} » est noté au-dessus.",
+        "found_again": "Parce que les dernières leçons ont été réussies sans aide, à des jours assez espacés.",
+        "stopped": "Parce que la dernière leçon s’est arrêtée avant la fin. Cela passe avant un défi.",
+        "usual": "Parce que rien de ce qui est noté n’est utilisé aujourd’hui.",
+        "accepted": "Parce qu’elle a été acceptée. Cela passe avant tout le reste."
+      },
+      "waiting": "Une leçon est ouverte. Elle continue d’abord, comme elle a commencé.",
+      "detail": "L’enfant lit par quoi commence la prochaine leçon, jamais la raison."
     }
   },
   "teacher": {
@@ -141,7 +167,7 @@
     "checking": "Vérification…",
     "unknown": "Ton problème ne peut pas être affiché.",
     "reload": "Recharge la page. Si rien ne change, préviens un adulte.",
-    "detail": "Prends une feuille si tu veux, et fais à ta façon. Tes réponses sont gardées : arrête-toi quand tu veux.",
+    "detail": "Prends une feuille si tu veux, et fais à ta façon. Tes réponses sont gardées, et les adultes de ta famille peuvent les lire. Arrête-toi quand tu veux.",
     "confirm": "C’est ma réponse",
     "sending": "Vérification…",
     "unsure": "Je ne sais pas",
@@ -166,10 +192,10 @@
   "today": {
     "question": "Que peut-on faire ici aujourd’hui ?",
     "answer": "Ouvrir un profil par enfant.",
-    "detail": "Un premier problème de maths attend dans chaque profil. Il n’est pas encore corrigé. Les comptes sont ceux de personnes fictives : n’entrez jamais de vraies informations sur quelqu’un."
+    "detail": "Un premier problème de maths attend dans chaque profil, et l’application vérifie chaque réponse. Les comptes sont ceux de personnes fictives : n’entrez jamais de vraies informations sur quelqu’un."
   },
   "records": {
-    "title": "Ce qui a été fait dans la leçon",
+    "title": "Ce qui a été fait",
     "child": "Enfant",
     "checking": "Vérification…",
     "unknown": "Les leçons ne peuvent pas être affichées.",
@@ -198,7 +224,26 @@
     "unsure": "{pieces} : a dit « Je ne sais pas ».",
     "said": "A dit ensuite : « {words} ».",
     "assistant": "Envoyé par une application connectée.",
-    "detail": "Les cinq dernières leçons au plus. Ce sont les réponses d’un jour, pas un niveau. Ce qu’un enfant dit de son choix, ce sont ses mots. La leçon lui dit que vous pouvez les lire."
+    "detail": "Les cinq dernières leçons au plus. Ce sont les réponses d’un jour, pas un niveau. Ce qu’un enfant dit de son choix, ce sont ses mots. La leçon lui dit que vous pouvez les lire.",
+    "problem": {
+      "title": "Le problème",
+      "lesson": "La leçon",
+      "checking": "Vérification…",
+      "unknown": "Les réponses au problème ne peuvent pas être affichées.",
+      "none": "Pas encore de réponse au problème.",
+      "states": {
+        "asking": "Pas encore fini.",
+        "done": "Chaque réponse a été trouvée.",
+        "to_see_again": "Arrêté, à revoir un autre jour."
+      },
+      "answered": "A répondu « {said} ».",
+      "answeredWithHelp": "Avec l’aide, a répondu « {said} ».",
+      "right": "C’est la réponse.",
+      "notRight": "Ce n’est pas la réponse.",
+      "unsure": "A dit « Je ne sais pas ».",
+      "unsureWithHelp": "Avec l’aide, a dit « Je ne sais pas ».",
+      "detail": "Les cinq dernières fois au plus. La page de l’enfant lui dit que vous pouvez lire ces réponses."
+    }
   },
   "lesson": {
     "title": "Compare deux morceaux",
@@ -277,6 +322,19 @@
       "open": "Ouvrir la leçon",
       "adult": "Une leçon attend dans chaque profil.",
       "adultDetail": "L’enfant compare deux morceaux, par exemple 1/3 et 1/6. Chaque réponse est vérifiée par l’application, sans IA. Aucun enseignant n’a encore relu les questions."
+    },
+    "used": {
+      "title": "Utilisé aujourd’hui",
+      "checking": "Vérification…",
+      "unknown": "Impossible de l’afficher.",
+      "waiting": "Ta leçon est ouverte. Elle continue au même endroit.",
+      "lessons": {
+        "strips": "Ta prochaine leçon commence par des bandes.",
+        "pizzas": "Ta prochaine leçon commence par des pizzas.",
+        "accepted": "Ta prochaine leçon, quelqu’un de ta famille l’a lue et gardée pour toi."
+      },
+      "again": "À partir du {day}, la refaire montre ce qui est resté.",
+      "detail": "Tes dernières leçons comptent, et ce que les adultes de ta famille ont choisi pour ta leçon et ton problème. Demande-leur si tu veux commencer ailleurs."
     }
   },
   "worksheet": {

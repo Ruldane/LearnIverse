@@ -85,8 +85,8 @@ class AgreedPages(Protocol):
 
 
 class AcceptedLessons(Protocol):
-    async def current(self, actor: Actor, /) -> UUID | None:
-        """The accepted one of the child who is learning. There is one at most."""
+    async def current(self, actor: Actor, profile_id: UUID, /) -> UUID | None:
+        """The accepted one of this child, for them or for an adult of their family. One at most."""
         ...
 
     async def of(self, actor: Actor, draft: UUID, /) -> Accepted | None:

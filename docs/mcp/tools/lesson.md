@@ -5,7 +5,8 @@ Code: `apps/backend/src/learniverse/modules/lessons/actions/`. Why it is built t
 [ADR 0019](../../adr/0019-the-place-in-a-lesson-is-computed.md) for the lesson,
 [ADR 0020](../../adr/0020-help-that-was-asked-is-kept-with-the-lesson.md) for the help,
 [ADR 0021](../../adr/0021-what-a-child-says-is-kept-as-their-word.md) for what the child says,
-[ADR 0054](../../adr/0054-a-problem-is-a-few-questions-that-code-judges.md) for the problem that is answered.
+[ADR 0054](../../adr/0054-a-problem-is-a-few-questions-that-code-judges.md) for the problem that is answered,
+[ADR 0055](../../adr/0055-what-is-used-today-is-read-by-both.md) for what is used today.
 
 ## `first_activity_get`, version 1
 
@@ -88,6 +89,7 @@ The first maths problem, answered one question at a time. Code: `modules/tutorin
 | `problem_submit` | `problem`, `run` and `turn` as given with the question, `answer`: a whole number, the `id` of a choice, or `unsure`. `locale`, `request_id` |
 | Effect, cost, consent | `problem_submit` keeps an answer. Costs nothing, sends nothing outside |
 
+Before the first question, tell the child that the adults of the family can read the answers.
 Both give the same words: `state` and `last` as for a lesson, and `question`.
 
 | Field | Meaning |
@@ -102,6 +104,23 @@ When it is `done`, ask the child to tell how they did it. Do not correct their w
 
 Refusals: as for a lesson. `invalid_input`, 422: a word for a number, or a number for a choice. It is not a mistake of the child, ask again.
 `question_changed`, 409: read `problem_get`. It also comes when an adult changed where a lesson starts, because the problem is then another one.
+
+## `today_get`, version 1
+
+What the next lesson of the child starts with. Code: `modules/tutoring/actions/`. Contract: `contracts/actions/today_get.v1.json`.
+
+| | |
+|---|---|
+| Channels | `POST /api/v1/actions/today_get`, and the MCP tool of the same name. The [start page](../../design/start-page.md) uses it |
+| Scope | `practice:use` |
+| Input | Nothing. The session says which child |
+| `lesson` | `strips`, `pizzas`, or `accepted`: a lesson that somebody of the family read and kept for them |
+| `waiting` | `true`: a lesson is open, and it goes on first |
+| `again_on` | The day from which doing it again shows whether it stays. Null before the first finished lesson |
+| Effect, cost, consent | Reads only, costs nothing, sends nothing outside |
+
+It never says why. When the child asks, send them to the adults of their family.
+Refusals: the same four as [`profile_get`](profile.md), with `practice:use` for `missing_scope`.
 
 ## Add a language
 

@@ -7,6 +7,7 @@ import { useBriefs } from '../model/useBriefs'
 import { useDrafts, type Draft } from '../model/useDrafts'
 import { Before } from './Before'
 import { Choices } from './Choices'
+import { UsedToday } from './UsedToday'
 
 export function BriefOfOneChild(props: {
   workspaceId: string
@@ -18,13 +19,7 @@ export function BriefOfOneChild(props: {
   const { briefs, problem, writing, ...acts } = useBriefs(props.workspaceId, props.profileId)
   const { draft, choose, settle } = useDrafts(subject)
   const save = useRef<HTMLButtonElement>(null)
-  if (!briefs) {
-    return (
-      <Answer key={String(briefs)} tone={briefs === null ? 'wrong' : 'pen'}>
-        {briefs === null ? texts.unknown : texts.checking}
-      </Answer>
-    )
-  }
+  if (!briefs) return <NotRead key={String(briefs)} unknown={briefs === null} />
   const written = briefs[subject]
   const shown: Draft = { ...written, ...draft }
 
@@ -46,43 +41,58 @@ export function BriefOfOneChild(props: {
     if ([pressed, document.body].includes(document.activeElement)) save.current?.focus()
   }
   return (
-    <form onSubmit={(event) => void send(event)}>
-      <Choices
-        shown={shown}
-        choose={(next) => {
-          acts.forget()
-          choose(next)
-        }}
-      />
-      {problem && (
-        <p className="problem" role="alert">
-          {texts.problems[problem]}
-        </p>
-      )}
-      <p className="note" role="status">
-        {writing ? texts.writing : draft ? texts.pending : <State written={written} />}
-      </p>
-      <div className="actions">
-        <button type="submit" ref={save} aria-disabled={writing}>
-          {texts.save}
-        </button>
-        {written && (
-          <Changes
-            written={written}
-            writing={writing}
-            pause={() => void pause(written)}
-            remove={() => void thenSave(acts.erase(subject))}
-          />
+    <>
+      <form onSubmit={(event) => void send(event)}>
+        <Choices
+          shown={shown}
+          choose={(next) => {
+            acts.forget()
+            choose(next)
+          }}
+        />
+        {problem && (
+          <p className="problem" role="alert">
+            {texts.problems[problem]}
+          </p>
         )}
-      </div>
-      <Before
-        list={written?.before ?? []}
-        writing={writing}
-        putBack={(answers) =>
-          void thenSave(acts.write(subject, { ...answers, until: null, paused: false }))
-        }
+        <p className="note" role="status">
+          {writing ? texts.writing : draft ? texts.pending : <State written={written} />}
+        </p>
+        <div className="actions">
+          <button type="submit" ref={save} aria-disabled={writing}>
+            {texts.save}
+          </button>
+          {written && (
+            <Changes
+              written={written}
+              writing={writing}
+              pause={() => void pause(written)}
+              remove={() => void thenSave(acts.erase(subject))}
+            />
+          )}
+        </div>
+        <Before
+          list={written?.before ?? []}
+          writing={writing}
+          putBack={(answers) =>
+            void thenSave(acts.write(subject, { ...answers, until: null, paused: false }))
+          }
+        />
+      </form>
+      {/* Asked again after each change of what counts in maths. */}
+      <UsedToday
+        key={briefs.mathematics?.version}
+        workspaceId={props.workspaceId}
+        profileId={props.profileId}
       />
-    </form>
+    </>
+  )
+}
+
+function NotRead({ unknown }: { unknown: boolean }) {
+  const { brief: texts } = useI18n().texts
+  return (
+    <Answer tone={unknown ? 'wrong' : 'pen'}>{unknown ? texts.unknown : texts.checking}</Answer>
   )
 }
 
