@@ -46,9 +46,19 @@ class PastSession:
     started_at: datetime
 
 
+@dataclass(frozen=True)
+class EndedSession:
+    session: Session
+    ended_at: datetime
+
+
 class PastSessions(Protocol):
     """For an adult and one child of their family. Nothing for anybody else."""
 
     async def last_of(self, actor: Actor, profile_id: UUID) -> list[PastSession]:
         """The last five, the newest first."""
+        ...
+
+    async def ended_of(self, actor: Actor, profile_id: UUID) -> list[EndedSession]:
+        """The last fifty that ended, the oldest first."""
         ...

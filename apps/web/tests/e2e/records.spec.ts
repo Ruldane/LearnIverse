@@ -1,7 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-import { answer, sides, startAgain } from './lesson'
+import { again, answer, answerRight, sides, startAgain } from './lesson'
 import { haveChildren, openSpace, outOfScreen, password, signIn, who } from './person'
 
 test(
@@ -44,5 +44,32 @@ test(
     }
     await records.getByRole('combobox', { name: 'Child' }).selectOption('Omar')
     await expect(records.getByText('No lesson yet.')).toBeVisible()
+  },
+)
+
+test(
+  'an adult reads what stays of a skill, after a whole lesson',
+  { tag: '@up' },
+  async ({ page }) => {
+    test.slow()
+    await signIn(page, 'demo-parent')
+    await openSpace(page)
+    await haveChildren(page, 'Ines')
+    await who(page).getByRole('button', { name: 'Open Ines', exact: true }).click()
+    await page.getByRole('link', { name: 'Open the lesson' }).click()
+    await startAgain(page)
+    while (!(await again(page).isVisible())) await answerRight(page)
+    await page.getByRole('link', { name: 'Back to my sheet' }).click()
+    await page.getByRole('link', { name: 'Back to the adult' }).click()
+    await page.locator('#password').fill(password())
+    await page.locator('#kc-login').click()
+    const records = page.getByRole('region', { name: 'What was done in the lesson' })
+    await records.getByRole('combobox', { name: 'Child' }).selectOption('Ines')
+    await expect(records.getByText(/^Found without help on .* again from/)).toBeVisible()
+    for (const width of [320, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      expect(await outOfScreen(page)).toEqual([])
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+    }
   },
 )

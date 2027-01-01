@@ -16,7 +16,7 @@ export async function sides(page: Page) {
   return { right: choices.nth(right), wrong: choices.nth(1 - right) }
 }
 
-async function answerRight(page: Page) {
+export async function answerRight(page: Page) {
   await (await sides(page)).right.check({ force: true })
   await answer(page).click()
   await goOn(page).click()

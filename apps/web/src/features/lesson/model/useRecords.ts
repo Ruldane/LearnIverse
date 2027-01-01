@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 
-import { readRecords, type LessonRecord } from '../api/records'
+import { readRecords, type Records } from '../api/records'
 
 const TIMEOUT_MS = 5_000
 
 /** Undefined while asking, null when nothing certain is known. */
 export function useRecords(workspaceId: string, profileId: string) {
-  const [records, setRecords] = useState<LessonRecord[] | null>()
+  const [records, setRecords] = useState<Records | null>()
   useEffect(() => {
     const leaving = new AbortController()
     const signal = AbortSignal.any([leaving.signal, AbortSignal.timeout(TIMEOUT_MS)])

@@ -1,4 +1,8 @@
 /* One line for each lesson. What was answered is behind a gesture. */
+.remembered {
+  max-width: 38rem;
+}
+
 .record {
   max-width: 38rem;
   border-bottom: 1px solid var(--rule);

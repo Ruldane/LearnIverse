@@ -1,7 +1,8 @@
 """What a child answered, and what was observed. A fact about one answer, never about the child."""
 
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
+from datetime import date, timedelta
 from typing import Literal
 from uuid import UUID
 
@@ -58,3 +59,39 @@ class GivenAnswer:
     explanation: Explanation | None
     # The answer, or what was said about it, came from an application.
     by_assistant: bool
+
+
+@dataclass(frozen=True)
+class Finished:
+    """One lesson on a skill, by its day. `reached`: the last questions were found without help."""
+
+    on: date
+    reached: bool
+
+
+@dataclass(frozen=True)
+class Memory:
+    """Of one skill. Days and answers, never a level."""
+
+    state: Literal["found_once", "still_there", "to_see_again"]
+    # Days on which it was found without help, each one after the wait of the one before.
+    days: int
+    again_on: date
+
+
+# In days, longer each time. Our choice: no teacher has checked them, see ADR 0051.
+WAITS = (2, 7, 21, 60)
+
+
+def remembered(lessons: Iterable[Finished]) -> Memory | None:
+    """The oldest first. Computed each time: nothing of it is kept."""
+    memory = None
+    for lesson in lessons:
+        if not lesson.reached:
+            memory = Memory("to_see_again", 0, lesson.on + timedelta(days=1))
+        elif memory is None or memory.days == 0:
+            memory = Memory("found_once", 1, lesson.on + timedelta(days=WAITS[0]))
+        elif lesson.on >= memory.again_on:
+            wait = WAITS[min(memory.days, len(WAITS) - 1)]
+            memory = Memory("still_there", memory.days + 1, lesson.on + timedelta(days=wait))
+    return memory

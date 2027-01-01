@@ -54,5 +54,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0048](0048-a-yes-is-for-one-page-and-its-words.md) | A yes is for one page, its words, and who receives them | Accepted |
 | [0049](0049-an-alert-is-never-given-up-and-the-family-does-not-see-it.md) | An alert is never given up, and the family does not see it | Accepted |
 | [0050](0050-the-owner-is-named-on-the-computer.md) | The owner is named on the computer, never from a page | Accepted |
+| [0051](0051-a-skill-is-remembered-from-days-apart.md) | A skill is remembered from days apart, and computed again each time | Accepted |
 
 Template: [0000-template.md](0000-template.md).

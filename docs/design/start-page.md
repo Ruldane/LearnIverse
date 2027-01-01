@@ -43,6 +43,7 @@ was rejected: it hides the problem. The characters are things of a pencil case, 
 | Assistants | Next to each child, a button that opens them to the assistants of the adult. The page says which child is open and shows the two values to copy. When the server gives no exact answer, only stopping is offered |
 | How a lesson starts, for adults | A sentence to complete under the children: child, subject, then three choices. "Nothing written yet", "Not written down yet" or "Written down" |
 | What was done in the lesson, for adults | One child at a time. One line for each lesson: the day, how it ended, the number of answers. The answers come after a gesture, as facts: "1/3 or 1/6: chose 1/6, not the bigger piece." What the child said is between quotation marks. Never a level |
+| What is remembered, for adults | Above the lessons, once one is finished: what the skill is, on how many days it was found without help, and from which day to do it again. Then that earlier is fine, and that no teacher has checked these waits. Never a level, a colour or a bar. See [ADR 0051](../adr/0051-a-skill-is-remembered-from-days-apart.md) |
 | Lessons out of reach | "The lessons cannot be shown." in red. Never "No lesson yet." |
 | Changed somewhere else | One sentence with a red line, and what is written now |
 | In a child's profile | Their nickname only, and the way back to the adult, with the password |

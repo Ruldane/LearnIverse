@@ -10,6 +10,7 @@ const leo = { id: '019b0000-0000-7000-8000-00000000000a', alias: 'Léo' }
 const mia = { id: '019b0000-0000-7000-8000-00000000000b', alias: 'Mia' }
 const LEO = `${PROFILES}/${leo.id}/lessons`
 const MIA = `${PROFILES}/${mia.id}/lessons`
+const SKILLS = `${PROFILES}/${leo.id}/skills`
 const me = {
   id: 'someone',
   acting_as: 'adult',
@@ -45,7 +46,8 @@ async function open(replies: Record<string, Reply>, locale: 'en' | 'fr' = 'en') 
     if (address === '/api/v1/me') return Response.json(me)
     if (address === PROFILES) return Response.json([leo, mia])
     if (address === '/api/v1/assistant') return Response.json({ profile_id: null })
-    return replies[address as string]?.() ?? Response.json({ status: 'ok' })
+    const nothing = (address as string).endsWith('/skills') ? [] : { status: 'ok' }
+    return replies[address as string]?.() ?? Response.json(nothing)
   })
   vi.stubGlobal('fetch', fetch)
   render(<App locale={locale} />)
@@ -122,4 +124,51 @@ test('writes the same facts in French', async () => {
   expect(records.getByRole('listitem').textContent).toBe(
     '1/3 ou 1/6, avec les bandes\u00a0: a choisi 1/6, pas le plus grand morceau. A dit ensuite\u00a0: «\u00a0J’ai deviné\u00a0».',
   )
+})
+
+const skill = (state: string, days: number, over: object = {}) => ({
+  skill: 'compare_unit_fractions',
+  state,
+  days,
+  again_on: '2027-01-08',
+  ...over,
+})
+
+test.each([
+  ['found_once', 1, /^Found without help on one day\. .* from January 8, 2027/],
+  ['still_there', 3, /^Found without help on 3 days, far enough apart\. .* from January 8, 2027/],
+  ['to_see_again', 0, /^The last lesson stopped before the end\. .* from January 8, 2027/],
+])('says what is remembered as days, and when to look again: %s', async (state, days, words) => {
+  const records = await open({
+    [LEO]: says(lesson('done', given())),
+    [SKILLS]: says(skill(state, days)),
+  })
+  expect(await records.findByText(words)).toBeVisible()
+  expect(records.getByText(/No teacher has checked these waits/)).toBeVisible()
+})
+
+test('a day is the one of the calendar, in French too', async () => {
+  const replies = { [LEO]: says(lesson('done', given())), [SKILLS]: says(skill('found_once', 1)) }
+  const records = await open(replies, 'fr')
+  expect(
+    await records.findByText(/^Trouvé sans aide un jour\. .* à partir du 8 janvier 2027/),
+  ).toBeVisible()
+})
+
+test('nothing is said about a skill before a lesson is finished', async () => {
+  const records = await open({ [LEO]: says(lesson('asking', given())) })
+  expect(await records.findByText(/Not finished yet/)).toBeVisible()
+  expect(records.queryByText(/waits/)).toBeNull()
+})
+
+test.each<[string, Reply]>([
+  ['the server is down', () => new Response('', { status: 502 })],
+  ['a state is unknown', says(skill('weak', 1))],
+  ['a skill is unknown', says(skill('found_once', 1, { skill: 'algebra' }))],
+  ['a number is missing', says(skill('found_once', 1, { days: null }))],
+  ['a day is not one', says(skill('found_once', 1, { again_on: 'soon' }))],
+])('what is remembered is not guessed when %s', async (_case, reply) => {
+  const records = await open({ [LEO]: says(lesson('done', given())), [SKILLS]: reply })
+  expect(await records.findByText('The lessons cannot be shown.')).toBeVisible()
+  expect(records.queryByText(/Found without help/)).toBeNull()
 })

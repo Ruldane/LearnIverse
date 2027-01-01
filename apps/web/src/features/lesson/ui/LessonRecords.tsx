@@ -3,7 +3,7 @@ import { useId, useState } from 'react'
 import { Answer } from '../../../design/sheet/Answer'
 import { Line } from '../../../design/sheet/Line'
 import { useI18n } from '../../../shared/i18n/I18n'
-import type { GivenAnswer, LessonRecord } from '../api/records'
+import type { GivenAnswer, LessonRecord, PractisedSkill } from '../api/records'
 import { useRecords } from '../model/useRecords'
 import { withNumbers } from './words'
 
@@ -39,7 +39,7 @@ export function LessonRecords(props: { workspaceId: string; learners: readonly C
 function OfOneChild({ workspaceId, profileId }: { workspaceId: string; profileId: string }) {
   const { records: texts } = useI18n().texts
   const records = useRecords(workspaceId, profileId)
-  if (!records?.length) {
+  if (!records?.lessons.length) {
     const step = records ? 'none' : records === null ? 'unknown' : 'checking'
     return (
       <Answer key={step} tone={step === 'unknown' ? 'wrong' : 'pen'}>
@@ -47,7 +47,35 @@ function OfOneChild({ workspaceId, profileId }: { workspaceId: string; profileId
       </Answer>
     )
   }
-  return records.map((record) => <OneLesson key={record.started_at} record={record} />)
+  return (
+    <>
+      {records.skills.map((skill) => (
+        <Remembered key={skill.skill} skill={skill} />
+      ))}
+      {records.lessons.map((record) => (
+        <OneLesson key={record.started_at} record={record} />
+      ))}
+    </>
+  )
+}
+
+/** Days and answers, never a level, and never a comparison with another child. */
+function Remembered({ skill }: { skill: PractisedSkill }) {
+  const { locale, texts } = useI18n()
+  const { memory } = texts.records
+  // The day has no hour: without this, it is the day before in America.
+  const day = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' })
+  return (
+    <>
+      <p className="note">{memory.skills[skill.skill]}</p>
+      <p className="remembered">
+        {memory.states[skill.state]
+          .replace('{days}', String(skill.days))
+          .replace('{day}', day.format(new Date(skill.again_on)))}
+      </p>
+      <p className="note">{memory.waits}</p>
+    </>
+  )
 }
 
 /** Closed at first: a brother or a sister may stand next to the adult. */

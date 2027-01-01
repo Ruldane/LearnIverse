@@ -5,14 +5,14 @@ A place is computed again each time from the answers, and from the help that was
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, date, datetime
 from typing import Literal
 from uuid import UUID
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.assessment.public import GivenAnswer, GivenAnswers, Observation
+from learniverse.modules.assessment.public import Finished, GivenAnswer, GivenAnswers, Observation, remembered
 from learniverse.modules.lessons.public import UNIT_FRACTIONS, Accepted, AcceptedLessons, Part, Question
-from learniverse.modules.tutoring.ports import PastSession, PastSessions, Session
+from learniverse.modules.tutoring.ports import EndedSession, PastSession, PastSessions, Session
 
 
 @dataclass(frozen=True)
@@ -81,6 +81,17 @@ class LessonRecord:
     answers: Sequence[GivenAnswer]
 
 
+@dataclass(frozen=True)
+class PractisedSkill:
+    """Of one child, for an adult. Computed from their answers each time."""
+
+    # The name that the programs use. Every lesson of today is about this one.
+    skill: Literal["compare_unit_fractions"]
+    state: Literal["found_once", "still_there", "to_see_again"]
+    days: int
+    again_on: date
+
+
 class LessonRecords:
     """The caller checks before that the child is in the family of this adult."""
 
@@ -93,6 +104,24 @@ class LessonRecords:
         past = await self._sessions.last_of(actor, profile_id)
         given = await self._answers.of_sessions(actor, profile_id, [one.session.id for one in past])
         return [_record(one, given.get(one.session.id, ())) for one in past]
+
+    async def skills(self, actor: Actor, profile_id: UUID) -> list[PractisedSkill]:
+        """Empty before the first finished lesson."""
+        past = await self._sessions.ended_of(actor, profile_id)
+        given = await self._answers.of_sessions(actor, profile_id, [one.session.id for one in past])
+        finished = [_finished(one, given.get(one.session.id, ())) for one in past]
+        memory = remembered(one for one in finished if one)
+        if memory is None:
+            return []
+        return [PractisedSkill("compare_unit_fractions", memory.state, memory.days, memory.again_on)]
+
+
+def _finished(past: EndedSession, answers: Sequence[GivenAnswer]) -> Finished | None:
+    """None when it proves nothing: another release ended it, or an application answered."""
+    place = place_after(UNIT_FRACTIONS, [one.observation for one in answers], past.session.help_turn)
+    if place.question or any(one.by_assistant for one in answers):
+        return None
+    return Finished(past.ended_at.astimezone(UTC).date(), place.reached)
 
 
 def _record(past: PastSession, answers: Sequence[GivenAnswer]) -> LessonRecord:

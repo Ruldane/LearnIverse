@@ -149,6 +149,15 @@
       "done": "Finished, the last ones without help.",
       "to_see_again": "Stopped, to see again another day."
     },
+    "memory": {
+      "skills": { "compare_unit_fractions": "Comparing one part of two strips, or of two pizzas" },
+      "states": {
+        "found_once": "Found without help on one day. To know if it stays, do it again from {day}.",
+        "still_there": "Found without help on {days} days, far enough apart. Worth doing again from {day}.",
+        "to_see_again": "The last lesson stopped before the end. Worth doing again from {day}, with somebody."
+      },
+      "waits": "Earlier is fine, it only shows less. No teacher has checked these waits."
+    },
     "count": "Answers: {count}.",
     "pieces": "1/{first} or 1/{second}",
     "helped": "1/{first} or 1/{second}, with the strips",

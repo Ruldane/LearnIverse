@@ -149,6 +149,15 @@
       "done": "Finie, les dernières réponses sans aide.",
       "to_see_again": "Arrêtée, à revoir un autre jour."
     },
+    "memory": {
+      "skills": { "compare_unit_fractions": "Comparer une part de deux bandes, ou de deux pizzas" },
+      "states": {
+        "found_once": "Trouvé sans aide un jour. Pour savoir si c’est resté, à refaire à partir du {day}.",
+        "still_there": "Trouvé sans aide {days} jours différents, assez espacés. À refaire à partir du {day}.",
+        "to_see_again": "La dernière leçon s’est arrêtée avant la fin. À refaire à partir du {day}, avec quelqu’un."
+      },
+      "waits": "Plus tôt, c’est possible aussi, mais cela montre moins. Aucun enseignant n’a vérifié ces délais."
+    },
     "count": "Réponses : {count}.",
     "pieces": "1/{first} ou 1/{second}",
     "helped": "1/{first} ou 1/{second}, avec les bandes",
