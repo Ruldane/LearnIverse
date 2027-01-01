@@ -1,18 +1,23 @@
 import { createContext, useContext, useEffect, type ReactNode } from 'react'
 
 import en from '../../locales/en.json'
+import lessonsEn from '../../locales/en/lessons.json'
 import pagesEn from '../../locales/en/pages.json'
 import programsEn from '../../locales/en/programs.json'
 import fr from '../../locales/fr.json'
+import lessonsFr from '../../locales/fr/lessons.json'
 import pagesFr from '../../locales/fr/pages.json'
 import programsFr from '../../locales/fr/programs.json'
 import type { Locale } from './locale'
 
-const EN = { ...en, pages: pagesEn, programs: programsEn }
+const EN = { ...en, lessons: lessonsEn, pages: pagesEn, programs: programsEn }
 
 type Texts = typeof EN
 
-const TEXTS: Record<Locale, Texts> = { en: EN, fr: { ...fr, pages: pagesFr, programs: programsFr } }
+const TEXTS: Record<Locale, Texts> = {
+  en: EN,
+  fr: { ...fr, lessons: lessonsFr, pages: pagesFr, programs: programsFr },
+}
 
 const I18nContext = createContext<{ locale: Locale; texts: Texts }>({ locale: 'en', texts: EN })
 

@@ -27,6 +27,7 @@ export const at = (
   asked: ReturnType<typeof question> | null,
   state?: string,
   explanation = 'none',
+  presentation: object | null = null,
 ) => ({
   session_id: SESSION,
   lesson: 'unit_fractions',
@@ -35,6 +36,7 @@ export const at = (
   last,
   question: asked,
   explanation,
+  presentation,
 })
 export const FIRST = at(1, null, question(3, 6))
 

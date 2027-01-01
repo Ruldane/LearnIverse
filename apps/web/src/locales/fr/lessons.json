@@ -1,0 +1,73 @@
+{
+  "title": "Une leçon à lire avant votre enfant",
+  "about": "Une IA peut proposer les mots et les nombres d’une leçon sur les fractions. Vous la lisez d’abord. Votre enfant ne voit rien avant votre accord.",
+  "child": "Enfant",
+  "where": {
+    "checking": "Vérification…",
+    "unknown": "Cette leçon ne peut pas être affichée.",
+    "none": "Aucune leçon demandée pour {child}.",
+    "writing": "La leçon est en train d’être écrite. Cela peut prendre une minute. Vous pouvez quitter cette page et revenir.",
+    "undecided": "Une leçon vous attend. {child} ne la voit pas.",
+    "accepted": "Acceptée. {child} la trouvera à sa prochaine leçon.",
+    "refused": "Refusée. {child} ne la voit pas.",
+    "failed": {
+      "away": "Impossible de joindre le rédacteur. Réessayez dans quelques minutes.",
+      "spent": "La limite du jour pour l’IA est atteinte. Réessayez demain.",
+      "other": "Rien d’utilisable cette fois. Vous pouvez demander à nouveau."
+    }
+  },
+  "lookAgain": "Regarder à nouveau",
+  "by": {
+    "model": "Une IA a écrit ces mots et choisi ces nombres.",
+    "nobody": "Aucune IA n’a été sollicitée : cette leçon a été écrite à la main, pour des essais."
+  },
+  "checked": "Notre programme a vérifié la forme, les nombres et les réponses. Il ne sait pas dire si une phrase est vraie : c’est à vous de le faire. Aucun enseignant n’a relu cette leçon, ni les passages de la marge.",
+  "ask": {
+    "language": "Écrite en",
+    "one": "Demander une leçon",
+    "another": "Demander une autre leçon",
+    "detail": "Elle suit ce que vous avez noté en maths sous « Comment commencer une leçon ? ». Aucun nom et aucune page d’école ne sont envoyés."
+  },
+  "copy": {
+    "title": "La leçon, comme {child} la lirait",
+    "reads": "{child} lit",
+    "margin": "Pour vous",
+    "objective": "À quoi sert la leçon.",
+    "restsOn": "Ceci s’appuie sur un texte que nous avons donné :",
+    "noPassage": "Nous n’avons plus le passage sur lequel ceci s’appuie.",
+    "example": "Un exemple, résolu pour l’enfant. Aucune question n’utilise ces deux nombres ensemble.",
+    "solved": "{piece} est le morceau le plus long.",
+    "questions": "Les questions",
+    "few": "{child} ne les voit pas toutes quand les premières réponses sont trouvées sans aide.",
+    "answer": "Réponse : {piece}"
+  },
+  "decide": {
+    "question": "Convient-elle à {child} ?",
+    "detail": "Acceptée, elle remplace notre leçon la prochaine fois que votre enfant en commence une. Vous pouvez la retirer à tout moment. Un refus est définitif : vous pouvez ensuite demander une autre leçon.",
+    "accept": "L’accepter",
+    "refuse": "La refuser",
+    "change": "Vous avez changé d’avis ?",
+    "changeDetail": "Retirée, la leçon s’arrête aussitôt, même au milieu. Les réponses déjà données sont gardées. Cette leçon ne peut plus être acceptée, mais vous pouvez en demander une autre.",
+    "takeBack": "La retirer"
+  },
+  "problems": {
+    "changed": "Ceci a été changé ailleurs. Voici où en est la leçon maintenant.",
+    "failed": "Il n’y a pas eu de réponse claire. Voici ce que nous savons. Réessayez."
+  },
+  "closed": {
+    "checking": "Vérification…",
+    "signedOut": "Connectez-vous d’abord.",
+    "learner": "C’est pour un adulte.",
+    "noChild": "Ajoutez d’abord un enfant.",
+    "unknown": "Ces leçons ne peuvent pas être affichées.",
+    "detail": "Il faut revenir à la feuille de départ."
+  },
+  "door": {
+    "question": "Voulez-vous une leçon pour votre enfant ?",
+    "adult": "Demandez-la, puis lisez-la d’abord.",
+    "adultDetail": "Une IA propose, vous décidez. Votre enfant ne voit rien avant.",
+    "learner": "Un adulte la lit avant toi.",
+    "learnerDetail": "Tu la trouveras dans ta leçon.",
+    "open": "Ouvrir les leçons"
+  }
+}

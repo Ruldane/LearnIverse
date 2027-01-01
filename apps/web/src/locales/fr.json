@@ -165,6 +165,13 @@
     "start": "Commencer",
     "again": "Recommencer",
     "back": "Retour à ma feuille",
+    "opening": {
+      "from": "Un adulte de ta famille a accepté cette leçon pour toi. Tu peux relire ceci à chaque question.",
+      "example": "Un exemple",
+      "solved": "{piece} est le morceau le plus long.",
+      "goOn": "Aller à la question",
+      "again": "Relire l’explication"
+    },
     "turn": "Réponse {turn}. Si tu t’arrêtes ici, ta place est gardée. Les adultes de ta famille peuvent voir tes réponses.",
     "strips": {
       "first": "1/{parts} de la première bande",
@@ -222,7 +229,7 @@
     "door": {
       "question": "Quel morceau est le plus long ?",
       "learner": "Une leçon sur les fractions.",
-      "learnerDetail": "Tu compares deux morceaux, et chaque réponse est vérifiée. Aucune IA n’est utilisée.",
+      "learnerDetail": "Tu compares deux morceaux, et l’application vérifie chaque réponse. Aucune IA ne te juge.",
       "open": "Ouvrir la leçon",
       "adult": "Une leçon attend dans chaque profil.",
       "adultDetail": "L’enfant compare deux morceaux, par exemple 1/3 et 1/6. Chaque réponse est vérifiée par l’application, sans IA. Aucun enseignant n’a encore relu les questions."

@@ -4,7 +4,7 @@ import { useI18n } from '../../../shared/i18n/I18n'
 import type { Question, Side } from '../api/lesson'
 
 interface Props {
-  question: Question
+  question: Pick<Question, 'scene' | Side>
   side: Side
   /** Cut into its parts, with one of them coloured. Before a difficulty, that would be the answer. */
   cut: boolean

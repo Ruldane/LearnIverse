@@ -1,0 +1,73 @@
+{
+  "title": "A lesson to read before your child",
+  "about": "An AI can propose the words and the numbers of a lesson on fractions. You read it first. Your child sees nothing before you accept.",
+  "child": "Child",
+  "where": {
+    "checking": "Checking…",
+    "unknown": "This lesson cannot be shown.",
+    "none": "No lesson was asked for {child} yet.",
+    "writing": "The lesson is being written. It can take a minute. You can leave this page and come back.",
+    "undecided": "A lesson waits for you. {child} does not see it.",
+    "accepted": "Accepted. It is the next lesson that {child} starts.",
+    "refused": "Refused. {child} does not see it.",
+    "failed": {
+      "away": "The writer could not be reached. Try again in some minutes.",
+      "spent": "The limit of today for AI is reached. Try again tomorrow.",
+      "other": "There is nothing usable this time. You can ask again."
+    }
+  },
+  "lookAgain": "Look again",
+  "by": {
+    "model": "An AI wrote these words and chose these numbers.",
+    "nobody": "Nobody asked an AI: this lesson was written by hand, for trials."
+  },
+  "checked": "Our program checked the form, the numbers and the answers. It cannot tell if a sentence is true: that is your part. No teacher has read this lesson, nor the passages in the margin.",
+  "ask": {
+    "language": "Written in",
+    "one": "Ask for a lesson",
+    "another": "Ask for another lesson",
+    "detail": "It follows what you wrote for maths under “How should a lesson start?”. No name and no page from school is sent."
+  },
+  "copy": {
+    "title": "The lesson, as {child} would read it",
+    "reads": "{child} reads",
+    "margin": "For you",
+    "objective": "What the lesson is for.",
+    "restsOn": "This rests on a text that we gave:",
+    "noPassage": "We no longer have the passage on which this rests.",
+    "example": "An example, solved for the child. No question uses these two numbers together.",
+    "solved": "{piece} is the longer piece.",
+    "questions": "The questions",
+    "few": "{child} does not see them all when the first answers are found without help.",
+    "answer": "Answer: {piece}"
+  },
+  "decide": {
+    "question": "Is it right for {child}?",
+    "detail": "Accepted, it takes the place of our lesson the next time {child} starts one. You can take it back at any time. A refusal is final: you can then ask for another lesson.",
+    "accept": "Accept it",
+    "refuse": "Refuse it",
+    "change": "Did you change your mind?",
+    "changeDetail": "Taken back, the lesson stops at once, even in the middle. The answers of {child} are kept. This lesson cannot be accepted again, but you can ask for another one.",
+    "takeBack": "Take it back"
+  },
+  "problems": {
+    "changed": "This was changed elsewhere. Here is where the lesson is now.",
+    "failed": "There was no clear answer. Here is what we know. Try again."
+  },
+  "closed": {
+    "checking": "Checking…",
+    "signedOut": "Sign in first.",
+    "learner": "This is for an adult.",
+    "noChild": "Add a child first.",
+    "unknown": "These lessons cannot be shown.",
+    "detail": "Go back to your sheet."
+  },
+  "door": {
+    "question": "Would you like a lesson for your child?",
+    "adult": "Ask for it, then read it first.",
+    "adultDetail": "An AI proposes, you decide. Your child sees nothing before.",
+    "learner": "An adult reads it before you.",
+    "learnerDetail": "You will find it in your lesson.",
+    "open": "Open the lessons"
+  }
+}

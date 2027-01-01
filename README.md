@@ -67,6 +67,7 @@ This is the goal. The next section is the truth.
 | One worksheet to print or download as a PDF, on A4 or Letter, and its answer key for an adult only | ✅ Works, no teacher has reviewed them |
 | An adult keeps photos and PDFs from school for one child, has their text read on this computer, and corrects it line by line | ✅ Works, no backup yet, so fictional documents only |
 | An adult finds a page of one child by its words, or perhaps by its meaning, and the text opens at the line | ✅ Works, weaker in Arabic |
+| An adult asks for a lesson, reads it with its answers, and accepts it before the child sees it | ✅ Works, with an invented lesson. No AI writes yet |
 | An adult sees where four official programs ask for what the lesson teaches | ✅ Works, no teacher has reviewed it |
 | Other lessons and worksheets, any AI that writes | ⬜ Not written |
 

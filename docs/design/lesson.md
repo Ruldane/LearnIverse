@@ -32,6 +32,7 @@ gesture, and something that covers the pieces. Before a choice, the place stays 
 | State | What the child sees |
 |---|---|
 | Before the first lesson | What it is, and "Start" |
+| First question of a lesson that an adult [accepted](lessons.md) | Before it: what the lesson is for, the explanations, and an example that is solved. Then "Go to the question" |
 | Question | The words, two whole strips or two whole pizzas, "I don't know", "This is my answer", and "Help me first" with what it changes |
 | Help asked before an answer | "Here are the strips", the same question and the same number. What was chosen is cleared |
 | Nothing chosen | "Choose one first." |
@@ -44,9 +45,16 @@ gesture, and something that covers the pieces. Before a choice, the place stays 
 | Without a clear answer | One sentence with a red line, and where the lesson is now |
 | Nobody, or an adult, or the server stopped | "Your lesson cannot be shown." and the way back |
 
+## The words of an accepted lesson
+
+They come before the first question, and "Read the explanation again" is under each question. Written above every question, they would push the
+strips down the page. Reading them again is free: nothing is sent, and it is not counted as help. The example is cut, because it is solved and no
+question uses its two numbers together. The words say their own language to a screen reader. The page says that an adult accepted them. It does
+not say that an AI wrote them, because the server does not tell a child who wrote: to decide before T12-g.
+
 ## Rules to keep
 
-- Before a difficulty, no strip and no pizza is cut: the drawing would be the answer.
+- Before a difficulty, no strip and no pizza of a question is cut: the drawing would be the answer.
 - Two strips have the same length and start at the same place. The width of a part comes from the number, never from a style.
 - The page draws what the server observed. It does not compare the numbers itself.
 - Asking for help is never described as a mistake, and its price is written before the touch.

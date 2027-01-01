@@ -5,6 +5,7 @@ import { FamilySpace, useFamily, type FamilyState } from '../../features/family-
 import { FirstActivity } from '../../features/first-activity/public'
 import { PagesDoor } from '../../features/imports/public'
 import { LessonDoor } from '../../features/lesson/public'
+import { LessonsDoor } from '../../features/lesson-draft/public'
 import { FamilyProfiles, LearnerProfile } from '../../features/profiles/public'
 import { ProgramsDoor } from '../../features/programs/public'
 import { ServerStatus } from '../../features/server-status/public'
@@ -72,24 +73,37 @@ export function StartPage() {
               </>
             )}
           </Exercise>
-          <Exercise number={7} question={texts.lesson.door.question}>
-            <LessonDoor learner={session === 'signedIn' && family.state.step === 'learner'} />
-          </Exercise>
-          <Exercise number={8} question={texts.worksheet.door.question}>
-            <WorksheetDoor reader={session === 'signedIn' ? readerOf(family.state) : 'nobody'} />
-          </Exercise>
-          <Exercise number={9} question={texts.pages.door.question}>
-            <PagesDoor reader={session === 'signedIn' ? readerOf(family.state) : 'nobody'} />
-          </Exercise>
-          <Exercise number={10} question={texts.programs.door.question}>
-            <ProgramsDoor reader={session === 'signedIn' ? readerOf(family.state) : 'nobody'} />
-          </Exercise>
-          <Exercise number={11} question={texts.next.question}>
+          <Doors reader={session === 'signedIn' ? readerOf(family.state) : 'nobody'} />
+          <Exercise number={12} question={texts.next.question}>
             <Blanks />
           </Exercise>
         </main>
       </div>
     </div>
+  )
+}
+
+/** Each one leads to a page of its own. */
+function Doors({ reader }: { reader: ReturnType<typeof readerOf> }) {
+  const { texts } = useI18n()
+  return (
+    <>
+      <Exercise number={7} question={texts.lesson.door.question}>
+        <LessonDoor learner={reader === 'learner'} />
+      </Exercise>
+      <Exercise number={8} question={texts.worksheet.door.question}>
+        <WorksheetDoor reader={reader} />
+      </Exercise>
+      <Exercise number={9} question={texts.pages.door.question}>
+        <PagesDoor reader={reader} />
+      </Exercise>
+      <Exercise number={10} question={texts.programs.door.question}>
+        <ProgramsDoor reader={reader} />
+      </Exercise>
+      <Exercise number={11} question={texts.lessons.door.question}>
+        <LessonsDoor reader={reader} />
+      </Exercise>
+    </>
   )
 }
 

@@ -9,7 +9,7 @@ Result to prove for the lot: from a page of school to a session, a correction an
 | [T12-c](T12-c.md) | The prompt of the writer, its manifest, its cases, and one repair | No |
 | [T12-d](T12-d.md) | A job writes a draft and keeps it. Its two ceilings in money are read from the settings | No |
 | [T12-e](T12-e.md) | An adult reads the draft and accepts it. Only then can the child do it, and it is judged as the first lesson is | No |
-| T12-e2 | The page where the adult asks, reads and decides, and the words of the lesson on the page of the child | No |
+| [T12-e2](T12-e2.md) | The page where the adult asks, reads and decides, and the words of the lesson on the page of the child | No |
 | T12-f | An adult says yes before the pages of a child are sent to a provider, and can take it back | No |
 | T12-g | The whole way is done once with Claude, with an invented child, and its cost and its faults are written down | Yes, after R1 |
 

@@ -32,4 +32,5 @@ Open the row that matches your question. Do not read the whole table of contents
 | How does the lesson page behave? | [design/lesson.md](design/lesson.md) |
 | How does an adult put a page from school in a folder? | [design/pages-from-school.md](design/pages-from-school.md) |
 | How does an adult see what schools ask for, and say what a child follows? | [design/programs.md](design/programs.md) |
+| How does an adult ask for a lesson, read it and decide? | [design/lessons.md](design/lessons.md) |
 | How are the worksheet and its answer key printed? | [design/worksheet.md](design/worksheet.md) |

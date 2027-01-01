@@ -1,6 +1,6 @@
 # Lessons that a model writes
 
-State: a job asks the invented provider for a lesson and keeps it, and an adult decides about it. No page shows it yet: [T12](../tickets/T12/README.md).
+State: a job asks the invented provider for a lesson and keeps it, and an adult decides about it on [a page](../design/lessons.md): [T12](../tickets/T12/README.md).
 Decisions: [ADR 0043](../adr/0043-a-model-proposes-words-and-pairs-of-numbers.md), [ADR 0046](../adr/0046-a-draft-belongs-to-adults-until-one-accepts-it.md) and
 [ADR 0047](../adr/0047-an-adult-accepts-and-can-take-it-back.md).
 Code: `modules/lessons/application/drafts.py` checks, `ai/writer/drafting.py` is the job, `modules/lessons/adapters/drafts.py` keeps.

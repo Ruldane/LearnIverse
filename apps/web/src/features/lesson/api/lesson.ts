@@ -1,6 +1,6 @@
 import { ask, has } from '../../../shared/api/ask'
 import { act } from '../../../shared/api/change'
-import type { Locale } from '../../../shared/i18n/locale'
+import { isLocale, type Locale } from '../../../shared/i18n/locale'
 
 export type Side = 'first' | 'second'
 export type Choice = Side | 'unsure'
@@ -22,12 +22,22 @@ export interface Question {
   help_asked: boolean
 }
 
+/** The words of a lesson that a model proposed and an adult accepted. The example is solved. */
+export interface Presentation {
+  language: Locale
+  objective: string
+  explanations: string[]
+  example: { first: number; second: number; longer: Side }
+}
+
 interface Place {
   session_id: string
   turn: number
   last: Observed | null
   /** `waiting`: the child may say how they chose, or say nothing. */
   explanation: 'none' | 'waiting' | Explanation
+  /** Null for the lesson that comes with the application. */
+  presentation: Presentation | null
 }
 
 export type Lesson = Place &
@@ -83,6 +93,8 @@ function isLesson(value: unknown): value is Lesson {
   if (!has(value, 'last') || !(value.last === null || isOneOf(OBSERVED, value.last))) return false
   if (!has(value, 'explanation')) return false
   if (!isOneOf(['none', 'waiting', ...EXPLANATIONS], value.explanation)) return false
+  if (!has(value, 'presentation')) return false
+  if (value.presentation !== null && !isPresentation(value.presentation)) return false
   if (!has(value, 'state') || !has(value, 'question')) return false
   return value.state === 'asking'
     ? isQuestion(value.question)
@@ -102,6 +114,23 @@ const isQuestion = (value: unknown): value is Question =>
   canBeDrawn(value.first) &&
   has(value, 'second') &&
   canBeDrawn(value.second)
+
+const isPresentation = (value: unknown): value is Presentation =>
+  has(value, 'language') &&
+  isLocale(value.language) &&
+  has(value, 'objective') &&
+  typeof value.objective === 'string' &&
+  has(value, 'explanations') &&
+  Array.isArray(value.explanations) &&
+  value.explanations.length > 0 &&
+  (value.explanations as unknown[]).every((text) => typeof text === 'string') &&
+  has(value, 'example') &&
+  has(value.example, 'first') &&
+  canBeDrawn(value.example.first) &&
+  has(value.example, 'second') &&
+  canBeDrawn(value.example.second) &&
+  has(value.example, 'longer') &&
+  isOneOf(['first', 'second'], value.example.longer)
 
 const isOneOf = (words: readonly string[], value: unknown) => words.some((word) => word === value)
 
