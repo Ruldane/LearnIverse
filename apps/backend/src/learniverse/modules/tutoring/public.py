@@ -2,6 +2,7 @@
 
 from learniverse.modules.tutoring.application.lessons import SkillMemory, Starts
 from learniverse.modules.tutoring.application.problems import Problems
+from learniverse.modules.tutoring.application.proposals import Reasons, reasons_to_change
 from learniverse.modules.tutoring.application.records import (
     LessonRecord,
     LessonRecords,
@@ -22,6 +23,7 @@ __all__ = [
     "ProblemRecord",
     "ProblemRecords",
     "Problems",
+    "Reasons",
     "Session",
     "Sessions",
     "SkillMemory",
@@ -29,4 +31,5 @@ __all__ = [
     "Today",
     "TodayForAdults",
     "UsedToday",
+    "reasons_to_change",
 ]

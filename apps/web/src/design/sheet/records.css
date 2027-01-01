@@ -34,6 +34,10 @@
   font-size: 1rem;
 }
 
+.before > p + p:not(.note) {
+  margin-top: 0.5rem;
+}
+
 .before ol {
   margin: 0;
   padding: 0;

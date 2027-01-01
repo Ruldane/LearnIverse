@@ -36,6 +36,7 @@ const used = (over: object = {}) => ({
   because: 'usual',
   pace: null,
   waiting: false,
+  proposal: null,
   ...over,
 })
 const TODAY = `${PROFILES}/${leo.id}/today`

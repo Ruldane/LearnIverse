@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, type ReactNode } from 'react'
 
 import en from '../../locales/en.json'
 import alertsEn from '../../locales/en/alerts.json'
+import briefEn from '../../locales/en/brief.json'
 import lessonsEn from '../../locales/en/lessons.json'
 import pagesEn from '../../locales/en/pages.json'
 import permissionEn from '../../locales/en/permission.json'
@@ -9,6 +10,7 @@ import programsEn from '../../locales/en/programs.json'
 import talkEn from '../../locales/en/talk.json'
 import fr from '../../locales/fr.json'
 import alertsFr from '../../locales/fr/alerts.json'
+import briefFr from '../../locales/fr/brief.json'
 import lessonsFr from '../../locales/fr/lessons.json'
 import pagesFr from '../../locales/fr/pages.json'
 import permissionFr from '../../locales/fr/permission.json'
@@ -19,6 +21,7 @@ import type { Locale } from './locale'
 const EN = {
   ...en,
   alerts: alertsEn,
+  brief: briefEn,
   lessons: lessonsEn,
   pages: pagesEn,
   permission: permissionEn,
@@ -33,6 +36,7 @@ const TEXTS: Record<Locale, Texts> = {
   fr: {
     ...fr,
     alerts: alertsFr,
+    brief: briefFr,
     lessons: lessonsFr,
     pages: pagesFr,
     permission: permissionFr,

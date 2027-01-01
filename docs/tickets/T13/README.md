@@ -10,7 +10,7 @@ judge. What they found again later is remembered, and an adult decides each last
 | [T13-c](T13-c.md) | What an adult said about a subject can be for a time only, put on pause, or taken back to what it was before |
 | [T13-d](T13-d.md) | The two problems of the blueprint for the sixth grade, a recipe and a fair share, are answered on the page and judged by code |
 | [T13-e](T13-e.md) | The child and the adult each read what is used today. An adult reads the answers to the problem, and the child knows it |
-| T13-f | A lasting change is proposed from facts, and an adult accepts it or not |
+| [T13-f](T13-f.md) | A lasting change is proposed from facts, and an adult accepts it or not |
 
 The blueprint also wants a note in the words of the adult. It waits: a free text about a child needs an encryption key, and nobody is named to keep it
 ([R2](../../architecture/risks.md)). The closed choices of [ADR 0013](../../adr/0013-a-brief-is-closed-choices.md) stay.

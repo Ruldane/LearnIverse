@@ -99,10 +99,14 @@ class SkillMemory:
 
     async def of(self, actor: Actor, profile_id: UUID) -> Memory | None:
         """None before the first finished lesson."""
+        return remembered(await self.finished(actor, profile_id))
+
+    async def finished(self, actor: Actor, profile_id: UUID) -> list[Finished]:
+        """Those that prove something, the oldest first."""
         past = await self._sessions.ended_of(actor, profile_id)
         given = await self._answers.of_sessions(actor, profile_id, [one.session.id for one in past])
         finished = [_finished(one, given.get(one.session.id, ())) for one in past]
-        return remembered(one for one in finished if one)
+        return [one for one in finished if one]
 
     async def next_day(self, actor: Actor) -> date | None:
         """From which day the child of this session does it again. None when nothing is remembered."""

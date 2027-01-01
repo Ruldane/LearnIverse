@@ -1,0 +1,84 @@
+{
+  "title": "How should a lesson start?",
+  "child": "Child",
+  "subject": "Subject",
+  "subjects": {
+    "mathematics": "Maths",
+    "reading": "Reading and writing",
+    "foreign_language": "A foreign language",
+    "science": "Science"
+  },
+  "pace": "Start with",
+  "paces": {
+    "rebuild": "What was missed",
+    "steady": "The class lesson",
+    "accelerate": "A challenge"
+  },
+  "help": "When stuck, first give",
+  "helps": {
+    "question": "A question",
+    "example": "An example",
+    "picture": "A drawing"
+  },
+  "minutes": "Time for a session",
+  "until": "Last day, if there is one",
+  "choose": "Choose…",
+  "save": "Write it down",
+  "erase": "Erase",
+  "pause": "Pause",
+  "resume": "Use again",
+  "checking": "Checking…",
+  "unknown": "Impossible to say.",
+  "nothing": "Nothing written yet.",
+  "pending": "Not written down yet.",
+  "writing": "Writing it down…",
+  "written": "Written down.",
+  "writtenUntil": "Written down. Used until {day}.",
+  "onPause": "On pause. A lesson starts as if nothing was written.",
+  "over": "The last day was {day}. A lesson starts as if nothing was written.",
+  "before": "What was written before",
+  "replacedOn": "Replaced on {day}",
+  "putBack": "Put back",
+  "detail": "Only the adults of the family can read this. A child and your assistants only receive the problem and the lesson that it leads to. For now, only “Start with” in maths is used: with a challenge, the lesson on fractions starts with pizzas and closer numbers.",
+  "problems": {
+    "changed": "This was changed somewhere else. Here is what is written now. Choose again if needed.",
+    "failed": "There was no clear answer. Your choices are still here. Try again."
+  },
+  "used": {
+    "title": "Used today in maths",
+    "checking": "Checking…",
+    "unknown": "This cannot be shown.",
+    "problem": "The problem",
+    "problems": {
+      "biscuits": "Sharing biscuits, then chocolate for six people.",
+      "chocolate": "Chocolate for six people.",
+      "flour": "Flour, then fruit, for a recipe."
+    },
+    "lesson": "The next lesson",
+    "lessons": {
+      "strips": "It starts with strips.",
+      "pizzas": "It starts with pizzas and closer numbers.",
+      "accepted": "The lesson that was accepted for this child."
+    },
+    "because": {
+      "said": "Because “{pace}” is written above.",
+      "found_again": "Because the last lessons were found without help, on days far enough apart.",
+      "stopped": "Because the last lesson stopped before the end. That comes before a challenge.",
+      "usual": "Because nothing written is used today.",
+      "accepted": "Because it was accepted. That comes before all the rest."
+    },
+    "waiting": "A lesson is open. It goes on first, as it began.",
+    "detail": "The child reads what the next lesson starts with, never the reason."
+  },
+  "proposal": {
+    "title": "A change to think about",
+    "because": {
+      "found_again": "Last written on {since}: “{pace}”. Since then, the lesson was found without help on {days} days, far enough apart.",
+      "stopped": "Last written on {since}: “{pace}”. Since then, the last lessons stopped before the end, on {days} days."
+    },
+    "then": "With “{pace}” instead:",
+    "accept": "Change to “{pace}”",
+    "keep": "Keep “{pace}”",
+    "detail": "Nothing changes before you choose. If you keep it, only lessons done on later days can bring another proposal. The child reads nothing of this."
+  }
+}

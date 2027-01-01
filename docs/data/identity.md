@@ -37,7 +37,7 @@ this computer. Copy it without showing it:
 | `learn.followed_programs.version` | Refuse a change made on an old page | Same |
 | `learn.briefs.until`, `paused` | Stop using the answers after a day, or for a while | Same |
 | `learn.former_briefs.*` | Put back what was replaced: three answers from the same lists, and when. Not who wrote them | Five at most. When an adult erases the answers, or with the profile |
-| `learn.briefs.version` | Refuse a change made on an old page | Same |
+| `learn.briefs.version` | Refuse a change made on an old page. It holds the moment of the last writing: only later lessons can lead to a proposal | Same |
 | `learn.chosen_teachers.teacher` | Show the child the teacher that they chose. A name from a closed list | With the profile |
 | `tutor.sessions.*` | Find a lesson again: which one, its version, start, end. Show the last five to the adults of the family | With the profile |
 | `assessment.attempts.*` | Choose the next question: the question, the answer from a closed list, with help or not, what was observed, sent by an assistant or not, time. Show them to the adults of the family, and the child is told. No text of the child | With the profile |
@@ -94,7 +94,7 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 | `DELETE P/{profile_id}/briefs/{subject}` | 204, even when there was nothing |
 | `GET P/{profile_id}/lessons` | The last five lessons of the child, the newest first: `started_at`, `state`, `answers`. 403 `adult_only`, 404 `no_such_profile` |
 | `GET P/{profile_id}/problems?locale=en` | The last five times of the problem: `started_at`, `state`, and for each answer the story, the question, what was said, with the help or not, and what was observed. Same refusals |
-| `GET P/{profile_id}/today` | The `problem`, the start of the next `lesson`, `because`: what decided, `pace`: what counts today of what is written, and `waiting`. Same refusals. See [ADR 0055](../adr/0055-what-is-used-today-is-read-by-both.md) |
+| `GET P/{profile_id}/today` | The `problem`, the start of the next `lesson`, `because`: what decided, `pace`: what counts today of what is written, `waiting`, and `proposal`: null, or another `pace` with its facts and what it would give. Reading it changes nothing. Same refusals. See [ADR 0055](../adr/0055-what-is-used-today-is-read-by-both.md) and [ADR 0056](../adr/0056-a-change-is-proposed-and-an-adult-decides.md) |
 | `P/{profile_id}/documents` | See [documents](documents.md) |
 | `POST /api/v1/actions/teacher_choose` | For a child, in their own profile. See [the action](../mcp/tools/teacher.md) |
 | `GET /api/v1/grades` | The grades that an adult can choose: `id`, `jurisdiction`, `language`, `name`. 401 `not_signed_in`, 403 `adult_only` |

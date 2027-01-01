@@ -18,7 +18,7 @@ Progress is in [status.md](../status.md), not here.
 | T10 | T08, T09 | Local embeddings, hybrid search. Measured recall, zero cross access |
 | T11 | T03, T05 | Gateway, separate keys, Anthropic and OpenAI |
 | T12 | T06, T07, T10, T11 | Context compiler, validated generation. Cut in [ten tickets](T12/README.md) |
-| T13 | T12 | Skill memory, brief revisions, differentiation. Cut in [five tickets](T13/README.md) |
+| T13 | T12 | Skill memory, brief revisions, differentiation. Cut in [six tickets](T13/README.md) |
 | T14 | T10, T11 | Web research, URL import, source watch |
 | T15 | T12 | Distinct learning universes |
 | T16 | T13, T15 | Speech input and output |

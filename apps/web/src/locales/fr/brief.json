@@ -1,0 +1,84 @@
+{
+  "title": "Comment commencer une leçon ?",
+  "child": "Enfant",
+  "subject": "Matière",
+  "subjects": {
+    "mathematics": "Maths",
+    "reading": "Lecture et écriture",
+    "foreign_language": "Une langue étrangère",
+    "science": "Sciences"
+  },
+  "pace": "Commencer par",
+  "paces": {
+    "rebuild": "Ce qui manque",
+    "steady": "Le cours en classe",
+    "accelerate": "Un défi"
+  },
+  "help": "En cas de blocage, donner d’abord",
+  "helps": {
+    "question": "Une question",
+    "example": "Un exemple",
+    "picture": "Un dessin"
+  },
+  "minutes": "Durée d’une séance",
+  "until": "Dernier jour, s’il y en a un",
+  "choose": "Choisir…",
+  "save": "Noter",
+  "erase": "Effacer",
+  "pause": "Mettre en pause",
+  "resume": "Utiliser à nouveau",
+  "checking": "Vérification…",
+  "unknown": "Impossible à dire.",
+  "nothing": "Rien de noté encore.",
+  "pending": "Pas encore noté.",
+  "writing": "En train de noter…",
+  "written": "C’est noté.",
+  "writtenUntil": "C’est noté. Utilisé jusqu’au {day}.",
+  "onPause": "En pause. Une leçon commence comme si rien n’était noté.",
+  "over": "Le dernier jour était le {day}. Une leçon commence comme si rien n’était noté.",
+  "before": "Ce qui était noté avant",
+  "replacedOn": "Remplacé le {day}",
+  "putBack": "Remettre",
+  "detail": "Seuls les adultes de la famille peuvent lire ceci. Un enfant et vos assistants reçoivent seulement le problème et la leçon qui en découlent. Pour l’instant, seul « Commencer par » en maths est utilisé : avec un défi, la leçon sur les fractions commence par des pizzas et des nombres plus proches.",
+  "problems": {
+    "changed": "Ceci a été changé ailleurs. Voici ce qui est noté maintenant. Choisissez à nouveau si besoin.",
+    "failed": "Il n’y a pas eu de réponse claire. Vos choix sont toujours là. Réessayez."
+  },
+  "used": {
+    "title": "Utilisé aujourd’hui en maths",
+    "checking": "Vérification…",
+    "unknown": "Impossible de l’afficher.",
+    "problem": "Le problème",
+    "problems": {
+      "biscuits": "Partager des biscuits, puis du chocolat pour six personnes.",
+      "chocolate": "Du chocolat pour six personnes.",
+      "flour": "De la farine, puis des fruits, pour une recette."
+    },
+    "lesson": "La prochaine leçon",
+    "lessons": {
+      "strips": "Elle commence par des bandes.",
+      "pizzas": "Elle commence par des pizzas et des nombres plus proches.",
+      "accepted": "La leçon acceptée pour cet enfant."
+    },
+    "because": {
+      "said": "Parce que « {pace} » est noté au-dessus.",
+      "found_again": "Parce que les dernières leçons ont été réussies sans aide, à des jours assez espacés.",
+      "stopped": "Parce que la dernière leçon s’est arrêtée avant la fin. Cela passe avant un défi.",
+      "usual": "Parce que rien de ce qui est noté n’est utilisé aujourd’hui.",
+      "accepted": "Parce qu’elle a été acceptée. Cela passe avant tout le reste."
+    },
+    "waiting": "Une leçon est ouverte. Elle continue d’abord, comme elle a commencé.",
+    "detail": "L’enfant lit par quoi commence la prochaine leçon, jamais la raison."
+  },
+  "proposal": {
+    "title": "Un changement à envisager",
+    "because": {
+      "found_again": "Noté pour la dernière fois le {since} : « {pace} ». Depuis, la leçon a été réussie sans aide sur {days} jours assez espacés.",
+      "stopped": "Noté pour la dernière fois le {since} : « {pace} ». Depuis, les dernières leçons se sont arrêtées avant la fin, sur {days} jours."
+    },
+    "then": "Avec « {pace} » à la place :",
+    "accept": "Passer à « {pace} »",
+    "keep": "Garder « {pace} »",
+    "detail": "Rien ne change avant votre choix. Si vous gardez ce qui est noté, seules des leçons faites un autre jour, plus tard, pourront amener une autre proposition. L’enfant n’en lit rien."
+  }
+}

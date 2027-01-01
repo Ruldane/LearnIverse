@@ -2,7 +2,7 @@
 
 import unicodedata
 from dataclasses import dataclass
-from datetime import date
+from datetime import UTC, date, datetime
 from typing import Literal
 from uuid import UUID
 
@@ -74,6 +74,11 @@ class SavedBrief(Brief):
     counts: bool
     # The last one first, five at most.
     before: list[FormerBrief]
+
+    @property
+    def written_on(self) -> date:
+        """In UTC. A version is a UUID of version 7, so its first 48 bits are the moment of the change."""
+        return datetime.fromtimestamp((self.version.int >> 80) / 1000, UTC).date()
 
 
 @dataclass(frozen=True)
