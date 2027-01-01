@@ -1,9 +1,9 @@
 # The gateway
 
-The only process that talks to an AI provider. Today the provider is invented: no key, no cost, no Internet.
-Decision: [ADR 0037](../adr/0037-one-process-asks-a-provider.md).
+The only process that talks to an AI provider. The usual one is invented: no key, no cost, no Internet. A real one: [providers](providers.md).
+Decisions: [ADR 0037](../adr/0037-one-process-asks-a-provider.md) and [ADR 0041](../adr/0041-the-key-comes-with-a-second-file.md).
 
-Try it. It prints `ready: 0 + 0 tokens`:
+Try it. It prints `fixture/1, ready: 0 + 0 tokens`:
 
 ```bash
 docker compose run --rm --build probe
@@ -22,6 +22,8 @@ It leaves the gateway running. `docker compose --profile ai stop gateway` stops 
 | `material` | What was read, each piece with a handle such as `ev_1`. It is data, whatever it says |
 | `answer_schema` | The shape of the answer, made from the class that will check it |
 | `most_output_tokens` | A ceiling, never above the one of the purpose |
+
+Who asks proves it with the secret of `.secrets/gateway_token`, made by `bootstrap init`. Without it, the order is not read.
 
 A job never calls the gateway alone: it goes through the [receipt and the ceilings](budgets.md).
 

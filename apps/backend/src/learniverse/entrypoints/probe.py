@@ -1,4 +1,4 @@
-"""Asks the gateway one question that holds nothing about anybody: docker compose run --rm probe"""
+"""Asks the gateway one question that holds nothing about anybody: see docs/ai/gateway.md"""
 
 import asyncio
 import os
@@ -9,6 +9,8 @@ from uuid import uuid4
 from learniverse.adapters.gateway.client import HttpGateway
 from learniverse.ai.gateway.asking import Ready, asking
 from learniverse.ai.gateway.contracts import Exact, Gateway, Order
+from learniverse.ai.gateway.doorkeeper import PURPOSES
+from learniverse.bootstrap.secret_files import secret
 
 
 class Reply(Exact):
@@ -24,15 +26,16 @@ async def probe(gateway: Gateway) -> tuple[bool, str]:
         instructions='Reply with the word "ready" in the field "reply".',
         material=[],
         answer_schema={},
-        most_output_tokens=100,
+        most_output_tokens=PURPOSES["probe"].most_output_tokens,
     )
     told = await asking(gateway, order, Reply)
     if isinstance(told, Ready):
-        return True, f"ready: {told.usage.input_tokens} + {told.usage.output_tokens} tokens"
+        return True, f"{told.model}, ready: {told.usage.input_tokens} + {told.usage.output_tokens} tokens"
     return False, f"not ready: {told}"
 
 
 if __name__ == "__main__":
-    works, line = asyncio.run(probe(HttpGateway(os.environ["GATEWAY_ORIGIN"])))
+    gateway = HttpGateway(os.environ["GATEWAY_ORIGIN"], secret(os.environ, "GATEWAY_TOKEN_FILE"))
+    works, line = asyncio.run(probe(gateway))
     print(line)
     sys.exit(0 if works else 1)

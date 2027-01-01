@@ -1,7 +1,8 @@
-"""The end of the wire where the provider is. One address, one kind of order."""
+"""The end of the wire where the provider is. One address, one kind of order, one proof of who asks."""
 
 import asyncio
 import logging
+from hmac import compare_digest
 
 from pydantic import ValidationError
 from starlette.applications import Starlette
@@ -16,10 +17,16 @@ MOST_AT_ONCE = 8
 log = logging.getLogger(__name__)
 
 
-def create_app(gateway: Gateway, most_at_once: int = MOST_AT_ONCE) -> Starlette:
+def create_app(gateway: Gateway, proof: str, most_at_once: int = MOST_AT_ONCE) -> Starlette:
     places = asyncio.Semaphore(most_at_once)
 
+    expected = f"Bearer {proof}".encode()
+
     async def ask(request: Request) -> Response:
+        if not compare_digest(request.headers.get("authorization", "").encode(), expected):
+            # Nothing is read, and no place is taken: each order is paid for.
+            log.warning("who asks did not prove it")
+            return _code(401, "who_asks")
         if places.locked():
             # Before anything is read: who asks knows that nothing was sent.
             return _code(503, "busy")

@@ -20,6 +20,7 @@ from learniverse.ai.gateway.doorkeeper import PURPOSES, Doorkeeper
 from tests.fakes.provider import REQUEST, FakeProvider, order
 
 type Said = Callable[[httpx2.Request], httpx2.Response]
+PROOF = "a-false-proof-of-who-asks-for-tests"
 GOOD_OUTCOME = {"state": "ok", "text": "{}", "usage": {"input_tokens": 1, "output_tokens": 1}}
 GOOD = {
     "request_id": str(REQUEST),
@@ -36,12 +37,14 @@ def wired(app: Starlette) -> httpx2.ASGITransport:
 
 def across(provider: FakeProvider | FixtureProvider, asked: Order | None = None) -> Answer:
     """Through the real server."""
-    wire = wired(create_app(Doorkeeper(provider, PURPOSES)))
-    return asyncio.run(HttpGateway("http://gateway:8000", wire).ask(asked or order()))
+    wire = wired(create_app(Doorkeeper(provider, PURPOSES), PROOF))
+    return asyncio.run(HttpGateway("http://gateway:8000", PROOF, wire).ask(asked or order()))
 
 
 def told(said: Said, seconds: float = 5) -> Answer:
-    return asyncio.run(HttpGateway("http://gateway:8000", httpx2.MockTransport(said), seconds).ask(order()))
+    return asyncio.run(
+        HttpGateway("http://gateway:8000", PROOF, httpx2.MockTransport(said), seconds).ask(order())
+    )
 
 
 def says(body: object, status: int = 200, encoding: str = "identity") -> Said:
@@ -58,9 +61,14 @@ def raises(error: Exception) -> Said:
     return said
 
 
-def post(content: bytes, **headers: str) -> httpx2.Response:
+def post(
+    content: bytes, proof: str | None = f"Bearer {PROOF}", provider: FakeProvider | None = None
+) -> httpx2.Response:
+    provider = provider or FakeProvider()
+    headers = {b"authorization": proof.encode()} if proof is not None else {}
+
     async def send() -> httpx2.Response:
-        wire = wired(create_app(Doorkeeper(FakeProvider(), PURPOSES)))
+        wire = wired(create_app(Doorkeeper(provider, PURPOSES), PROOF))
         async with httpx2.AsyncClient(transport=wire, base_url="http://gateway:8000") as client:
             return await client.post("/ask", content=content, headers=headers)
 
@@ -113,6 +121,56 @@ def test_what_is_not_an_order_is_refused_without_repeating_it(content: bytes) ->
     assert (answer.status_code, answer.json()) == (422, {"code": "invalid"})
 
 
+@pytest.mark.parametrize(
+    "proof",
+    [
+        None,
+        "",
+        PROOF,
+        "Bearer",
+        "Bearer ",
+        f"Basic {PROOF}",
+        f"Bearer {PROOF}x",
+        f"Bearer {PROOF[:-1]}",
+        f"Bearer {PROOF.upper()}",
+        "Bearer é",
+    ],
+)
+def test_an_order_without_the_proof_is_not_even_read(proof: str | None) -> None:
+    provider = FakeProvider()
+    for content in (order().model_dump_json().encode(), b" " * (MOST_BYTES + 1)):
+        answer = post(content, proof, provider)
+        assert (answer.status_code, answer.json()) == (401, {"code": "who_asks"})
+    assert provider.received == []
+
+
+def test_who_does_not_prove_takes_no_place() -> None:
+    async def both() -> None:
+        wire = wired(create_app(Doorkeeper(FakeProvider(seconds=0.1), PURPOSES), PROOF, most_at_once=1))
+        known, stranger = (HttpGateway("http://gateway:8000", one, wire) for one in (PROOF, PROOF + "x"))
+        first = asyncio.create_task(known.ask(order()))
+        await asyncio.sleep(0.03)
+        assert (await stranger.ask(order())).outcome == Unavailable(reason="not_allowed"), "and not busy"
+        assert (await first).outcome.state == "ok"
+
+    asyncio.run(both())
+
+
+def test_a_wrong_proof_is_told_as_nothing_done() -> None:
+    answer = told(says({"code": "who_asks"}, 401))
+    assert (answer.request_id, answer.outcome) == (REQUEST, Unavailable(reason="not_allowed"))
+    assert told(says({"code": "other"}, 401)).outcome == Unknown()
+
+
+def test_the_health_of_the_gateway_needs_no_proof_and_says_nothing() -> None:
+    async def health() -> httpx2.Response:
+        wire = wired(create_app(Doorkeeper(FakeProvider(), PURPOSES), PROOF))
+        async with httpx2.AsyncClient(transport=wire, base_url="http://gateway:8000") as client:
+            return await client.get("/health")
+
+    assert (asyncio.run(health())).json() == {}
+
+
 def test_an_order_that_is_too_large_is_refused() -> None:
     assert post(b" " * (MOST_BYTES + 1)).status_code == 413
     assert post(b" " * MOST_BYTES).status_code == 422
@@ -121,8 +179,8 @@ def test_an_order_that_is_too_large_is_refused() -> None:
 def test_too_many_at_once_are_told_that_nothing_was_done() -> None:
     async def together() -> list[str]:
         provider = FakeProvider(seconds=0.05)
-        wire = wired(create_app(Doorkeeper(provider, PURPOSES), most_at_once=2))
-        gateway = HttpGateway("http://gateway:8000", wire)
+        wire = wired(create_app(Doorkeeper(provider, PURPOSES), PROOF, most_at_once=2))
+        gateway = HttpGateway("http://gateway:8000", PROOF, wire)
         answers = await asyncio.gather(*(gateway.ask(order()) for _ in range(3)))
         answers.append(await gateway.ask(order()))
         assert len(provider.received) == 3
@@ -136,8 +194,8 @@ def test_too_many_at_once_are_told_that_nothing_was_done() -> None:
 
 def test_a_refusal_gives_its_place_back() -> None:
     async def twice() -> None:
-        wire = wired(create_app(Doorkeeper(FakeProvider(), PURPOSES), most_at_once=1))
-        gateway = HttpGateway("http://gateway:8000", wire)
+        wire = wired(create_app(Doorkeeper(FakeProvider(), PURPOSES), PROOF, most_at_once=1))
+        gateway = HttpGateway("http://gateway:8000", PROOF, wire)
         with pytest.raises(OrderRefused):
             await gateway.ask(order(purpose="lesson"))
         assert (await gateway.ask(order())).outcome.state == "ok"
@@ -188,7 +246,7 @@ def test_an_endless_answer_does_not_hold_who_asks() -> None:
 
 def test_who_asks_waits_longer_than_any_purpose() -> None:
     """Otherwise an answer that was paid for would arrive for nobody."""
-    assert HttpGateway("http://gateway:8000").seconds > max(one.seconds for one in PURPOSES.values())
+    assert HttpGateway("http://gateway:8000", PROOF).seconds > max(one.seconds for one in PURPOSES.values())
 
 
 class Gateway(BaseHTTPRequestHandler):
@@ -204,6 +262,6 @@ def test_an_order_never_goes_through_a_proxy_of_the_environment(monkeypatch: pyt
         Thread(target=server.serve_forever, daemon=True).start()
         for name in ("HTTP_PROXY", "http_proxy", "ALL_PROXY"):
             monkeypatch.setenv(name, "http://127.0.0.1:9")
-        there = HttpGateway(f"http://127.0.0.1:{server.server_port}")
+        there = HttpGateway(f"http://127.0.0.1:{server.server_port}", PROOF)
         assert asyncio.run(there.ask(order())).outcome.state == "ok"
         server.shutdown()

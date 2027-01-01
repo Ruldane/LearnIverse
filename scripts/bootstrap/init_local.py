@@ -15,6 +15,7 @@ LOCAL_SECRETS = (
     "identity_client_secret",
     "identity_demo_password",
     "session_key",
+    "gateway_token",
 )
 
 

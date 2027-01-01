@@ -1,0 +1,23 @@
+# Anthropic for real: its key, and a way out to the Internet, for the gateway only. Each call is paid.
+# Never by itself, and never in a check. See docs/ai/providers.md:
+# docker compose -f compose.yaml -f infra/compose/anthropic.yaml run --rm --build probe
+
+services:
+  gateway:
+    environment:
+      AI_PROVIDER: anthropic
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-6}
+      ANTHROPIC_API_KEY_FILE: /run/secrets/anthropic_api_key
+    secrets: [anthropic_api_key]
+    networks: [provider_net]
+
+networks:
+  provider_net:
+    ipam:
+      config:
+        - subnet: ${PROVIDER_SUBNET:-10.213.77.104/29}
+
+secrets:
+  anthropic_api_key:
+    # From the folder of compose.yaml, the first file.
+    file: .secrets/anthropic_api_key

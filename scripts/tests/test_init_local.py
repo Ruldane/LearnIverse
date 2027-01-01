@@ -30,6 +30,11 @@ def test_first_run_creates_settings_and_every_secret(root: Path) -> None:
     assert len(set(created.values())) == len(LOCAL_SECRETS)
 
 
+def test_the_proof_of_the_gateway_is_made_and_a_provider_key_never_is() -> None:
+    assert "gateway_token" in LOCAL_SECRETS
+    assert [name for name in LOCAL_SECRETS if "api_key" in name] == []
+
+
 def test_second_run_changes_no_byte(root: Path) -> None:
     init_local(root)
     (root / ".env").write_text("APP_ENV=test\n", encoding="utf-8")

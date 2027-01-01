@@ -19,9 +19,13 @@ class Code(Exact):
 
 class HttpGateway:
     def __init__(
-        self, origin: str, transport: httpx2.AsyncBaseTransport | None = None, seconds: float = SECONDS
+        self,
+        origin: str,
+        proof: str,
+        transport: httpx2.AsyncBaseTransport | None = None,
+        seconds: float = SECONDS,
     ) -> None:
-        self._origin, self._transport, self.seconds = origin, transport, seconds
+        self._origin, self._proof, self._transport, self.seconds = origin, proof, transport, seconds
 
     async def ask(self, order: Order) -> Answer:
         """Once. Raise `OrderRefused`."""
@@ -43,7 +47,11 @@ class HttpGateway:
     async def _send(self, order: Order) -> tuple[int, bytes]:
         """No more than `MOST_BYTES`, whatever is sent."""
         said = bytearray()
-        headers = {"Accept-Encoding": "identity", "Content-Type": "application/json"}
+        headers = {
+            "Accept-Encoding": "identity",
+            "Authorization": f"Bearer {self._proof}",
+            "Content-Type": "application/json",
+        }
         async with (
             httpx2.AsyncClient(transport=self._transport, timeout=self.seconds, trust_env=False) as client,
             client.stream(
@@ -64,6 +72,8 @@ def _not_done(request_id: UUID, status: int, code: str) -> Answer:
         raise OrderRefused(code)
     if (status, code) == (503, "busy"):
         return _nobody(request_id, Unavailable(reason="busy"))
+    if (status, code) == (401, "who_asks"):
+        return _nobody(request_id, Unavailable(reason="not_allowed"))
     return _nobody(request_id, Unknown())
 
 

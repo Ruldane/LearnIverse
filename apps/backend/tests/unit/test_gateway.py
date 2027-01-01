@@ -195,7 +195,7 @@ def ready(outcome: Outcome) -> object:
 
 def test_an_answer_of_the_right_shape_is_ready_to_use() -> None:
     told = ready(Ok(text='{"reply":"ready"}', usage=USAGE))
-    assert told == Ready(Reply(reply="ready"), USAGE)
+    assert told == Ready(Reply(reply="ready"), USAGE, "fake/1")
 
 
 @pytest.mark.parametrize(

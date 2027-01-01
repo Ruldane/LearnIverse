@@ -20,8 +20,9 @@ class Purpose:
     seconds: float
 
 
-# `probe` is for who runs the application. T12 adds the first one that helps a child.
-PURPOSES: Mapping[str, Purpose] = {"probe": Purpose(most_letters=2_000, most_output_tokens=100, seconds=20)}
+# `probe` is for who runs the application. What a model thinks counts as written, so it needs room.
+# T12 adds the first one that helps a child.
+PURPOSES: Mapping[str, Purpose] = {"probe": Purpose(most_letters=2_000, most_output_tokens=1_000, seconds=60)}
 
 
 class Doorkeeper:

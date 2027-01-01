@@ -42,7 +42,7 @@ application. It runs `roles.sql` twice, because an operator can do so.
 docker compose run --rm --build probe
 ```
 
-`probe` asks the real [gateway](../ai/gateway.md), over its network, and prints `ready: 0 + 0 tokens`. The provider is invented: no key and no cost.
+`probe` asks the real [gateway](../ai/gateway.md), over its network, and prints `fixture/1, ready: 0 + 0 tokens`. The provider is invented: no key and no cost.
 
 ## Extractor
 

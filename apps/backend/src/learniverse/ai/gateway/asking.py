@@ -22,6 +22,7 @@ from learniverse.ai.gateway.contracts import (
 class Ready[T: BaseModel]:
     value: T
     usage: Usage
+    model: str
 
 
 @dataclass(frozen=True)
@@ -44,7 +45,7 @@ async def asking[T: BaseModel](gateway: Gateway, order: Order, kind: type[T]) ->
     if not isinstance(answer.outcome, Ok):
         return answer.outcome
     try:
-        return Ready(kind.model_validate_json(answer.outcome.text), answer.outcome.usage)
+        return Ready(kind.model_validate_json(answer.outcome.text), answer.outcome.usage, answer.model)
     except ValidationError as error:
         return Misshapen(_wrong(error, schema), answer.outcome.usage)
 

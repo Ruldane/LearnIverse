@@ -5,9 +5,28 @@ and [ADR 0040](../adr/0040-a-refusal-keeps-its-name.md).
 
 | Name | State | Code |
 |---|---|---|
-| `fixture` | The only one that can be started. Invented, free | `adapters/providers/fixture.py` |
-| `anthropic` | Written and tested against a false network. No key reaches it before T11-e | `adapters/providers/anthropic.py` |
+| `fixture` | The usual one. Invented, free, without a key or a way out | `adapters/providers/fixture.py` |
+| `anthropic` | Works. First real call on 2027-01-01. Started with a second file | `adapters/providers/anthropic.py` |
 | `openai` | Written and tested against a false network. No key exists | `adapters/providers/openai.py` |
+
+## Start Anthropic
+
+Each call is paid. Nothing else starts it: no check, and not the usual command. Decision: [ADR 0041](../adr/0041-the-key-comes-with-a-second-file.md).
+
+1. Put the key, alone on one line, in `.secrets/anthropic_api_key`. Git ignores it. Set a spending limit for it at Anthropic.
+2. Ask one question that holds nothing about anybody. It takes about 250 tokens and costs at most 2 cents:
+
+```bash
+docker compose -f compose.yaml -f infra/compose/anthropic.yaml run --rm --build probe
+```
+
+It prints `claude-opus-5-6, ready: 238 + 12 tokens`. `fixture/1` instead means that the second file was not taken.
+
+3. To go back: `docker compose run --rm probe`. The gateway is made again, without the key and without the way out.
+
+To change the key: replace the file, run the command of step 2, then withdraw the old key at Anthropic.
+`ANTHROPIC_MODEL` in `.env` chooses a model of the list `TRIED` in `entrypoints/gateway.py`. To add one: read what it changes, add it, and ask it
+the question above.
 
 Both are asked once, at one address, with the key in one header. `tests/unit/test_providers.py` holds what is the same for both: a new provider is
 one more case there.
@@ -65,6 +84,7 @@ What it writes in its cache has a price of its own, higher than the input: to co
 The log of the gateway has one line, such as `anthropic: 400 invalid_request_error, req_...`. It never has the message, which can repeat words of the
 order. The number that starts with `req_` finds the request in the console of Anthropic.
 
+- `not_allowed` and no line of a provider: `who asks did not prove it`. Both sides read `.secrets/gateway_token`: start them again.
 - `not_allowed`: the key, the payment, the name of the model, or the monthly limit of the account.
 - `not_accepted`: first look at the spending limit that you set at Anthropic, because reaching it gives this answer too. Then at the shape of
   the answer: no recursion, and a list of `minItems` 0 or 1.

@@ -18,7 +18,10 @@ services:
   gateway:
     <<: *backend
     environment:
-      AI_PROVIDER: ${AI_PROVIDER:-fixture}
+      # The invented provider. A real one comes with its key and its way out, in anthropic.yaml.
+      AI_PROVIDER: fixture
+      GATEWAY_TOKEN_FILE: /run/secrets/gateway_token
+    secrets: [gateway_token]
     command: ["python", "-m", "learniverse.entrypoints.gateway"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
@@ -32,6 +35,8 @@ services:
     <<: *backend
     environment:
       GATEWAY_ORIGIN: http://gateway:8000
+      GATEWAY_TOKEN_FILE: /run/secrets/gateway_token
+    secrets: [gateway_token]
     command: ["python", "-m", "learniverse.entrypoints.probe"]
     depends_on:
       gateway:
@@ -44,3 +49,8 @@ networks:
     ipam:
       config:
         - subnet: ${GATEWAY_SUBNET:-10.213.77.96/29}
+
+# Who asks proves it with this one. Made by `bootstrap init`.
+secrets:
+  gateway_token:
+    file: ../../.secrets/gateway_token

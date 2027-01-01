@@ -44,5 +44,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0038](0038-a-call-is-written-before-it-is-sent.md) | A call is written before it is sent, and counts at its most until its price is known | Accepted |
 | [0039](0039-the-habits-of-a-library-are-turned-off.md) | The habits of a provider's library are turned off | Accepted |
 | [0040](0040-a-refusal-keeps-its-name.md) | A refusal keeps its name, whatever its form | Accepted |
+| [0041](0041-the-key-comes-with-a-second-file.md) | The key and the way out come with a second file | Accepted |
 
 Template: [0000-template.md](0000-template.md).
