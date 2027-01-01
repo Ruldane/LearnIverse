@@ -35,8 +35,12 @@ test(
       /profiles\/.+\/programs$/.test(response.url()),
     )
     await page.goto('/programs')
-    await expect(program).toHaveValue('fr-ce1')
+    // The first child of the family is shown. Another test may have added one before Leo.
     const address = (await answers).url()
+    const first = await child.inputValue()
+    await child.selectOption('Leo')
+    await expect(program).toHaveValue('fr-ce1')
+    const addressOfLeo = address.replace(first, await child.inputValue())
     await child.selectOption('Mia')
     await expect(program).toHaveValue('')
     await program.selectOption('France: CM2')
@@ -51,7 +55,7 @@ test(
     await page.goto('/')
     await who(page).getByRole('button', { name: 'Open Leo', exact: true }).click()
     await expect(page.getByRole('link', { name: 'Back to the adult' })).toBeVisible()
-    for (const path of [address, '/api/v1/grades']) {
+    for (const path of [addressOfLeo, '/api/v1/grades']) {
       expect(await page.evaluate(async (to) => (await fetch(to)).status, path)).toBe(403)
     }
   },
