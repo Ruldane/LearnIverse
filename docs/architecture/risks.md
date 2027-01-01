@@ -15,7 +15,7 @@ Reviewed on 2026-12-31 against blueprint edition 1.0. A row leaves the table onl
 
 | Id | Severity | Risk | Early test |
 |---|---|---|---|
-| R5 | High | Filtering rights after an approximate vector search returns too few rows, or tempts someone to widen access | T10: exact search under row level security first. Index only after a recall comparison |
+| R5 | High | Filtering rights after an approximate vector search returns too few rows, or tempts someone to widen access | T10-a: exact search in the rows of the child, under row level security, without an index ([ADR 0033](../adr/0033-the-words-of-a-page-are-kept-in-the-same-transaction.md)). The same rule for vectors in T10-b. Index only after a recall comparison |
 | R6 | Medium | Keycloak and MCP: closed for clients on the same computer, proof in [T03-b](../tickets/T03/T03-b.md). Left: a client on a web site cannot sign in, and the password page does not name the application | With the first such client, or before a real family uses the application |
 | R7 | High | A provider call that times out may have been billed. Exactly once is impossible across a remote call | T11: durable receipt, and an explicit "unknown receipt" state instead of a silent retry |
 | R8 | Medium | The Deep Agents SDK adds default capabilities such as a general purpose subagent and a file system | T17: startup probe that lists effective tools per role and refuses to start on an unexpected one |

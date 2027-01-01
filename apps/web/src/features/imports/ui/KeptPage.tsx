@@ -4,7 +4,9 @@ import { save } from '../../../shared/files/save'
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Locale } from '../../../shared/i18n/locale'
 import { readPage, type Kept } from '../api/documents'
+import type { FoundPage } from '../api/search'
 import { useKeptPicture } from '../model/useKeptPicture'
+import { FoundPages, type At } from './FoundPages'
 import { Picture } from './Picture'
 
 type Asked = 'nothing' | 'see' | 'download' | 'failed'
@@ -13,14 +15,16 @@ type Asked = 'nothing' | 'see' | 'download' | 'failed'
 export function KeptPage(props: {
   folder: string
   page: Kept
+  /** When somebody searched: its pages that hold the words. */
+  found: readonly FoundPage[] | undefined
   /** Its text lies on the mat. */
   open: boolean
-  read: () => void
+  read: (at?: At) => void
   erase: () => Promise<void>
 }) {
   const { locale, texts } = useI18n()
   const { folder: words } = texts.pages
-  const { folder, page, open, read, erase } = props
+  const { folder, page, found, open, read, erase } = props
   const [asked, setAsked] = useState<Asked>('nothing')
   const [sure, setSure] = useState(false)
   const id = useId()
@@ -49,6 +53,7 @@ export function KeptPage(props: {
         <strong>{words.kinds[page.kind]}</strong>, {day.format(new Date(page.added_at))},{' '}
         {weight(page.size, locale)}
       </p>
+      {found && <FoundPages found={found} of={id} open={read} />}
       {sure ? (
         <Sure yes={erase} no={() => setSure(false)} />
       ) : (
@@ -63,7 +68,7 @@ export function KeptPage(props: {
             id={`${id}text`}
             aria-labelledby={`${id}text ${id}`}
             aria-expanded={open}
-            onClick={read}
+            onClick={() => read()}
           >
             {words.text}
           </button>

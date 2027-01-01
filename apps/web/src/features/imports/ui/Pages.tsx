@@ -8,6 +8,7 @@ import { useFolder } from '../model/useFolder'
 import { useSending, type Make, type Said } from '../model/useSending'
 import { EmptyMat } from './EmptyMat'
 import { Folder } from './Folder'
+import type { At } from './FoundPages'
 import { OnTheMat } from './OnTheMat'
 import { TextOfPage } from './TextOfPage'
 import { WithName } from './words'
@@ -28,8 +29,11 @@ export function Pages(props: { workspaceId: string; learners: readonly [Child, .
   const { pile, arrive, next } = usePile()
   const { say } = sending
   const drafts = useDrafts()
-  const [read, setRead] = useState<string>()
-  const open = known.pages?.find(({ id }) => id === read)
+  const [read, setRead] = useState<{ id: string; at: At | undefined; time: number }>()
+  const open = known.pages?.find(({ id }) => id === read?.id)
+  // Each time is a new one: the same place asked again brings the person back to it.
+  const readAt = (id: string, at?: At) =>
+    drafts.leave(() => setRead((before) => ({ id, at, time: (before?.time ?? 0) + 1 })))
   const choose = (id: string) =>
     drafts.leave(() => {
       say(undefined)
@@ -47,7 +51,8 @@ export function Pages(props: { workspaceId: string; learners: readonly [Child, .
     <div className="desk-of-pages">
       {open && (
         <TextOfPage
-          key={open.id}
+          key={read?.time}
+          at={read?.at}
           folder={folder}
           page={open}
           waiting={pile.length}
@@ -72,7 +77,7 @@ export function Pages(props: { workspaceId: string; learners: readonly [Child, .
           name={child.alias}
           known={known}
           open={open?.id}
-          read={(id) => id !== open?.id && drafts.leave(() => setRead(id))}
+          read={(id, at) => (at || id !== open?.id) && readAt(id, at)}
         />
       </div>
     </div>

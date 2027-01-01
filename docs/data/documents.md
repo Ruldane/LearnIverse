@@ -12,6 +12,7 @@ Fictional documents only until risk R13 of [risks](../architecture/risks.md) is 
 | `POST D` | 201 and the document. The body is the file, `Content-Type` its type. The same file again gives the same document |
 | `GET D/{id}/content` | The file, to download. 404 `no_such_document` |
 | `DELETE D/{id}` | 204, even when there was nothing |
+| `POST D/search` | The pages that hold some words. See [Find a page](#find-a-page) |
 
 All of them: 401 `not_signed_in`, 403 `adult_only` for a child, 404 `no_such_profile`.
 
@@ -101,6 +102,27 @@ A browser does not open a PDF here. The extractor draws each page when it reads 
 - A line is 1 to 5,000 characters. Line breaks become spaces, and invisible characters are taken away.
 - To put a line back, send what was read. Only the last correction is kept, without who wrote it.
 - An adult can correct after another one without a warning when they saw the other text. That is the intent.
+
+## Find a page
+
+`POST D/search` with `{ "words": "gâteau 1/6" }`. Nothing is changed by it: the words are in the body because an address is written in logs.
+Why it is built this way: [ADR 0033](../adr/0033-the-words-of-a-page-are-kept-in-the-same-transaction.md).
+
+```json
+{
+  "found": [{"document_id": "…", "page": 1, "lines": [{"line": 2, "text": "Léa partage un gâteau : 1/6 ?"}]}],
+  "more": false, "unread": 1
+}
+```
+
+- All the words must be on one page, in any order. What has no space inside, such as `1/6` or `l'heure`, is searched as it stands.
+- Capitals and accents do not count. Plurals and other forms are found in French and in English. Other languages: the exact word.
+- 20 pages at most, the best first, then `more`. Three lines at most for a page, as they are after the corrections, and none when the
+  words stand across several lines. `page` and `line` count from 0.
+- `unread` counts the documents of the child that have no text. They were not searched.
+- 422 `no_words` without a letter or a number, 422 `invalid_request` over 200 letters. The other refusals are those of the documents.
+- Not found: a part of a word, a word cut at the end of a line, a word that was read badly and not corrected, a word after the first
+  50,000 letters of a page, and most words in Chinese or Japanese.
 
 When readings wait for long: `docker compose logs worker extractor`. Each line says a type, a size, a duration and a code, never a word of
 the page.

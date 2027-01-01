@@ -60,6 +60,26 @@ every screen. Compared structures: see [T08-d](../tickets/T08/T08-d.md).
 | No line on the page | That nothing was read, and the two usual reasons |
 | A line without an answer | What was written stays, with "Try again" |
 
+## Find a page
+
+The search is on the folder itself. It takes out of it what does not hold the words, and nothing else opens.
+
+Two structures were compared. A list of results beside the folder shows the same documents twice, and "Erase" or "Text" only in one of them.
+The folder that gets thinner keeps one place for each document. The second one was chosen.
+
+| Moment | What the person sees |
+|---|---|
+| Before | One field, and that all the words must be on the same page |
+| Found | The documents that hold them, the best first. Under each one, the lines beside a strip of yellow marker, and "Open page 3" |
+| Opened | The text at that page. The line has the keyboard and the marker, and comes back when the strips push it down |
+| Nothing found | That no page that was read holds them. Never "there is no such page" |
+| Some documents have no text | How many, and how to have them read, whether something was found or not |
+| No letter, not allowed, no clear answer | One sentence each. The words stay, and the whole folder is there |
+
+- "Show every document" brings the folder back, and the keyboard goes to the field.
+- An answer is never shown after another question, nor for another child.
+- The lines are those of the moment when the question was asked. A correction made since is seen after asking again.
+
 ## States
 
 | State | What the person sees |

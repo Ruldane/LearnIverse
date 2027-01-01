@@ -23,6 +23,7 @@ class FakeExtractor:
         self.received: list[tuple[Kind, bytes]] = []
         self.refuses: Unreadable | None = None
         self.stopped = False
+        self.pages = PAGES
         self.meanwhile: Callable[[], object] = lambda: None
 
     async def read(self, kind: Kind, content: bytes) -> Opened:
@@ -32,4 +33,4 @@ class FakeExtractor:
             raise Unavailable("extractor")
         if self.refuses:
             raise CannotRead(self.refuses)
-        return Opened(PAGES, [None, PICTURE])
+        return Opened(self.pages, [PICTURE if page == 1 else None for page in range(len(self.pages))])

@@ -1,3 +1,8 @@
+/* What was found is beside a strip of yellow marker, in the folder and in the text. */
+.desk-of-pages {
+  --marker: #ffd15c;
+}
+
 /* A folder of thin cardboard with a tab for each child. The one that is open has the colour of its tab. */
 .folders {
   --card: #ffdf8e;
@@ -111,4 +116,66 @@
   margin-top: 0.5rem;
   padding-inline-start: 0.75rem;
   border-inline-start: 4px solid var(--red);
+}
+
+/* A label stuck on the folder, where somebody writes what they look for. */
+.folder form {
+  margin-bottom: 1.25rem;
+}
+
+.folder form label {
+  font-weight: 700;
+}
+
+.folder form p {
+  margin-block: 0.25rem 0.5rem;
+}
+
+.asked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.asked input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  min-height: 3rem;
+  padding-inline: 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem var(--print);
+}
+
+.folder .found-pages {
+  display: grid;
+  margin-block: 0.5rem 0.75rem;
+  padding: 0;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.folder .found-pages li,
+.folder .found-pages li:nth-child(even) {
+  margin: 0;
+  padding: 0 0 0 0.75rem;
+  border-inline-start: 0.5rem solid var(--marker);
+  box-shadow: none;
+}
+
+.found-pages p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-block: 0 0.25rem;
+  -webkit-box-orient: vertical;
+  font: 1rem / 1.5 var(--print);
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+
+.text-of-page .found {
+  border-inline-start: 0.5rem solid var(--marker);
+  scroll-margin-block: 4rem;
 }

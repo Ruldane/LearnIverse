@@ -65,7 +65,10 @@ This is the goal. The next section is the truth.
 | A child compares unit fractions, gets paper strips after a difficulty or when they ask, stops and finds the lesson again | ✅ Works, eight questions, no teacher has reviewed them |
 | An adult reads what each child did in the lesson, as facts, and the child is told | ✅ Works, no level and no advice |
 | One worksheet to print or download as a PDF, on A4 or Letter, and its answer key for an adult only | ✅ Works, no teacher has reviewed them |
-| Other lessons and worksheets, photos, any AI | ⬜ Not written |
+| An adult keeps photos and PDFs from school for one child, has their text read on this computer, and corrects it line by line | ✅ Works, no backup yet, so fictional documents only |
+| An adult finds a page of one child by its words, and the text opens at the line | ✅ Works |
+| An adult sees where four official programs ask for what the lesson teaches | ✅ Works, no teacher has reviewed it |
+| Other lessons and worksheets, search by meaning, any AI that writes | ⬜ Not written |
 
 [docs/status.md](docs/status.md) is the only place that says "done", always with evidence that can be replayed.
 

@@ -41,6 +41,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `content.readings` | ingest | `api`, for the adults of the family only. It adds an empty one, `worker` writes the text once. See [documents](documents.md#read-the-text) | With the document |
 | `content.reading_pictures` | ingest | `api`, for the adults of the family only. `worker` writes them once, before the text. See [documents](documents.md#the-picture-of-a-page) | With the document |
 | `content.corrections` | ingest | `api`, for the adults of the family only. One for each line, replaced by the next one. See [documents](documents.md#correct-a-line) | With the document |
+| `search.pages` | retrieval | `api`, for the adults of the family only. Two triggers write it, in the transaction that writes a text or a correction. See [documents](documents.md#find-a-page) | With the document |
 | `exports.files` | exports | `api`, for whoever is signed in. An answer key is hidden from a child. Names nobody, see [ADR 0026](../adr/0026-a-file-is-kept-for-its-document.md) | Given for one day, then erased when the next file is kept |
 | `assessment.explanations` | assessment | `api`, `mcp`, for the child of the session. Added, never changed. The same adults read it | With the profile |
 

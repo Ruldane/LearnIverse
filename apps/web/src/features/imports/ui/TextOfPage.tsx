@@ -6,18 +6,21 @@ import type { Reading } from '../api/readings'
 import type { Drafts } from '../model/useDrafts'
 import { useKeptPicture } from '../model/useKeptPicture'
 import { useReading } from '../model/useReading'
+import type { At } from './FoundPages'
 import { ReadLine } from './ReadLine'
 
 /** A kept page comes back on the mat, cut in strips, with what was read under each of them. */
 export function TextOfPage(props: {
   folder: string
   page: Kept
+  /** Where to open it, when words were found there. */
+  at: At | undefined
   waiting: number
   drafts: Drafts
   close: () => void
 }) {
   const { text: words, folder: kept } = useI18n().texts.pages
-  const { folder, page, waiting, drafts, close } = props
+  const { folder, page, at, waiting, drafts, close } = props
   const { reading, again, correct } = useReading(folder, page.id)
   const place = useRef<HTMLElement>(null)
   useEffect(() => place.current?.focus(), [])
@@ -37,7 +40,7 @@ export function TextOfPage(props: {
       {reading === null && <Problem text={words.unknown} again={again} />}
       {reading?.state === 'failed' && <Failure code={reading.failure} again={again} />}
       {reading?.state === 'completed' && (
-        <Sheets {...{ folder, page, drafts, correct }} reading={reading} />
+        <Sheets {...{ folder, page, drafts, correct }} start={at} reading={reading} />
       )}
     </section>
   )
@@ -82,11 +85,16 @@ interface Shown {
 }
 
 /** One page of the document at a time: a booklet can have 150. */
-function Sheets(props: Shown) {
+function Sheets({ start, ...props }: Shown & { start: At | undefined }) {
   const { text: words } = useI18n().texts.pages
-  const [at, setAt] = useState(0)
+  const [at, setAt] = useState(start?.page ?? 0)
+  const [turned, setTurned] = useState(false)
   const { length } = props.reading.pages
-  const turn = (to: number) => props.drafts.leave(() => setAt(to))
+  const turn = (to: number) =>
+    props.drafts.leave(() => {
+      setTurned(true)
+      setAt(to)
+    })
   return (
     <>
       {length > 1 && (
@@ -103,12 +111,13 @@ function Sheets(props: Shown) {
         </nav>
       )}
       {/* Another page is another sheet: no strip of this one stays above its words. */}
-      <Sheet key={at} {...props} at={at} />
+      <Sheet key={at} {...props} at={at} found={turned ? undefined : start?.line} />
     </>
   )
 }
 
-function Sheet({ folder, page, reading, drafts, correct, at }: Shown & { at: number }) {
+function Sheet(props: Shown & { at: number; found: number | undefined }) {
+  const { folder, page, reading, drafts, correct, at, found } = props
   const { text: words, folder: kept } = useI18n().texts.pages
   const picture = useKeptPicture(folder, page, { reading: reading.id, at })
   const [wide, measure] = useWidth()
@@ -130,6 +139,7 @@ function Sheet({ folder, page, reading, drafts, correct, at }: Shown & { at: num
                 key={number}
                 name={`${at}/${number}`}
                 number={number + 1}
+                found={number === found}
                 line={line}
                 picture={wide && picture !== 'none' ? picture : undefined}
                 wide={wide}

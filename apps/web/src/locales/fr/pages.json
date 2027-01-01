@@ -64,6 +64,21 @@
     "erased": "C’est effacé.",
     "notErased": "Il n’y a pas eu de réponse claire. Voici ce qui est gardé maintenant."
   },
+  "search": {
+    "label": "Retrouver une page par ses mots",
+    "hint": "Tous les mots doivent être sur la même page.",
+    "go": "Chercher",
+    "all": "Montrer tous les documents",
+    "searching": "Recherche…",
+    "found": "Pages trouvées : {count}.",
+    "more": "Plus de {count} pages trouvées. Voici les premières. Ajoutez un mot pour en trouver moins.",
+    "nothing": "Aucune page lue ne contient tous ces mots.",
+    "unread": "Documents sans texte, donc pas cherchés : {count}. Pour en faire lire un, appuyez sur « Texte ».",
+    "noWords": "Écrivez au moins une lettre ou un chiffre.",
+    "lost": "Il n’y a pas eu de réponse claire. Vos mots sont encore là : réessayez dans un moment.",
+    "closed": "Cette recherche est impossible maintenant. Rechargez la page et vérifiez que vous êtes connecté en tant qu’adulte.",
+    "open": "Ouvrir la page {page}"
+  },
   "text": {
     "title": "Le texte de cette page",
     "close": "Fermer le texte",
