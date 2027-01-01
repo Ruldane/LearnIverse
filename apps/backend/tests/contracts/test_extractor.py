@@ -11,7 +11,7 @@ import pytest
 
 from learniverse.kernel.errors import Unavailable
 from learniverse.modules.ingest.adapters.extractor import HttpExtractor
-from learniverse.modules.ingest.public import CannotRead, Line
+from learniverse.modules.ingest.public import CannotRead, Line, Opened
 
 type Answer = Callable[[httpx2.Request], httpx2.Response]
 LINE: dict[str, Any] = {
@@ -25,16 +25,23 @@ LINE: dict[str, Any] = {
 }
 
 
-def ask(answer: Answer, **limits: float) -> list[list[Line]]:
-    async def once() -> list[list[Line]]:
+def ask(answer: Answer, **limits: float) -> Opened:
+    async def once() -> Opened:
         extractor = HttpExtractor("http://extractor:8000", httpx2.MockTransport(answer), **limits)
         return await extractor.read("image/png", b"\x89PNG")
 
     return asyncio.run(once())
 
 
-def says(pages: object, status: int = 200) -> Answer:
-    return lambda _: httpx2.Response(status, json={"pages": pages})
+def told(pages: object, *pictures: bytes, sizes: object = None) -> bytes:
+    """One line, then the pictures. Without a picture, each page says 0."""
+    none = [0] * len(pages) if isinstance(pages, list) else []
+    sizes = sizes if sizes is not None else [len(picture) for picture in pictures] or none
+    return json.dumps({"pages": pages, "pictures": sizes}).encode() + b"\n" + b"".join(pictures)
+
+
+def says(pages: object, *pictures: bytes, sizes: object = None) -> Answer:
+    return lambda _: httpx2.Response(200, content=told(pages, *pictures, sizes=sizes))
 
 
 def test_it_sends_the_file_and_nothing_about_the_child() -> None:
@@ -42,9 +49,9 @@ def test_it_sends_the_file_and_nothing_about_the_child() -> None:
 
     def answer(request: httpx2.Request) -> httpx2.Response:
         seen.append(request)
-        return httpx2.Response(200, json={"pages": [[LINE], []]})
+        return says([[LINE], []])(request)
 
-    assert ask(answer) == [[Line(**LINE)], []]
+    assert ask(answer) == Opened([[Line(**LINE)], []], [None, None])
     [request] = seen
     assert (request.method, str(request.url)) == ("POST", "http://extractor:8000/read")
     assert request.content == b"\x89PNG"
@@ -54,12 +61,12 @@ def test_it_sends_the_file_and_nothing_about_the_child() -> None:
 
 
 class Endless(httpx2.AsyncByteStream):
-    """It stops by itself after 50 MB, so that a missing limit fails and does not fill the memory."""
+    """It stops by itself after 100 MB, so that a missing limit fails and does not fill the memory."""
 
     sent = 0
 
     async def __aiter__(self) -> AsyncIterator[bytes]:
-        while self.sent < 50:
+        while self.sent < 100:
             self.sent += 1
             yield b" " * 1_000_000
 
@@ -68,11 +75,11 @@ def test_an_answer_without_end_is_not_received() -> None:
     endless = Endless()
     with pytest.raises(CannotRead):
         ask(lambda _: httpx2.Response(200, stream=endless))
-    assert endless.sent == 11
+    assert endless.sent == 61
 
 
 def test_an_answer_that_grows_once_opened_is_refused() -> None:
-    small = gzip.compress(json.dumps({"pages": [[LINE]]}).encode())
+    small = gzip.compress(told([[LINE]]))
     with pytest.raises(CannotRead):
         ask(lambda _: httpx2.Response(200, content=small, headers={"content-encoding": "gzip"}))
 
@@ -158,8 +165,8 @@ def test_an_answer_that_is_not_lines_on_a_page_is_refused(change: dict[str, obje
         says([[LINE] * 5001]),
         says("text"),
         lambda _: httpx2.Response(200, content=b"<html>"),
-        lambda _: httpx2.Response(200, content=b" " * 10_000_001),
-        lambda _: httpx2.Response(200, content=b'{"pages": [[{"text": NaN}]]}'),
+        lambda _: httpx2.Response(200, content=told([[LINE]])[:-1] + b" " * 10_000_000 + b"\n"),
+        lambda _: httpx2.Response(200, content=b'{"pages": [[{"text": NaN}]], "pictures": [0]}\n'),
         lambda _: httpx2.Response(422, json={"code": "Leo Martin"}),
         lambda _: httpx2.Response(422, content=b"no"),
     ],

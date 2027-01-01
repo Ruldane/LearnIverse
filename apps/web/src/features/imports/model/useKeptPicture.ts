@@ -1,27 +1,38 @@
 import { useEffect, useState } from 'react'
 
-import { readPage, type Kept } from '../api/documents'
+import { readDrawn, readPage, type Kept } from '../api/documents'
 import { opened } from './picture'
 
-/** The picture of a kept page: undefined while it comes, null when it cannot be opened or is a PDF. */
-export function useKeptPicture(folder: string, page: Kept): ImageBitmap | null | undefined {
-  const pdf = page.kind === 'application/pdf'
-  const [picture, setPicture] = useState<ImageBitmap | null>()
+/** Undefined while it comes, null when it cannot be opened now, 'none' when the server has no picture of it. */
+export type Seen = ImageBitmap | 'none' | null | undefined
+
+/** The picture of a kept photo, or of one page of the text that was read in a PDF. */
+export function useKeptPicture(
+  folder: string,
+  page: Kept,
+  drawn?: { reading: string; at: number },
+): Seen {
+  const [picture, setPicture] = useState<Seen>()
+  const { reading, at } = drawn ?? {}
   useEffect(() => {
-    if (pdf) return
     const leaving = new AbortController()
     let found: ImageBitmap | null = null
-    void readPage(folder, page, leaving.signal)
-      .then((file) => file && opened(file.content))
-      .then((open) => {
-        found = open
-        if (leaving.signal.aborted) open?.close()
-        else setPicture(open)
-      })
+    const show = async () => {
+      const file =
+        page.kind === 'application/pdf' && reading !== undefined && at !== undefined
+          ? await readDrawn(folder, page, reading, at, leaving.signal)
+          : (await readPage(folder, page, leaving.signal))?.content
+      if (file === 'none') return 'none'
+      return (found = file ? await opened(file) : null)
+    }
+    void show().then((seen) => {
+      if (leaving.signal.aborted) found?.close()
+      else setPicture(seen)
+    })
     return () => {
       leaving.abort()
       found?.close()
     }
-  }, [folder, page, pdf])
-  return pdf ? null : picture
+  }, [folder, page, reading, at])
+  return picture
 }

@@ -49,7 +49,8 @@ every screen. Compared structures: see [T08-d](../tickets/T08/T08-d.md).
   of the one before.
 - "Hard to read" is said under a score of 60. Above it nothing is promised: the page says that a mistake can look right.
 - A corrected line is blue like a pen, and says "Corrected."
-- The pages of a PDF are not shown yet: its text comes without strips, and the page says so.
+- A PDF is shown in strips too, from a picture that the server made of each page. The pictures come one page at a time, and turning the page
+  never leaves the strips of another one. Without a picture, the text stays and the page says to download the document.
 
 | State of the text | What the person sees |
 |---|---|

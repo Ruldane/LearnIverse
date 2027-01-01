@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 import { openMat } from './library'
 import { outOfScreen, signIn } from './person'
-import { printedPage } from './school-page'
+import { printedPage, printedPdf } from './school-page'
 
 // One after the other: the server takes one file at a time from one person, and one reading at a time.
 test.describe.configure({ mode: 'default' })
@@ -23,15 +23,39 @@ const row = (page: Page, number: number) =>
     .getByRole('listitem')
     .nth(number - 1)
 
-/** A printed page is kept for this child, then its text is asked for and read for real. */
-async function openText(page: Page, name: string) {
+/** A file is kept for this child, then its text is asked for and read for real. */
+async function openText(page: Page, name: string, file?: { mimeType: string; buffer: Buffer }) {
   const kept = await openMat(page, name)
-  const buffer = await printedPage(page, LINES)
-  await page.getByLabel('Choose files').setInputFiles({ name: 'x', mimeType: 'image/jpeg', buffer })
+  const sent = file ?? { mimeType: 'image/jpeg', buffer: await printedPage(page, LINES) }
+  await page.getByLabel('Choose files').setInputFiles({ name: 'x', ...sent })
   await page.getByRole('button', { name: `Keep it for ${name}` }).click()
   await kept.getByRole('button', { name: /^Text/ }).click()
   await expect(line(page, 1)).toBeVisible({ timeout: 25_000 })
   return kept
+}
+
+/** Each strip holds ink, and white paper above and under it. `red` counts the points of a red ink. */
+async function inkOf(page: Page) {
+  await expect(text(page).locator('canvas').first()).toBeVisible()
+  const found = []
+  for (const strip of await text(page).locator('canvas').all())
+    found.push(
+      await strip.evaluate((canvas: HTMLCanvasElement) => {
+        const { width, height } = canvas
+        const points = canvas.getContext('2d')?.getImageData(0, 0, width, height).data ?? []
+        let [ink, edge, red] = [0, 0, 0]
+        for (let y = 0; y < height; y += 1)
+          for (let x = 0; x < width; x += 1) {
+            const at = (y * width + x) * 4
+            if ((points[at + 1] ?? 255) >= 120) continue
+            ink += 1
+            if (y === 0 || y === height - 1) edge += 1
+            if ((points[at] ?? 0) > 150) red += 1
+          }
+        return { ink, edge, red }
+      }),
+    )
+  return found
 }
 
 test(
@@ -41,21 +65,7 @@ test(
     const kept = await openText(page, 'Alba')
     await expect(text(page).getByRole('textbox')).toHaveCount(LINES.length)
     await expect(line(page, 1)).toHaveValue('Exercise 4. Sharing a cake.')
-    // Each strip holds ink, and white paper above and under it.
-    for (const strip of await text(page).locator('canvas').all()) {
-      const { ink, edge } = await strip.evaluate((canvas: HTMLCanvasElement) => {
-        const { width, height } = canvas
-        const points = canvas.getContext('2d')?.getImageData(0, 0, width, height).data ?? []
-        const dark = (x: number, y: number) => (points[(y * width + x) * 4] ?? 255) < 120
-        let [ink, edge] = [0, 0]
-        for (let y = 0; y < height; y += 1)
-          for (let x = 0; x < width; x += 1)
-            if (dark(x, y)) {
-              ink += 1
-              if (y === 0 || y === height - 1) edge += 1
-            }
-        return { ink, edge }
-      })
+    for (const { ink, edge } of await inkOf(page)) {
       expect(ink).toBeGreaterThan(200)
       expect(edge).toBe(0)
     }
@@ -84,6 +94,37 @@ test(
       .getByRole('button', { name: /^Put back/ })
       .click()
     await expect(line(page, 5)).toHaveValue('Page 12')
+  },
+)
+
+test(
+  'each page of a PDF is shown in strips, and only the page that is being read',
+  { tag: '@up' },
+  async ({ page }) => {
+    const back = ['Answers for the adults.', 'Two parts of eight are left.']
+    const buffer = await printedPdf(page, [
+      { ink: '#111111', lines: LINES },
+      { ink: '#c00000', lines: back },
+    ])
+    await openText(page, 'Dora', { mimeType: 'application/pdf', buffer })
+    await expect(text(page).getByText('Page 1 of 2')).toBeVisible()
+    await expect(line(page, 2)).toHaveValue(LINES[1] ?? '')
+    const first = await inkOf(page)
+    expect(first.length).toBeGreaterThanOrEqual(LINES.length)
+    for (const { ink, edge, red } of first) {
+      expect(ink).toBeGreaterThan(200)
+      expect([edge, red]).toEqual([0, 0])
+    }
+    await text(page).getByRole('button', { name: 'Next page' }).click()
+    await expect(text(page).getByText('Page 2 of 2')).toBeVisible()
+    await expect(line(page, 1)).toHaveValue(back[0] ?? '')
+    const second = await inkOf(page)
+    expect(second.length).toBeGreaterThanOrEqual(back.length)
+    for (const { ink, edge, red } of second) {
+      expect(red).toBeGreaterThan(ink / 2)
+      expect(edge).toBe(0)
+    }
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   },
 )
 

@@ -40,6 +40,15 @@ ASK = text("""
     FROM content.documents AS document, new
     WHERE document.profile_id = :profile_id AND document.id = :id
 """)
+PICTURE = text("""
+    SELECT picture.content FROM content.reading_pictures AS picture
+    JOIN content.readings AS reading
+        ON reading.workspace_id = picture.workspace_id AND reading.id = picture.reading_id
+    JOIN content.documents AS document
+        ON document.workspace_id = reading.workspace_id AND document.id = reading.document_id
+    WHERE document.profile_id = :profile_id AND document.id = :document_id AND reading.id = :reading_id
+      AND picture.page = :page
+""")
 EXISTS = text("""
     SELECT EXISTS (
         SELECT FROM content.readings AS reading
@@ -85,6 +94,14 @@ class PostgresReadings:
     async def last(self, actor: Actor, profile_id: UUID, document_id: UUID) -> Reading | None:
         async with self._begin(actor) as connection:
             return await _last(connection, {"profile_id": profile_id, "id": document_id})
+
+    async def picture(
+        self, actor: Actor, profile_id: UUID, document_id: UUID, reading_id: UUID, page: int
+    ) -> bytes | None:
+        which = {"profile_id": profile_id, "document_id": document_id, "reading_id": reading_id, "page": page}
+        async with self._begin(actor) as connection:
+            content: bytes | None = (await connection.execute(PICTURE, which)).scalar_one_or_none()
+            return content
 
     async def correct(
         self, actor: Actor, place: Place, words: str | None, after: UUID | None, /

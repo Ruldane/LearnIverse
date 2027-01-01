@@ -54,6 +54,24 @@ export async function printedPage(page: Page, lines: readonly string[]) {
   return Buffer.from(bytes)
 }
 
+/** An invented booklet, as a school sends it: one sheet for each list of lines, each sheet in its own ink. */
+export async function printedPdf(page: Page, sheets: { ink: string; lines: readonly string[] }[]) {
+  const desk = await page.context().newPage()
+  await desk.setContent(
+    sheets
+      .map(
+        ({ ink, lines }) =>
+          `<section style="break-after: page; color: ${ink}; font: 14px/3 sans-serif">${lines
+            .map((text) => `<div>${text}</div>`)
+            .join('')}</section>`,
+      )
+      .join(''),
+  )
+  const paper = await desk.pdf({ format: 'A4', margin: { top: '2cm', left: '2cm', right: '2cm' } })
+  await desk.close()
+  return paper
+}
+
 /** What a telephone writes when it was held on its side: "turn me a quarter to the right". */
 export const heldOnItsSide = (jpeg: Buffer) => {
   const exif = Buffer.from(

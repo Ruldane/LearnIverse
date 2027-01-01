@@ -151,21 +151,55 @@ test('a page without a word says so', async () => {
   expect(await text().findByText(/^Nothing was read on this page/)).toBeVisible()
 })
 
-test('a PDF is read page after page, and says that it is not shown', async () => {
-  const pages = [[line('First', { how: 'written', score: null })], [line('Second')]]
+const PAPER = { page: { kind: 'application/pdf', width: null, height: null } }
+const twoPages = () =>
+  Response.json(
+    reading({
+      pages: [[line('First', { how: 'written', score: null })], [line('Second')]],
+    }),
+  )
+const picture = () => new Response('bytes', { headers: { 'content-type': 'image/jpeg' } })
+
+test('a PDF is read page after page, each one under its own picture', async () => {
+  let answer: (response: Response) => void = () => undefined
   const { sent } = await openText(
-    { [`GET ${READING}`]: () => Response.json(reading({ pages })) },
-    { page: { kind: 'application/pdf', width: null, height: null } },
+    {
+      [`GET ${READING}`]: twoPages,
+      [`GET ${READING}/r/pages/0/picture`]: picture,
+      [`GET ${READING}/r/pages/1/picture`]: () => new Promise((resolve) => (answer = resolve)),
+    },
+    PAPER,
   )
   expect(await text().findByText('Page 1 of 2')).toBeVisible()
-  expect(text().getByText(/The pages of a PDF are not shown/)).toBeVisible()
-  expect(text().queryByRole('img')).toBeNull()
+  expect(await text().findByRole('img', { name: 'Line 1 on the page' })).toBeVisible()
+  expect(text().getByText(/^Under each strip of the page/)).toBeVisible()
+  // The file itself is only downloaded.
   expect(sent(`GET ${LEO}/a/content`)).toEqual([])
   expect(text().getByRole('button', { name: 'Page before' })).toBeDisabled()
   await userEvent.click(text().getByRole('button', { name: 'Next page' }))
   expect(await field(1)).toHaveValue('Second')
+  // The strip of the first page is never above the words of the second one.
+  expect(text().queryByRole('img')).toBeNull()
+  answer(picture())
+  expect(await text().findByRole('img', { name: 'Line 1 on the page' })).toBeVisible()
   expect(text().getByText('Page 2 of 2')).toBeVisible()
   expect(text().getByRole('button', { name: 'Next page' })).toBeDisabled()
+})
+
+test.each<[string, Reply, RegExp]>([
+  ['was not drawn', () => refused(404, 'no_picture'), /^There is no picture of this page/],
+  ['does not come', () => new Response('', { status: 502 }), /^This page cannot be opened now/],
+  ['is another thing', () => Response.json({}), /^This page cannot be opened now/],
+  ['belongs to nobody', () => refused(404, 'no_such_profile'), /^This page cannot be opened now/],
+])('the text of a PDF stays when its picture %s', async (_case, reply, words) => {
+  await openText(
+    { [`GET ${READING}`]: twoPages, [`GET ${READING}/r/pages/0/picture`]: reply },
+    PAPER,
+  )
+  expect(await field(1)).toHaveValue('First')
+  expect(await text().findByText(words)).toBeVisible()
+  expect(text().queryByRole('img')).toBeNull()
+  expect(text().queryByText(/strip/)).toBeNull()
 })
 
 test('the text stays when the picture cannot be opened', async () => {

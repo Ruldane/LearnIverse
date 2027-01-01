@@ -109,7 +109,7 @@ function Sure({ yes, no }: { yes: () => Promise<void>; no: () => void }) {
 function Seen({ folder, page }: { folder: string; page: Kept }) {
   const { folder: words } = useI18n().texts.pages
   const picture = useKeptPicture(folder, page)
-  if (picture) return <Picture picture={picture} name={words.picture} />
+  if (picture && picture !== 'none') return <Picture picture={picture} name={words.picture} />
   return <p role="status">{picture === null ? words.notOpened : words.opening}</p>
 }
 

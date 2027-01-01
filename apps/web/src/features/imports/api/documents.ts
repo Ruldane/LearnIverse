@@ -72,13 +72,34 @@ export async function readPage(
   { id, kind }: Kept,
   leaving?: AbortSignal,
 ): Promise<{ content: Blob; name: string } | null> {
+  const content = await readFile(`${folder}/${id}/content`, kind, leaving)
+  return content instanceof Blob ? { content, name: `learniverse-${id}.${ENDINGS[kind]}` } : null
+}
+
+/** A page of a PDF, drawn by the server. 'none' when it is certain that there is no picture of it. */
+export async function readDrawn(
+  folder: string,
+  { id }: Kept,
+  reading: string,
+  at: number,
+  leaving: AbortSignal,
+): Promise<Blob | 'none' | null> {
+  const address = `${folder}/${id}/reading/${reading}/pages/${at}/picture`
+  const found = await readFile(address, 'image/jpeg', leaving)
+  return found === 'no_picture' ? 'none' : found instanceof Blob ? found : null
+}
+
+/** The whole file, or the code of the refusal. Null when nobody knows. */
+async function readFile(address: string, kind: Kind, leaving?: AbortSignal) {
   try {
-    const response = await fetch(`${folder}/${id}/content`, {
+    const response = await fetch(address, {
       signal: within(SENDING_MS, leaving),
       cache: 'no-store',
     })
-    if (!response.ok || response.headers.get('content-type') !== kind) return null
-    return { content: await response.blob(), name: `learniverse-${id}.${ENDINGS[kind]}` }
+    if (response.ok)
+      return response.headers.get('content-type') === kind ? await response.blob() : null
+    const said: unknown = await response.json()
+    return has(said, 'code') ? String(said.code) : null
   } catch {
     return null
   }

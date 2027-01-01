@@ -22,13 +22,18 @@ class Client:
         return http.client.HTTPConnection("127.0.0.1", self.port, timeout=120)
 
     def ask(self, content: bytes, kind: str = "image/png", method: str = "POST", path: str = "/read") -> Any:
-        """The status and what was said."""
+        """The status and what was said. The pictures come after the first line."""
+        status, body = self.raw(content, kind, method, path)
+        return status, json.loads(body.partition(b"\n")[0]) if body else None
+
+    def raw(
+        self, content: bytes, kind: str = "image/png", method: str = "POST", path: str = "/read"
+    ) -> tuple[int, bytes]:
         connection = self.connection()
         try:
             connection.request(method, path, content, {"Content-Type": kind})
             answer = connection.getresponse()
-            body = answer.read()
-            return answer.status, json.loads(body) if body else None
+            return answer.status, answer.read()
         finally:
             connection.close()
 
@@ -37,6 +42,18 @@ class Client:
         assert status == 200, said
         pages: list[list[dict[str, Any]]] = said["pages"]
         return pages
+
+    def pictures(self, content: bytes, kind: str = "application/pdf") -> list[bytes | None]:
+        """One for each page, None when it has no picture."""
+        status, body = self.raw(content, kind)
+        assert status == 200, body
+        first, _, rest = body.partition(b"\n")
+        found: list[bytes | None] = []
+        for size in json.loads(first)["pictures"]:
+            found.append(rest[:size] if size else None)
+            rest = rest[size:]
+        assert rest == b"", "something after the pictures"
+        return found
 
     def texts(self, content: bytes, kind: str = "image/png") -> list[list[str]]:
         return [[line["text"] for line in lines] for lines in self.pages(content, kind)]

@@ -27,9 +27,9 @@ def reading[Effect](desk: Desk[Effect], extractor: Extractor) -> Callable[[Job],
         if document is None:
             raise gone
         try:
-            pages = await extractor.read(*document)
+            opened = await extractor.read(*document)
         except CannotRead as refusal:
             raise JobRefused(refusal.code) from None
-        return desk.writing(job.id, pages, gone)
+        return desk.writing(job.id, opened, gone)
 
     return work

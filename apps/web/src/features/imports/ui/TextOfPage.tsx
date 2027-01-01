@@ -73,59 +73,75 @@ function Problem({ text, again }: { text: string; again?: (() => void) | undefin
   )
 }
 
-/** One page of the document at a time: a booklet can have 150. */
-function Sheets(props: {
+interface Shown {
   folder: string
   page: Kept
   reading: Extract<Reading, { state: 'completed' }>
   drafts: Drafts
   correct: ReturnType<typeof useReading>['correct']
-}) {
-  const { text: words, folder: kept } = useI18n().texts.pages
-  const { folder, page, reading, drafts, correct } = props
-  const picture = useKeptPicture(folder, page)
+}
+
+/** One page of the document at a time: a booklet can have 150. */
+function Sheets(props: Shown) {
+  const { text: words } = useI18n().texts.pages
   const [at, setAt] = useState(0)
-  const [wide, measure] = useWidth()
-  const { pages, corrections } = reading
-  const lines = pages[at] ?? []
-  const turn = (to: number) => drafts.leave(() => setAt(to))
+  const { length } = props.reading.pages
+  const turn = (to: number) => props.drafts.leave(() => setAt(to))
   return (
     <>
-      {page.kind === 'application/pdf' && <p>{words.pdf}</p>}
-      {picture === null && page.kind !== 'application/pdf' && (
-        <p className="problem">{kept.notOpened}</p>
-      )}
-      {lines.length > 0 && <p>{words.how}</p>}
-      {pages.length > 1 && (
+      {length > 1 && (
         <nav className="actions" aria-label={words.sheets}>
           <button type="button" disabled={at === 0} onClick={() => turn(at - 1)}>
             {words.before}
           </button>
           <span role="status">
-            {words.sheet.replace('{page}', String(at + 1)).replace('{pages}', String(pages.length))}
+            {words.sheet.replace('{page}', String(at + 1)).replace('{pages}', String(length))}
           </span>
-          <button type="button" disabled={at === pages.length - 1} onClick={() => turn(at + 1)}>
+          <button type="button" disabled={at === length - 1} onClick={() => turn(at + 1)}>
             {words.next}
           </button>
         </nav>
       )}
+      {/* Another page is another sheet: no strip of this one stays above its words. */}
+      <Sheet key={at} {...props} at={at} />
+    </>
+  )
+}
+
+function Sheet({ folder, page, reading, drafts, correct, at }: Shown & { at: number }) {
+  const { text: words, folder: kept } = useI18n().texts.pages
+  const picture = useKeptPicture(folder, page, { reading: reading.id, at })
+  const [wide, measure] = useWidth()
+  const lines = reading.pages[at] ?? []
+  return (
+    <>
+      {picture === 'none' && <p>{words.noPicture}</p>}
+      {picture === null && <p className="problem">{kept.notOpened}</p>}
       {lines.length ? (
-        <ol ref={measure}>
-          {lines.map((line, number) => (
-            <ReadLine
-              // A text that was read never changes: its number is the name of a line.
-              key={`${at}/${number}`}
-              name={`${at}/${number}`}
-              number={number + 1}
-              line={line}
-              picture={wide ? picture : undefined}
-              wide={wide}
-              correction={corrections.find((one) => one.page === at && one.line === number)}
-              correct={(text, after) => correct(at, number, text, after)}
-              drafts={drafts}
-            />
-          ))}
-        </ol>
+        <>
+          <p>
+            {picture && picture !== 'none' && `${words.under} `}
+            {words.how}
+          </p>
+          <ol ref={measure}>
+            {lines.map((line, number) => (
+              <ReadLine
+                // A text that was read never changes: its number is the name of a line.
+                key={number}
+                name={`${at}/${number}`}
+                number={number + 1}
+                line={line}
+                picture={wide && picture !== 'none' ? picture : undefined}
+                wide={wide}
+                correction={reading.corrections.find(
+                  (one) => one.page === at && one.line === number,
+                )}
+                correct={(text, after) => correct(at, number, text, after)}
+                drafts={drafts}
+              />
+            ))}
+          </ol>
+        </>
       ) : (
         <p>{words.nothing}</p>
       )}

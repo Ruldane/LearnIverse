@@ -5,7 +5,7 @@ from uuid import UUID
 
 from learniverse.kernel.access import Actor
 from learniverse.modules.ingest.domain.documents import Document, Examined, Kind
-from learniverse.modules.ingest.domain.readings import Correction, Line, Place, Reading
+from learniverse.modules.ingest.domain.readings import Correction, Opened, Place, Reading
 
 
 class Shelf(Protocol):
@@ -35,6 +35,12 @@ class Readings(Protocol):
 
     async def last(self, actor: Actor, profile_id: UUID, document_id: UUID) -> Reading | None: ...
 
+    async def picture(
+        self, actor: Actor, profile_id: UUID, document_id: UUID, reading_id: UUID, page: int, /
+    ) -> bytes | None:
+        """A JPEG. None when this page has no picture of its own."""
+        ...
+
     async def correct(
         self, actor: Actor, place: Place, words: str | None, after: UUID | None, /
     ) -> Correction:
@@ -46,8 +52,8 @@ class Readings(Protocol):
 
 
 class Extractor(Protocol):
-    async def read(self, kind: Kind, content: bytes, /) -> list[list[Line]]:
-        """The lines of each page. Raise `CannotRead`."""
+    async def read(self, kind: Kind, content: bytes, /) -> Opened:
+        """The lines of each page, and a picture of it when a browser cannot show it. Raise `CannotRead`."""
         ...
 
 
@@ -58,6 +64,6 @@ class Desk[Effect](Protocol):
         """None when the document was erased, or when the job is no longer held."""
         ...
 
-    def writing(self, job_id: UUID, pages: list[list[Line]], gone: Exception, /) -> Effect:
+    def writing(self, job_id: UUID, opened: Opened, gone: Exception, /) -> Effect:
         """It raises `gone` when the document was erased while it was read."""
         ...

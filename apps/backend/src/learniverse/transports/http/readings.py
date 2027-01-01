@@ -3,7 +3,7 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Path
+from fastapi import APIRouter, Depends, Path, Response
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 
 from learniverse.kernel.access import Actor
@@ -22,10 +22,11 @@ from learniverse.modules.ingest.public import (
 )
 from learniverse.modules.learners.public import Profiles
 from learniverse.transports.http.documents import OF_A_CHILD
-from learniverse.transports.http.errors import ApiError
+from learniverse.transports.http.errors import NO_STORE, ApiError
 from learniverse.transports.http.profiles import of_the_family
 
 OF_A_DOCUMENT = f"{OF_A_CHILD}/{{document_id}}/reading"
+PageNumber = Annotated[int, Path(ge=0, lt=MOST_PAGES)]
 
 
 class Written(BaseModel):
@@ -56,12 +57,21 @@ def create_router(sign_in: SignIn, profiles: Profiles, readings: Readings) -> AP
             raise ApiError(404, "no_such_document")
         return reading
 
+    @router.get(f"{OF_A_DOCUMENT}/{{reading_id}}/pages/{{page}}/picture")
+    async def picture(
+        profile_id: UUID, document_id: UUID, reading_id: UUID, page: PageNumber, actor: Adult
+    ) -> Response:
+        found = await readings.picture(actor, profile_id, document_id, reading_id, page)
+        if found is None:
+            raise ApiError(404, "no_picture")
+        return Response(found, media_type="image/jpeg", headers=NO_STORE)
+
     @router.put(f"{OF_A_DOCUMENT}/{{reading_id}}/lines/{{page}}/{{line}}")
     async def correct(
         profile_id: UUID,
         document_id: UUID,
         reading_id: UUID,
-        page: Annotated[int, Path(ge=0, lt=MOST_PAGES)],
+        page: PageNumber,
         line: Annotated[int, Path(ge=0, lt=MOST_LINES)],
         written: Written,
         actor: Adult,

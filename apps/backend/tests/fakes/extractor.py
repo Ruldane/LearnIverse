@@ -3,7 +3,8 @@
 from collections.abc import Callable
 
 from learniverse.kernel.errors import Unavailable
-from learniverse.modules.ingest.public import CannotRead, Kind, Line, Unreadable
+from learniverse.modules.ingest.public import CannotRead, Kind, Line, Opened, Unreadable
+from tests.fakes.pictures import jpeg
 
 PAGES = [
     [
@@ -13,6 +14,9 @@ PAGES = [
     [Line("Page 2", 0.4, 0.9, 0.1, 0.02, "written", None)],
 ]
 
+# The second page alone: the first one could not be drawn.
+PICTURE = jpeg(1414, 2000)
+
 
 class FakeExtractor:
     def __init__(self) -> None:
@@ -21,11 +25,11 @@ class FakeExtractor:
         self.stopped = False
         self.meanwhile: Callable[[], object] = lambda: None
 
-    async def read(self, kind: Kind, content: bytes) -> list[list[Line]]:
+    async def read(self, kind: Kind, content: bytes) -> Opened:
         self.received.append((kind, content))
         self.meanwhile()
         if self.stopped:
             raise Unavailable("extractor")
         if self.refuses:
             raise CannotRead(self.refuses)
-        return PAGES
+        return Opened(PAGES, [None, PICTURE])

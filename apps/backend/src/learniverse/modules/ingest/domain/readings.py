@@ -63,6 +63,14 @@ class Reading:
     corrections: list[Correction]
 
 
+@dataclass(frozen=True)
+class Opened:
+    """What a program found in a document. `pictures` has one place for each page, None without one."""
+
+    pages: list[list[Line]]
+    pictures: list[bytes | None]
+
+
 class CannotRead(Exception):
     def __init__(self, code: Unreadable) -> None:
         super().__init__(code)

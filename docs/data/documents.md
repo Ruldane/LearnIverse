@@ -48,6 +48,7 @@ and no way out, and the worker writes the text. Why: [ADR 0028](../adr/0028-a-do
 |---|---|
 | `POST D/{id}/reading` | 202 and the reading. Asked twice, the same one. After a failure, a new one. 404 `no_such_document` |
 | `GET D/{id}/reading` | The last reading. 404 `no_reading` when nobody asked, or when the document is not there |
+| `GET D/{id}/reading/{reading}/pages/{page}/picture` | The page of a PDF as a JPEG, in the same place as its lines. 404 `no_picture`. See [below](#the-picture-of-a-page) |
 | `PUT D/{id}/reading/{reading}/lines/{page}/{line}` | The correction that is kept. 409 `line_changed`, 404 `no_such_line`. See [below](#correct-a-line) |
 
 ```json
@@ -75,6 +76,16 @@ What is read badly: a fraction with one number above the other, handwriting, spa
 and **the way up of a page with very few words**: turn it on the mat before keeping it. Nothing read here is used in a lesson before an
 adult has seen it.
 
+### The picture of a page
+
+A browser does not open a PDF here. The extractor draws each page when it reads it, and the picture is kept beside the text. Why:
+[ADR 0029](../adr/0029-a-picture-of-each-page-is-kept-with-its-text.md).
+
+- `page` counts from 0. 2000 points at most on the longest side, in colour. The worker checks it like a photo that somebody sends.
+- `no_picture` for a photo (the document is the picture), for a page that could not be drawn, for the pages that come after 50 MB of
+  pictures, and for a PDF that was read before migration 0021. The text is there all the same.
+- The pictures do not count in the 300 MB of a family. They go with the document.
+
 ### Correct a line
 
 ```json
@@ -98,4 +109,10 @@ the page.
 
 ```bash
 docker compose exec postgres psql --dbname learniverse --command "SELECT kind, count(*), pg_size_pretty(sum(size)) FROM content.documents GROUP BY kind"
+```
+
+The pictures of the pages of a PDF:
+
+```bash
+docker compose exec postgres psql --dbname learniverse --command "SELECT count(*), pg_size_pretty(sum(octet_length(content))) FROM content.reading_pictures"
 ```

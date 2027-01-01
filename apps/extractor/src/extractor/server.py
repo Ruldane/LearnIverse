@@ -20,7 +20,7 @@ from extractor.reading import ANSWER, DOCUMENT, ENDS
 
 MOST_BYTES = 50_000_000
 # The application refuses more.
-MOST_SAID = 10_000_000
+MOST_SAID = 60_000_000
 KINDS = ("image/jpeg", "image/png", "application/pdf")
 # A booklet of 150 scanned pages takes minutes. After this, nobody is helped by waiting more.
 DEADLINE_S = 900.0
@@ -135,7 +135,6 @@ class Handler(BaseHTTPRequestHandler):
 
     def _send(self, status: int, said: bytes) -> None:
         self.send_response(status)
-        self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(said)))
         self.end_headers()
         self.wfile.write(said)
