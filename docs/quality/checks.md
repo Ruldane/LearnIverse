@@ -36,6 +36,14 @@ docker compose -f infra/compose/integration.yaml down
 Keycloak is tested by `e2e`. This database lives in memory, has no network and synthetic passwords. It never touches the data of the
 application. It runs `roles.sql` twice, because an operator can do so.
 
+## Gateway
+
+```bash
+docker compose run --rm --build probe
+```
+
+`probe` asks the real [gateway](../ai/gateway.md), over its network, and prints `ready: 0 + 0 tokens`. The provider is invented: no key and no cost.
+
 ## Extractor
 
 `docker compose run --rm --build extractor-checks` runs the types and tests of `apps/extractor`, offline. They send invented pages to the

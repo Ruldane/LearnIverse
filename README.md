@@ -169,7 +169,7 @@ docker compose run --rm --build e2e --grep @up
 
 <img src="docs/images/road.webp" width="100%" alt="Five steps. 1, foundations, T00 to T02, we are here. 2, first lesson on fractions, T03 to T07. 3, your documents and lessons with AI, T08 to T13. 4, voice, family and classroom, T14 to T22. 5, pilot then marketplace, T23 and T24.">
 
-We are in the first step. The first lesson will work without any AI key. There is no date: a step ends when it is proven.
+The picture was drawn in the first step. We are now in the third. The first lesson works without any AI key. There is no date: a step ends when it is proven.
 The full order is in the [roadmap](docs/tickets/roadmap.md).
 
 ## Find your way

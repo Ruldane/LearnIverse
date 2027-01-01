@@ -34,7 +34,7 @@ flowchart TD
 | API to renderer | The right is decided before. The renderer receives a document, never an address, a cookie or a right | Done, [ADR 0025](../adr/0025-the-renderer-prints-our-own-page.md) |
 | Extractor | Receives one byte stream. No key, no database, no outgoing network. Its answer is checked like the file of a stranger | Done, [ADR 0028](../adr/0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md) |
 | Encoder | Receives the words of one page or of one question. No key, no database, no outgoing network, no word in its log | Done. The worker and the API ask it, on a network of their own, [ADR 0035](../adr/0035-the-meaning-of-a-page-belongs-to-one-version-of-its-text.md) |
-| Worker to gateway | Minimized payload, purpose and budget. Keys stay in the gateway | T11 |
+| Worker to gateway | A closed order, without a name or a child. Keys stay in the gateway, which has no database and no password | The order, its refusals and its network are done with an invented provider, [ADR 0037](../adr/0037-one-process-asks-a-provider.md). Budget and keys: next tickets of T11. The worker: T12 |
 | Model output to a lesson | Schema, computations and evidence handles validated before saving | T12 |
 
 ## Two rules that shape everything

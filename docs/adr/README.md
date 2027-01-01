@@ -40,5 +40,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0034](0034-a-local-model-chosen-by-measure.md) | A local model, chosen by measure, gives the meaning of a page | Accepted |
 | [0035](0035-the-meaning-of-a-page-belongs-to-one-version-of-its-text.md) | The meaning of a page belongs to one version of its text | Accepted |
 | [0036](0036-words-first-then-meaning.md) | Pages that hold the words come first, then the closest by meaning | Accepted |
+| [0037](0037-one-process-asks-a-provider.md) | One process asks a provider, and silence has a name | Accepted |
 
 Template: [0000-template.md](0000-template.md).

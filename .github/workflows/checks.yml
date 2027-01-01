@@ -38,6 +38,7 @@ jobs:
       - *user
       - *bootstrap
       - run: docker compose run --rm --build backend-checks
+      - run: docker compose run --rm --build probe
 
   extractor:
     name: Extractor

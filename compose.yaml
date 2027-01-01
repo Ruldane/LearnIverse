@@ -1,7 +1,7 @@
 # The application, then its browser tests. The checks that need no network are in the file below.
 name: learniverse
 
-include: [infra/compose/checks.yaml]
+include: [infra/compose/checks.yaml, infra/compose/gateway.yaml]
 
 x-backend: &backend
   build:

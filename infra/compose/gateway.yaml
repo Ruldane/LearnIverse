@@ -1,0 +1,46 @@
+# The only process that talks to an AI provider, and the command that tries it. Profile `ai`: not started with the application,
+# because nothing uses it before T12. compose.yaml includes this file: docker compose run --rm --build probe
+
+x-backend: &backend
+  profiles: [ai]
+  build:
+    context: ../../apps/backend
+    target: runtime
+  image: learniverse-backend
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [gateway_net]
+
+services:
+  gateway:
+    <<: *backend
+    environment:
+      AI_PROVIDER: ${AI_PROVIDER:-fixture}
+    command: ["python", "-m", "learniverse.entrypoints.gateway"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      start_period: 20s
+      start_interval: 1s
+      retries: 3
+
+  probe:
+    <<: *backend
+    environment:
+      GATEWAY_ORIGIN: http://gateway:8000
+    command: ["python", "-m", "learniverse.entrypoints.probe"]
+    depends_on:
+      gateway:
+        condition: service_healthy
+
+networks:
+  # The gateway and who asks it. No way out to the Internet: the invented provider needs none.
+  gateway_net:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${GATEWAY_SUBNET:-10.213.77.96/29}
