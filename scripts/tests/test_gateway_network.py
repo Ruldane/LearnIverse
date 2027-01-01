@@ -6,7 +6,12 @@ from typing import Any
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-FILES = ("compose.yaml", "infra/compose/checks.yaml", "infra/compose/gateway.yaml")
+FILES = (
+    "compose.yaml",
+    "infra/compose/checks.yaml",
+    "infra/compose/gateway.yaml",
+    "infra/compose/fetcher.yaml",
+)
 REAL = "infra/compose/anthropic.yaml"
 KEY = "anthropic_api_key"
 

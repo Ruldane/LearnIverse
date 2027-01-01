@@ -19,6 +19,7 @@ flowchart TD
     API --> ML
     API --> Render["renderer, no way out"]
     Worker --> Parser["extractor, no keys"]
+    Worker -. "T14-b" .-> Fetcher["fetcher, no keys, closed"]
     Worker --> Gateway["gateway, only holder of provider keys"]
     Gateway --> Providers["Anthropic, OpenAI"]
 ```
@@ -33,6 +34,7 @@ flowchart TD
 | Worker to a learner document | Rights checked again when the job starts and before it publishes | Done, [ADR 0016](../adr/0016-a-job-is-finished-by-its-last-claim.md). The worker has its own role, which reads no table, [ADR 0028](../adr/0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md) |
 | API to renderer | The right is decided before. The renderer receives a document, never an address, a cookie or a right | Done, [ADR 0025](../adr/0025-the-renderer-prints-our-own-page.md) |
 | Extractor | Receives one byte stream. No key, no database, no outgoing network. Its answer is checked like the file of a stranger | Done, [ADR 0028](../adr/0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md) |
+| Fetcher | Receives one address. No key, no database. Closed twice: it refuses, and its network has no way out. Open, it connects to public addresses only, also after a move. What it brings back is checked like the file of a stranger | The service is done, [ADR 0057](../adr/0057-an-address-is-opened-by-a-process-with-nothing-to-lose.md). Nobody asks it yet |
 | Encoder | Receives the words of one page or of one question. No key, no database, no outgoing network, no word in its log | Done. The worker and the API ask it, on a network of their own, [ADR 0035](../adr/0035-the-meaning-of-a-page-belongs-to-one-version-of-its-text.md) |
 | Worker to gateway | A closed order, without a name or a child. Keys stay in the gateway, which has no database and no password | The order, its refusals and its network are done with an invented provider, [ADR 0037](../adr/0037-one-process-asks-a-provider.md). Receipt and budget: done on the side of the worker, [ADR 0038](../adr/0038-a-call-is-written-before-it-is-sent.md). Who asks proves it, and the key comes with a second file, [ADR 0041](../adr/0041-the-key-comes-with-a-second-file.md). The worker asks it for a lesson, [ADR 0046](../adr/0046-a-draft-belongs-to-adults-until-one-accepts-it.md) |
 | A page of a child to a provider | An adult said yes to these words for this recipient, and did not take it back. Checked before each order | Done with an invented provider, [ADR 0048](../adr/0048-a-yes-is-for-one-page-and-its-words.md) |

@@ -6,9 +6,9 @@ Updated: 2027-01-02. States: not started, in progress, done. "Done" means that t
 
 | | |
 |---|---|
-| Active lot | T14, web research, import of an address and source watch. T13 is finished, in [six tickets](tickets/T13/README.md) |
-| Next eligible ticket | T14, to cut first. T10 and T12 are finished. T09 is closed by a person only: see R4 |
-| Handoff | [T13](handoffs/T13.md) |
+| Active lot | T14, web research, import of an address and source watch, in [six tickets](tickets/T14/README.md) |
+| Next eligible ticket | T14-b: a family opens the door, and an address becomes a document of one child. T10 and T12 are finished. T09 is closed by a person only: see R4 |
+| Handoff | [T14](handoffs/T14.md) |
 | Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child answers one maths problem, chosen from what the adult said, one question at a time. Code judges each number or choice, and a smaller question follows a difficulty. They choose one of three written teachers. On `/learn`, the child does a first lesson on fractions, judged by code. It starts with strips or with pizzas, from what the adult said and from the days when it was found. `/print` gives one worksheet to print or to download as a PDF, and its answer key to an adult only. On `/library/import`, an adult puts photos and PDFs from school in the folder of one child. Their text is read, shown under strips of the page, and corrected line by line. They find a page by its words, or perhaps by its meaning. On `/programs`, an adult sees where official texts ask for what the lesson teaches, and says which program a child follows. On `/lessons`, an adult asks for a lesson, reads it with its answers, accepts it or takes it back. An adult reads on how many days apart a child found the lesson without help, and from which day to do it again. They can let a page from school leave with it, after they read its exact words. The usual writer is invented. Claude wrote a lesson in one trial, with an invented child |
 
 ## Tickets
@@ -80,8 +80,9 @@ Updated: 2027-01-02. States: not started, in progress, done. "Done" means that t
 | [T13-d](tickets/T13/T13-d.md) | done | In a real browser, a child was wrong about 675 g of flour, found 75 g for one person, then 9 portions, 7 with the fruit, and what stops. Another one saw a fair share on plates. 63 rules removed, six not noticed at first: tests were added, and two pieces of code that did nothing are gone. No teacher has read the questions |
 | [T13-e](tickets/T13/T13-e.md) | done | In a real browser, an adult read why a recipe and pizzas come for their child, and the child read what comes without the reason. The adult then read the answers to the problem, and the child had been told. 73 rules removed, six not noticed at first, then completed. The proposal of a change became T13-f |
 | [T13-f](tickets/T13/T13-f.md) | done | In a real browser, a child found the lesson on two days although "What was missed" was written. The adult read a proposal with its facts and its effect, and accepted it. Keeping what is written is an answer too. Nothing changes without them. 47 rules removed, one not noticed at first, then completed. No teacher has read the two cases |
+| [T14-a](tickets/T14/T14-a.md) | done | Two public pages were opened for real, and nine addresses refused with the right reason: a wrong certificate, a name that leads to this computer, a service of ours. In the usual installation the door is closed twice, and nothing leaves. 58 protections removed, all noticed after 14 tests were added. French official sites refuse programs. Nobody asks this service yet |
 
-T14 to T25: not started. T11 is finished, except a key for OpenAI, which only the owner can give. Order and dependencies: [roadmap](tickets/roadmap.md).
+T14-b to T25: not started. T11 is finished, except a key for OpenAI, which only the owner can give. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 

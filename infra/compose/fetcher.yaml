@@ -1,0 +1,35 @@
+# Opens one address of the web when it is asked. compose.yaml includes this file, and here the door is closed twice:
+# the service says `closed`, and its network has no way out. To open it: infra/compose/research.yaml. ADR 0057.
+
+services:
+  fetcher:
+    build:
+      context: ../../apps/fetcher
+      target: runtime
+    image: learniverse-fetcher
+    init: true
+    restart: on-failure
+    read_only: true
+    tmpfs: ["/tmp:size=100m"]
+    mem_limit: 512m
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [web_net]
+    environment:
+      WAY_OUT: closed
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      start_period: 20s
+      start_interval: 1s
+      retries: 3
+
+networks:
+  # The fetcher, and later who asks it (T14-b). No way out to the Internet.
+  web_net:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${WEB_SUBNET:-10.213.77.192/29}

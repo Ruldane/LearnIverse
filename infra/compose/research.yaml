@@ -1,0 +1,14 @@
+# Opens the door to the web, for the fetcher only: a way out, and the word that lets it be used. See docs/data/addresses.md
+# docker compose -f compose.yaml -f infra/compose/research.yaml up -d --build --wait fetcher
+
+services:
+  fetcher:
+    environment:
+      WAY_OUT: open
+    networks: [web_out]
+
+networks:
+  web_out:
+    ipam:
+      config:
+        - subnet: ${WEB_OUT_SUBNET:-10.213.77.200/29}

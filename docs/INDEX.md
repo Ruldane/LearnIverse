@@ -29,6 +29,7 @@ Open the row that matches your question. Do not read the whole table of contents
 | What happens to a photo or a PDF that an adult sends? | [data/documents.md](data/documents.md) |
 | How is a page found by its words? | [data/documents.md](data/documents.md#find-a-page) |
 | Which official programs were read, what may be done with them? | [data/sources.md](data/sources.md) |
+| What happens when an address of the web is opened, how do I open the door? | [data/addresses.md](data/addresses.md) |
 | How does the start page behave? | [design/start-page.md](design/start-page.md) |
 | What does a child find when something is wrong in their life? | [design/talk.md](design/talk.md) |
 | Where does the owner read that a child asks for help? | [design/alerts.md](design/alerts.md) |

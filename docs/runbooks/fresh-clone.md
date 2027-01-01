@@ -12,6 +12,7 @@ docker compose build checks
 docker compose run --rm checks all
 docker compose run --rm --build backend-checks
 docker compose run --rm --build extractor-checks
+docker compose run --rm --build fetcher-checks
 docker compose run --rm --build encoder-checks
 docker compose run --rm --build web-checks
 docker compose -f infra/compose/integration.yaml up --build --exit-code-from integration
@@ -23,8 +24,8 @@ docker compose up --detach --wait --build
 existing value. On Linux with a user id other than 1000, export `LOCAL_UID` and `LOCAL_GID` first.
 
 Expected result: every check prints `ok` and `checks` ends with `all checks passed`. `backend-checks`, `extractor-checks`,
-`encoder-checks` and `web-checks` report their tests as passed. `integration`
-ends with code 0. `postgres`, `identity`, `edge`, `web`, `renderer`, `extractor`, `encoder`, `gateway`, `worker`, `api` and `mcp` are reported `Healthy`, and `migrate` as `Exited`: its work is done. <http://127.0.0.1:8080> shows a
+`fetcher-checks`, `encoder-checks` and `web-checks` report their tests as passed. `integration`
+ends with code 0. `postgres`, `identity`, `edge`, `web`, `renderer`, `extractor`, `fetcher`, `encoder`, `gateway`, `worker`, `api` and `mcp` are reported `Healthy`, and `migrate` as `Exited`: its work is done. <http://127.0.0.1:8080> shows a
 page whose first answer is "Yes, it answers." To sign in: [identity](../data/identity.md#sign-in-with-a-fictional-account). `docker compose stop` stops the application.
 The build needs Internet access once, also to take the files of a local model (330 MB). The checks run without network.
 

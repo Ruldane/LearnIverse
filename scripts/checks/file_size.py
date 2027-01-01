@@ -16,6 +16,7 @@ LOCKFILES = frozenset(
         "apps/backend/uv.lock",
         "apps/encoder/uv.lock",
         "apps/extractor/uv.lock",
+        "apps/fetcher/uv.lock",
         "infra/checks/requirements.txt",
     }
 )

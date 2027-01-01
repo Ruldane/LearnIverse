@@ -60,5 +60,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0054](0054-a-problem-is-a-few-questions-that-code-judges.md) | A problem is a few short questions that code judges | Accepted |
 | [0055](0055-what-is-used-today-is-read-by-both.md) | What is used today is read by the child and by the adult, with the reason for the adult only | Accepted |
 | [0056](0056-a-change-is-proposed-and-an-adult-decides.md) | A change is proposed from facts, and an adult decides | Accepted |
+| [0057](0057-an-address-is-opened-by-a-process-with-nothing-to-lose.md) | An address of the web is opened by a process with nothing to lose, and the door is closed twice | Accepted |
 
 Template: [0000-template.md](0000-template.md).

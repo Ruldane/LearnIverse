@@ -37,6 +37,14 @@ services:
       target: checks
     image: learniverse-extractor-checks
 
+  # Types and tests of the fetcher, on an invented web.
+  fetcher-checks:
+    <<: *offline
+    build:
+      context: ../../apps/fetcher
+      target: checks
+    image: learniverse-fetcher-checks
+
   # Types and tests of the encoder, with the real model, then what it finds in invented pages.
   encoder-checks:
     <<: *offline

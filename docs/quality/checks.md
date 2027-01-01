@@ -9,13 +9,13 @@ Design: [ADR 0004](../adr/0004-checks-container.md).
 | `links` | A relative link to a missing or untracked file, or to a missing heading | That external links work |
 | `assets` | A skill or agent with a missing section, a wrong name, an unknown skill, or a write scope that contradicts its tools. An entry file that lost an invariant | That an agent obeys |
 | `boundaries` | A forbidden import, a vendor SDK outside its adapter, an import cycle, a catch-all file name | Dynamic imports, React imports: see Web below |
-| `format`, `lint` | Badly formatted or suspicious Python: tooling, backend, extractor and encoder | |
-| `types` | Untyped tooling code | Types of the backend, the extractor and the encoder: see below |
+| `format`, `lint` | Badly formatted or suspicious Python: tooling, backend, extractor, encoder and fetcher | |
+| `types` | Untyped tooling code | Types of the backend, the extractor, the encoder and the fetcher: see below |
 | `unit` | A regression of the checks themselves, a GitHub workflow that differs from the documents, a model file without its digest | That GitHub ran it: see the page Actions |
 | `all` | Any of the above | That the application works |
 
-Five files written by a package manager are exempt from `lines`, by exact path, in `scripts/checks/file_size.py`:
-`pnpm-lock.yaml`, `apps/backend/uv.lock`, `apps/encoder/uv.lock`, `apps/extractor/uv.lock` and `infra/checks/requirements.txt`.
+Six files written by a package manager are exempt from `lines`, by exact path, in `scripts/checks/file_size.py`:
+`pnpm-lock.yaml`, `apps/backend/uv.lock`, `apps/encoder/uv.lock`, `apps/extractor/uv.lock`, `apps/fetcher/uv.lock` and `infra/checks/requirements.txt`.
 A folder is never exempt.
 
 `nothing to check yet` means that the check ran on zero files. It is not a proof.
@@ -48,6 +48,11 @@ docker compose run --rm --build probe
 
 `docker compose run --rm --build extractor-checks` runs the types and tests of `apps/extractor`, offline. They send invented pages to the
 real server, which opens them with the real Poppler and Tesseract. About one minute.
+
+## Fetcher
+
+`docker compose run --rm --build fetcher-checks` runs the types and tests of `apps/fetcher`, offline, on an invented web with real connections and
+real certificates. Less than one minute. To try a real address: [open an address](../data/addresses.md).
 
 ## Encoder
 
@@ -96,7 +101,7 @@ the same questions on the same tables. `mcp.spec.ts`, part of `e2e`, signs in fo
 ## On GitHub
 
 Every push and every pull request runs the commands of the [runbook](../runbooks/fresh-clone.md) and of this page on new
-machines, in eight groups side by side: `.github/workflows/checks.yml`. A group that fails does not hide the others. Docker
+machines, in nine groups side by side: `.github/workflows/checks.yml`. A group that fails does not hide the others. Docker
 Compose is older there (2.38.2): a service takes from one file only, never from a file that takes from another. No
 check exists only there: the check `unit` refuses a command that the documents do not have, and the opposite. It also
 refuses an action without its commit, a right to write, and a secret.
@@ -115,7 +120,7 @@ docker compose build checks
 docker compose run --rm checks all
 ```
 
-For the backend, edit `apps/backend/pyproject.toml`, then rebuild its lockfile. The same in `apps/extractor` and in `apps/encoder`:
+For the backend, edit `apps/backend/pyproject.toml`, then rebuild its lockfile. The same in `apps/extractor`, `apps/encoder` and `apps/fetcher`:
 
 ```bash
 docker run --rm -v ./apps/backend:/app -w /app ghcr.io/astral-sh/uv:0.13.7-python3.13-trixie-slim uv lock

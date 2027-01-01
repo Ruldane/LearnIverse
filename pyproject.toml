@@ -6,7 +6,7 @@ addopts = "-q -p no:cacheprovider"
 
 [tool.ruff]
 line-length = 110
-src = [".", "apps/backend/src", "apps/extractor/src", "apps/encoder/src"]
+src = [".", "apps/backend/src", "apps/extractor/src", "apps/encoder/src", "apps/fetcher/src"]
 target-version = "py313"
 
 [tool.ruff.lint]
