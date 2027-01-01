@@ -4,7 +4,7 @@ from typing import Protocol
 from uuid import UUID
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.learners.domain import Brief, Pace, Profile, SavedBrief, Subject
+from learniverse.modules.learners.domain import Brief, FollowedProgram, Pace, Profile, SavedBrief, Subject
 
 
 class Profiles(Protocol):
@@ -26,6 +26,22 @@ class Briefs(Protocol):
 
     async def write(self, actor: Actor, profile_id: UUID, brief: Brief, after: UUID | None) -> SavedBrief:
         """`after` is the version that was read, None for a first answer. Raise `BriefChanged`."""
+        ...
+
+    async def erase(self, actor: Actor, profile_id: UUID, subject: Subject) -> None: ...
+
+
+class FollowedPrograms(Protocol):
+    """For an adult and one of the children they see. A child, or somebody else, finds nothing."""
+
+    async def of(self, actor: Actor, profile_id: UUID) -> list[FollowedProgram]:
+        """One for each subject that has an answer."""
+        ...
+
+    async def write(
+        self, actor: Actor, profile_id: UUID, subject: Subject, follows: str, after: UUID | None
+    ) -> FollowedProgram:
+        """`after` is the version that was read, None for a first answer. Raise `ProgramChanged`."""
         ...
 
     async def erase(self, actor: Actor, profile_id: UUID, subject: Subject) -> None: ...

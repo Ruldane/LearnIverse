@@ -16,8 +16,8 @@ from learniverse.adapters.postgres.readiness import schema_is_ready
 from learniverse.adapters.postgres.transactions import Transactions
 from learniverse.bootstrap.catalog import postgres_catalog
 from learniverse.modules.assessment.adapters.given_answers import PostgresGivenAnswers
-from learniverse.modules.curriculum.adapters.written import WrittenPassages
-from learniverse.modules.curriculum.public import Programs
+from learniverse.modules.curriculum.adapters.written import WrittenGrades, WrittenPassages
+from learniverse.modules.curriculum.public import Grades, Programs
 from learniverse.modules.exports.adapters.files import PostgresFiles
 from learniverse.modules.exports.adapters.renderer import HttpRenderer
 from learniverse.modules.exports.public import Exports, Renderer
@@ -28,6 +28,7 @@ from learniverse.modules.identity.public import SignIn
 from learniverse.modules.ingest.adapters.readings import PostgresReadings
 from learniverse.modules.ingest.adapters.shelf import PostgresShelf
 from learniverse.modules.learners.adapters.briefs import PostgresBriefs
+from learniverse.modules.learners.adapters.followed_programs import PostgresFollowedPrograms
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
 from learniverse.modules.lessons.adapters.worksheets import WrittenWorksheets
 from learniverse.modules.lessons.public import Worksheets
@@ -45,6 +46,7 @@ from learniverse.transports.http import (
     briefs,
     documents,
     errors,
+    followed_programs,
     health,
     jobs,
     lessons,
@@ -99,6 +101,8 @@ def build(
     registry = Sources(WrittenSources())
     business.include_router(sources.create_router(sign_in, registry))
     business.include_router(programs.create_router(sign_in, Programs(WrittenPassages(), registry)))
+    grades, followed = Grades(WrittenGrades(), registry), PostgresFollowedPrograms(begin)
+    business.include_router(followed_programs.create_router(sign_in, children, grades, followed))
     business.include_router(assistant.create_router(sign_in, children, PostgresAssistants(begin)))
     dispatcher = Dispatcher(
         postgres_catalog(begin, oidc.public_url), PostgresRefusals(begin), PostgresReceipts(begin)

@@ -13,10 +13,16 @@ Skill = Literal["compare_unit_fractions"]
 Relation = Literal["exact", "broader", "narrower", "related"]
 
 LANGUAGE = re.compile(r"[a-z]{2}")
+# A territory, then the grade. The table of what children follow accepts no other shape.
+GRADE = re.compile(r"(?=.{1,40}$)[a-z]{2}(-[a-z0-9]+)+")
 
 
 class BadPassage(Exception):
     """A passage that nobody could find again, or that says more than it can prove."""
+
+
+class BadGrade(Exception):
+    """A grade that no text that we opened names, or that could be taken for another one."""
 
 
 @dataclass(frozen=True)
@@ -45,6 +51,17 @@ class Passage:
     review: Review | None
 
 
+@dataclass(frozen=True)
+class Grade:
+    """A class that a child can be in, as `source` names it in `language`."""
+
+    # Written in the answers of families: it never changes.
+    id: str
+    source: str
+    language: str
+    name: str
+
+
 def check(passage: Passage, read_on: date | None) -> None:
     """Raises `BadPassage`. `read_on` is the day when its source was read."""
     review = passage.review
@@ -61,3 +78,16 @@ def check(passage: Passage, read_on: date | None) -> None:
     for problem, found in problems.items():
         if found:
             raise BadPassage(f"{passage.source}, {passage.grade}: {problem}")
+
+
+def check_grade(grade: Grade, read_on: date | None) -> None:
+    """Raises `BadGrade`. `read_on` is the day when its source was read."""
+    problems = {
+        "nobody read its source": read_on is None,
+        "it has no name": not grade.name.strip(),
+        "the language is not a code of two letters": not LANGUAGE.fullmatch(grade.language),
+        "the id is not a territory and a grade": not GRADE.fullmatch(grade.id),
+    }
+    for problem, found in problems.items():
+        if found:
+            raise BadGrade(f"{grade.id}: {problem}")

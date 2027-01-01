@@ -2,6 +2,7 @@
 
 import unicodedata
 from dataclasses import dataclass
+from datetime import date
 from typing import Literal
 from uuid import UUID
 
@@ -12,6 +13,9 @@ type Subject = Literal["mathematics", "reading", "foreign_language", "science"]
 type Pace = Literal["rebuild", "steady", "accelerate"]
 type FirstHelp = Literal["question", "example", "picture"]
 type Minutes = Literal[10, 15, 20, 30]
+
+# An adult does not know, or did not find it. Every other answer is the code of a grade of `curriculum`.
+WITHOUT_GRADE = ("unknown", "not_listed")
 
 
 class InvalidAlias(Exception):
@@ -28,6 +32,10 @@ class NoSuchSpace(Exception):
 
 class BriefChanged(Exception):
     """Somebody wrote or erased these answers since they were read."""
+
+
+class ProgramChanged(Exception):
+    """Somebody wrote or erased this answer since it was read."""
 
 
 @dataclass(frozen=True)
@@ -48,6 +56,16 @@ class Brief:
 
 @dataclass(frozen=True)
 class SavedBrief(Brief):
+    version: UUID
+
+
+@dataclass(frozen=True)
+class FollowedProgram:
+    """`follows` is the code of a grade, or one of `WITHOUT_GRADE`. A grade is true for one school year."""
+
+    subject: Subject
+    follows: str
+    said_on: date
     version: UUID
 
 

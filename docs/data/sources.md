@@ -58,3 +58,12 @@ of the registry: `jurisdiction`, `passages`, and `not_read`, the sources that no
 
 To add one: open the source today, copy the name of the grade and of the section as they are written there, say in our words what it asks, in
 every language, and leave `review` empty. The source must be in the registry with its `read_on`.
+
+## Grades
+
+`content/grades.json`, next to the passages, holds what an adult can choose for a child ([ADR 0032](../adr/0032-a-child-follows-a-grade-from-a-closed-list.md)).
+To add one, open the text, copy the name of the grade as it is written there, and name its source. An `id` is a territory and a grade. It is
+written in the answers of families: never change it, and never give it to another grade.
+
+The names of today were read on 2027-01-01: the four headings of the French guide, the contents of the page for England, and the title of each
+page of British Columbia from K to 9.

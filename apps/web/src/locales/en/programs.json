@@ -6,6 +6,35 @@
     "title": "What you can see at home",
     "detail": "Your child takes two strips of the same length, cuts one in 3 and the other in 6, shows the longer piece, and says why it is longer."
   },
+  "follow": {
+    "title": "Which program does a child follow?",
+    "child": "Child",
+    "program": "Program in maths",
+    "choose": "Choose…",
+    "grade": "{territory}: {grade}",
+    "unknown": "I don’t know",
+    "not_listed": "Another one, not in this list",
+    "save": "Write it down",
+    "erase": "Erase",
+    "checking": "Checking…",
+    "unreadable": "Cannot tell.",
+    "nothing": "Nothing written yet. Nobody has to answer.",
+    "pending": "Not written yet.",
+    "written": "Written down on {day}. A grade changes each school year.",
+    "means": {
+      "unknown": "That is fine. A lesson starts from what the child can do, not from a grade.",
+      "not_listed": "We have not read the texts of this school yet. The lesson works without them.",
+      "noted": "For {grade}, we noted this passage.",
+      "see": "See the passage for {grade}",
+      "none": "We noted no passage for {grade}. Our notes are only beginning: the program may speak about it.",
+      "gone": "This grade is no longer in our list. Choose again."
+    },
+    "problems": {
+      "changed": "This was changed elsewhere. Here is what is written now. Choose again if needed.",
+      "failed": "There was no clear answer. Your choice is still here. Try again."
+    },
+    "detail": "Only the adults of the family can read this. Today it changes this page only, not the lesson."
+  },
   "territories": {
     "FR": "France",
     "GB-ENG": "England",
@@ -39,7 +68,8 @@
     "signedOut": "Sign in first.",
     "learner": "This is for an adult.",
     "unknown": "These texts cannot be shown.",
-    "detail": "Go back to your sheet."
+    "detail": "Go back to your sheet.",
+    "retry": "Load this page again in a moment."
   },
   "door": {
     "question": "What do schools ask for?",

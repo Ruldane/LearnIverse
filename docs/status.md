@@ -7,9 +7,9 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T09, official sources and programs |
-| Next eligible ticket | T09-c: an adult chooses the school program that a child follows, or says "I don't know". Its sheet is to be written |
+| Next eligible ticket | T10-a: the first slice of search in the documents of a family. Its sheet is to be written. T09 is closed by a person only: see R4 |
 | Handoff | [T09](handoffs/T09.md) |
-| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code. `/print` gives one worksheet to print or to download as a PDF, and its answer key to an adult only. On `/library/import`, an adult puts photos and PDFs from school in the folder of one child. Their text is read, shown under strips of the page, and corrected line by line. On `/programs`, an adult sees where official texts ask for what the lesson teaches |
+| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code. `/print` gives one worksheet to print or to download as a PDF, and its answer key to an adult only. On `/library/import`, an adult puts photos and PDFs from school in the folder of one child. Their text is read, shown under strips of the page, and corrected line by line. On `/programs`, an adult sees where official texts ask for what the lesson teaches, and says which program a child follows |
 
 ## Tickets
 
@@ -53,12 +53,13 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | [T08-e](tickets/T08/T08-e.md) | done | In a real browser, each page of a PDF is shown in strips above its words, from a picture that the extractor makes and that the worker writes once. 67 rules removed: three noticed only after tests were completed, one is not and the sheet says why. No real school PDF tried |
 | [T09-a](tickets/T09/T09-a.md) | done | Five official sources of four territories are in a registry: three were opened and read, two refused. No right is allowed without the page that says it, and none is allowed today. 39 rules removed, all noticed, one only after a test was completed. No qualified person has reviewed a source |
 | [T09-b](tickets/T09/T09-b.md) | done | In a real browser, an adult reads what France, England and British Columbia ask about comparing two unit fractions, and that California could not be opened. No grade is said equal to another. 61 rules removed, all noticed, one only after a test was completed. An address that the web server did not know was a real defect, repaired. No teacher has checked a passage, and each card says so |
+| [T09-c](tickets/T09/T09-c.md) | done | In a real browser, an adult said that one child follows CE1 and another CM2, found them again, and followed the link to the passage. The child got a refusal. 20 grades, each read in a text that was opened. 68 rules removed, two not noticed at first, then completed. It changes one page, not the lesson |
 
 T10 to T24: not started. The rest of T09 is being cut into sheets. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 
-None of these blocks T09-c. The full list is in [risks](architecture/risks.md).
+None of these blocks T10-a. The full list is in [risks](architecture/risks.md).
 
 | Decision | Needed before |
 |---|---|

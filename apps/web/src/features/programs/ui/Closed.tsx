@@ -8,7 +8,7 @@ export function Closed({ why }: { why: 'checking' | 'signedOut' | 'learner' | 'u
       <p>
         <strong>{why === 'checking' ? checking : closed[why]}</strong>
       </p>
-      {why !== 'checking' && <p>{closed.detail}</p>}
+      {why !== 'checking' && <p>{why === 'unknown' ? closed.retry : closed.detail}</p>}
     </div>
   )
 }

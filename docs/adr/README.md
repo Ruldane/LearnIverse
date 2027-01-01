@@ -35,5 +35,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0029](0029-a-picture-of-each-page-is-kept-with-its-text.md) | A picture of each page of a PDF is made when it is read, and kept with its text | Accepted |
 | [0030](0030-the-registry-of-sources-is-a-file-of-the-repository.md) | The registry of official sources is a file of the repository | Accepted |
 | [0031](0031-a-passage-is-tied-to-a-skill-never-a-grade-to-a-grade.md) | A passage is tied to a skill, never a grade to a grade | Accepted |
+| [0032](0032-a-child-follows-a-grade-from-a-closed-list.md) | A child follows a grade from a closed list | Accepted |
 
 Template: [0000-template.md](0000-template.md).

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "fr-ce1",
+    "source": "fr-fractions-guide-2025",
+    "language": "fr",
+    "name": "CE1"
+  },
+  {
+    "id": "fr-ce2",
+    "source": "fr-fractions-guide-2025",
+    "language": "fr",
+    "name": "CE2"
+  },
+  {
+    "id": "fr-cm1",
+    "source": "fr-fractions-guide-2025",
+    "language": "fr",
+    "name": "CM1"
+  },
+  {
+    "id": "fr-cm2",
+    "source": "fr-fractions-guide-2025",
+    "language": "fr",
+    "name": "CM2"
+  },
+  {
+    "id": "gb-eng-year-1",
+    "source": "gb-eng-maths-2013",
+    "language": "en",
+    "name": "Year 1"
+  },
+  {
+    "id": "gb-eng-year-2",
+    "source": "gb-eng-maths-2013",
+    "language": "en",
+    "name": "Year 2"
+  },
+  {
+    "id": "gb-eng-year-3",
+    "source": "gb-eng-maths-2013",
+    "language": "en",
+    "name": "Year 3"
+  },
+  {
+    "id": "gb-eng-year-4",
+    "source": "gb-eng-maths-2013",
+    "language": "en",
+    "name": "Year 4"
+  },
+  {
+    "id": "gb-eng-year-5",
+    "source": "gb-eng-maths-2013",
+    "language": "en",
+    "name": "Year 5"
+  },
+  {
+    "id": "gb-eng-year-6",
+    "source": "gb-eng-maths-2013",
+    "language": "en",
+    "name": "Year 6"
+  },
+  {
+    "id": "ca-bc-mathematics-k",
+    "source": "ca-bc-maths-2016",
+    "language": "en",
+    "name": "Mathematics K"
+  },
+  {
+    "id": "ca-bc-mathematics-1",
+    "source": "ca-bc-maths-2016",
+    "language": "en",
+    "name": "Mathematics 1"
+  },
+  {
+    "id": "ca-bc-mathematics-2",
+    "source": "ca-bc-maths-2016",
+    "language": "en",
+    "name": "Mathematics 2"
+  },
+  {
+    "id": "ca-bc-mathematics-3",
+    "source": "ca-bc-maths-2016",
+    "language": "en",
+    "name": "Mathematics 3"
+  },
+  {
+    "id": "ca-bc-mathematics-4",
+    "source": "ca-bc-maths-2016",
+    "language": "en",
+    "name": "Mathematics 4"
+  },
+  {
+    "id": "ca-bc-mathematics-5",
+    "source": "ca-bc-maths-2016",
+    "language": "en",
+    "name": "Mathematics 5"
+  },
+  {
+    "id": "ca-bc-mathematics-6",
+    "source": "ca-bc-maths-2016",
+    "language": "en",
+    "name": "Mathematics 6"
+  },
+  {
+    "id": "ca-bc-mathematics-7",
+    "source": "ca-bc-maths-2016",
+    "language": "en",
+    "name": "Mathematics 7"
+  },
+  {
+    "id": "ca-bc-mathematics-8",
+    "source": "ca-bc-maths-2016",
+    "language": "en",
+    "name": "Mathematics 8"
+  },
+  {
+    "id": "ca-bc-mathematics-9",
+    "source": "ca-bc-maths-2016",
+    "language": "en",
+    "name": "Mathematics 9"
+  }
+]

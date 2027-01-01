@@ -89,3 +89,13 @@ h2 + .grade-card {
   background: var(--paper);
   overflow-wrap: anywhere;
 }
+
+.followed {
+  max-width: 46rem;
+  margin-block: 1.25rem;
+}
+
+/* The link leads under the tab: leave room for it above. */
+.grade-card {
+  scroll-margin-top: 3.5rem;
+}

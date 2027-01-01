@@ -32,6 +32,9 @@ this computer. Copy it without showing it:
 | `learn.profiles.alias` | Tell the children apart. A nickname, the page asks not to write the real name | With the space, deletion of one profile comes in T18 |
 | `learn.profiles.created_at` | Keep the list in the same order | Same |
 | `learn.briefs.subject`, `pace`, `first_help`, `minutes` | Start a lesson at the right place. Today only `pace` in maths is used. Choices from closed lists, no text | When an adult erases it, or with the profile |
+| `learn.followed_programs.follows` | Show what a text asks of the grade of a child in maths. The code of a grade, `unknown` or `not_listed`, never the name of a school | When an adult erases it, or with the profile |
+| `learn.followed_programs.said_on` | Say when it was true: a grade lasts one school year | Same |
+| `learn.followed_programs.version` | Refuse a change made on an old page | Same |
 | `learn.briefs.version` | Refuse a change made on an old page | Same |
 | `learn.chosen_teachers.teacher` | Show the child the teacher that they chose. A name from a closed list | With the profile |
 | `tutor.sessions.*` | Find a lesson again: which one, its version, start, end. Show the last five to the adults of the family | With the profile |
@@ -84,6 +87,10 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 | `GET P/{profile_id}/lessons` | The last five lessons of the child, the newest first: `started_at`, `state`, `answers`. 403 `adult_only`, 404 `no_such_profile` |
 | `P/{profile_id}/documents` | See [documents](documents.md) |
 | `POST /api/v1/actions/teacher_choose` | For a child, in their own profile. See [the action](../mcp/tools/teacher.md) |
+| `GET /api/v1/grades` | The grades that an adult can choose: `id`, `jurisdiction`, `language`, `name`. 401 `not_signed_in`, 403 `adult_only` |
+| `GET P/{profile_id}/programs` | What the child follows, one for each subject that has an answer. 403 `adult_only`, 404 `no_such_profile` |
+| `PUT P/{profile_id}/programs/mathematics` with `after`, `follows` | The answer, its day and its new `version`. 409 `program_changed`, 422 `no_such_grade` |
+| `DELETE P/{profile_id}/programs/mathematics` | 204, even when there was nothing |
 | `GET /api/v1/programs/compare_unit_fractions` with `locale` | What official texts ask, by territory, for an adult: see [passages](sources.md#passages). 401 `not_signed_in`, 403 `adult_only` |
 | `GET /api/v1/sources` | The official sources, for an adult: see [sources](sources.md). 401 `not_signed_in`, 403 `adult_only` |
 | `GET /api/v1/worksheets/unit_fractions` with `locale` | The worksheet, the same for everybody, without a solution. 401 `not_signed_in` |

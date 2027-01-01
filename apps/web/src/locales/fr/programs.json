@@ -6,6 +6,35 @@
     "title": "Ce que vous pouvez voir à la maison",
     "detail": "Votre enfant prend deux bandes de même longueur, coupe l’une en 3 et l’autre en 6, montre le morceau le plus long, et dit pourquoi il est plus long."
   },
+  "follow": {
+    "title": "Quel programme suit un enfant ?",
+    "child": "Enfant",
+    "program": "Programme de maths",
+    "choose": "Choisir…",
+    "grade": "{territory} : {grade}",
+    "unknown": "Je ne sais pas",
+    "not_listed": "Un autre, absent de cette liste",
+    "save": "Noter",
+    "erase": "Effacer",
+    "checking": "Vérification…",
+    "unreadable": "Impossible à dire.",
+    "nothing": "Rien de noté encore. Personne n’est obligé de répondre.",
+    "pending": "Pas encore noté.",
+    "written": "Noté le {day}. Une classe change à chaque année scolaire.",
+    "means": {
+      "unknown": "Ce n’est pas grave. Une leçon part de ce que l’enfant sait faire, pas d’une classe.",
+      "not_listed": "Nous n’avons pas encore lu les textes de cette école. La leçon fonctionne sans eux.",
+      "noted": "Pour {grade}, nous avons noté ce passage.",
+      "see": "Voir le passage pour {grade}",
+      "none": "Nous n’avons noté aucun passage pour {grade}. Nos notes commencent à peine : le programme en parle peut-être.",
+      "gone": "Cette classe n’est plus dans notre liste. Choisissez à nouveau."
+    },
+    "problems": {
+      "changed": "Ceci a été changé ailleurs. Voici ce qui est noté maintenant. Choisissez à nouveau si besoin.",
+      "failed": "Il n’y a pas eu de réponse claire. Votre choix est toujours là. Réessayez."
+    },
+    "detail": "Seuls les adultes de la famille peuvent lire ceci. Pour l’instant, cela change seulement cette page, pas la leçon."
+  },
   "territories": {
     "FR": "France",
     "GB-ENG": "Angleterre",
@@ -39,7 +68,8 @@
     "signedOut": "Il faut d’abord se connecter.",
     "learner": "C’est pour un adulte.",
     "unknown": "Ces textes ne peuvent pas être affichés.",
-    "detail": "Il faut revenir à la feuille de départ."
+    "detail": "Il faut revenir à la feuille de départ.",
+    "retry": "Rechargez cette page dans un instant."
   },
   "door": {
     "question": "Que demande l’école ?",

@@ -31,6 +31,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `ops.job_events` | operations | The person who asked for the job, through `ops.follow_job` | With the job. A trigger writes it, nobody changes it |
 | `ops.receipts` | operations | `api`, `mcp`, for the child of the session only | One day, then erased at the next change of the same child. With the child or the account |
 | `iam.users`, `iam.sessions`, `iam.workspaces`, `iam.memberships`, `iam.assistants` | identity | `api`, `mcp` | See [identity](identity.md) |
+| `learn.followed_programs` | learners | `api`, for adults only. See [ADR 0032](../adr/0032-a-child-follows-a-grade-from-a-closed-list.md) | With the profile, or when an adult erases it. See [identity](identity.md#profiles) |
 | `learn.briefs` | learners | `api`, for adults only. `api` and `mcp` learn where the child of the session starts from `learn.starting_pace` | With the profile, or when an adult erases it. See [identity](identity.md#profiles) |
 | `learn.chosen_teachers` | teachers | `api`, `mcp`, for the child of the session only | With the profile |
 | `learn.profiles` | learners | `api`, `mcp` | See [identity](identity.md#profiles) |

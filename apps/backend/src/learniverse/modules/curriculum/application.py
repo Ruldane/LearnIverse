@@ -1,12 +1,20 @@
-"""Where official texts ask for a skill, as it can be said on one day."""
+"""Where official texts ask for a skill on one day, and the grades that an adult can choose."""
 
 from dataclasses import dataclass
 from datetime import date
 from typing import Literal
 
 from learniverse.kernel.language import Language
-from learniverse.modules.curriculum.domain import BadPassage, Passage, Relation, Skill, check
-from learniverse.modules.curriculum.ports import Passages
+from learniverse.modules.curriculum.domain import (
+    BadGrade,
+    BadPassage,
+    Passage,
+    Relation,
+    Skill,
+    check,
+    check_grade,
+)
+from learniverse.modules.curriculum.ports import Passages, WrittenList
 from learniverse.modules.sources.public import SourceOnADay, Sources
 
 # Not a `type` statement: it becomes a reference in the schema of a route.
@@ -89,3 +97,35 @@ def _label(one: Passage, texts: list[SourceOnADay], day: date) -> Label:
     if ended or states & {"out_of_date", "not_in_force_yet", "to_review_again"}:
         return "to_look_at_again"
     return "verified" if one.review and states == {"reviewed"} else "found"
+
+
+@dataclass(frozen=True)
+class GradeThere:
+    """`name` is in `language`, as its school system writes it."""
+
+    id: str
+    jurisdiction: str
+    language: str
+    name: str
+
+
+class Grades:
+    def __init__(self, written: WrittenList, sources: Sources) -> None:
+        """Raises `BadGrade` when a grade comes from nothing that was read."""
+        known = {source.id: source for source in sources.all()}
+        self._grades = []
+        for one in written.all():
+            source = known.get(one.source)
+            check_grade(one, source.read_on if source else None)
+            place = source.jurisdiction if source else ""
+            self._grades.append(GradeThere(one.id, place, one.language, one.name))
+        self._ids = {one.id for one in self._grades}
+        names = {(one.jurisdiction, one.name) for one in self._grades}
+        if min(len(self._ids), len(names)) < len(self._grades):
+            raise BadGrade("a grade is written twice")
+
+    def all(self) -> list[GradeThere]:
+        return self._grades
+
+    def has(self, id: str) -> bool:
+        return id in self._ids
