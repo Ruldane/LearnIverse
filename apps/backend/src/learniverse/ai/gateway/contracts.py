@@ -56,17 +56,22 @@ class Refused(Exact):
 
 
 class Incomplete(Exact):
-    """It stopped at the ceiling. What it wrote is not used."""
+    """It stopped before a whole answer, most often at the ceiling. What it wrote is not used."""
 
     state: Literal["incomplete"] = "incomplete"
     usage: Usage
 
 
 class Unavailable(Exact):
-    """Nothing was done and nothing is paid. The same order can be sent later."""
+    """Nothing was done and nothing is paid. The same order can be sent later.
+
+    `not_allowed` and `not_accepted` last until somebody looks: the key, the account, its limit, or the order.
+    """
 
     state: Literal["unavailable"] = "unavailable"
-    reason: Literal["busy", "gateway_down", "no_fixture", "too_many"]
+    reason: Literal[
+        "busy", "gateway_down", "no_fixture", "not_accepted", "not_allowed", "provider_down", "too_many"
+    ]
 
 
 class Unknown(Exact):
@@ -107,5 +112,8 @@ class Provider(Protocol):
     def model(self) -> str: ...
 
     async def ask(self, order: Order) -> Outcome:
-        """Once. Any exception means that the order may have been received."""
+        """Once. Raise `OrderRefused` before anything is sent.
+
+        Any other exception means that the order may have been received.
+        """
         ...

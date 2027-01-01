@@ -42,5 +42,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0036](0036-words-first-then-meaning.md) | Pages that hold the words come first, then the closest by meaning | Accepted |
 | [0037](0037-one-process-asks-a-provider.md) | One process asks a provider, and silence has a name | Accepted |
 | [0038](0038-a-call-is-written-before-it-is-sent.md) | A call is written before it is sent, and counts at its most until its price is known | Accepted |
+| [0039](0039-the-habits-of-a-library-are-turned-off.md) | The habits of a provider's library are turned off | Accepted |
 
 Template: [0000-template.md](0000-template.md).

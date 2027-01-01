@@ -5,6 +5,7 @@ State: one local model reads the meaning of a page, so that an adult finds it ag
 [evaluation](evaluation.md) for what it finds in each language.
 No model writes. The process that will ask one exists, with an invented provider: [gateway](gateway.md).
 What is written before and after each call, and the ceilings: [budgets](budgets.md).
+Who can answer, and what each of their answers means: [providers](providers.md).
 This page lists the rules that no ticket may break and where each card will live.
 
 ## Rules already fixed
@@ -22,7 +23,6 @@ This page lists the rules that no ticket may break and where each card will live
 
 | Card | Ticket | Blueprint |
 |---|---|---|
-| `providers.md` | T11 | [s13](../../references/blueprint/v1/s13.md) |
 | `context.md`, `memory.md`, `evidence.md` | T12 | [s12](../../references/blueprint/v1/s12.md), [s14](../../references/blueprint/v1/s14.md) |
 | `learner-brief.md` | T04, T13 | [s21a](../../references/blueprint/v1/s21a.md) |
 | `prompts/<name>.md` | T12 | [s13](../../references/blueprint/v1/s13.md) |

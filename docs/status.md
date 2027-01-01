@@ -7,7 +7,7 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T11, the gateway: the only process that talks to an AI provider |
-| Next eligible ticket | T11-c: Anthropic, against a false network, without a real call. Its sheet is to be written. T10 is finished. T09 is closed by a person only: see R4 |
+| Next eligible ticket | T11-d: OpenAI, against a false network, without a real call. Its sheet is to be written. T10 is finished. T09 is closed by a person only: see R4 |
 | Handoff | [T11](handoffs/T11.md) |
 | Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code. `/print` gives one worksheet to print or to download as a PDF, and its answer key to an adult only. On `/library/import`, an adult puts photos and PDFs from school in the folder of one child. Their text is read, shown under strips of the page, and corrected line by line. They find a page by its words, or perhaps by its meaning. On `/programs`, an adult sees where official texts ask for what the lesson teaches, and says which program a child follows |
 
@@ -60,12 +60,13 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | [T10-d](tickets/T10/T10-d.md) | done | 308 questions to the real search, at each push. The right page is shown for 72, 69, 68 and 62 of 72 questions in English, French, Spanish and Arabic, and no page of another child. One order for words and meaning would lose 44 pages: refused by a rule written before. No native speaker has read the questions |
 | [T11-a](tickets/T11/T11-a.md) | done | A process answers one command over its own network, with an invented provider. Frozen, it is told as "may have been paid", and never asked again. No other process reaches it, and it reaches nobody. 56 rules removed, three not noticed at first, then completed. Nothing in the application uses it |
 | [T11-b](tickets/T11/T11-b.md) | done | A real worker was killed while it waited for the answer: the next one sent nothing, and the call counts at its most. Two ceilings of tokens hold when two orders come together. 60 rules removed: six noticed only after tests were completed, one is repeated by a second one. No job asks a model yet |
+| [T11-c](tickets/T11/T11-c.md) | done | Every answer and error of Anthropic has a tested name, against a false network. The library tries once, follows no redirection and takes nothing from the environment. 47 rules removed, all noticed after three tests were added. No key was used and nothing was paid |
 
-T12 to T24: not started. T11-c to T11-e: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
+T12 to T24: not started. T11-d and T11-e: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 
-None of these blocks T11-c. The full list is in [risks](architecture/risks.md).
+None of these blocks T11-d. The full list is in [risks](architecture/risks.md).
 
 | Decision | Needed before |
 |---|---|

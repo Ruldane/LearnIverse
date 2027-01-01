@@ -37,8 +37,8 @@ The log has the purpose, the prompt, the model, the outcome, the tokens and the 
 | `ok` | The provider finished | Use it after the check of its shape |
 | `Misshapen` | Made by who asks: the shape is wrong. Says where, not what | One repair, in the same budget |
 | `refused` | The provider will not answer | Say it. Never ask another provider instead |
-| `incomplete` | It stopped at the ceiling | Throw it away. A smaller order may work |
-| `unavailable` | Nothing was done, nothing is paid | Try later |
+| `incomplete` | It stopped before a whole answer, most often at the ceiling | Throw it away. A smaller order may work |
+| `unavailable` | Nothing was done, nothing is paid. `not_allowed` and `not_accepted` last until [somebody looks](providers.md) | Try later |
 | `unknown` | It may have been received, and paid | Nothing by itself. Somebody decides |
 
 An order that is not allowed is not an outcome: it raises `OrderRefused`, because it is a defect of our code.
@@ -48,4 +48,5 @@ Who asks waits 150 seconds, more than any purpose. A new purpose with a longer t
 ## Add a provider
 
 A class with `name`, `model` and `ask`, in `adapters/providers`. It asks once. It returns an outcome when it knows what happened, and lets any
-other error go: the gateway then says `unknown`. Its library must not try again by itself. Then a name in `entrypoints/gateway.py`.
+other error go: the gateway then says `unknown`. Its library must not try again by itself. It raises `OrderRefused`, before anything
+is sent, for an order that it cannot write. Then a name in `entrypoints/gateway.py`.

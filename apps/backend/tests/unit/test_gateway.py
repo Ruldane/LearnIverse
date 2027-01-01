@@ -119,6 +119,14 @@ def test_what_a_provider_says_is_told_as_it_is(outcome: Outcome) -> None:
     assert len(provider.received) == 1, "nothing is tried twice"
 
 
+def test_what_a_provider_cannot_write_is_a_defect_of_who_asks() -> None:
+    def no() -> Outcome:
+        raise OrderRefused("shape_not_supported")
+
+    with pytest.raises(OrderRefused, match="shape_not_supported"):
+        ask(FakeProvider(no))
+
+
 def breaks() -> Outcome:
     raise RuntimeError("Un gâteau pour Léo")
 

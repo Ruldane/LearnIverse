@@ -58,6 +58,8 @@ class Doorkeeper:
         try:
             async with asyncio.timeout(purpose.seconds):
                 return await self._provider.ask(order)
+        except OrderRefused:
+            raise
         except Exception as error:
             # Only the kind of error: its text could hold words of the order.
             log.warning("%s: %s", self._provider.model, type(error).__name__)

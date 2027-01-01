@@ -16,7 +16,7 @@ def provider(environment: Mapping[str, str]) -> Provider:
     """A name that is not known stops the process: nobody finds out later that another provider answered."""
     name = environment.get("AI_PROVIDER", "")
     if name != "fixture":
-        raise SystemExit(f"AI_PROVIDER is {name!r}. Only 'fixture' exists today, see docs/ai/gateway.md.")
+        raise SystemExit(f"AI_PROVIDER is {name!r}. Only 'fixture' works today, see docs/ai/providers.md.")
     return FixtureProvider()
 
 
