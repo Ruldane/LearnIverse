@@ -44,6 +44,14 @@ UNIT_FRACTIONS = (
 
 
 @dataclass(frozen=True)
+class Fact:
+    """Something true that an explanation can rest on. `name` never changes: a lesson keeps it."""
+
+    name: str
+    text: str
+
+
+@dataclass(frozen=True)
 class Explained:
     """`evidence` holds the handles of what says it."""
 

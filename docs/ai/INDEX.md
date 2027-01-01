@@ -3,7 +3,8 @@
 State: one local model reads the meaning of a page, so that an adult finds it again:
 [ADR 0034](../adr/0034-a-local-model-chosen-by-measure.md) for the model, [ADR 0035](../adr/0035-the-meaning-of-a-page-belongs-to-one-version-of-its-text.md) for its use,
 [evaluation](evaluation.md) for what it finds in each language.
-No model writes for a child. What it may write, and what code refuses: [lessons that a model writes](lesson-drafts.md). The process that will ask one exists, with an invented provider: [gateway](gateway.md).
+No model writes for a child. What it may write, and what code refuses: [lessons that a model writes](lesson-drafts.md).
+What is sent to it, and what never is: [context](context.md). The process that will ask one exists, with an invented provider: [gateway](gateway.md).
 What is written before and after each call, and the ceilings: [budgets](budgets.md).
 Who can answer, and what each of their answers means: [providers](providers.md).
 This page lists the rules that no ticket may break and where each card will live.
@@ -23,7 +24,7 @@ This page lists the rules that no ticket may break and where each card will live
 
 | Card | Ticket | Blueprint |
 |---|---|---|
-| `context.md`, `memory.md`, `evidence.md` | T12 | [s12](../../references/blueprint/v1/s12.md), [s14](../../references/blueprint/v1/s14.md) |
+| `memory.md` | T13 | [s12](../../references/blueprint/v1/s12.md), [s14](../../references/blueprint/v1/s14.md) |
 | `learner-brief.md` | T04, T13 | [s21a](../../references/blueprint/v1/s21a.md) |
 | `prompts/<name>.md` | T12 | [s13](../../references/blueprint/v1/s13.md) |
 | `deep/<role>.md` | T17 | [s21b](../../references/blueprint/v1/s21b.md) |

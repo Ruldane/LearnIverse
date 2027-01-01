@@ -47,5 +47,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0041](0041-the-key-comes-with-a-second-file.md) | The key and the way out come with a second file | Accepted |
 | [0042](0042-a-ceiling-is-in-money.md) | A ceiling is in money | Accepted |
 | [0043](0043-a-model-proposes-words-and-pairs-of-numbers.md) | A model proposes words and pairs of numbers, and code makes the lesson | Accepted |
+| [0044](0044-what-is-sent-has-no-place-for-a-child.md) | What is sent to a model has no place for a child, and is counted in bytes | Accepted |
 
 Template: [0000-template.md](0000-template.md).
