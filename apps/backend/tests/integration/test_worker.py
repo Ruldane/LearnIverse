@@ -44,7 +44,7 @@ def with_worker[Told](
     families: Families, work: Work, use: Callable[[Worker[Effect]], Awaitable[Told]], lease: float = 60
 ) -> Told:
     async def told() -> Told:
-        engine = async_engine(url("learniverse_app", families.database))
+        engine = async_engine(url("learniverse_worker", families.database))
         try:
             queue = PostgresJobs(Transactions(engine))
             return await use(Worker(queue, {"note": work}, lease=lease, idle=0.05))
@@ -257,8 +257,8 @@ def test_a_stopped_database_does_not_end_the_worker(families: Families, job: UUI
 
     async def told() -> None:
         # The first claim fails, as during a restart.
-        engine = async_engine(url("learniverse_app", families.database))
-        wrong = async_engine(url("learniverse_app", "nowhere"))
+        engine = async_engine(url("learniverse_worker", families.database))
+        wrong = async_engine(url("learniverse_worker", "nowhere"))
         engines = iter([wrong])
 
         def begin(actor: Actor | None = None, /) -> AbstractAsyncContextManager[AsyncConnection]:

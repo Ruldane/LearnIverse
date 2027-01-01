@@ -7,7 +7,8 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 [ADR 0016](../adr/0016-a-job-is-finished-by-its-last-claim.md) for the jobs, [ADR 0017](../adr/0017-one-request-one-effect.md) for
 the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of a job,
 [ADR 0019](../adr/0019-the-place-in-a-lesson-is-computed.md) for the lessons,
-[ADR 0027](../adr/0027-documents-in-the-database.md) for the documents.
+[ADR 0027](../adr/0027-documents-in-the-database.md) for the documents,
+[ADR 0028](../adr/0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md) for the worker.
 
 | Database | Owner | Holds |
 |---|---|---|
@@ -19,13 +20,14 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `postgres` | The operator, inside the container | Everything | Sign in from a service: none has its password |
 | `learniverse_owner` | `migrate` | Change the structure | Open `identity`, bypass row security |
 | `learniverse_app` | `api`, `mcp` | What a migration grants by name | Create, own or alter anything, open `identity` |
+| `learniverse_worker` | `worker` | Call six functions: four that move a job, one that opens the document of the job it holds, one that writes its text | Read or change any table, ask for a job, open `identity` |
 | `learniverse_identity` | `identity` | Everything in `identity` | Open `learniverse` |
 
 | Table | Owner module | Readers | Retention |
 |---|---|---|---|
 | `ops.alembic_version` | operations | `api`, for `/health/ready` | One row, no personal data |
 | `ops.refusals` | operations | The operator. `api` and `mcp` can only add | 30 days, or the account. See [identity](identity.md) |
-| `ops.jobs` | operations | The operator. The application has six functions and no right on the table | With the child, the account or the space. No other end yet |
+| `ops.jobs` | operations | The operator. The API asks, follows and reads a state, the worker does the rest. Nobody has a right on the table | With the child, the account or the space. No other end yet |
 | `ops.job_events` | operations | The person who asked for the job, through `ops.follow_job` | With the job. A trigger writes it, nobody changes it |
 | `ops.receipts` | operations | `api`, `mcp`, for the child of the session only | One day, then erased at the next change of the same child. With the child or the account |
 | `iam.users`, `iam.sessions`, `iam.workspaces`, `iam.memberships`, `iam.assistants` | identity | `api`, `mcp` | See [identity](identity.md) |
@@ -35,6 +37,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `tutor.sessions` | tutoring | `api`, `mcp`, for the child of the session. An adult of the family reads it, `api` only, see [ADR 0023](../adr/0023-an-adult-reads-facts-and-the-child-knows.md) | With the profile |
 | `assessment.attempts` | assessment | `api`, `mcp`, for the child of the session. Added, never changed. The same adults read it | With the profile |
 | `content.documents` | ingest | `api`, for the adults of the family only. Added or erased, never changed. See [documents](documents.md) | When an adult erases it, or with the profile |
+| `content.readings` | ingest | `api`, for the adults of the family only. It adds an empty one, `worker` writes the text once. See [documents](documents.md#read-the-text) | With the document |
 | `exports.files` | exports | `api`, for whoever is signed in. An answer key is hidden from a child. Names nobody, see [ADR 0026](../adr/0026-a-file-is-kept-for-its-document.md) | Given for one day, then erased when the next file is kept |
 | `assessment.explanations` | assessment | `api`, `mcp`, for the child of the session. Added, never changed. The same adults read it | With the profile |
 
@@ -104,7 +107,8 @@ docker compose exec postgres psql --dbname learniverse --command "SELECT kind, s
 ```
 
 `access_ended`: the person was removed. `unavailable`: something did not answer three times. `worker_lost`: the worker stopped
-three times on this job. `broken`: a defect, the log of the worker has the same identifier.
+three times on this job. `broken`: a defect, the log of the worker has the same identifier. `document_gone`: erased before its text
+was written. The other codes are with [what asked for the job](documents.md#read-the-text).
 
 A module that asks for a job calls `ops.ask_job(kind, target)` in the transaction that writes what the job is about. The target
 is the identifier of that row.
@@ -138,11 +142,24 @@ Data is kept. Replace the content of the file in `.secrets/`, then:
 ```bash
 docker compose up --detach --wait --force-recreate postgres
 docker compose exec postgres psql --quiet --file /docker-entrypoint-initdb.d/roles.sql
-docker compose up --detach --wait --force-recreate api
+docker compose up --detach --wait --force-recreate api worker
 ```
 
 The first command makes the container read the new file. Between it and the last one, the API can report itself not ready.
-A later ticket that adds a role to `roles.sql` applies it with the second command.
+
+### After an update that adds a role
+
+`migrate` stops with "The role … does not exist" and nothing is changed. The last one is `learniverse_worker` (T08-c). Data is kept:
+
+```bash
+docker compose -f infra/compose/bootstrap.yaml run --rm bootstrap init
+docker compose up --detach --wait --build postgres
+docker compose exec postgres psql --quiet --file /docker-entrypoint-initdb.d/roles.sql
+docker compose up --detach --wait --build
+```
+
+The first command creates the missing password, the third one the role. The first sign-in after this can fail once: the sign-in service
+still holds connections to the database that stopped. Try again.
 
 ## Not covered yet
 

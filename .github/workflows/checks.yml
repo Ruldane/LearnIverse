@@ -39,6 +39,16 @@ jobs:
       - *bootstrap
       - run: docker compose run --rm --build backend-checks
 
+  extractor:
+    name: Extractor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - *clone
+      - *user
+      - *bootstrap
+      - run: docker compose run --rm --build extractor-checks
+
   integration:
     name: Real database
     runs-on: ubuntu-24.04

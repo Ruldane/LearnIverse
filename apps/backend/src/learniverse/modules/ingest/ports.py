@@ -5,6 +5,7 @@ from uuid import UUID
 
 from learniverse.kernel.access import Actor
 from learniverse.modules.ingest.domain.documents import Document, Examined, Kind
+from learniverse.modules.ingest.domain.readings import Line, Reading
 
 
 class Shelf(Protocol):
@@ -23,3 +24,31 @@ class Shelf(Protocol):
     ) -> tuple[Kind, bytes] | None: ...
 
     async def erase(self, actor: Actor, profile_id: UUID, document_id: UUID) -> None: ...
+
+
+class Readings(Protocol):
+    """For an adult and one of the children they see, like the shelf."""
+
+    async def ask(self, actor: Actor, profile_id: UUID, document_id: UUID) -> Reading | None:
+        """The last one, or a new one when there is none or when it failed. None without the document."""
+        ...
+
+    async def last(self, actor: Actor, profile_id: UUID, document_id: UUID) -> Reading | None: ...
+
+
+class Extractor(Protocol):
+    async def read(self, kind: Kind, content: bytes, /) -> list[list[Line]]:
+        """The lines of each page. Raise `CannotRead`."""
+        ...
+
+
+class Desk[Effect](Protocol):
+    """Where a worker finds the document of the job that it holds, and leaves its text. Nothing else."""
+
+    async def open(self, actor: Actor, job_id: UUID, attempt: int, /) -> tuple[Kind, bytes] | None:
+        """None when the document was erased, or when the job is no longer held."""
+        ...
+
+    def writing(self, job_id: UUID, pages: list[list[Line]], gone: Exception, /) -> Effect:
+        """It raises `gone` when the document was erased while it was read."""
+        ...

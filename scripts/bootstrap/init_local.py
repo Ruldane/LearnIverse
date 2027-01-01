@@ -9,6 +9,7 @@ LOCAL_SECRETS = (
     "postgres_admin_password",
     "postgres_owner_password",
     "postgres_app_password",
+    "postgres_worker_password",
     "postgres_identity_password",
     "identity_admin_password",
     "identity_client_secret",

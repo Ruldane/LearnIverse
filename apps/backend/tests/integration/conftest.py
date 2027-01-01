@@ -20,6 +20,7 @@ PASSWORD_FILES = {
     "postgres": "postgres_admin_password",
     "learniverse_owner": "postgres_owner_password",
     "learniverse_app": "postgres_app_password",
+    "learniverse_worker": "postgres_worker_password",
     "learniverse_identity": "postgres_identity_password",
 }
 

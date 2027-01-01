@@ -13,7 +13,7 @@ flowchart TD
     Edge --> ID["identity, OIDC"]
     API --> DB["PostgreSQL and pgvector"]
     MCP --> DB
-    DB -. "claimed jobs" .-> Worker["worker, deep-worker"]
+    DB -. "claimed jobs" .-> Worker["worker, later deep-worker"]
     Worker --> DB
     Worker --> ML["embeddings, local"]
     API --> Render["renderer, no way out"]
@@ -29,9 +29,9 @@ flowchart TD
 | Browser to api | Session cookie, CSRF check, identity resolved on the server | Done, [ADR 0007](../adr/0007-sign-in-through-the-api.md) |
 | MCP client to mcp | OAuth, audience of this resource, scopes, one child | Done, [ADR 0011](../adr/0011-an-assistant-acts-for-one-child.md) |
 | Any channel to an action | One dispatcher: rights, consent, budget, idempotency | Rights, input, result and one effect for one request done, [ADR 0010](../adr/0010-one-contract-per-action.md), [ADR 0017](../adr/0017-one-request-one-effect.md). The rest comes with the first action that needs it |
-| Worker to a learner document | Rights checked again when the job starts and before it publishes | Done for the queue, [ADR 0016](../adr/0016-a-job-is-finished-by-its-last-claim.md). No worker runs yet, the first document comes with T08 |
+| Worker to a learner document | Rights checked again when the job starts and before it publishes | Done, [ADR 0016](../adr/0016-a-job-is-finished-by-its-last-claim.md). The worker has its own role, which reads no table, [ADR 0028](../adr/0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md) |
 | API to renderer | The right is decided before. The renderer receives a document, never an address, a cookie or a right | Done, [ADR 0025](../adr/0025-the-renderer-prints-our-own-page.md) |
-| Extractor | Receives one byte stream. No key, no database, no outgoing network | T08 |
+| Extractor | Receives one byte stream. No key, no database, no outgoing network. Its answer is checked like the file of a stranger | Done, [ADR 0028](../adr/0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md) |
 | Worker to gateway | Minimized payload, purpose and budget. Keys stay in the gateway | T11 |
 | Model output to a lesson | Schema, computations and evidence handles validated before saving | T12 |
 

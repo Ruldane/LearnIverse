@@ -43,7 +43,8 @@ Inputs: one computer and a few families (stated). A few jobs each minute at most
   twice. T11 needs a receipt before it calls again (risk R7).
 - Database stopped: the worker waits and tries again. An attempt in progress is lost and counted.
 - A work that blocks the event loop cannot renew its lease. Heavy computing goes to a thread or another process.
-- A claim gives identifiers of any family to whoever has the role of the application. It gives no content. No worker runs yet.
+- A claim gives identifiers of any family to whoever has the role of the application. It gives no content.
+  Since [ADR 0028](0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md), only the role of the worker can claim.
   With the first one, it gets its own role and only that role can claim, see R14 in [risks](../architecture/risks.md).
 - Finished jobs stay until the child, the account or the space goes. No other end exists yet.
 - Rollback: go back to the previous commit. Migration 0010 adds a table and functions that the previous release ignores. It was

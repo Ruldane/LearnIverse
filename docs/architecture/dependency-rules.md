@@ -27,6 +27,9 @@ Rules that hold everywhere, assembly included:
 3. Catch-all file names (`utils.py`, `helpers.py`, `service.py`, `models.py`, `all_agents.py`) are refused.
 4. A file outside these layers is refused. A new layer needs an ADR.
 
+`apps/extractor` is another process, with its own image and lockfile. It imports nothing from the backend, and the backend nothing from
+it: they speak over HTTP. The `boundaries` check does not read it.
+
 ## React application
 
 Enforced by `web-checks` on `apps/web/src`. This table and `apps/web/.dependency-cruiser.mjs` change together.

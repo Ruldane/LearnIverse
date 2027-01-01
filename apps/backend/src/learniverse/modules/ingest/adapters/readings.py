@@ -1,0 +1,61 @@
+"""Readings in PostgreSQL, for the people who ask. Like the documents, it hides them by itself."""
+
+from uuid import UUID
+
+from pydantic import TypeAdapter
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncConnection
+
+from learniverse.kernel.access import Actor
+from learniverse.modules.ingest.adapters.transactions import Begin
+from learniverse.modules.ingest.domain.readings import Reading
+
+KIND = "read_document"
+# Two adults who ask together ask one after the other. It ends with the transaction.
+ONE_AT_A_TIME = text("SELECT pg_advisory_xact_lock(hashtextextended('content.readings ' || :id, 0))")
+# A text was written, or the job says where it is. Between two attempts there is no failure yet.
+LAST = text("""
+    SELECT reading.id, reading.asked_at, reading.pages,
+           CASE WHEN reading.pages IS NULL THEN coalesce(job.state, 'failed') ELSE 'completed' END AS state,
+           CASE WHEN reading.pages IS NULL AND coalesce(job.state, 'failed') = 'failed'
+                THEN coalesce(job.failure, 'worker_lost') END AS failure
+    FROM content.readings AS reading
+    JOIN content.documents AS document
+        ON document.workspace_id = reading.workspace_id AND document.id = reading.document_id
+    LEFT JOIN LATERAL ops.job_state(reading.job_id) AS job ON true
+    WHERE document.profile_id = :profile_id AND document.id = :id
+    ORDER BY reading.id DESC LIMIT 1
+""")
+ASK = text("""
+    WITH new AS (SELECT uuidv7() AS id)
+    INSERT INTO content.readings (workspace_id, id, document_id, job_id)
+    SELECT document.workspace_id, new.id, document.id, ops.ask_job(:kind, new.id)
+    FROM content.documents AS document, new
+    WHERE document.profile_id = :profile_id AND document.id = :id
+""")
+TOLD = TypeAdapter(Reading)
+
+
+class PostgresReadings:
+    def __init__(self, begin: Begin) -> None:
+        self._begin = begin
+
+    async def ask(self, actor: Actor, profile_id: UUID, document_id: UUID) -> Reading | None:
+        which = {"profile_id": profile_id, "id": document_id}
+        async with self._begin(actor) as connection:
+            await connection.execute(ONE_AT_A_TIME, {"id": str(document_id)})
+            last = await _last(connection, which)
+            if last and last.state != "failed":
+                return last
+            await connection.execute(ASK, {**which, "kind": KIND})
+            # Nothing was added when the document is not there, and then nothing is found.
+            return await _last(connection, which)
+
+    async def last(self, actor: Actor, profile_id: UUID, document_id: UUID) -> Reading | None:
+        async with self._begin(actor) as connection:
+            return await _last(connection, {"profile_id": profile_id, "id": document_id})
+
+
+async def _last(connection: AsyncConnection, which: dict[str, UUID]) -> Reading | None:
+    row = (await connection.execute(LAST, which)).mappings().one_or_none()
+    return TOLD.validate_python(dict(row)) if row else None

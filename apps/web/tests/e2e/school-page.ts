@@ -34,3 +34,13 @@ export async function schoolPage(page: Page, kind: 'image/jpeg' | 'image/png' | 
   }, kind)
   return Buffer.from(bytes)
 }
+
+/** What a telephone writes when it was held on its side: "turn me a quarter to the right". */
+export const heldOnItsSide = (jpeg: Buffer) => {
+  const exif = Buffer.from(
+    '457869660000' + '4d4d002a00000008' + '0001' + '011200030000000100060000' + '00000000',
+    'hex',
+  )
+  const length = Buffer.from([0xff, 0xe1, 0, exif.length + 2])
+  return Buffer.concat([jpeg.subarray(0, 2), length, exif, jpeg.subarray(2)])
+}

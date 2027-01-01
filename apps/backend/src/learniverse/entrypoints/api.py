@@ -23,6 +23,7 @@ from learniverse.modules.identity.adapters.assistants import PostgresAssistants
 from learniverse.modules.identity.adapters.repository import PostgresSessions
 from learniverse.modules.identity.adapters.workspaces import PostgresWorkspaces
 from learniverse.modules.identity.public import SignIn
+from learniverse.modules.ingest.adapters.readings import PostgresReadings
 from learniverse.modules.ingest.adapters.shelf import PostgresShelf
 from learniverse.modules.learners.adapters.briefs import PostgresBriefs
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
@@ -45,6 +46,7 @@ from learniverse.transports.http import (
     lessons,
     me,
     profiles,
+    readings,
     worksheets,
     workspaces,
 )
@@ -83,6 +85,7 @@ def build(
     business.include_router(profiles.create_router(sign_in, children, oidc.public_url))
     business.include_router(briefs.create_router(sign_in, children, PostgresBriefs(begin)))
     business.include_router(documents.create_router(sign_in, children, PostgresShelf(begin)))
+    business.include_router(readings.create_router(sign_in, children, PostgresReadings(begin)))
     records = LessonRecords(PostgresPastSessions(begin), PostgresGivenAnswers(begin))
     business.include_router(lessons.create_router(sign_in, children, records))
     exports = Exports(PostgresFiles(begin), renderer)

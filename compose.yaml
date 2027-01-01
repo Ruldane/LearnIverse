@@ -76,7 +76,7 @@ services:
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin_password
       # Sorting is built in, so a new system image cannot silently break an index. No connection without a proof of identity.
       POSTGRES_INITDB_ARGS: "--locale-provider=builtin --locale=C.UTF-8 --auth-local=peer --auth-host=scram-sha-256"
-    secrets: [postgres_admin_password, postgres_owner_password, postgres_app_password, postgres_identity_password]
+    secrets: [postgres_admin_password, postgres_owner_password, postgres_app_password, postgres_worker_password, postgres_identity_password]
     volumes:
       - pgdata:/var/lib/postgresql
       - ./infra/db/roles.sql:/docker-entrypoint-initdb.d/roles.sql:ro
@@ -157,6 +157,47 @@ services:
       start_interval: 1s
       retries: 3
 
+  # Does the long work that somebody asked for. Its role calls a few functions and reads no table. ADR 0028.
+  # Nothing waits for it: when it is down, what was asked stays in the queue.
+  worker:
+    <<: *backend
+    init: true
+    restart: on-failure
+    networks: [data_net, read_net]
+    environment:
+      <<: *database-client
+      DATABASE_USER: learniverse_worker
+      DATABASE_PASSWORD_FILE: /run/secrets/postgres_worker_password
+      EXTRACTOR_ORIGIN: http://extractor:8000
+    secrets: [postgres_worker_password]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["python", "-m", "learniverse.entrypoints.worker"]
+
+  # Opens what people send, one file at a time. No secret, no database, no way out, no library of the backend. ADR 0028.
+  extractor:
+    build:
+      context: ./apps/extractor
+      target: runtime
+    image: learniverse-extractor
+    init: true
+    restart: on-failure
+    read_only: true
+    tmpfs: ["/tmp:size=300m"]
+    mem_limit: 1536m
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [read_net]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      start_period: 20s
+      start_interval: 1s
+      retries: 3
+
   # Assistants connect here. It checks tokens and signs nobody in, so it has no secret of the sign-in service.
   mcp:
     <<: *backend
@@ -225,6 +266,20 @@ services:
     network_mode: none
     volumes: ["./contracts:/contracts:ro"]
 
+  # Types and tests of the extractor, with the real programs, on invented pages.
+  extractor-checks:
+    build:
+      context: ./apps/extractor
+      target: checks
+    image: learniverse-extractor-checks
+    profiles: [tools]
+    network_mode: none
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
   # Format, lint, types, import rules and component tests of the web application.
   web-checks:
     build:
@@ -292,6 +347,12 @@ networks:
     ipam:
       config:
         - subnet: ${RENDER_SUBNET:-10.213.77.72/29}
+  # The worker and the extractor, nobody else. No way out to the Internet.
+  read_net:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${READ_SUBNET:-10.213.77.80/29}
   # Needed to publish the port of `edge`, which is alone here.
   edge_net:
     ipam:
@@ -310,6 +371,8 @@ secrets:
     file: .secrets/postgres_owner_password
   postgres_app_password:
     file: .secrets/postgres_app_password
+  postgres_worker_password:
+    file: .secrets/postgres_worker_password
   postgres_identity_password:
     file: .secrets/postgres_identity_password
   identity_admin_password:

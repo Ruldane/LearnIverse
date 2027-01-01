@@ -19,9 +19,10 @@ FILE_CHECKS: dict[str, tuple[Check, str, str]] = {
     "assets": (agent_assets.check, "", "skills, agents and entry files"),
     "boundaries": (boundaries.check, f"{boundaries.PACKAGE_ROOT}/", "backend dependency rules"),
 }
+PYTHON = ("scripts", "apps/backend", "apps/extractor")
 TOOL_CHECKS: dict[str, tuple[list[str], str]] = {
-    "format": (["ruff", "format", "--check", "scripts", "apps/backend"], "Python formatting"),
-    "lint": (["ruff", "check", "scripts", "apps/backend"], "Python lint"),
+    "format": (["ruff", "format", "--check", *PYTHON], "Python formatting"),
+    "lint": (["ruff", "check", *PYTHON], "Python lint"),
     "types": (["mypy"], "Python types"),
     "unit": ([sys.executable, "-m", "pytest"], "tests of the tooling"),
 }

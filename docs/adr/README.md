@@ -31,5 +31,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0025](0025-the-renderer-prints-our-own-page.md) | The renderer prints our own page with the document that it receives | Accepted |
 | [0026](0026-a-file-is-kept-for-its-document.md) | A file is kept for its document, not for its person | Accepted |
 | [0027](0027-documents-in-the-database.md) | The documents of a child are kept in PostgreSQL, without what a photo hides | Accepted |
+| [0028](0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md) | A document is opened by a process with nothing to lose, and a worker writes what it says | Accepted |
 
 Template: [0000-template.md](0000-template.md).

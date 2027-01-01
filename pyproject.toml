@@ -1,4 +1,4 @@
-# Configuration of the repository tooling. The backend has its own project file in apps/backend.
+# Configuration of the repository tooling. Each Python process has its own project file under apps/.
 [tool.pytest.ini_options]
 testpaths = ["scripts/tests"]
 pythonpath = ["."]
@@ -6,7 +6,7 @@ addopts = "-q -p no:cacheprovider"
 
 [tool.ruff]
 line-length = 110
-src = [".", "apps/backend/src"]
+src = [".", "apps/backend/src", "apps/extractor/src"]
 target-version = "py313"
 
 [tool.ruff.lint]

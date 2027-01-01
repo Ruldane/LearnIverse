@@ -37,7 +37,44 @@ first bytes.
 |---|---|
 | The picture, its colours, its way up | Place, date, device, author, comments, the small copy, the film of a moving photo |
 
-A PDF keeps everything that is inside it, also the name of its author. Nothing opens it yet.
+A PDF keeps everything that is inside it, also the name of its author. Only the extractor opens it.
+
+## Read the text
+
+An adult asks for each document. The `worker` takes the job, the `extractor` opens the file in a process that has no secret, no database
+and no way out, and the worker writes the text. Why: [ADR 0028](../adr/0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md).
+
+| Request | Answer |
+|---|---|
+| `POST D/{id}/reading` | 202 and the reading. Asked twice, the same one. After a failure, a new one. 404 `no_such_document` |
+| `GET D/{id}/reading` | The last reading. 404 `no_reading` when nobody asked, or when the document is not there |
+
+```json
+{
+  "id": "…", "asked_at": "…", "state": "completed", "failure": null,
+  "pages": [[{"text": "Exercise 4.", "left": 0.1, "top": 0.2, "width": 0.4, "height": 0.03, "how": "recognised", "score": 91}]]
+}
+```
+
+`state` is `queued`, `running`, `completed` or `failed`. `pages` holds the lines of each page, in order, and is `null` before the end.
+A page can have no line. A place goes from 0 to 1 on the page as it is shown. `how` is `written` when the PDF holds the text, then
+`score` is `null`. `score` is the lowest that Tesseract gives to a word: **it is not a chance of being right**.
+
+| `failure` | Meaning | Ask again? |
+|---|---|---|
+| `locked` | The PDF has a password | Send it without one |
+| `too_many_pages` | More than 150 | Cut it |
+| `too_slow` | A page took two minutes of work, or the document 15 minutes | Cut it |
+| `unreadable` | Nothing can open it, or the answer was not lines on a page | Send a photo |
+| `unavailable` | The extractor did not answer three times | Yes |
+| `worker_lost`, `broken`, `access_ended`, `document_gone` | See [the jobs](database.md#read-the-jobs) | Yes, when the document is still there |
+
+What is read badly: a fraction with one number above the other, handwriting, spaces inside a sum (`12 + 7 =` gives `12+7=`), a table,
+and **the way up of a page with very few words**: turn it on the mat before keeping it. Nothing read here is used in a lesson before an
+adult has seen it.
+
+When readings wait for long: `docker compose logs worker extractor`. Each line says a type, a size, a duration and a code, never a word of
+the page.
 
 ## See how much is kept
 

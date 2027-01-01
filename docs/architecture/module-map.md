@@ -10,7 +10,7 @@ Only the owner writes to its tables. Others use `public.py`, a typed port or an 
 | teachers | Written teachers, who each child chose, later persona, allowed tools, libraries | Frozen configuration resolved by the server | T04 |
 | curriculum | Jurisdictions, programs, expected skills | Dated alignment with its justification | T09 |
 | sources | Registry, rights, versions, review | Set of admissible versions | T09 |
-| ingest | Documents of a child, later extraction and OCR corrections | Reference to validated content | T08 |
+| ingest | Documents of a child and the text read in them, later the corrections | Reference to validated content | T08 |
 | retrieval | Chunks, vectors, ranking | Authorized passages, opaque references | T10 |
 | tutoring | Sessions, runs, orchestration, messages | Path state and events | T05, T06 |
 | lessons | Objectives, blocks, versions, evidence | Validated document per role, first written problem, worksheet and answer key | T04, T06, T07 |

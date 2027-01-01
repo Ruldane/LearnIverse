@@ -23,7 +23,7 @@ services:
     profiles: !reset []
     network_mode: "service:postgres"
     command: ["pytest", "tests/integration", "-v", "--durations=3"]
-    secrets: [postgres_admin_password, postgres_owner_password, postgres_app_password, postgres_identity_password]
+    secrets: [postgres_admin_password, postgres_owner_password, postgres_app_password, postgres_worker_password, postgres_identity_password]
     depends_on:
       postgres:
         condition: service_healthy
@@ -36,5 +36,7 @@ secrets:
     file: integration-secrets/postgres_owner_password
   postgres_app_password:
     file: integration-secrets/postgres_app_password
+  postgres_worker_password:
+    file: integration-secrets/postgres_worker_password
   postgres_identity_password:
     file: integration-secrets/postgres_identity_password

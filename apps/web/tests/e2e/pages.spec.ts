@@ -4,7 +4,7 @@ import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
 import { haveChildren, openSpace, outOfScreen, signIn, who } from './person'
-import { schoolPage } from './school-page'
+import { heldOnItsSide, schoolPage } from './school-page'
 
 // One after the other: the server takes one file at a time from one person, and they share one account.
 test.describe.configure({ mode: 'default' })
@@ -41,16 +41,6 @@ const put = async (page: Page, kind: 'image/jpeg' | 'image/png' | 'image/webp', 
     buffer: change(await schoolPage(page, kind)),
   })
 const same = (content: Buffer) => content
-
-/** What a telephone writes when it was held on its side: "turn me a quarter to the right". */
-const heldOnItsSide = (jpeg: Buffer) => {
-  const exif = Buffer.from(
-    '457869660000' + '4d4d002a00000008' + '0001' + '011200030000000100060000' + '00000000',
-    'hex',
-  )
-  const length = Buffer.from([0xff, 0xe1, 0, exif.length + 2])
-  return Buffer.concat([jpeg.subarray(0, 2), length, exif, jpeg.subarray(2)])
-}
 
 /** The size and the colours in the four corners of a picture, as somebody sees it. */
 const corners = (page: Page, name: string) =>

@@ -50,13 +50,13 @@ def job(families: Families) -> UUID:
 
 
 def give_up(families: Families, job: UUID, attempt: int, retry_in: float | None = 0) -> None:
-    with families.api() as worker:
+    with families.worker() as worker:
         told = {"id": job, "attempt": attempt, "failure": "unavailable", "retry_in": retry_in}
         worker.execute(GIVE_UP, told)
 
 
 def finish(families: Families, job: UUID, attempt: int, *who: UUID) -> bool:
-    with families.api(*(who or (families.ana, families.anas))) as worker:
+    with families.worker(*(who or (families.ana, families.anas))) as worker:
         return bool(worker.execute(FINISH, {"id": job, "attempt": attempt}).scalar_one())
 
 
@@ -78,7 +78,7 @@ def seen(events: tuple[JobEvent, ...]) -> list[tuple[int, str, int, str | None]]
 def test_each_change_leaves_one_event_in_order(families: Families, job: UUID) -> None:
     other = ask(families, families.ben, families.bens, kind="other")
     assert claimed(families) == 1
-    with families.api(families.ana, families.anas) as worker:
+    with families.worker(families.ana, families.anas) as worker:
         assert worker.execute(HOLD, {"id": job, "attempt": 1}).scalar_one()
     give_up(families, job, 1)
     assert claimed(families) == 2
@@ -115,7 +115,7 @@ def test_a_lost_worker_is_part_of_the_history(families: Families, job: UUID) -> 
 
 def test_a_change_that_is_cancelled_leaves_no_event(families: Families, job: UUID) -> None:
     claimed(families)
-    with pytest.raises(ZeroDivisionError), families.api(families.ana, families.anas) as worker:
+    with pytest.raises(ZeroDivisionError), families.worker(families.ana, families.anas) as worker:
         assert worker.execute(FINISH, {"id": job, "attempt": 1}).scalar_one()
         raise ZeroDivisionError
     assert families.admin(STORY) == ["1 queued 0 ", "2 running 1 "]
@@ -124,7 +124,7 @@ def test_a_change_that_is_cancelled_leaves_no_event(families: Families, job: UUI
 
 
 def test_the_times_follow_the_numbers_even_after_a_slow_transaction(families: Families, job: UUID) -> None:
-    with families.api() as slow:
+    with families.worker() as slow:
         slow.execute(text("SELECT now()"))
         claimed(families)
         slow.execute(GIVE_UP, {"id": job, "attempt": 1, "failure": "unavailable", "retry_in": None})
@@ -136,7 +136,7 @@ def test_the_times_follow_the_numbers_even_after_a_slow_transaction(families: Fa
 def test_what_is_not_finished_is_not_seen(families: Families, job: UUID) -> None:
     claimed(families)
     ana = Actor(families.ana, families.anas)
-    with families.api(families.ana, families.anas) as worker:
+    with families.worker(families.ana, families.anas) as worker:
         worker.execute(FINISH, {"id": job, "attempt": 1})
         news = since(families.database, ana, job, 1)
         assert news and (news.finished, seen(news.events)) == (False, [(2, "running", 1, None)])

@@ -43,7 +43,7 @@ def claim(
 
 def claimed(families: Families, lease: float = 60, kinds: tuple[str, ...] = ("note",)) -> int | None:
     """The number of the attempt."""
-    with families.api() as worker:
+    with families.worker() as worker:
         row = worker.execute(CLAIM, {"kinds": list(kinds), "lease": lease}).one_or_none()
         return row.attempt if row else None
 
@@ -72,9 +72,9 @@ def test_nobody_asks_without_access(families: Families, children: tuple[UUID, UU
 
 def test_two_workers_take_two_jobs_at_the_same_time(families: Families) -> None:
     first, second = (ask(families, families.ana, families.anas) for _ in range(2))
-    with families.api() as one, families.api() as other:
+    with families.worker() as one, families.worker() as other:
         assert (claim(one).id, claim(other).id) == (first, second)
-        with families.api() as third:
+        with families.worker() as third:
             assert third.execute(CLAIM, {"kinds": ["note"], "lease": 60}).all() == []
     assert claimed(families) is None
 
@@ -82,7 +82,7 @@ def test_two_workers_take_two_jobs_at_the_same_time(families: Families) -> None:
 def test_a_claim_says_for_whom_to_work(families: Families, children: tuple[UUID, UUID]) -> None:
     target = uuid4()
     job = ask(families, families.ana, families.anas, children[0], target=target)
-    with families.api() as worker:
+    with families.worker() as worker:
         row = claim(worker)
     assert (row.id, row.user_id, row.workspace_id, row.profile_id, row.kind, row.target, row.attempt) == (
         job, families.ana, families.anas, children[0], "note", target, 1,
@@ -94,15 +94,15 @@ def test_an_old_attempt_can_do_nothing_more(families: Families) -> None:
     assert claimed(families, lease=0) == 1
     assert claimed(families) == 2
     old, new = ({"id": job, "attempt": attempt} for attempt in (1, 2))
-    with families.api(families.ana, families.anas) as api:
-        assert [api.execute(call, old).scalar_one() for call in (HOLD, FINISH)] == [False, False]
-        api.execute(GIVE_UP, old)
+    with families.worker(families.ana, families.anas) as worker:
+        assert [worker.execute(call, old).scalar_one() for call in (HOLD, FINISH)] == [False, False]
+        worker.execute(GIVE_UP, old)
     assert families.admin(STATE) == ["running 2 "]
-    with families.api(families.ana, families.anas) as api:
-        assert [api.execute(call, new).scalar_one() for call in (HOLD, FINISH)] == [True, True]
+    with families.worker(families.ana, families.anas) as worker:
+        assert [worker.execute(call, new).scalar_one() for call in (HOLD, FINISH)] == [True, True]
         # Finished is finished, for the winner too.
-        assert [api.execute(call, new).scalar_one() for call in (HOLD, FINISH)] == [False, False]
-        api.execute(GIVE_UP, new)
+        assert [worker.execute(call, new).scalar_one() for call in (HOLD, FINISH)] == [False, False]
+        worker.execute(GIVE_UP, new)
     assert families.admin(STATE) == ["completed 2 "]
     assert claimed(families) is None
 
@@ -113,13 +113,13 @@ def test_only_the_person_who_asked_can_finish(families: Families, children: tupl
     claimed(families)
     ana, ben, anas = families.ana, families.ben, families.anas
     for somebody in ((), (ana, anas), (ana, anas, mia), (ben, anas, leo), (ben, families.bens)):
-        with families.api(*somebody) as api:
+        with families.worker(*somebody) as worker:
             for call in (HOLD, FINISH):
-                assert api.execute(call, {"id": job, "attempt": 1}).scalar_one() is False
+                assert worker.execute(call, {"id": job, "attempt": 1}).scalar_one() is False
     families.admin("UPDATE iam.memberships SET revoked_at = now() WHERE user_id = :ana", ana=ana)
-    with families.api(ana, anas, leo) as api:
+    with families.worker(ana, anas, leo) as worker:
         for call in (HOLD, FINISH):
-            assert api.execute(call, {"id": job, "attempt": 1}).scalar_one() is False
+            assert worker.execute(call, {"id": job, "attempt": 1}).scalar_one() is False
 
 
 def test_two_adults_of_one_family_have_their_own_jobs(families: Families) -> None:
@@ -128,9 +128,9 @@ def test_two_adults_of_one_family_have_their_own_jobs(families: Families) -> Non
     target = uuid4()
     job = ask(families, families.ana, families.anas, target=target)
     claimed(families)
-    with families.api(families.ben, families.anas) as api:
+    with families.worker(families.ben, families.anas) as worker:
         for call in (HOLD, FINISH):
-            assert api.execute(call, {"id": job, "attempt": 1}).scalar_one() is False
+            assert worker.execute(call, {"id": job, "attempt": 1}).scalar_one() is False
     assert ask(families, families.ben, families.anas, target=target) not in (job, None)
 
 
@@ -188,6 +188,21 @@ def test_the_application_has_no_right_on_the_table(families: Families, attack: s
         api.execute(text(attack))
 
 
+@pytest.mark.parametrize(
+    "attack",
+    [
+        "ops.claim_job(ARRAY['note'], 60)",
+        "ops.hold_job(uuidv7(), 1, 60)",
+        "ops.finish_job(uuidv7(), 1)",
+        "ops.give_up_job(uuidv7(), 1, 'x', NULL)",
+    ],
+)
+def test_the_application_asks_and_never_works(families: Families, attack: str) -> None:
+    refused = pytest.raises(DBAPIError, match="permission denied for function")
+    with refused, families.api(families.ana, families.anas) as api:
+        api.execute(text(f"SELECT {attack}"))
+
+
 def test_a_function_with_a_mistake_is_still_stopped(families: Families) -> None:
     """The functions run as the owner of the table, and its rules bind the owner too."""
     ask(families, families.ana, families.anas)
@@ -210,7 +225,7 @@ def test_no_text_about_a_child_can_enter(families: Families, words: str) -> None
         ask(families, families.ana, families.anas, kind=words)
     job = ask(families, families.ana, families.anas)
     claimed(families)
-    with pytest.raises(DBAPIError, match="jobs_failure_check"), families.api() as worker:
+    with pytest.raises(DBAPIError, match="jobs_failure_check"), families.worker() as worker:
         give_up = text("SELECT ops.give_up_job(:id, 1, :words, NULL)")
         worker.execute(give_up, {"id": job, "words": words})
 

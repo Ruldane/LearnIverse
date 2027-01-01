@@ -9,13 +9,13 @@ Design: [ADR 0004](../adr/0004-checks-container.md).
 | `links` | A relative link to a missing or untracked file, or to a missing heading | That external links work |
 | `assets` | A skill or agent with a missing section, a wrong name, an unknown skill, or a write scope that contradicts its tools. An entry file that lost an invariant | That an agent obeys |
 | `boundaries` | A forbidden import, a vendor SDK outside its adapter, an import cycle, a catch-all file name | Dynamic imports, React imports: see Web below |
-| `format`, `lint` | Badly formatted or suspicious Python, tooling and backend | |
-| `types` | Untyped tooling code | Backend types: see below |
+| `format`, `lint` | Badly formatted or suspicious Python: tooling, backend and extractor | |
+| `types` | Untyped tooling code | Types of the backend and of the extractor: see below |
 | `unit` | A regression of the checks themselves, a GitHub workflow that differs from the documents | That GitHub ran it: see the page Actions |
 | `all` | Any of the above | That the application works |
 
-Three files written by a package manager are exempt from `lines`, by exact path, in `scripts/checks/file_size.py`:
-`pnpm-lock.yaml`, `apps/backend/uv.lock` and `infra/checks/requirements.txt`. A folder is never exempt.
+Four files written by a package manager are exempt from `lines`, by exact path, in `scripts/checks/file_size.py`:
+`pnpm-lock.yaml`, `apps/backend/uv.lock`, `apps/extractor/uv.lock` and `infra/checks/requirements.txt`. A folder is never exempt.
 
 `nothing to check yet` means that the check ran on zero files. It is not a proof.
 
@@ -34,6 +34,11 @@ docker compose -f infra/compose/integration.yaml down
 `infra/db/roles.sql` as the application. There, the sign-in service is a fake that signs real tokens and can lie. The real
 Keycloak is tested by `e2e`. This database lives in memory, has no network and synthetic passwords. It never touches the data of the
 application. It runs `roles.sql` twice, because an operator can do so.
+
+## Extractor
+
+`docker compose run --rm --build extractor-checks` runs the types and tests of `apps/extractor`, offline. They send invented pages to the
+real server, which opens them with the real Poppler and Tesseract. About one minute.
 
 ## Web
 
@@ -62,7 +67,7 @@ the same questions on the same tables. `mcp.spec.ts`, part of `e2e`, signs in fo
 ## On GitHub
 
 Every push and every pull request runs the commands of the [runbook](../runbooks/fresh-clone.md) and of this page on new
-machines, in five groups side by side: `.github/workflows/checks.yml`. A group that fails does not hide the others. No
+machines, in six groups side by side: `.github/workflows/checks.yml`. A group that fails does not hide the others. No
 check exists only there: the check `unit` refuses a command that the documents do not have, and the opposite. It also
 refuses an action without its commit, a right to write, and a secret.
 
@@ -80,7 +85,7 @@ docker compose build checks
 docker compose run --rm checks all
 ```
 
-For the backend, edit `apps/backend/pyproject.toml`, then rebuild its lockfile:
+For the backend, edit `apps/backend/pyproject.toml`, then rebuild its lockfile. The same for the extractor, in `apps/extractor`:
 
 ```bash
 docker run --rm -v ./apps/backend:/app -w /app ghcr.io/astral-sh/uv:0.13.7-python3.13-trixie-slim uv lock

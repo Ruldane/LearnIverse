@@ -9,6 +9,7 @@ from tests.integration.conftest import connect, url
 ROLES = {
     "learniverse_owner": "learniverse",
     "learniverse_app": "learniverse",
+    "learniverse_worker": "learniverse",
     "learniverse_identity": "identity",
 }
 
@@ -52,9 +53,10 @@ def test_a_wrong_password_is_refused(role: str) -> None:
         "SET ROLE learniverse_owner",
     ],
 )
-def test_the_api_role_cannot_change_the_structure(statement: str) -> None:
+@pytest.mark.parametrize("role", ["learniverse_app", "learniverse_worker"])
+def test_who_serves_people_cannot_change_the_structure(role: str, statement: str) -> None:
     with (
-        connect("learniverse_app").connect() as connection,
+        connect(role).connect() as connection,
         pytest.raises(ProgrammingError, match="permission denied"),
     ):
         connection.execute(text(statement))

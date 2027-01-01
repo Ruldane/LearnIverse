@@ -12,7 +12,7 @@ from learniverse.modules.operations.adapters.jobs import Effect, PostgresJobs
 from learniverse.modules.operations.public import Job, Worker
 from tests.integration.conftest import url
 
-NOTE = text("INSERT INTO public.notes (workspace_id, body) VALUES (iam.allowed_workspace(), :body)")
+NOTE = text("SELECT public.note(:body)")
 
 
 def writes(body: str) -> Effect:
@@ -28,7 +28,7 @@ async def main(database: str, lease: float) -> None:
         await asyncio.to_thread(sys.stdin.readline)
         return writes("from the process")
 
-    engine = async_engine(url("learniverse_app", database))
+    engine = async_engine(url("learniverse_worker", database))
     try:
         await Worker(PostgresJobs(Transactions(engine)), {"note": work}, lease=lease).once()
     finally:

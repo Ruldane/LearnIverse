@@ -1,7 +1,7 @@
 """Two families in one base, and what each person or child reaches with the role of the API."""
 
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import AbstractContextManager, contextmanager
 from uuid import UUID
 
 from sqlalchemy import Connection, text
@@ -23,6 +23,14 @@ NOTES = """
     GRANT SELECT, INSERT, UPDATE, DELETE ON public.notes TO learniverse_app;
 """
 
+# What the effect of a job looks like: the worker has no right on a table, only on a function that writes.
+NOTE = """
+    CREATE FUNCTION public.note(body text) RETURNS void
+    LANGUAGE sql SECURITY DEFINER SET search_path = '' AS $$
+        INSERT INTO public.notes (workspace_id, body) VALUES (iam.allowed_workspace(), $1)
+    $$
+"""
+
 ACT_AS = text("""
     SELECT set_config('app.user_id', :who, true), set_config('app.workspace_id', :where, true),
            set_config('app.profile_id', :child, true)
@@ -36,14 +44,21 @@ class Families:
         self.database = database
         with connect("learniverse_owner", database).begin() as owner:
             owner.execute(text(NOTES))
+        self.admin(NOTE)
         self.ana, self.ben = self._person("ana"), self._person("ben")
         self.anas, self.bens = self._space(self.ana), self._space(self.ben)
 
+    def api(self, *who: UUID | None) -> AbstractContextManager[Connection]:
+        return self._as("learniverse_app", *who)
+
+    def worker(self, *who: UUID | None) -> AbstractContextManager[Connection]:
+        return self._as("learniverse_worker", *who)
+
     @contextmanager
-    def api(
-        self, person: UUID | None = None, space: UUID | None = None, child: UUID | None = None
+    def _as(
+        self, role: str, person: UUID | None = None, space: UUID | None = None, child: UUID | None = None
     ) -> Iterator[Connection]:
-        with connect("learniverse_app", self.database).begin() as connection:
+        with connect(role, self.database).begin() as connection:
             who = {"who": str(person or ""), "where": str(space or ""), "child": str(child or "")}
             connection.execute(ACT_AS, who)
             yield connection
