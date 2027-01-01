@@ -21,7 +21,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `postgres` | The operator, inside the container | Everything | Sign in from a service: none has its password |
 | `learniverse_owner` | `migrate` | Change the structure | Open `identity`, bypass row security |
 | `learniverse_app` | `api`, `mcp` | What a migration grants by name | Create, own or alter anything, open `identity` |
-| `learniverse_worker` | `worker` | Call thirteen functions: four that move a job, two that write a call to a model and count its tokens, three that open the document, the pages or the lesson to write of the job it holds, four that write its pictures, its text, its meaning and its lesson | Read or change any table, ask for a job, open `identity` |
+| `learniverse_worker` | `worker` | Call sixteen functions: two that take an alert and say that it left, four that move a job, two that write a call to a model and count its tokens, three that open the document, the pages or the lesson to write of the job it holds, four that write its pictures, its text, its meaning and its lesson | Read or change any table, ask for a job, open `identity` |
 | `learniverse_identity` | `identity` | Everything in `identity` | Open `learniverse` |
 
 | Table | Owner module | Readers | Retention |
@@ -31,6 +31,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `ops.jobs` | operations | The operator. The API asks, follows and reads a state, the worker does the rest. Nobody has a right on the table | With the child, the account or the space. No other end yet |
 | `ops.job_events` | operations | The person who asked for the job, through `ops.follow_job` | With the job. A trigger writes it, nobody changes it |
 | `ops.receipts` | operations | `api`, `mcp`, for the child of the session only | One day, then erased at the next change of the same child. With the child or the account |
+| `ops.alerts` | safeguarding | The operator. `api` adds through a function, `worker` takes through two, and no role has a right on it. Three identifiers, a closed reason, times. See [ADR 0049](../adr/0049-an-alert-is-never-given-up-and-the-family-does-not-see-it.md) | Outlives the family on purpose. No end yet, to decide with T18 |
 | `ops.model_calls` | operations | The operator. `worker` writes through functions, and no role has a right on it. No person in it. See [budgets](../ai/budgets.md) | 90 days. Outlives the family, without its name |
 | `ops.model_steps` | operations | The worker that holds the job, through a function. It can hold an answer that speaks of a child | Until the job ends |
 | `iam.users`, `iam.sessions`, `iam.workspaces`, `iam.memberships`, `iam.assistants` | identity | `api`, `mcp` | See [identity](identity.md) |

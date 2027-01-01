@@ -5,11 +5,13 @@ import lessonsEn from '../../locales/en/lessons.json'
 import pagesEn from '../../locales/en/pages.json'
 import permissionEn from '../../locales/en/permission.json'
 import programsEn from '../../locales/en/programs.json'
+import talkEn from '../../locales/en/talk.json'
 import fr from '../../locales/fr.json'
 import lessonsFr from '../../locales/fr/lessons.json'
 import pagesFr from '../../locales/fr/pages.json'
 import permissionFr from '../../locales/fr/permission.json'
 import programsFr from '../../locales/fr/programs.json'
+import talkFr from '../../locales/fr/talk.json'
 import type { Locale } from './locale'
 
 const EN = {
@@ -18,6 +20,7 @@ const EN = {
   pages: pagesEn,
   permission: permissionEn,
   programs: programsEn,
+  talk: talkEn,
 }
 
 type Texts = typeof EN
@@ -30,6 +33,7 @@ const TEXTS: Record<Locale, Texts> = {
     pages: pagesFr,
     permission: permissionFr,
     programs: programsFr,
+    talk: talkFr,
   },
 }
 

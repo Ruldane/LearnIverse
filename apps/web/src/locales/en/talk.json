@@ -1,0 +1,39 @@
+{
+  "title": "Talk to someone",
+  "first": "Does someone hurt you or scare you? Do you feel very bad? It is not your fault, and there are people who can help you.",
+  "call": "Call or write now",
+  "elsewhere": "I am in another country",
+  "nowhere": "112 works in every country of the European Union. Anywhere else, ask an adult for the emergency number.",
+  "countries": {
+    "FR": "In France",
+    "GB": "In the United Kingdom",
+    "CA": "In Canada",
+    "US": "In the United States"
+  },
+  "numbers": {
+    "now": "You are in danger right now.",
+    "silent": "You are in danger and cannot speak out loud. Send a text message. Free, day and night.",
+    "fr119": "Someone hurts you or scares you, at home or anywhere. Free, day and night. It does not show on the phone bill.",
+    "fr3114": "You feel so bad that you think about dying. Free, day and night.",
+    "childline": "Childline: for anything that makes you scared or sad. Free. It does not show on most phone bills.",
+    "kidsHelpPhone": "Kids Help Phone: for anything that makes you scared or sad. Day and night.",
+    "kidsHelpText": "Kids Help Phone, without speaking: send the word CONNECT in a text message. Day and night.",
+    "ca988": "You feel so bad that you think about dying. Call or send a text message, day and night.",
+    "childhelp": "Childhelp: someone hurts you or scares you.",
+    "us988": "You feel so bad that you think about dying. Call or send a text message. Free, day and night."
+  },
+  "adult": "Tell an adult you trust",
+  "adultDetail": "It can be someone at home, at school, or the parent of a friend. If this adult does not listen, tell another one.",
+  "tell": "Tell the person in charge of Learniverse",
+  "tellDetail": "Touch the sentence that is the closest to what happens. This person may not see it right away, so call or talk to someone too. Learniverse does not show it to your family.",
+  "reasons": {
+    "hurt": "Someone hurts me or scares me",
+    "very_bad": "I feel very bad, or I want to hurt myself",
+    "something_else": "Something else worries me"
+  },
+  "sending": "One moment…",
+  "kept": "It is written down for the person in charge. You did the right thing.",
+  "next": "Do not wait for an answer. Talk to an adult you trust, or call one of the numbers of this page now.",
+  "lost": "It did not go through. You can try again. Do not wait for it: call, or tell an adult.",
+  "forAdults": "A child finds three sentences here, and can tell the person in charge of Learniverse with one touch."
+}

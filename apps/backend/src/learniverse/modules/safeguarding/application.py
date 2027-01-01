@@ -1,0 +1,41 @@
+"""The loop that tells the owner. It never gives an alert up, see ADR 0049."""
+
+import asyncio
+import logging
+from contextlib import suppress
+
+from learniverse.kernel.errors import Unavailable
+from learniverse.modules.safeguarding.ports import AlertDesk, Postbox
+
+IDLE_S = 2.0
+log = logging.getLogger(__name__)
+
+
+class AlertSender:
+    def __init__(self, desk: AlertDesk, postbox: Postbox, *, idle: float = IDLE_S) -> None:
+        self._desk, self._postbox, self._idle = desk, postbox, idle
+
+    async def run(self, stop: asyncio.Event) -> None:
+        while not stop.is_set():
+            try:
+                found = await self.once()
+            except Exception as error:
+                # Whatever broke, the next alert must still find somebody here.
+                log.error("alerts: %s", type(error).__name__)
+                found = False
+            if not found:
+                with suppress(TimeoutError):
+                    await asyncio.wait_for(stop.wait(), self._idle)
+
+    async def once(self) -> bool:
+        """False when nothing waits. The database decides when one that did not leave is taken again."""
+        alert = await self._desk.next()
+        if alert is None:
+            return False
+        try:
+            await self._postbox.post(alert)
+        except Unavailable as problem:
+            log.error("alert %s did not leave, try %d: %s", alert.id, alert.tries, problem)
+            return True
+        await self._desk.left(alert.id)
+        return True

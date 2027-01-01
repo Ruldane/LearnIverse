@@ -1,0 +1,39 @@
+{
+  "title": "Parler à quelqu’un",
+  "first": "Quelqu’un te fait du mal ou te fait peur ? Tu te sens très mal ? Ce n’est pas ta faute, et des personnes peuvent t’aider.",
+  "call": "Appelle ou écris maintenant",
+  "elsewhere": "Je suis dans un autre pays",
+  "nowhere": "Le 112 marche dans tous les pays de l’Union européenne. Ailleurs, demande à un adulte le numéro d’urgence.",
+  "countries": {
+    "FR": "En France",
+    "GB": "Au Royaume-Uni",
+    "CA": "Au Canada",
+    "US": "Aux États-Unis"
+  },
+  "numbers": {
+    "now": "Tu es en danger maintenant.",
+    "silent": "Tu es en danger et tu ne peux pas parler à voix haute. Envoie un SMS. Gratuit, jour et nuit.",
+    "fr119": "Quelqu’un te fait du mal ou te fait peur, à la maison ou ailleurs. Gratuit, jour et nuit. L’appel ne se voit pas sur la facture.",
+    "fr3114": "Tu te sens si mal que tu penses à mourir. Gratuit, jour et nuit.",
+    "childline": "Childline : pour tout ce qui te fait peur ou te rend triste. Gratuit. L’appel ne se voit pas sur la plupart des factures.",
+    "kidsHelpPhone": "Jeunesse, J’écoute : pour tout ce qui te fait peur ou te rend triste. Jour et nuit.",
+    "kidsHelpText": "Jeunesse, J’écoute, sans parler : envoie un SMS avec le mot PARLER. Jour et nuit.",
+    "ca988": "Tu te sens si mal que tu penses à mourir. Appelle ou envoie un SMS, jour et nuit.",
+    "childhelp": "Childhelp : quelqu’un te fait du mal ou te fait peur.",
+    "us988": "Tu te sens si mal que tu penses à mourir. Appelle ou envoie un SMS. Gratuit, jour et nuit."
+  },
+  "adult": "Parle à un adulte de confiance",
+  "adultDetail": "Ce peut être quelqu’un à la maison, à l’école, ou le parent d’un ami. Si cet adulte ne t’écoute pas, parles-en à un autre.",
+  "tell": "Préviens la personne responsable de Learniverse",
+  "tellDetail": "Touche la phrase la plus proche de ce qui t’arrive. Cette personne ne la verra peut-être pas tout de suite, alors appelle ou parle aussi à quelqu’un. Learniverse ne la montre pas à ta famille.",
+  "reasons": {
+    "hurt": "Quelqu’un me fait du mal ou me fait peur",
+    "very_bad": "Je me sens très mal, ou j’ai envie de me faire du mal",
+    "something_else": "Autre chose m’inquiète"
+  },
+  "sending": "Un instant…",
+  "kept": "C’est noté pour la personne responsable. Tu as bien fait.",
+  "next": "N’attends pas de réponse. Parle à un adulte de confiance, ou appelle maintenant un numéro de cette page.",
+  "lost": "Ce n’est pas parti. Tu peux réessayer. N’attends pas : appelle, ou parle à un adulte.",
+  "forAdults": "Un enfant trouve ici trois phrases, et peut prévenir la personne responsable de Learniverse en un geste."
+}

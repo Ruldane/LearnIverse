@@ -69,6 +69,8 @@ test.describe('with the API running', { tag: '@up' }, () => {
     await page.keyboard.press('Tab')
     await page.keyboard.press('Tab')
     await page.keyboard.press('Tab')
+    await expect(page.getByRole('link', { name: 'Parler à quelqu’un' })).toBeFocused()
+    await page.keyboard.press('Tab')
     await expect(page.getByRole('button', { name: 'Vérifier à nouveau' })).toBeFocused()
   })
 })

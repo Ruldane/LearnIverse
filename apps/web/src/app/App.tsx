@@ -6,6 +6,7 @@ import { ImportPage } from '../routes/library/ImportPage'
 import { PrintPage } from '../routes/print/PrintPage'
 import { ProgramsPage } from '../routes/programs/ProgramsPage'
 import { StartPage } from '../routes/start/StartPage'
+import { TalkPage } from '../routes/talk/TalkPage'
 import { I18nProvider } from '../shared/i18n/I18n'
 import type { Locale } from '../shared/i18n/locale'
 
@@ -16,6 +17,7 @@ const PAGES: Record<string, typeof StartPage> = {
   '/print': PrintPage,
   '/print/answers': PrintPage,
   '/programs': ProgramsPage,
+  '/talk': TalkPage,
 }
 
 export function App({ locale }: { locale: Locale }) {

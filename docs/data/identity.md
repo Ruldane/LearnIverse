@@ -48,6 +48,7 @@ this computer. Copy it without showing it:
 | `ops.jobs.*` | Finish long work once: who asked, for which child, kind, an identifier, state, times. No content | With the child, the account or the space |
 | `ops.job_events.*` | Say where the work is: a number, a state, an attempt, a code, a time. No content | With the job |
 | `ops.receipts.*` | Make a change once: child, adult, action, identifier, a digest of the request, the answer in codes, time | One day, then at the next change of the same child. With the child or the account |
+| `ops.alerts.*` | Tell the owner that a child asks for help: the space, the child and the account as identifiers, one of three reasons, times. No name, no word | Outlives the family on purpose, because the danger can be there. No end yet, to decide with T18 |
 | Database `identity` | User name and password hash, managed by Keycloak | With the account |
 
 | Exit | What leaves |
@@ -56,11 +57,12 @@ this computer. Copy it without showing it:
 | API log | The kind of a failure. No access log, because an address can hold a one-time code |
 | Keycloak log | No sign-in event: a person can type a password in the field of the name |
 | Application connected by an adult | What its actions read: today the nickname of the child who is open, the text of their first problem, the teacher that they chose, and in their last lesson the question and whether the last answer was right. It may send it to its own provider |
+| E-mail to the owner, when a mail account is given | That a child asked for help, when, and a reference. Not who, not why |
 | Outside this computer | Nothing else |
 
 Consequence: a failed sign-in leaves no trace. Ten failures in a row still block the account for a while.
 
-Apart from an application that the adult connects, nothing about a space or a profile leaves this computer. No nickname is
+Apart from an application that the adult connects and this e-mail, nothing about a space or a profile leaves this computer. No nickname is
 written in a log or in the count of refusals. The browser receives the identifier, kind and role of the person's own spaces.
 
 `learniverse_app` can read and add users, not change or delete them. Disabling an account is done by the owner role today.

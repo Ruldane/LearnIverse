@@ -68,6 +68,7 @@ This is the goal. The next section is the truth.
 | An adult keeps photos and PDFs from school for one child, has their text read on this computer, and corrects it line by line | ✅ Works, no backup yet, so fictional documents only |
 | An adult finds a page of one child by its words, or perhaps by its meaning, and the text opens at the line | ✅ Works, weaker in Arabic |
 | An adult asks for a lesson, reads it with its answers, and accepts it before the child sees it | ✅ Works, with an invented lesson. No AI writes yet |
+| A child finds who to call when something is wrong in their life, and tells the owner of the application with one touch | ✅ Works. No e-mail leaves before [a mail account](docs/runbooks/alert-mail.md) is given, and no person of child protection has read the words |
 | An adult reads the exact words of a school page before they can leave with a lesson, and takes the yes back at any time | ✅ Works, and today nothing leaves |
 | An adult sees where four official programs ask for what the lesson teaches | ✅ Works, no teacher has reviewed it |
 | Other lessons and worksheets, any AI that writes | ⬜ Not written |

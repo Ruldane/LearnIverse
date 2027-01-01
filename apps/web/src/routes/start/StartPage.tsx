@@ -9,6 +9,7 @@ import { LessonsDoor } from '../../features/lesson-draft/public'
 import { FamilyProfiles, LearnerProfile } from '../../features/profiles/public'
 import { ProgramsDoor } from '../../features/programs/public'
 import { ServerStatus } from '../../features/server-status/public'
+import { TalkLink } from '../../features/talk/public'
 import { Teacher } from '../../features/teacher/public'
 import { WorksheetDoor } from '../../features/worksheet/public'
 import { useI18n } from '../../shared/i18n/I18n'
@@ -31,6 +32,7 @@ export function StartPage() {
             <span>{texts.title}</span>
           </h1>
           <p className="intro">{texts.intro}</p>
+          <TalkLink />
         </header>
         <main>
           <Exercise number={1} question={texts.server.question}>

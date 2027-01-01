@@ -1,4 +1,5 @@
 import { Lesson } from '../../features/lesson/public'
+import { TalkLink } from '../../features/talk/public'
 import { Companion, Tip, useChosenTeacher } from '../../features/teacher/public'
 import { useI18n } from '../../shared/i18n/I18n'
 import { LanguageLinks } from '../../shared/i18n/LanguageLinks'
@@ -14,6 +15,7 @@ export function LearnPage() {
         <a className="leave" href={`/?lang=${locale}`}>
           {lesson.back}
         </a>
+        <TalkLink />
         <LanguageLinks />
       </header>
       <main>

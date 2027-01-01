@@ -9,6 +9,7 @@ Open the row that matches your question. Do not read the whole table of contents
 | How is a ticket written? | [tickets/README.md](tickets/README.md) |
 | What did the last session hand over? | [handoffs/](handoffs/README.md) |
 | How do I start on a new computer? | [runbooks/fresh-clone.md](runbooks/fresh-clone.md) |
+| How do I receive an e-mail when a child asks for help? | [runbooks/alert-mail.md](runbooks/alert-mail.md) |
 | What are the system boundaries? | [architecture/context.md](architecture/context.md) |
 | Which module owns this data or code? | [architecture/module-map.md](architecture/module-map.md) |
 | Which import is allowed? | [architecture/dependency-rules.md](architecture/dependency-rules.md) |
@@ -29,6 +30,7 @@ Open the row that matches your question. Do not read the whole table of contents
 | How is a page found by its words? | [data/documents.md](data/documents.md#find-a-page) |
 | Which official programs were read, what may be done with them? | [data/sources.md](data/sources.md) |
 | How does the start page behave? | [design/start-page.md](design/start-page.md) |
+| What does a child find when something is wrong in their life? | [design/talk.md](design/talk.md) |
 | How does the lesson page behave? | [design/lesson.md](design/lesson.md) |
 | How does an adult put a page from school in a folder? | [design/pages-from-school.md](design/pages-from-school.md) |
 | How does an adult see what schools ask for, and say what a child follows? | [design/programs.md](design/programs.md) |

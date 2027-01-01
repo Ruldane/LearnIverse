@@ -15,6 +15,9 @@ from learniverse.modules.lessons.adapters.questions import WrittenQuestions
 from learniverse.modules.lessons.adapters.statements import WrittenStatements
 from learniverse.modules.lessons.adapters.worksheets import WrittenWorksheets
 from learniverse.modules.lessons.public import AcceptedLessons, Worksheets
+from learniverse.modules.safeguarding.actions.alert_raise import alert_raise
+from learniverse.modules.safeguarding.adapters.alerts import PostgresAlerts
+from learniverse.modules.safeguarding.public import Alerts
 from learniverse.modules.teachers.actions.teacher_choose import teacher_choose
 from learniverse.modules.teachers.actions.teacher_list import teacher_list
 from learniverse.modules.teachers.adapters.chosen import PostgresChosenTeachers
@@ -37,6 +40,7 @@ def postgres_catalog(begin: Transactions, public_url: str) -> Catalog:
         PostgresSessions(begin),
         PostgresAttempts(begin),
         PostgresAcceptedLessons(begin),
+        PostgresAlerts(begin),
         public_url,
     )
 
@@ -48,6 +52,7 @@ def create_catalog(
     sessions: Sessions,
     attempts: Attempts,
     accepted: AcceptedLessons,
+    alerts: Alerts,
     public_url: str,
 ) -> Catalog:
     questions = WrittenQuestions()
@@ -58,6 +63,7 @@ def create_catalog(
             worksheet_get(Worksheets(WrittenWorksheets()), f"{public_url}/print"),
             teacher_list(WrittenTeachers(), chosen),
             teacher_choose(chosen),
+            alert_raise(alerts),
             lesson_get(sessions, attempts, accepted, questions),
             lesson_start(sessions, attempts, accepted, questions),
             hint_request(sessions, attempts, accepted, questions),

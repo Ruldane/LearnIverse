@@ -10,8 +10,10 @@ NOT_IN_A_WORKSPACE = ["ops.alembic_version", "iam.users", "iam.sessions", "ops.r
 # Jobs and their events: a worker finds them before it knows whose they are, through functions only.
 # Files hold a document written by us, the same for everybody. A kept key is hidden from a child.
 # Calls to a model: what was spent outlives the family, so its key has no family. Through functions only.
+# Alerts: the danger can be in the family, so nobody there reads or erases one. Through functions only.
 # The tests attack them all directly.
 OWN_RULES = [
+    "ops.alerts",
     "iam.workspaces",
     "iam.memberships",
     "iam.assistants",

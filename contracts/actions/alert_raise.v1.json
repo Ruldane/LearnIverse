@@ -1,0 +1,57 @@
+{
+  "name": "alert_raise",
+  "version": 1,
+  "summary": "Tell the owner of the application that the child of this session asks for help.",
+  "input_schema": {
+    "additionalProperties": false,
+    "description": "A closed choice only: the session says which child, and no word of a child is taken.",
+    "properties": {
+      "request_id": {
+        "description": "A new random UUID for each new wish. The same one only to send the same request again.",
+        "format": "uuid",
+        "title": "Request Id",
+        "type": "string"
+      },
+      "reason": {
+        "enum": [
+          "hurt",
+          "very_bad",
+          "something_else"
+        ],
+        "type": "string",
+        "description": "The sentence that the child touched."
+      }
+    },
+    "required": [
+      "request_id",
+      "reason"
+    ],
+    "title": "AlertRaiseInput",
+    "type": "object"
+  },
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "Kept for the owner of the application. It does not say that somebody read it.",
+    "properties": {
+      "kept": {
+        "const": true,
+        "title": "Kept",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "kept"
+    ],
+    "title": "AlertRaiseResult",
+    "type": "object"
+  },
+  "required_scopes": [
+    "alert:raise"
+  ],
+  "risk": "write",
+  "consent_purposes": [],
+  "cost_class": "free",
+  "supports_async": false,
+  "audit_kind": "none",
+  "agent_callable": false
+}
