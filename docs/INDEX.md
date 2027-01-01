@@ -31,6 +31,7 @@ Open the row that matches your question. Do not read the whole table of contents
 | Which official programs were read, what may be done with them? | [data/sources.md](data/sources.md) |
 | How does the start page behave? | [design/start-page.md](design/start-page.md) |
 | What does a child find when something is wrong in their life? | [design/talk.md](design/talk.md) |
+| Where does the owner read that a child asks for help? | [design/alerts.md](design/alerts.md) |
 | How does the lesson page behave? | [design/lesson.md](design/lesson.md) |
 | How does an adult put a page from school in a folder? | [design/pages-from-school.md](design/pages-from-school.md) |
 | How does an adult see what schools ask for, and say what a child follows? | [design/programs.md](design/programs.md) |

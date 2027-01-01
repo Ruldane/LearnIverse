@@ -24,7 +24,7 @@ A child opened the page "Talk to someone" of Learniverse and asked for help, on 
 Reference: {reference}
 
 This e-mail does not say who the child is, nor what they chose, because it travels through other companies.
-To know, follow "Who is it?" in docs/runbooks/alert-mail.md.
+To know, sign in and open {page}
 
 Do not tell the family before you are sure that the danger is not there.
 The child read at once which numbers to call, and was asked to speak to an adult they trust.
@@ -76,9 +76,11 @@ def connect(account: Account) -> smtplib.SMTP:
     return server
 
 
-def letter(account: Account, alert: Alert) -> EmailMessage:
+def letter(account: Account, alert: Alert, page: str) -> EmailMessage:
     when = f"{alert.raised_at.day} {alert.raised_at:%B %Y} at {alert.raised_at:%H:%M} UTC"
-    message = _message(account, "a child asks for help", LETTER.format(when=when, reference=alert.id))
+    message = _message(
+        account, "a child asks for help", LETTER.format(when=when, reference=alert.id, page=page)
+    )
     # The same one for a second try: a mail program can show it once.
     message["Message-ID"] = f"<{alert.id}@learniverse.invalid>"
     return message
@@ -97,11 +99,13 @@ def _message(account: Account, subject: str, body: str) -> EmailMessage:
 
 
 class SmtpPostbox:
-    def __init__(self, account: Account, connect: Callable[[Account], smtplib.SMTP] = connect) -> None:
-        self.account, self._connect = account, connect
+    def __init__(
+        self, account: Account, page: str, connect: Callable[[Account], smtplib.SMTP] = connect
+    ) -> None:
+        self.account, self._page, self._connect = account, page, connect
 
     async def post(self, alert: Alert) -> None:
-        await self.send(letter(self.account, alert))
+        await self.send(letter(self.account, alert, self._page))
 
     async def send(self, message: EmailMessage) -> None:
         try:

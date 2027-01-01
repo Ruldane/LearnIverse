@@ -16,3 +16,17 @@ class Alert:
     id: UUID
     raised_at: datetime
     tries: int
+
+
+@dataclass(frozen=True)
+class RaisedAlert:
+    """What the owner reads on the page, and nobody else."""
+
+    id: UUID
+    raised_at: datetime
+    reason: Reason
+    # Empty once the child, or the account of the adult, was erased.
+    alias: str | None
+    account: str | None
+    sent_at: datetime | None
+    read_at: datetime | None

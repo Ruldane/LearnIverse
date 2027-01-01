@@ -68,7 +68,7 @@ This is the goal. The next section is the truth.
 | An adult keeps photos and PDFs from school for one child, has their text read on this computer, and corrects it line by line | ✅ Works, no backup yet, so fictional documents only |
 | An adult finds a page of one child by its words, or perhaps by its meaning, and the text opens at the line | ✅ Works, weaker in Arabic |
 | An adult asks for a lesson, reads it with its answers, and accepts it before the child sees it | ✅ Works, with an invented lesson. No AI writes yet |
-| A child finds who to call when something is wrong in their life, and tells the owner of the application with one touch | ✅ Works. No e-mail leaves before [a mail account](docs/runbooks/alert-mail.md) is given, and no person of child protection has read the words |
+| A child finds who to call when something is wrong in their life, and tells the owner of the application with one touch. The owner reads it on a page that no family can open | ✅ Works. No e-mail leaves before [a mail account](docs/runbooks/alert-mail.md) is given, and no person of child protection has read the words |
 | An adult reads the exact words of a school page before they can leave with a lesson, and takes the yes back at any time | ✅ Works, and today nothing leaves |
 | An adult sees where four official programs ask for what the lesson teaches | ✅ Works, no teacher has reviewed it |
 | Other lessons and worksheets, any AI that writes | ⬜ Not written |
@@ -87,6 +87,8 @@ docker compose up --detach --wait --build
 ```
 
 Open <http://127.0.0.1:8080>. The first answer should be "Yes, it answers."
+
+With an AI agent, open the folder and say "I just cloned this". [AGENTS.md](AGENTS.md#someone-just-cloned-this) tells it what to do.
 
 `bootstrap init` makes the settings and passwords of your computer. They stay in `.env` and `.secrets/`, which Git ignores.
 
@@ -131,8 +133,8 @@ Learniverse is designed for children too, so protection comes before features.
 | No token is stored in the browser, and scripts cannot read the session | Provider keys readable by one process only |
 | Every process reads its own passwords only, and the database has no way out to the Internet | Documents and web pages treated as data, never as orders |
 
-One question is still open on purpose: what the tutor must do when a child reveals distress or danger. It has to be answered
-before a real model speaks to anyone. It is the first line of the [open risks](docs/architecture/risks.md).
+A child in distress or danger finds help numbers and can tell the owner. No person of child protection has read these words yet,
+and that comes before any real child. It is the first line of the [open risks](docs/architecture/risks.md).
 
 ## How a step becomes "done"
 

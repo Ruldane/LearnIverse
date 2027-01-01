@@ -23,7 +23,7 @@ def try_it(postbox: SmtpPostbox) -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.WARNING, format="%(message)s")
-    box = SmtpPostbox(read_account(os.environ))
+    box = SmtpPostbox(read_account(os.environ), f"{os.environ['PUBLIC_URL']}/alerts")
     if sys.argv[1:] == ["trial"]:
         try_it(box)
     else:

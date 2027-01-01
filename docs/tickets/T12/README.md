@@ -12,7 +12,7 @@ Result to prove for the lot: from a page of school to a session, a correction an
 | [T12-e2](T12-e2.md) | The page where the adult asks, reads and decides, and the words of the lesson on the page of the child | No |
 | [T12-f](T12-f.md) | An adult says yes before the pages of a child are sent to a provider, and can take it back | No |
 | [T12-f2](T12-f2.md) | A child says that they are in danger, reads at once who can help, and the owner gets an e-mail | No |
-| T12-f3 | The owner reads the alerts on a page, and each one stays there until it is marked as read | No |
+| [T12-f3](T12-f3.md) | The owner reads the alerts on a page, and each one stays there until it is marked as read | No |
 | T12-g | The whole way is done once with Claude, with an invented child, and its cost and its faults are written down | Yes, after R1 |
 
 T12-f2 and T12-f3 were added on 2027-01-01, after the decision of the owner on R1. Until T12-g, the invented provider answers. R1 (what happens when a child says that they are in danger) is decided by the owner before a real model is

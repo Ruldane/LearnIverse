@@ -4,12 +4,22 @@ from typing import Protocol
 from uuid import UUID
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.safeguarding.domain import Alert, Reason
+from learniverse.modules.safeguarding.domain import Alert, RaisedAlert, Reason
 
 
 class Alerts(Protocol):
     async def keep(self, actor: Actor, reason: Reason) -> None:
         """Raise `NoActiveProfile` when this is not the session of a child."""
+        ...
+
+
+class AlertBook(Protocol):
+    async def read(self, actor: Actor) -> list[RaisedAlert] | None:
+        """Those to read first. None for anybody else than the owner."""
+        ...
+
+    async def mark(self, actor: Actor, alert_id: UUID) -> bool:
+        """False when there is no such alert for this person."""
         ...
 
 

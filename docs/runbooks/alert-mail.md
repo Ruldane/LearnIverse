@@ -38,21 +38,26 @@ You need a mail account that lets a program send: most services call it an "app 
    To never forget the second file, write in `.env`: `COMPOSE_PATH_SEPARATOR=,` and `COMPOSE_FILE=compose.yaml,infra/compose/mail.yaml`.
    The browser tests then send you real letters. Give them `COMPOSE_FILE=compose.yaml`.
 
+## Say who the owner is
+
+One account reads the alerts on `/alerts`. Nobody can become it from a browser.
+
+1. Sign in with the account, and open `/alerts`. Choose "That is me": the page shows a command.
+2. Run it in the folder of the application. Expected: `Done. This account reads the alerts, and no other one.`
+3. Open the page again. The start page now says how many alerts wait.
+
+To change the owner, do the same with the other account. It replaces the first one.
+
 ## Who is it?
 
-The letter has a time and a reference. This command reads the last alerts, and changes nothing:
+`/alerts` shows the nickname of the child, the sentence that they touched, and the account of the adult as an identifier. This command finds the name
+of this adult in the sign-in service, and changes nothing. Put the identifier of the page in place of `ACCOUNT`:
 
 ```powershell
-docker compose exec postgres psql -U postgres -d learniverse -c "SELECT a.id, a.raised_at, a.reason, p.alias, a.workspace_id, a.sent_at FROM ops.alerts a LEFT JOIN learn.profiles p ON p.id = a.profile_id ORDER BY a.raised_at DESC LIMIT 20"
+docker compose exec postgres psql -U postgres -d identity -c "SELECT username, email FROM user_entity WHERE id = 'ACCOUNT'"
 ```
 
-| `reason` | The sentence that the child touched |
-|---|---|
-| `hurt` | Someone hurts me or scares me |
-| `very_bad` | I feel very bad, or I want to hurt myself |
-| `something_else` | Something else worries me |
-
-An empty `alias` means that the profile was erased after the alert. A page for this comes with T12-f3.
+The address in the letter is the one of `PUBLIC_URL`. With `127.0.0.1`, it opens on the computer of the application only.
 
 **Do not tell the family before you are sure that the danger is not there.** In France, 119 also advises an adult who worries about a child, day and night.
 

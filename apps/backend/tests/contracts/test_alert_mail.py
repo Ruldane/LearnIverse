@@ -21,10 +21,11 @@ from learniverse.modules.safeguarding.public import Alert
 from tests.fakes.mail import ACCOUNT, MailServer, mail_server
 
 ALERT = Alert(UUID("019b0000-0000-7000-8000-0000000000aa"), datetime(2027, 1, 1, 17, 45, tzinfo=UTC), 3)
+PAGE = "http://127.0.0.1:8080/alerts"
 
 
 def through(server: MailServer) -> HttpPostbox:
-    app = create_app(SmtpPostbox(ACCOUNT, server.connect))
+    app = create_app(SmtpPostbox(ACCOUNT, PAGE, server.connect))
     return HttpPostbox("http://mailer", httpx2.ASGITransport(app=app))
 
 
@@ -39,6 +40,7 @@ def test_the_letter_says_when_and_which_and_nothing_else() -> None:
     body = letter.get_content()
     assert "1 January 2027 at 17:45 UTC" in body
     assert str(ALERT.id) in body
+    assert f"To know, sign in and open {PAGE}" in body.splitlines()
     assert "Do not tell the family before" in body
     for never in ("hurt", "very_bad", "reason:", "profile", "workspace"):
         assert never not in body
@@ -65,7 +67,7 @@ def test_a_mail_server_that_is_not_there_is_unavailable() -> None:
         return smtplib.SMTP("127.0.0.1", 1, timeout=1)
 
     with pytest.raises(Unavailable, match="ConnectionRefusedError"):
-        asyncio.run(SmtpPostbox(ACCOUNT, nobody).post(ALERT))
+        asyncio.run(SmtpPostbox(ACCOUNT, PAGE, nobody).post(ALERT))
 
 
 def test_a_sender_that_is_down_or_was_never_set_is_unavailable() -> None:
@@ -86,7 +88,7 @@ GOOD = f'{{"id": "{ALERT.id}", "raised_at": "2027-01-01T17:45:00Z", "tries": 3}}
 )
 def test_the_sender_sends_nothing_but_an_alert(body: str) -> None:
     async def ask(body: str) -> int:
-        app = create_app(SmtpPostbox(ACCOUNT, server.connect))
+        app = create_app(SmtpPostbox(ACCOUNT, PAGE, server.connect))
         async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app)) as client:
             return (await client.post("http://mailer/alert", content=body)).status_code
 

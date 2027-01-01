@@ -225,6 +225,10 @@ def test_a_view_is_noticed_because_it_reads_with_the_rights_of_its_owner(familie
 def test_a_function_that_lends_the_rights_of_its_owner_fixes_where_names_are_searched(migrated: str) -> None:
     query = text(
         "SELECT proname, proconfig FROM pg_proc WHERE prosecdef AND pronamespace = 'iam'::regnamespace"
+        " ORDER BY proname"
     )
     with connect("postgres", migrated).connect() as connection:
-        assert connection.execute(query).all() == [("open_family", ['search_path=""'])]
+        assert connection.execute(query).all() == [
+            ("is_owner", ['search_path=""']),
+            ("open_family", ['search_path=""']),
+        ]

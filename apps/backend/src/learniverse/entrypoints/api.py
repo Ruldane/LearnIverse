@@ -42,6 +42,7 @@ from learniverse.modules.operations.adapters.refusals import PostgresRefusals
 from learniverse.modules.retrieval.adapters.encoder import HttpEncoder
 from learniverse.modules.retrieval.adapters.search import PostgresSearch
 from learniverse.modules.retrieval.public import Encoder, Finder
+from learniverse.modules.safeguarding.adapters.alerts import PostgresAlertBook
 from learniverse.modules.sources.adapters.written import WrittenSources
 from learniverse.modules.sources.public import Sources
 from learniverse.modules.tutoring.adapters.past_sessions import PostgresPastSessions
@@ -49,6 +50,7 @@ from learniverse.modules.tutoring.public import LessonRecords
 from learniverse.transports.http import (
     actions,
     agreed_pages,
+    alerts,
     assistant,
     auth,
     briefs,
@@ -132,6 +134,7 @@ def build(
         postgres_catalog(begin, oidc.public_url), PostgresRefusals(begin), PostgresReceipts(begin)
     )
     business.include_router(actions.create_router(sign_in, dispatcher))
+    business.include_router(alerts.create_router(sign_in, PostgresAlertBook(begin)))
     business.include_router(jobs.create_router(sign_in, PostgresJobEvents(begin)))
     app.include_router(business)
     return app

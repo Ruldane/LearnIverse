@@ -1,0 +1,80 @@
+/* One slip for each child. The sentence is what the eye meets first. */
+.alerts main > * + *,
+.alerts section > * + * {
+  margin-top: 1.25rem;
+}
+
+.alerts h2 {
+  font: 700 1.25rem / 1.3 var(--print);
+}
+
+.alerts ul {
+  display: grid;
+  max-width: 42rem;
+  padding: 0;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.alerts h3 {
+  font: 700 1.125rem / 1.4 var(--print);
+  overflow-wrap: anywhere;
+}
+
+.alerts blockquote {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--pen);
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.alerts dl {
+  display: grid;
+  margin: 0 0 0.75rem;
+  gap: 0.125rem 1rem;
+  grid-template-columns: max-content 1fr;
+}
+
+.alerts dt {
+  color: var(--ink-soft);
+}
+
+.alerts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (width < 30rem) {
+  .alerts dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+.alerts li button {
+  margin-top: 0.75rem;
+}
+
+.alerts summary {
+  display: list-item;
+  padding-block: 0.75rem;
+  cursor: pointer;
+}
+
+.alerts pre {
+  margin-top: 0.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.alerts .lost {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.alerts-note {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  color: var(--red);
+  font-weight: 700;
+}

@@ -7,7 +7,7 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T12, a model writes a lesson, and code decides if it may be used. Cut in [ten tickets](tickets/T12/README.md) |
-| Next eligible ticket | T12-f3, the page where the owner reads the alerts, then T12-g. T10 is finished. T09 is closed by a person only: see R4 |
+| Next eligible ticket | T12-g, the whole way once with a real model and an invented child. T10 is finished. T09 is closed by a person only: see R4 |
 | Handoff | [T12](handoffs/T12.md) |
 | Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code. `/print` gives one worksheet to print or to download as a PDF, and its answer key to an adult only. On `/library/import`, an adult puts photos and PDFs from school in the folder of one child. Their text is read, shown under strips of the page, and corrected line by line. They find a page by its words, or perhaps by its meaning. On `/programs`, an adult sees where official texts ask for what the lesson teaches, and says which program a child follows. On `/lessons`, an adult asks for a lesson, reads it with its answers, accepts it or takes it back. They can let a page from school leave with it, after they read its exact words. The writer is invented: no AI is asked |
 
@@ -72,8 +72,9 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | [T12-e2](tickets/T12/T12-e2.md) | done | In a real browser, an adult asked for a lesson, read it with its answers and its passages, and accepted it. The child read its words before the first question, and again when they wanted. 36 protections removed, all noticed after eight tests were added. A request that left after the page was closed was a real defect, repaired. No family and no teacher has tried it |
 | [T12-f](tickets/T12/T12-f.md) | done | In a real browser, an adult took a name out of a page, let its words leave, saw them before asking, and took the yes back. Taken back during the writing, nothing more leaves and the lesson is thrown away. 72 protections removed, all noticed after new tests. Three defects found and repaired, such as a frame that the keyboard could not reach. Invented provider only. No parent has tried it |
 | [T12-f2](tickets/T12/T12-f2.md) | done | In a real browser, a child touched a sentence, and a letter without a name reached a mail server on this computer, encrypted. Without a mail account the alert waits and is tried again without an end. The family can neither see nor erase it. 56 protections removed, all noticed after five tests were completed. No real mail service tried, and no person of child protection has read the words |
+| [T12-f3](tickets/T12/T12-f3.md) | done | In a real browser, a child touched a sentence, the owner read who and why on `/alerts`, and marked it. Another adult of the family, and a child on the browser of the owner, learned nothing. 38 protections removed, all noticed after three tests were completed. The owner has not named their account yet |
 
-T12-f3 and T12-g: not started. T13 to T24: not started. T11 is finished, except a key for OpenAI, which only the owner can give. Order and dependencies: [roadmap](tickets/roadmap.md).
+T12-g: not started. T13 to T25: not started. T11 is finished, except a key for OpenAI, which only the owner can give. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 

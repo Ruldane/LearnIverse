@@ -1,6 +1,7 @@
 import { Answer } from '../../design/sheet/Answer'
 import { Exercise } from '../../design/sheet/Exercise'
 import { Account, useSession, type SessionState } from '../../features/account/public'
+import { AlertsNote } from '../../features/alerts/public'
 import { FamilySpace, useFamily, type FamilyState } from '../../features/family-space/public'
 import { FirstActivity } from '../../features/first-activity/public'
 import { PagesDoor } from '../../features/imports/public'
@@ -33,6 +34,7 @@ export function StartPage() {
           </h1>
           <p className="intro">{texts.intro}</p>
           <TalkLink />
+          {session === 'signedIn' && readerOf(family.state) === 'adult' && <AlertsNote />}
         </header>
         <main>
           <Exercise number={1} question={texts.server.question}>

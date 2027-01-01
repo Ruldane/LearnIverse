@@ -18,7 +18,10 @@ def test_the_sender_has_the_account_and_no_database() -> None:
     mailer = _read(MAIL)["services"]["mailer"]
     assert mailer["secrets"] == ["mail_account"]
     assert mailer["networks"] == ["mail_net", "mail_out"]
-    assert mailer["environment"] == {"MAIL_ACCOUNT_FILE": "/run/secrets/mail_account"}
+    assert mailer["environment"] == {
+        "MAIL_ACCOUNT_FILE": "/run/secrets/mail_account",
+        "PUBLIC_URL": "${PUBLIC_URL:-http://127.0.0.1:8080}",
+    }
     assert not {"ports", "volumes", "network_mode"} & mailer.keys()
 
 

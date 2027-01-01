@@ -48,7 +48,8 @@ this computer. Copy it without showing it:
 | `ops.jobs.*` | Finish long work once: who asked, for which child, kind, an identifier, state, times. No content | With the child, the account or the space |
 | `ops.job_events.*` | Say where the work is: a number, a state, an attempt, a code, a time. No content | With the job |
 | `ops.receipts.*` | Make a change once: child, adult, action, identifier, a digest of the request, the answer in codes, time | One day, then at the next change of the same child. With the child or the account |
-| `ops.alerts.*` | Tell the owner that a child asks for help: the space, the child and the account as identifiers, one of three reasons, times. No name, no word | Outlives the family on purpose, because the danger can be there. No end yet, to decide with T18 |
+| `iam.owner.user_id` | Who reads the alerts: one account, as an identifier | Until another one is named, or the account is erased |
+| `ops.alerts.*` | Tell the owner that a child asks for help: the space, the child and the account as identifiers, one of three reasons, times. The owner reads the nickname of the child next to it, while the profile exists. No name, no word | Outlives the family on purpose, because the danger can be there. No end yet, to decide with T18 |
 | Database `identity` | User name and password hash, managed by Keycloak | With the account |
 
 | Exit | What leaves |

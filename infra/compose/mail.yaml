@@ -17,6 +17,7 @@ services:
     networks: [mail_net, mail_out]
     environment:
       MAIL_ACCOUNT_FILE: /run/secrets/mail_account
+      PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:8080}
     secrets: [mail_account]
     command: ["python", "-m", "learniverse.entrypoints.mailer"]
     healthcheck:
