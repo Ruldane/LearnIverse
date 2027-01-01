@@ -1,5 +1,6 @@
 """Written activities, by name. A name says nothing about the child who receives it."""
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Literal
 
@@ -40,6 +41,40 @@ UNIT_FRACTIONS = (
     ),
     Part(2, (Question("pizzas", 6, 4), Question("pizzas", 3, 8), Question("pizzas", 10, 2))),
 )
+
+
+@dataclass(frozen=True)
+class Explained:
+    """`evidence` holds the handles of what says it."""
+
+    text: str
+    evidence: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Lesson:
+    """Made by code from what a model wrote. `example` is solved, so no question uses its numbers."""
+
+    objective: str
+    explanations: tuple[Explained, ...]
+    example: tuple[int, int]
+    parts: tuple[Part, ...]
+
+
+def with_pairs(pairs: Mapping[Scene, Sequence[tuple[int, int]]]) -> tuple[Part, ...]:
+    """The same path with other numbers. The longer piece stays on the side where the written lesson has it:
+    that order is what makes guessing fail."""
+    return tuple(
+        Part(
+            part.in_a_row,
+            tuple(
+                Question(one.scene, *sorted(pair, reverse=one.first > one.second))
+                for one, pair in zip(part.questions, pairs[part.questions[0].scene], strict=True)
+            ),
+        )
+        for part in UNIT_FRACTIONS
+    )
+
 
 # What the child does on paper: colour strips that are cut, cut whole strips, think without a drawing, share.
 How = Literal["colour", "cut", "think", "share"]

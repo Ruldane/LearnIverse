@@ -8,7 +8,7 @@ from learniverse.kernel.access import Actor
 from learniverse.kernel.errors import NoActiveProfile
 from learniverse.kernel.language import Language
 from learniverse.modules.learners.public import StartingPaces
-from learniverse.modules.lessons.application import first_in_maths
+from learniverse.modules.lessons.application.worksheets import first_in_maths
 from learniverse.modules.lessons.ports import Statements
 
 

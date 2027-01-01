@@ -1,0 +1,16 @@
+# T12: a model writes a lesson, and code decides if it may be used
+
+Result to prove for the lot: from a page of school to a session, a correction and a PDF, with a lesson that a model wrote.
+
+| Ticket | One observable result | Real model |
+|---|---|---|
+| [T12-a](T12-a.md) | What a model may write is a closed shape. Code refuses what it cannot show, judge or trace | No |
+| T12-b | What is sent is compiled inside a budget: closed choices of the adult and passages with a handle, never a name | No |
+| T12-c | The prompt of the writer, its manifest, its cases, and one repair | No |
+| T12-d | A job writes a draft and keeps it. Its two ceilings in money are read from the settings | No |
+| T12-e | An adult reads the draft and accepts it. Only then can the child do it, and it is judged as the first lesson is | No |
+| T12-f | An adult says yes before the pages of a child are sent to a provider, and can take it back | No |
+| T12-g | The whole way is done once with Claude, with an invented child, and its cost and its faults are written down | Yes, after R1 |
+
+Until T12-g, the invented provider answers. R1 (what happens when a child says that they are in danger) is decided by the owner before a real model is
+reached for a child: see [risks](../../architecture/risks.md). The cutting can change when a ticket teaches something: this page then says why.

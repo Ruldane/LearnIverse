@@ -6,7 +6,7 @@ from learniverse.actions.catalog import Action, Contract
 from learniverse.actions.dispatcher import ActionRefused
 from learniverse.kernel.access import Actor
 from learniverse.kernel.language import Language
-from learniverse.modules.lessons.application import Worksheets
+from learniverse.modules.lessons.application.worksheets import Worksheets
 
 
 class WorksheetGetInput(Contract):
