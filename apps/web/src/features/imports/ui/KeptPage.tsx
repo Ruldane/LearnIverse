@@ -4,8 +4,8 @@ import { save } from '../../../shared/files/save'
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Locale } from '../../../shared/i18n/locale'
 import { readPage, type Kept } from '../api/documents'
-import type { FoundPage } from '../api/search'
 import { useKeptPicture } from '../model/useKeptPicture'
+import type { ShownPage } from '../model/useSearch'
 import { FoundPages, type At } from './FoundPages'
 import { Picture } from './Picture'
 
@@ -15,8 +15,8 @@ type Asked = 'nothing' | 'see' | 'download' | 'failed'
 export function KeptPage(props: {
   folder: string
   page: Kept
-  /** When somebody searched: its pages that hold the words. */
-  found: readonly FoundPage[] | undefined
+  /** When somebody searched: its pages that were found. */
+  found: readonly ShownPage[] | undefined
   /** Its text lies on the mat. */
   open: boolean
   read: (at?: At) => void

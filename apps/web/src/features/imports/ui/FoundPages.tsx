@@ -1,5 +1,5 @@
 import { useI18n } from '../../../shared/i18n/I18n'
-import type { FoundPage } from '../api/search'
+import type { ShownPage } from '../model/useSearch'
 
 /** Where a text opens. Both numbers count from 0. */
 export interface At {
@@ -7,9 +7,9 @@ export interface At {
   line: number | undefined
 }
 
-/** The pages of one document that hold the words, with the lines that say them. */
+/** The pages of one document that were found, with the lines that say why. */
 export function FoundPages(props: {
-  found: readonly FoundPage[]
+  found: readonly ShownPage[]
   /** The element that names the document. */
   of: string
   open: (at: At) => void
@@ -17,10 +17,11 @@ export function FoundPages(props: {
   const { search: words } = useI18n().texts.pages
   return (
     <ol className="found-pages">
-      {props.found.map(({ page, lines }) => {
-        const id = `${props.of}found${page}`
+      {props.found.map(({ page, lines, perhaps }) => {
+        const id = `${props.of}${perhaps ? 'perhaps' : 'found'}${page}`
         return (
-          <li key={page}>
+          <li key={id} className={perhaps ? 'perhaps' : undefined}>
+            {perhaps && <p id={`${id}why`}>{words.perhaps}</p>}
             {lines.map(({ line, text }) => (
               <p key={line} dir="auto">
                 {text}
@@ -29,7 +30,7 @@ export function FoundPages(props: {
             <button
               type="button"
               id={id}
-              aria-labelledby={`${id} ${props.of}`}
+              aria-labelledby={`${id} ${perhaps ? `${id}why ` : ''}${props.of}`}
               onClick={() => props.open({ page, line: lines[0]?.line })}
             >
               {words.open.replace('{page}', String(page + 1))}

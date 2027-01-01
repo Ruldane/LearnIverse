@@ -66,9 +66,9 @@ This is the goal. The next section is the truth.
 | An adult reads what each child did in the lesson, as facts, and the child is told | ✅ Works, no level and no advice |
 | One worksheet to print or download as a PDF, on A4 or Letter, and its answer key for an adult only | ✅ Works, no teacher has reviewed them |
 | An adult keeps photos and PDFs from school for one child, has their text read on this computer, and corrects it line by line | ✅ Works, no backup yet, so fictional documents only |
-| An adult finds a page of one child by its words, and the text opens at the line | ✅ Works |
+| An adult finds a page of one child by its words, or perhaps by its meaning, and the text opens at the line | ✅ Works, weaker in Arabic |
 | An adult sees where four official programs ask for what the lesson teaches | ✅ Works, no teacher has reviewed it |
-| Other lessons and worksheets, search by meaning, any AI that writes | ⬜ Not written |
+| Other lessons and worksheets, any AI that writes | ⬜ Not written |
 
 [docs/status.md](docs/status.md) is the only place that says "done", always with evidence that can be replayed.
 
@@ -179,7 +179,7 @@ The full order is in the [roadmap](docs/tickets/roadmap.md).
 | [`apps/web`](apps/web) | The page, in React |
 | [`apps/backend`](apps/backend) | The API, the worker and the database migrations, in Python |
 | [`apps/extractor`](apps/extractor) | Opens the documents that people send, in a process with nothing to lose |
-| [`apps/encoder`](apps/encoder) | Reads the meaning of a page with a local model, without network. Nothing uses it yet |
+| [`apps/encoder`](apps/encoder) | Reads the meaning of a page with a local model, without network |
 | [`infra`](infra) | The proxy, the database roles, the sign-in service |
 | [`docs`](docs/INDEX.md) | Decisions, tickets, evidence, design |
 | [`references/blueprint`](references/INDEX.md) | The original plan, in short cards, in French |

@@ -65,8 +65,8 @@
     "notErased": "Il n’y a pas eu de réponse claire. Voici ce qui est gardé maintenant."
   },
   "search": {
-    "label": "Retrouver une page par ses mots",
-    "hint": "Tous les mots doivent être sur la même page.",
+    "label": "Retrouver une page",
+    "hint": "D’abord les pages qui contiennent tous les mots. Puis trois au plus, qui parlent peut-être de la même chose.",
     "go": "Chercher",
     "all": "Montrer tous les documents",
     "searching": "Recherche…",
@@ -74,6 +74,10 @@
     "more": "Plus de {count} pages trouvées. Voici les premières. Ajoutez un mot pour en trouver moins.",
     "nothing": "Aucune page lue ne contient tous ces mots.",
     "unread": "Documents sans texte, donc pas cherchés : {count}. Pour en faire lire un, appuyez sur « Texte ».",
+    "close": "Pages qui parlent peut-être de la même chose : {count}. Elles ne contiennent pas tous vos mots, regardez donc vous-même.",
+    "perhaps": "Peut-être, par le sens",
+    "onlyWords": "Seuls les mots ont été cherchés : la recherche par le sens ne répond pas en ce moment.",
+    "notYet": "Pages dont le sens n’est pas encore lu : {count}. Cherchez de nouveau dans un moment.",
     "noWords": "Écrivez au moins une lettre ou un chiffre.",
     "lost": "Il n’y a pas eu de réponse claire. Vos mots sont encore là : réessayez dans un moment.",
     "closed": "Cette recherche est impossible maintenant. Rechargez la page et vérifiez que vous êtes connecté en tant qu’adulte.",

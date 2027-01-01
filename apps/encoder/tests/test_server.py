@@ -128,15 +128,14 @@ def test_what_is_too_large_is_refused_before_it_is_read(client: Client) -> None:
         connection.close()
 
 
-def test_a_page_that_would_take_minutes_is_refused_before_it_is_read() -> None:
+def test_only_the_beginning_of_a_page_that_would_take_minutes() -> None:
     """A page of a book has less than 30 passages."""
     slow = Slow()
     slow.go.set()
     with serving(slow) as client:
-        assert client.ask("/page", {"lines": ["a"] * (MOST_PASSAGES + 1)}) == (422, {"code": "too_long"})
-        assert slow.order == []
-        status, said = client.ask("/page", {"lines": ["a"] * MOST_PASSAGES})
-        assert (status, len(said["passages"])) == (200, MOST_PASSAGES)
+        status, said = client.ask("/page", {"lines": ["a"] * (MOST_PASSAGES + 1)})
+    assert (status, len(said["passages"]), len(slow.order)) == (200, MOST_PASSAGES, MOST_PASSAGES)
+    assert said["passages"][-1]["last"] == MOST_PASSAGES - 1
 
 
 def test_other_addresses(client: Client) -> None:

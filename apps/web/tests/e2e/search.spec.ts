@@ -32,7 +32,7 @@ async function keepBooklet(page: Page, name: string) {
 }
 
 const look = async (page: Page, words: string) => {
-  await page.getByRole('searchbox', { name: 'Find a page by its words' }).fill(words)
+  await page.getByRole('searchbox', { name: 'Find a page' }).fill(words)
   await page.keyboard.press('Enter')
 }
 const says = (page: Page) => page.getByRole('search').getByRole('status')
@@ -57,7 +57,7 @@ for (const width of [320, 1440])
       await text(page).getByRole('button', { name: 'Close the text' }).click()
 
       await look(page, 'GATEAUX 1/8')
-      await expect(says(page)).toHaveText('Pages found: 1.')
+      await expect(says(page)).toContainText('Pages found: 1.')
       await expect(kept.getByText('Léa partage un gâteau : 1/6 ou 1/8 ?')).toBeVisible()
       expect(await outOfScreen(page)).toEqual([])
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
@@ -75,6 +75,30 @@ for (const width of [320, 1440])
     },
   )
 
+for (const width of [320, 1440])
+  test(`a page is found by its meaning, ${width} px wide`, { tag: '@up' }, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await openMat(page, `Ines ${width}`)
+    const kept = await keepBooklet(page, `Ines ${width}`)
+    await kept.getByRole('button', { name: /^Text/ }).click()
+    await expect(text(page).getByText('Page 1 of 3')).toBeVisible({ timeout: 25_000 })
+    await text(page).getByRole('button', { name: 'Close the text' }).click()
+    // The text comes first, the meaning a moment later.
+    await expect(async () => {
+      await look(page, 'will we need an umbrella')
+      await expect(says(page)).toContainText('perhaps speak of the same thing', { timeout: 1_500 })
+      await expect(says(page)).not.toContainText('not read yet', { timeout: 500 })
+    }).toPass({ timeout: 25_000 })
+    await expect(says(page)).toContainText('No page that was read holds all these words.')
+    const first = kept.locator('.found-pages li').first()
+    await expect(first).toContainText('Perhaps, by its meaning')
+    await expect(first).toContainText('Is it raining today?')
+    expect(await outOfScreen(page)).toEqual([])
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+    await first.getByRole('button', { name: /^Open page 1 Perhaps/ }).press('Enter')
+    await expect(text(page).locator('.found')).toBeFocused()
+  })
+
 test(
   'a correction is found at once, and never for another child',
   { tag: '@up' },
@@ -88,9 +112,9 @@ test(
     await first.press('Enter')
     await expect(text(page).getByText('Kept.', { exact: true })).toBeVisible()
     await look(page, 'thunderstorm')
-    await expect(says(page)).toHaveText('Pages found: 1.')
+    await expect(says(page)).toContainText('Pages found: 1.')
     await look(page, 'weather')
-    await expect(says(page)).toHaveText('No page that was read holds all these words.')
+    await expect(says(page)).toContainText('No page that was read holds all these words.')
 
     await emptyFolder(page, 'Paula')
     await keepBooklet(page, 'Paula')

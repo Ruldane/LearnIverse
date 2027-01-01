@@ -11,6 +11,7 @@ from sqlalchemy.engine import URL
 from sqlalchemy.pool import NullPool
 
 from learniverse.adapters.postgres.migrations import upgrade
+from tests.fakes.encoder import FakeEncoder
 from tests.fakes.oidc import FakeProvider
 from tests.fakes.renderer import FakeRenderer
 from tests.fakes.visitor import visit
@@ -63,6 +64,15 @@ def renderer() -> FakeRenderer:
 
 
 @pytest.fixture
-def browser(migrated: str, provider: FakeProvider, renderer: FakeRenderer) -> Iterator[TestClient]:
-    with visit(url("learniverse_app", migrated), provider, renderer=renderer) as client:
+def encoder() -> FakeEncoder:
+    """Stopped, until a test says otherwise."""
+    return FakeEncoder()
+
+
+@pytest.fixture
+def browser(
+    migrated: str, provider: FakeProvider, renderer: FakeRenderer, encoder: FakeEncoder
+) -> Iterator[TestClient]:
+    database = url("learniverse_app", migrated)
+    with visit(database, provider, renderer=renderer, encoder=encoder) as client:
         yield client

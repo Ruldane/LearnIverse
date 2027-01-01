@@ -12,10 +12,8 @@ import {
   PROFILES,
   type Reply,
 } from './pages-from-school'
+import { answer, BOTH, documents, openFolder, page, PDF, says, SEARCH } from './search-of-pages'
 import { field, line, reading, rewrite, text, wide } from './text-of-page'
-
-const SEARCH = `POST ${LEO}/search`
-const PDF = { kind: 'application/pdf', width: null, height: null }
 
 beforeEach(() => {
   drawing()
@@ -24,40 +22,10 @@ beforeEach(() => {
   Element.prototype.scrollIntoView = vi.fn()
 })
 
-const page = (document_id: string, at: number, ...lines: [number, string][]) => ({
-  document_id,
-  page: at,
-  lines: lines.map(([number, words]) => ({ line: number, text: words })),
-})
-const answer = (found: object[] = [], over: object = {}) =>
-  Response.json({ found, more: false, unread: 0, ...over })
-const BOTH = [page('b', 2, [1, 'Une part de tarte.']), page('a', 0, [0, 'Deux parts.'])]
-
-async function openFolder(replies: Record<string, Reply> = {}, locale: 'en' | 'fr' = 'en') {
-  const opened = open(
-    { [`GET ${LEO}`]: () => Response.json([kept('a'), kept('b', PDF), kept('c')]), ...replies },
-    locale,
-  )
-  const name = locale === 'en' ? 'Find a page by its words' : 'Retrouver une page par ses mots'
-  const asked = await screen.findByRole<HTMLInputElement>('searchbox', { name })
-  const search = async (words: string) => {
-    await userEvent.clear(asked)
-    await userEvent.type(asked, `${words}{Enter}`)
-  }
-  return { ...opened, asked, search }
-}
-
-const says = (words: string | RegExp) =>
-  vi.waitFor(() => expect(screen.getByRole('search')).toHaveTextContent(words))
-const documents = () =>
-  folder()
-    .getAllByRole('button', { name: /^Download/ })
-    .map((button) => button.closest('li') as HTMLElement)
-
 test('keeps the documents that hold the words, the best first, with their lines', async () => {
   const { search, sent } = await openFolder({ [SEARCH]: () => answer(BOTH) })
   expect(documents()).toHaveLength(3)
-  expect(screen.getByRole('search')).toHaveTextContent('All the words must be on the same page.')
+  expect(screen.getByRole('search')).toHaveTextContent('First the pages that hold all the words.')
   await search('une part')
   await says('Pages found: 2.')
   const shown = documents()

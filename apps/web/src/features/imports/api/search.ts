@@ -1,6 +1,6 @@
 import { has } from '../../../shared/api/ask'
 
-/** A page of a document that holds every word. Both numbers count from 0. */
+/** A page of a document, with the lines to show. Both numbers count from 0. */
 export interface FoundPage {
   document_id: string
   page: number
@@ -8,11 +8,17 @@ export interface FoundPage {
 }
 
 export interface Found {
-  /** The best first. */
+  /** They hold every word. The best first. */
   found: FoundPage[]
   more: boolean
   /** Documents without a text: nobody searched them. */
   unread: number
+  /** Close by their meaning, without every word. The closest first, and maybe none is useful. */
+  perhaps: FoundPage[]
+  /** Without it, only the words were searched. */
+  by_meaning: boolean
+  /** Pages whose meaning nobody has read yet. */
+  not_yet: number
 }
 
 export type NotFound = 'noWords' | 'closed' | 'lost'
@@ -46,9 +52,16 @@ const isFound = (said: unknown): said is Found =>
   typeof said.more === 'boolean' &&
   has(said, 'unread') &&
   typeof said.unread === 'number' &&
+  has(said, 'by_meaning') &&
+  typeof said.by_meaning === 'boolean' &&
+  has(said, 'not_yet') &&
+  typeof said.not_yet === 'number' &&
   has(said, 'found') &&
-  Array.isArray(said.found) &&
-  (said.found as unknown[]).every(isPage)
+  arePages(said.found) &&
+  has(said, 'perhaps') &&
+  arePages(said.perhaps)
+
+const arePages = (said: unknown) => Array.isArray(said) && (said as unknown[]).every(isPage)
 
 const isPage = (said: unknown): said is FoundPage =>
   has(said, 'document_id') &&

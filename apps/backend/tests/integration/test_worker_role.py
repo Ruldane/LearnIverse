@@ -64,7 +64,7 @@ def test_it_has_no_right_on_any_table(migrated: str) -> None:
         assert owner.execute(text(query)).scalars().all() == []
 
 
-def test_it_has_seven_functions_and_the_api_has_none_of_them(migrated: str) -> None:
+def test_it_has_nine_functions_and_the_api_has_none_of_them(migrated: str) -> None:
     query = text(f"""
         SELECT n.nspname || '.' || p.proname FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
         WHERE {OURS} AND has_function_privilege(:role, p.oid, 'EXECUTE')
@@ -80,6 +80,8 @@ def test_it_has_seven_functions_and_the_api_has_none_of_them(migrated: str) -> N
         "content.open_document",
         "content.write_picture",
         "content.write_reading",
+        "search.open_pages",
+        "search.write_meaning",
     }
     assert "ops.ask_job" in of_the_api
     assert its & of_the_api == set()

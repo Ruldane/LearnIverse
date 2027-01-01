@@ -175,6 +175,16 @@
   overflow-wrap: anywhere;
 }
 
+/* No marker on what is only close: a dashed line, and words that say it. */
+.folder .found-pages .perhaps,
+.folder .found-pages .perhaps:nth-child(even) {
+  border-inline-start: 0.5rem dotted var(--ink);
+}
+
+.found-pages .perhaps p:first-child {
+  font-weight: 700;
+}
+
 .text-of-page .found {
   border-inline-start: 0.5rem solid var(--marker);
   scroll-margin-block: 4rem;

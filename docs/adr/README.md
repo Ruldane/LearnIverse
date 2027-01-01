@@ -38,5 +38,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0032](0032-a-child-follows-a-grade-from-a-closed-list.md) | A child follows a grade from a closed list | Accepted |
 | [0033](0033-the-words-of-a-page-are-kept-in-the-same-transaction.md) | The words of a page are kept in the same transaction as its text | Accepted |
 | [0034](0034-a-local-model-chosen-by-measure.md) | A local model, chosen by measure, gives the meaning of a page | Accepted |
+| [0035](0035-the-meaning-of-a-page-belongs-to-one-version-of-its-text.md) | The meaning of a page belongs to one version of its text | Accepted |
 
 Template: [0000-template.md](0000-template.md).

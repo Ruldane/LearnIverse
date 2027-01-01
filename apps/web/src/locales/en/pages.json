@@ -65,8 +65,8 @@
     "notErased": "There was no clear answer. Here is what is kept now."
   },
   "search": {
-    "label": "Find a page by its words",
-    "hint": "All the words must be on the same page.",
+    "label": "Find a page",
+    "hint": "First the pages that hold all the words. Then three at most that perhaps speak of the same thing.",
     "go": "Find",
     "all": "Show every document",
     "searching": "Looking…",
@@ -74,6 +74,10 @@
     "more": "More than {count} pages found. Here are the first ones. Add a word to find fewer.",
     "nothing": "No page that was read holds all these words.",
     "unread": "Documents without a text, so not searched: {count}. To have one read, press “Text”.",
+    "close": "Pages that perhaps speak of the same thing: {count}. They do not hold all your words, so look for yourself.",
+    "perhaps": "Perhaps, by its meaning",
+    "onlyWords": "Only the words were searched: the search by meaning does not answer now.",
+    "notYet": "Pages whose meaning is not read yet: {count}. Search again in a moment.",
     "noWords": "Write at least one letter or one number.",
     "lost": "There was no clear answer. Your words are still here: try again in a moment.",
     "closed": "This search cannot be made now. Load the page again and check that you are signed in as an adult.",

@@ -6,6 +6,8 @@ from sqlalchemy.engine import URL
 from learniverse.adapters.oidc.settings import OidcSettings
 from learniverse.entrypoints.api import build
 from learniverse.modules.exports.public import Renderer
+from learniverse.modules.retrieval.public import Encoder
+from tests.fakes.encoder import FakeEncoder
 from tests.fakes.oidc import CLIENT_ID, CLIENT_SECRET, INTERNAL, ISSUER, PUBLIC, FakeProvider
 from tests.fakes.renderer import FakeRenderer
 
@@ -14,10 +16,14 @@ LOGOUT, SESSION, ME = "/api/v1/auth/logout", "/api/v1/auth/session", "/api/v1/me
 
 
 def visit(
-    database: URL, provider: FakeProvider, address: str = PUBLIC, renderer: Renderer | None = None
+    database: URL,
+    provider: FakeProvider,
+    address: str = PUBLIC,
+    renderer: Renderer | None = None,
+    encoder: Encoder | None = None,
 ) -> TestClient:
     settings = OidcSettings(address, ISSUER, INTERNAL, CLIENT_ID, CLIENT_SECRET)
-    app = build(database, settings, renderer or FakeRenderer(), provider.transport)
+    app = build(database, settings, renderer or FakeRenderer(), encoder or FakeEncoder(), provider.transport)
     return TestClient(app, address, follow_redirects=False)
 
 

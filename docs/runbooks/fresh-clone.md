@@ -24,7 +24,7 @@ existing value. On Linux with a user id other than 1000, export `LOCAL_UID` and 
 
 Expected result: every check prints `ok` and `checks` ends with `all checks passed`. `backend-checks`, `extractor-checks`,
 `encoder-checks` and `web-checks` report their tests as passed. `integration`
-ends with code 0. `postgres`, `identity`, `edge`, `web`, `renderer`, `extractor`, `worker`, `api` and `mcp` are reported `Healthy`, and `migrate` as `Exited`: its work is done. <http://127.0.0.1:8080> shows a
+ends with code 0. `postgres`, `identity`, `edge`, `web`, `renderer`, `extractor`, `encoder`, `worker`, `api` and `mcp` are reported `Healthy`, and `migrate` as `Exited`: its work is done. <http://127.0.0.1:8080> shows a
 page whose first answer is "Yes, it answers." To sign in: [identity](../data/identity.md#sign-in-with-a-fictional-account). `docker compose stop` stops the application.
 The build needs Internet access once, also to take the files of a local model (330 MB). The checks run without network.
 
@@ -42,11 +42,12 @@ Then read, in this order: `AGENTS.md`, `docs/status.md`, the handoff of the acti
 | Symptom | Cause | Action |
 |---|---|---|
 | `port is already allocated` or `address already in use` | Another program holds 8080 | Set `EDGE_PORT` in `.env`, for example 8088, then start again |
-| `Pool overlaps with other one on this address space` | Another network uses the declared range | Set `APP_SUBNET`, `RENDER_SUBNET`, `READ_SUBNET`, `DATA_SUBNET` and `EDGE_SUBNET` in `.env` |
+| `Pool overlaps with other one on this address space` | Another network uses the declared range | Set `APP_SUBNET`, `RENDER_SUBNET`, `READ_SUBNET`, `MEANING_SUBNET`, `DATA_SUBNET` and `EDGE_SUBNET` in `.env` |
 | `bind source path does not exist` with a name in `.secrets` | A newer version needs a new password | Run `bootstrap init` again. It keeps the existing ones |
 | `identity` stays unhealthy, `docker compose logs identity` ends before `realm learniverse applied` | The administrator password in `.secrets/` is not the one of the first start | [Change a secret](../data/identity.md#change-a-secret) |
 | Signing in answers `Invalid parameter: redirect_uri` | `PUBLIC_URL` changed and `identity` kept running | `docker compose up --detach --wait` |
 | `migrate` fails with `The role learniverse_worker does not exist` | The database is older than this version | [Add the role](../data/database.md#after-an-update-that-adds-a-role). Nothing was changed |
 | `migrate` fails with `password authentication failed` | `.secrets/` was created again, the database kept the old passwords | [Apply the new ones](../data/database.md#repair-a-role-or-change-a-password). Never delete the volume for this |
 | `all predefined address pools have been fully subnetted` | Too many Docker networks on this machine | `docker network ls`, then remove the unused networks of projects you own. The checks need no network, and the application declares its own ranges |
+| `encoder` restarts again and again | Docker has less than 1.5 GB left for it | Give Docker more memory, or `docker compose stop encoder`: pages are then found by their words only |
 | `dubious ownership` from Git inside a container | Another image than `checks` mounts the repository | Use the `checks` service, which declares the mount as safe |

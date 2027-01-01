@@ -15,17 +15,13 @@ from encoder.passages import cut
 
 MOST_BYTES = 500_000
 MOST_LINES = 5_000
-# Less than ten seconds of work. A page of a book has less than 30.
+# Less than ten seconds of work. A page of a book has less than 30: what comes after is not read.
 MOST_PASSAGES = 200
 MOST_AT_ONCE = 8
 # To receive a request from the next process on the same computer.
 PATIENCE_S = 10.0
 PIECE = 1 << 16
 log = logging.getLogger(__name__)
-
-
-class TooLong(Exception):
-    """This page would keep the others waiting."""
 
 
 class Meaning(Protocol):
@@ -109,11 +105,7 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, RecursionError):
             log.info("%s, %d bytes: invalid", self.path, size)
             return 422, {"code": "invalid"}
-        try:
-            said = self._question(asked) if isinstance(asked, str) else self._page(asked)
-        except TooLong:
-            log.info("%s, %d bytes: too long", self.path, size)
-            return 422, {"code": "too_long"}
+        said = self._question(asked) if isinstance(asked, str) else self._page(asked)
         seconds, passages = time.monotonic() - began, len(said.get("passages", ()))
         log.info("%s, %d bytes, %.2f s, %d passages", self.path, size, seconds, passages)
         return 200, {"space": self.server.model.space, **said}
@@ -134,11 +126,8 @@ class Handler(BaseHTTPRequestHandler):
             return {"vector": self.server.model.question(words)}
 
     def _page(self, lines: list[str]) -> dict[str, Any]:
-        found = cut(lines, self.server.model.size)
-        if len(found) > MOST_PASSAGES:
-            raise TooLong
         passages = []
-        for passage in found:
+        for passage in cut(lines, self.server.model.size)[:MOST_PASSAGES]:
             with self.server.turn.take(question=False):
                 vector = self.server.model.passage(passage.text)
             passages.append({"first": passage.first, "last": passage.last, "vector": vector})

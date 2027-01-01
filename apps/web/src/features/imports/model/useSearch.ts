@@ -4,6 +4,9 @@ import type { Kept } from '../api/documents'
 import { findPages, type Found, type FoundPage, type NotFound } from '../api/search'
 import type { useFolder } from './useFolder'
 
+/** `perhaps`: it is close by its meaning, and does not hold every word. */
+export type ShownPage = FoundPage & { perhaps: boolean }
+
 type Said = { is: 'searching' } | { is: NotFound } | ({ is: 'answered' } & Found)
 
 /** One question about one folder. Only the last one counts, and a failure never shows the answer of another. */
@@ -23,7 +26,8 @@ export function useSearch(folder: string, { pages, again }: ReturnType<typeof us
     if (typeof answer === 'string') return setSaid({ is: answer })
     // Another adult has added a page since this folder was read.
     const known = new Set(pages?.map(({ id }) => id))
-    if (answer.found.some((one) => !known.has(one.document_id))) await again()
+    if ([...answer.found, ...answer.perhaps].some((one) => !known.has(one.document_id)))
+      await again()
     if (!mine.signal.aborted) setSaid({ is: 'answered', ...answer })
   }
   const stop = () => {
@@ -32,11 +36,15 @@ export function useSearch(folder: string, { pages, again }: ReturnType<typeof us
   }
 
   const answer = said?.is === 'answered' ? said : undefined
-  return { said, search, stop, shown: answer && together(answer.found, pages ?? []) }
+  return { said, search, stop, shown: answer && together(answer, pages ?? []) }
 }
 
 /** The pages that were found, under their document. What was erased since is not there any more. */
-function together(found: FoundPage[], pages: Kept[]) {
+function together({ found: words, perhaps }: Found, pages: Kept[]) {
+  const found: ShownPage[] = [
+    ...words.map((one) => ({ ...one, perhaps: false })),
+    ...perhaps.map((one) => ({ ...one, perhaps: true })),
+  ]
   const ids = [...new Set(found.map((one) => one.document_id))]
   return ids.flatMap((id) => {
     const page = pages.find((one) => one.id === id)

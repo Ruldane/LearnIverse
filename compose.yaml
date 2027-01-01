@@ -99,7 +99,7 @@ services:
   api:
     <<: *backend
     init: true
-    networks: [app_net, data_net, render_net]
+    networks: [app_net, data_net, render_net, meaning_net]
     environment:
       <<: *database-client
       DATABASE_USER: learniverse_app
@@ -111,6 +111,7 @@ services:
       OIDC_CLIENT_ID: learniverse-web
       OIDC_CLIENT_SECRET_FILE: /run/secrets/identity_client_secret
       RENDERER_ORIGIN: http://renderer:8000
+      ENCODER_ORIGIN: http://encoder:8000
     secrets: [postgres_app_password, identity_client_secret]
     depends_on:
       migrate:
@@ -156,12 +157,13 @@ services:
     <<: *backend
     init: true
     restart: on-failure
-    networks: [data_net, read_net]
+    networks: [data_net, read_net, meaning_net]
     environment:
       <<: *database-client
       DATABASE_USER: learniverse_worker
       DATABASE_PASSWORD_FILE: /run/secrets/postgres_worker_password
       EXTRACTOR_ORIGIN: http://extractor:8000
+      ENCODER_ORIGIN: http://encoder:8000
     secrets: [postgres_worker_password]
     depends_on:
       migrate:
@@ -188,6 +190,30 @@ services:
       interval: 10s
       timeout: 3s
       start_period: 20s
+      start_interval: 1s
+      retries: 3
+
+  # Gives the meaning of a question or of a page as numbers, with a model on this computer. It keeps nothing. ADR 0034.
+  # Nothing waits for it: when it is down, the words are still searched. It needs about 1 GB.
+  encoder:
+    build:
+      context: ./apps/encoder
+      target: runtime
+    image: learniverse-encoder
+    init: true
+    restart: on-failure
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 1536m
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [meaning_net]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      start_period: 60s
       start_interval: 1s
       retries: 3
 
@@ -293,6 +319,12 @@ networks:
     ipam:
       config:
         - subnet: ${READ_SUBNET:-10.213.77.80/29}
+  # The encoder, and the two processes that ask it. No way out to the Internet.
+  meaning_net:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${MEANING_SUBNET:-10.213.77.88/29}
   # Needed to publish the port of `edge`, which is alone here.
   edge_net:
     ipam:

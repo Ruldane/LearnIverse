@@ -1,6 +1,7 @@
 # AI documentation index
 
-State: one local model reads the meaning of a page, and nothing calls it yet: [ADR 0034](../adr/0034-a-local-model-chosen-by-measure.md).
+State: one local model reads the meaning of a page, so that an adult finds it again:
+[ADR 0034](../adr/0034-a-local-model-chosen-by-measure.md) for the model, [ADR 0035](../adr/0035-the-meaning-of-a-page-belongs-to-one-version-of-its-text.md) for its use.
 No model writes. This page lists the rules that no ticket may break and where each card will live.
 
 ## Rules already fixed

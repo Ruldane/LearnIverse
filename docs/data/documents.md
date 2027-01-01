@@ -106,14 +106,19 @@ A browser does not open a PDF here. The extractor draws each page when it reads 
 ## Find a page
 
 `POST D/search` with `{ "words": "gâteau 1/6" }`. Nothing is changed by it: the words are in the body because an address is written in logs.
-Why it is built this way: [ADR 0033](../adr/0033-the-words-of-a-page-are-kept-in-the-same-transaction.md).
+Why it is built this way: [ADR 0033](../adr/0033-the-words-of-a-page-are-kept-in-the-same-transaction.md) for words,
+[ADR 0035](../adr/0035-the-meaning-of-a-page-belongs-to-one-version-of-its-text.md) for meaning.
 
 ```json
 {
   "found": [{"document_id": "…", "page": 1, "lines": [{"line": 2, "text": "Léa partage un gâteau : 1/6 ?"}]}],
-  "more": false, "unread": 1
+  "more": false, "unread": 1,
+  "perhaps": [{"document_id": "…", "page": 4, "lines": [{"line": 3, "text": "Couper une tarte en six parts égales."}]}],
+  "by_meaning": true, "not_yet": 0
 }
 ```
+
+Words, `found`:
 
 - All the words must be on one page, in any order. What has no space inside, such as `1/6` or `l'heure`, is searched as it stands.
 - Capitals and accents do not count. Plurals and other forms are found in French and in English. Other languages: the exact word.
@@ -124,7 +129,18 @@ Why it is built this way: [ADR 0033](../adr/0033-the-words-of-a-page-are-kept-in
 - Not found: a part of a word, a word cut at the end of a line, a word that was read badly and not corrected, a word after the first
   50,000 letters of a page, and most words in Chinese or Japanese.
 
-When readings wait for long: `docker compose logs worker extractor`. Each line says a type, a size, a duration and a code, never a word of
+Meaning, `perhaps`:
+
+- Three pages at most, the closest first, never one that holds all the words. Five lines at most, those of the closest passage.
+- There are pages here even when none is useful: the closest ones are always the closest. Never present them as an answer.
+- `by_meaning` is false when the encoder did not answer within three seconds. Only the words were searched, and `perhaps` is empty.
+- `not_yet` counts the pages of this child whose meaning is not read yet. The worker reads it after the text: about a second for a page.
+  When no job is waiting for them, this question asks for one. So pages read before this release, or by another model, need one question
+  and a moment.
+- After a correction, the old meaning is gone at once. Nothing is found by what a page said before.
+- Of a page, the first 50,000 letters and the first 200 passages are read.
+
+When readings wait for long: `docker compose logs worker extractor encoder`. Each line says a type, a size, a duration and a code, never a word of
 the page.
 
 ## See how much is kept

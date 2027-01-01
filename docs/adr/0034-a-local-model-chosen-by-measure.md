@@ -48,7 +48,8 @@ Option 3.
 - The files are named in `infra/models.lock.json` with their version, size and digest. The build of the image takes them and stops if one
   byte changed. Nothing is downloaded after that.
 - The encoder counts the tokens, so it cuts the pages: lines together up to 64 tokens, never more than one page, without repeating lines.
-  The plan says 180 to 320 tokens: the measure above says otherwise. A page of more than 200 passages is refused.
+  The plan says 180 to 320 tokens: the measure above says otherwise. Of a page with more than 200 passages,
+  the first 200 are read (refused before [T10-c](../tickets/T10/T10-c.md)).
 - Each answer names the space of the numbers: model, version, precision, size. What is kept later is kept with that name.
 - It answers as soon as it has the numbers, one passage after the other, so a question passes between two passages of a page.
 - ONNX Runtime, the library that runs the model, sends reports of use to Microsoft unless `ORT_DISABLE_TELEMETRY` is set before it starts.

@@ -99,13 +99,13 @@ def test_the_worker_cannot_read_them(families: Families, reading: UUID) -> None:
             worker.execute(text(attempt))
 
 
-def test_only_the_triggers_are_privileged(families: Families) -> None:
-    """What the API calls runs with its own rights, whatever the policies of the owner say."""
+def test_what_is_privileged_is_known(families: Families) -> None:
+    """The triggers, two functions of the worker, and the one that asks for a meaning. All name the family."""
     privileged = families.admin("""
         SELECT proname::text FROM pg_proc WHERE prosecdef AND pronamespace = 'search'::regnamespace
         ORDER BY proname
     """)
-    assert privileged == ["keep_page", "keep_pages"]
+    assert privileged == ["ask_meaning", "keep_page", "keep_pages", "open_pages", "write_meaning"]
 
 
 def test_two_lines_of_a_page_corrected_at_the_same_moment(families: Families, reading: UUID) -> None:

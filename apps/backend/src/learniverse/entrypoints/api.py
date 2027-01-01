@@ -35,7 +35,9 @@ from learniverse.modules.lessons.public import Worksheets
 from learniverse.modules.operations.adapters.job_events import PostgresJobEvents
 from learniverse.modules.operations.adapters.receipts import PostgresReceipts
 from learniverse.modules.operations.adapters.refusals import PostgresRefusals
+from learniverse.modules.retrieval.adapters.encoder import HttpEncoder
 from learniverse.modules.retrieval.adapters.search import PostgresSearch
+from learniverse.modules.retrieval.public import Encoder, Finder
 from learniverse.modules.sources.adapters.written import WrittenSources
 from learniverse.modules.sources.public import Sources
 from learniverse.modules.tutoring.adapters.past_sessions import PostgresPastSessions
@@ -71,9 +73,13 @@ def create_app(is_ready: health.Probe) -> FastAPI:
 
 
 def build(
-    database: URL, oidc: OidcSettings, renderer: Renderer, transport: httpx2.AsyncBaseTransport | None = None
+    database: URL,
+    oidc: OidcSettings,
+    renderer: Renderer,
+    encoder: Encoder,
+    transport: httpx2.AsyncBaseTransport | None = None,
 ) -> FastAPI:
-    """Starts even when the database, the sign-in service or the renderer is down, and recovers alone."""
+    """Starts even when everything that it calls is down, and recovers alone."""
     engine = async_engine(database)
     provider = OidcProvider(oidc, transport)
 
@@ -96,7 +102,8 @@ def build(
     business.include_router(briefs.create_router(sign_in, children, PostgresBriefs(begin)))
     business.include_router(documents.create_router(sign_in, children, PostgresShelf(begin)))
     business.include_router(readings.create_router(sign_in, children, PostgresReadings(begin)))
-    business.include_router(search.create_router(sign_in, children, PostgresSearch(begin)))
+    finder = Finder(PostgresSearch(begin), encoder)
+    business.include_router(search.create_router(sign_in, children, finder))
     records = LessonRecords(PostgresPastSessions(begin), PostgresGivenAnswers(begin))
     business.include_router(lessons.create_router(sign_in, children, records))
     exports = Exports(PostgresFiles(begin), renderer)
@@ -118,4 +125,5 @@ def build(
 
 def from_environment() -> FastAPI:
     renderer = HttpRenderer(os.environ["RENDERER_ORIGIN"])
-    return build(database_url(os.environ), oidc_settings(os.environ), renderer)
+    encoder = HttpEncoder(os.environ["ENCODER_ORIGIN"])
+    return build(database_url(os.environ), oidc_settings(os.environ), renderer, encoder)

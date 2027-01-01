@@ -16,6 +16,7 @@ flowchart TD
     DB -. "claimed jobs" .-> Worker["worker, later deep-worker"]
     Worker --> DB
     Worker --> ML["encoder, local model, no way out"]
+    API --> ML
     API --> Render["renderer, no way out"]
     Worker --> Parser["extractor, no keys"]
     Worker --> Gateway["gateway, only holder of provider keys"]
@@ -32,7 +33,7 @@ flowchart TD
 | Worker to a learner document | Rights checked again when the job starts and before it publishes | Done, [ADR 0016](../adr/0016-a-job-is-finished-by-its-last-claim.md). The worker has its own role, which reads no table, [ADR 0028](../adr/0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md) |
 | API to renderer | The right is decided before. The renderer receives a document, never an address, a cookie or a right | Done, [ADR 0025](../adr/0025-the-renderer-prints-our-own-page.md) |
 | Extractor | Receives one byte stream. No key, no database, no outgoing network. Its answer is checked like the file of a stranger | Done, [ADR 0028](../adr/0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md) |
-| Encoder | Receives the words of one page or of one question. No key, no database, no outgoing network, no word in its log | The process is done and nothing calls it yet, [ADR 0034](../adr/0034-a-local-model-chosen-by-measure.md) |
+| Encoder | Receives the words of one page or of one question. No key, no database, no outgoing network, no word in its log | Done. The worker and the API ask it, on a network of their own, [ADR 0035](../adr/0035-the-meaning-of-a-page-belongs-to-one-version-of-its-text.md) |
 | Worker to gateway | Minimized payload, purpose and budget. Keys stay in the gateway | T11 |
 | Model output to a lesson | Schema, computations and evidence handles validated before saving | T12 |
 

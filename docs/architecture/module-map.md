@@ -11,7 +11,7 @@ Only the owner writes to its tables. Others use `public.py`, a typed port or an 
 | curriculum | Jurisdictions, programs, expected skills | Dated alignment with its justification | T09 |
 | sources | Registry, rights, versions, review | Set of admissible versions | T09 |
 | ingest | Documents of a child, the text read in them, the pictures of their pages, and its corrections | Reference to validated content | T08 |
-| retrieval | The words of each page that was read, and the search in them. Later vectors and ranking | Pages and lines of one child, for an adult | T10 |
+| retrieval | The words and the meaning of each page that was read, and the search in them. Later one ranking for both | Pages and lines of one child, for an adult | T10 |
 | tutoring | Sessions, runs, orchestration, messages | Path state and events | T05, T06 |
 | lessons | Objectives, blocks, versions, evidence | Validated document per role, first written problem, worksheet and answer key | T04, T06, T07 |
 | assessment | Items, answers, rubrics, mastery | Observation and next action | T06 |

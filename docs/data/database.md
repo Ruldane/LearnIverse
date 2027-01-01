@@ -20,7 +20,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `postgres` | The operator, inside the container | Everything | Sign in from a service: none has its password |
 | `learniverse_owner` | `migrate` | Change the structure | Open `identity`, bypass row security |
 | `learniverse_app` | `api`, `mcp` | What a migration grants by name | Create, own or alter anything, open `identity` |
-| `learniverse_worker` | `worker` | Call seven functions: four that move a job, one that opens the document of the job it holds, two that write its pictures and its text | Read or change any table, ask for a job, open `identity` |
+| `learniverse_worker` | `worker` | Call nine functions: four that move a job, two that open the document or the pages of the job it holds, three that write its pictures, its text and its meaning | Read or change any table, ask for a job, open `identity` |
 | `learniverse_identity` | `identity` | Everything in `identity` | Open `learniverse` |
 
 | Table | Owner module | Readers | Retention |
@@ -42,6 +42,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `content.reading_pictures` | ingest | `api`, for the adults of the family only. `worker` writes them once, before the text. See [documents](documents.md#the-picture-of-a-page) | With the document |
 | `content.corrections` | ingest | `api`, for the adults of the family only. One for each line, replaced by the next one. See [documents](documents.md#correct-a-line) | With the document |
 | `search.pages` | retrieval | `api`, for the adults of the family only. Two triggers write it, in the transaction that writes a text or a correction. See [documents](documents.md#find-a-page) | With the document |
+| `search.passages` | retrieval | `api`, for the adults of the family only. `worker` writes them for one version of a page, a correction erases them. Text can be guessed from them, so they are as private as the text | With the page, at its next correction, or with the document |
 | `exports.files` | exports | `api`, for whoever is signed in. An answer key is hidden from a child. Names nobody, see [ADR 0026](../adr/0026-a-file-is-kept-for-its-document.md) | Given for one day, then erased when the next file is kept |
 | `assessment.explanations` | assessment | `api`, `mcp`, for the child of the session. Added, never changed. The same adults read it | With the profile |
 

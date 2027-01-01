@@ -7,9 +7,9 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T10, search in the documents of a family |
-| Next eligible ticket | T10-c: an adult finds a page by its meaning, with the model of T10-b. Its sheet is to be written. T09 is closed by a person only: see R4 |
+| Next eligible ticket | T10-d: words and meaning measured together, for each language. Its sheet is to be written. T09 is closed by a person only: see R4 |
 | Handoff | [T10](handoffs/T10.md) |
-| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code. `/print` gives one worksheet to print or to download as a PDF, and its answer key to an adult only. On `/library/import`, an adult puts photos and PDFs from school in the folder of one child. Their text is read, shown under strips of the page, and corrected line by line. They find a page by its words. On `/programs`, an adult sees where official texts ask for what the lesson teaches, and says which program a child follows |
+| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code. `/print` gives one worksheet to print or to download as a PDF, and its answer key to an adult only. On `/library/import`, an adult puts photos and PDFs from school in the folder of one child. Their text is read, shown under strips of the page, and corrected line by line. They find a page by its words, or perhaps by its meaning. On `/programs`, an adult sees where official texts ask for what the lesson teaches, and says which program a child follows |
 
 ## Tickets
 
@@ -55,13 +55,14 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | [T09-b](tickets/T09/T09-b.md) | done | In a real browser, an adult reads what France, England and British Columbia ask about comparing two unit fractions, and that California could not be opened. No grade is said equal to another. 61 rules removed, all noticed, one only after a test was completed. An address that the web server did not know was a real defect, repaired. No teacher has checked a passage, and each card says so |
 | [T09-c](tickets/T09/T09-c.md) | done | In a real browser, an adult said that one child follows CE1 and another CM2, found them again, and followed the link to the passage. The child got a refusal. 20 grades, each read in a text that was opened. 68 rules removed, two not noticed at first, then completed. It changes one page, not the lesson |
 | [T10-a](tickets/T10/T10-a.md) | done | In a real browser, an adult found a page of a real PDF by three words without accents, and the text opened at the line. A correction was found at once, and never for another child. 82 rules removed, six not noticed at first, then completed |
-| [T10-b](tickets/T10/T10-b.md) | done | Five free models were compared on invented pages, and the best one runs on the computer, without network. It finds 24, 21, 20 and 14 of 24 pages by other words, in English, French, Spanish and Arabic. No page uses it yet: T10-c. 43 rules removed, all noticed after five new tests. Its library reported to its maker: switched off. No native speaker has read the questions |
+| [T10-b](tickets/T10/T10-b.md) | done | Five free models were compared on invented pages, and the best one runs on the computer, without network. It finds 24, 21, 20 and 14 of 24 pages by other words, in English, French, Spanish and Arabic. T10-c uses it. 43 rules removed, all noticed after five new tests. Its library reported to its maker: switched off. No native speaker has read the questions |
+| [T10-c](tickets/T10/T10-c.md) | done | In a real browser, "partager un gâteau" brought the page that says "couper une tarte", as "perhaps" and first of the close ones. A correction ends the old meaning at once, and no page of a sister is compared. Without the model, the words are still searched. 88 rules removed, six not noticed at first, then completed |
 
 T11 to T24: not started. The rest of T10 is being cut into sheets. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 
-None of these blocks T10-c. The full list is in [risks](architecture/risks.md).
+None of these blocks T10-d. The full list is in [risks](architecture/risks.md).
 
 | Decision | Needed before |
 |---|---|

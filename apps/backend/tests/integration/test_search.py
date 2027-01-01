@@ -18,6 +18,15 @@ from tests.integration.test_profiles import SAME_ORIGIN, add, enter, open_family
 from tests.integration.test_readings import ask, profiles, work
 
 __all__ = ["profiles"]
+# The encoder is stopped here: tests/integration/test_meaning.py has the other half.
+NOTHING = {
+    "found": [],
+    "more": False,
+    "unread": 0,
+    "perhaps": [],
+    "by_meaning": False,
+    "not_yet": 0,
+}
 CAKE = ["Exercice 4.", "Léa partage un gâteau.", "Combien font 1/6 et 1/8 ?"]
 
 
@@ -68,7 +77,7 @@ def test_a_page_is_found_with_the_lines_that_say_it(browser: TestClient, migrate
     answer = search(browser, leo, "gâteau")
     assert answer.headers["cache-control"] == "no-store"
     page = {"document_id": document, "page": 1, "lines": [{"line": 1, "text": "Léa partage un gâteau."}]}
-    assert answer.json() == {"found": [page], "more": False, "unread": 0}
+    assert answer.json() == {**NOTHING, "found": [page]}
 
 
 @pytest.mark.parametrize(
@@ -200,11 +209,11 @@ def test_a_correction_changes_its_own_page_only(browser: TestClient, migrated: s
 
 
 def test_it_counts_what_has_no_text(browser: TestClient, migrated: str, leo: str) -> None:
-    assert search(browser, leo, "part").json() == {"found": [], "more": False, "unread": 0}
+    assert search(browser, leo, "part").json() == NOTHING
     keep(browser, leo)
     asked = keep(browser, leo)
     ask(browser, f"{leo}/{asked}/reading")
-    assert search(browser, leo, "part").json() == {"found": [], "more": False, "unread": 2}
+    assert search(browser, leo, "part").json() == {**NOTHING, "unread": 2}
     extractor = FakeExtractor()
     extractor.refuses = "unreadable"
     assert work(migrated, extractor)
@@ -219,7 +228,7 @@ def test_a_brother_or_a_sister_is_never_found_nor_counted(
     mia = f"{profiles}/{add(browser, profiles, 'Mia')}/documents"
     of_mia = read(browser, migrated, mia, ["Une part de Mia."])
     keep(browser, mia)
-    assert search(browser, leo, "part").json() == {"found": [], "more": False, "unread": 0}
+    assert search(browser, leo, "part").json() == NOTHING
     of_leo = read(browser, migrated, leo, ["Une part."])
     assert found(browser, leo, "part") == [(of_leo, 0)]
     assert found(browser, mia, "part") == [(of_mia, 0)]
