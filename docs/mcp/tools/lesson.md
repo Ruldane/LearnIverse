@@ -52,6 +52,9 @@ name in `contracts/actions/`.
 | `explanation_submit` | `session_id`, `turn`, `explanation`: `bigger_number`, `guess`, `slip` or `other`, `locale`, `request_id`. What the child said, never your own idea |
 | Effect, cost, consent | All but `lesson_get` keep something: a lesson, a request for help, an answer, what the child said. Costs nothing, sends nothing outside |
 
+`lesson_start` chooses strips or pizzas for the first question ([ADR 0052](../../adr/0052-the-start-of-a-lesson-is-chosen-once.md)). The caller cannot choose, and is
+not told why.
+
 All five describe the lesson with the same words:
 
 | Field | Meaning |
@@ -61,6 +64,7 @@ All five describe the lesson with the same words:
 | `last` | `independent_correct`, `assisted_correct`, `incorrect`, or `not_observed` when the child did not know |
 | `question` | `scene` (`strips` or `pizzas`), the number of equal parts of the `first` and the `second`, the `statement`, `help` and `help_asked`. Null at the end |
 | `presentation` | Null for the lesson that comes with the application. For one that a model wrote and an adult accepted: `by_ai`, `language`, `objective`, `explanations` and a solved `example`. Tell them before the first question, word for word. With `by_ai`, also say once that an AI wrote them |
+| `again_on` | Null before the end. Then the day from which doing it again shows whether it stays. Earlier is allowed: never refuse it |
 | `explanation` | `none`. `waiting`: after this wrong answer, ask the child how they chose, once. They may say nothing. Then what they said |
 
 With `help` at `strips`, show two strips of the same length, cut into these parts, one above the other. No field says which answer

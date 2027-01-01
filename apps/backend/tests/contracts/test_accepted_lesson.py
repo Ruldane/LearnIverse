@@ -7,6 +7,7 @@ import pytest
 
 from learniverse.actions.dispatcher import ActionRefused
 from learniverse.modules.labs.public import longer_part
+from learniverse.modules.learners.public import Pace
 from learniverse.modules.lessons.public import Accepted, checked
 from tests.contracts.test_lesson_actions import Lesson
 from tests.fakes.lesson import NoDraft
@@ -15,8 +16,9 @@ from tests.unit.test_lesson_drafts import GIVEN, IDEA, PAIRS, draft
 DRAFT = Accepted(UUID(int=5), "fr", checked(draft(), GIVEN), "claude-opus-5-6")
 
 
-def test_the_child_does_the_accepted_lesson_from_its_first_question_to_its_end() -> None:
-    lesson = Lesson(NoDraft(DRAFT))
+@pytest.mark.parametrize("pace", [None, "accelerate"])
+def test_the_child_does_the_accepted_lesson_from_its_first_question_to_its_end(pace: Pace | None) -> None:
+    lesson = Lesson(NoDraft(DRAFT), pace)
     at = lesson.start()
     assert lesson.ask("lesson_get", locale="en")["session"] == at
     asked = []

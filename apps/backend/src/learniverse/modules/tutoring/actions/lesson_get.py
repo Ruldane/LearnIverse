@@ -10,7 +10,7 @@ from learniverse.kernel.language import Language
 from learniverse.modules.assessment.public import Attempts
 from learniverse.modules.lessons.public import AcceptedLessons, QuestionTexts
 from learniverse.modules.tutoring.actions.state import LessonState, describe
-from learniverse.modules.tutoring.application import taught
+from learniverse.modules.tutoring.application import SkillMemory, taught
 from learniverse.modules.tutoring.ports import Sessions
 
 
@@ -27,7 +27,11 @@ class LessonGetResult(Contract):
 
 
 def lesson_get(
-    sessions: Sessions, attempts: Attempts, lessons: AcceptedLessons, texts: QuestionTexts
+    sessions: Sessions,
+    attempts: Attempts,
+    lessons: AcceptedLessons,
+    texts: QuestionTexts,
+    memory: SkillMemory,
 ) -> Action[LessonGetInput, LessonGetResult]:
     async def handler(actor: Actor, asked: LessonGetInput) -> LessonGetResult:
         try:
@@ -45,6 +49,8 @@ def lesson_get(
         if session.ended and state.state == "asking":
             # Another release ended it. It takes no answer, so the child would stay in front of it.
             return LessonGetResult(session=None)
+        if state.state != "asking":
+            state = state.model_copy(update={"again_on": await memory.next_day(actor)})
         return LessonGetResult(session=state)
 
     return Action(

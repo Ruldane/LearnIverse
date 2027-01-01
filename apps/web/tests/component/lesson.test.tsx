@@ -185,3 +185,30 @@ test.each<[string, Reply]>([
     '/?lang=en',
   )
 })
+
+test.each([
+  ['done', 'From January 3, do it again to see if it stays. Earlier is fine too.'],
+  ['to_see_again', 'This one takes time. Do it again from January 3, or do it with somebody.'],
+])('at the end, says from which day to do it again: %s', async (state, words) => {
+  open({
+    get: [
+      says({ session: { ...at(6, null, null), state, question: null, again_on: '2027-01-03' } }),
+    ],
+  })
+  expect(await screen.findByText(words)).toBeVisible()
+  expect(screen.getByRole('button', { name: 'Do it again' })).toBeEnabled()
+})
+
+test('at the end, without a day, says another day', async () => {
+  open({ get: [says({ session: { ...at(6, null, null), state: 'done', question: null } })] })
+  expect(await screen.findByText('Another day, try again to see if it stays.')).toBeVisible()
+})
+
+test('a day that is not one is not shown', async () => {
+  open({
+    get: [
+      says({ session: { ...at(6, null, null), state: 'done', question: null, again_on: 'soon' } }),
+    ],
+  })
+  expect(await screen.findByText('Your lesson cannot be shown.')).toBeVisible()
+})

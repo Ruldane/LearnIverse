@@ -1,22 +1,25 @@
 """One child with one session at a time, in memory."""
 
+from collections.abc import Sequence
 from dataclasses import replace
+from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.assessment.public import Answers, Attempt, Explanation
+from learniverse.modules.assessment.public import Answers, Attempt, Explanation, GivenAnswer
 from learniverse.modules.lessons.public import Accepted
-from learniverse.modules.tutoring.public import Session
+from learniverse.modules.tutoring.public import EndedSession, PastSession, Session
 
 
 class OneSession:
     def __init__(self) -> None:
         self.last: Session | None = None
         self.is_open = False
+        self.ended: list[EndedSession] = []
 
-    async def open(self, actor: Actor, draft: UUID | None) -> Session:
+    async def open(self, actor: Actor, draft: UUID | None, path: str) -> Session:
         if self.last is None or not self.is_open:
-            self.last, self.is_open = Session(uuid4(), draft=draft), True
+            self.last, self.is_open = Session(uuid4(), draft=draft, path=path), True
         return self.last
 
     async def latest(self, actor: Actor) -> Session | None:
@@ -33,6 +36,13 @@ class OneSession:
         self.is_open = False
         if self.last:
             self.last = replace(self.last, ended=True)
+            self.ended.append(EndedSession(self.last, datetime.now(UTC)))
+
+    async def ended_of(self, actor: Actor, profile_id: UUID) -> list[EndedSession]:
+        return self.ended
+
+    async def last_of(self, actor: Actor, profile_id: UUID) -> list[PastSession]:
+        raise NotImplementedError
 
 
 class OneAttemptList:
@@ -49,6 +59,15 @@ class OneAttemptList:
 
     async def explain(self, actor: Actor, session: UUID, turn: int, explanation: Explanation) -> None:
         self.said[session, turn] = explanation
+
+    async def of_sessions(
+        self, actor: Actor, profile_id: UUID, sessions: Sequence[UUID]
+    ) -> dict[UUID, list[GivenAnswer]]:
+        found: dict[UUID, list[GivenAnswer]] = {}
+        for one in self.kept:
+            given = GivenAnswer(one.first, one.second, one.helped, one.answer, one.observation, None, False)
+            found.setdefault(one.session, []).append(given)
+        return {session: found.get(session, []) for session in sessions}
 
 
 class NoDraft:

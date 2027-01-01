@@ -106,7 +106,7 @@
     "nothing": "Rien de noté encore.",
     "pending": "Pas encore noté.",
     "written": "C’est noté.",
-    "detail": "Seuls les adultes de la famille peuvent lire ceci. Un enfant et vos assistants reçoivent seulement le problème qui en découle. Pour l’instant, seul « Commencer par » en maths est utilisé.",
+    "detail": "Seuls les adultes de la famille peuvent lire ceci. Un enfant et vos assistants reçoivent seulement le problème et la leçon qui en découlent. Pour l’instant, seul « Commencer par » en maths est utilisé : avec un défi, la leçon sur les fractions commence par des pizzas et des nombres plus proches.",
     "problems": {
       "changed": "Ceci a été changé ailleurs. Voici ce qui est noté maintenant. Choisissez à nouveau si besoin.",
       "failed": "Il n’y a pas eu de réponse claire. Vos choix sont toujours là. Réessayez."
@@ -229,7 +229,9 @@
     "next": "Continuer",
     "done": "Terminé. Tu as trouvé les derniers sans aide.",
     "doneDetail": "Un autre jour, réessaie pour voir si c’est resté.",
+    "doneFrom": "À partir du {day}, refais-la pour voir si c’est resté. Plus tôt, c’est possible aussi.",
     "toSeeAgain": "Ça suffit pour cette fois.",
+    "toSeeAgainFrom": "Celle-ci demande du temps. Refais-la à partir du {day}, ou avec quelqu’un.",
     "toSeeAgainDetail": "Celle-ci demande du temps. Réessaie un autre jour, ou fais-la avec quelqu’un.",
     "checking": "Vérification…",
     "unknown": "Ta leçon ne peut pas être affichée.",

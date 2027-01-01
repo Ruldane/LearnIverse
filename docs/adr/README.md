@@ -55,5 +55,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0049](0049-an-alert-is-never-given-up-and-the-family-does-not-see-it.md) | An alert is never given up, and the family does not see it | Accepted |
 | [0050](0050-the-owner-is-named-on-the-computer.md) | The owner is named on the computer, never from a page | Accepted |
 | [0051](0051-a-skill-is-remembered-from-days-apart.md) | A skill is remembered from days apart, and computed again each time | Accepted |
+| [0052](0052-the-start-of-a-lesson-is-chosen-once.md) | The start of a lesson is chosen once, from what an adult said and from days | Accepted |
 
 Template: [0000-template.md](0000-template.md).

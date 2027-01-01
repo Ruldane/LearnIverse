@@ -1,4 +1,4 @@
-"""Lessons of a child, for an adult. PostgreSQL checks the family, and the query names the child."""
+"""Lessons of a child, for an adult or this child. PostgreSQL checks who, each query names the child."""
 
 from uuid import UUID
 

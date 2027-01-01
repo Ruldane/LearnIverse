@@ -2,7 +2,7 @@ import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 import { again, answer, answerRight, sides, startAgain } from './lesson'
-import { haveChildren, openSpace, outOfScreen, password, signIn, who } from './person'
+import { haveChildren, openSpace, outOfScreen, password, signIn, startWith, who } from './person'
 
 test(
   'an adult reads what one child did, and the child was told',
@@ -12,6 +12,7 @@ test(
     await signIn(page, 'demo-parent')
     await openSpace(page)
     await haveChildren(page, 'Nora', 'Omar')
+    await startWith(page, 'Nora', 'What was missed')
     await who(page).getByRole('button', { name: 'Open Nora', exact: true }).click()
     const asked: string[] = []
     page.on('request', (request) => asked.push(new URL(request.url()).pathname))

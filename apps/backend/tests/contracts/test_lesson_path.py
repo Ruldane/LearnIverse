@@ -8,7 +8,7 @@ import pytest
 
 from learniverse.modules.assessment.public import Answer, Observation, observe
 from learniverse.modules.labs.public import longer_part
-from learniverse.modules.lessons.public import UNIT_FRACTIONS, Question
+from learniverse.modules.lessons.public import UNIT_FRACTIONS, UNIT_FRACTIONS_IN_PIZZAS, Part, Question
 from learniverse.modules.tutoring.application import Place, place_after
 
 type Child = Callable[[Question, bool], Answer]
@@ -156,3 +156,22 @@ def test_every_question_can_be_judged_and_none_comes_twice() -> None:
 )
 def test_what_is_observed(answer: Answer, helped: bool, observation: str) -> None:
     assert observe(answer, "first", helped=helped) == observation
+
+
+def test_both_paths_judge_the_same_way() -> None:
+    """Same number of questions, same rows, same sides: what is proven above about guessing holds for both."""
+
+    def shape(path: tuple[Part, ...]) -> list[tuple[int, list[Answer]]]:
+        return [(part.in_a_row, [right(question) for question in part.questions]) for part in path]
+
+    assert shape(UNIT_FRACTIONS_IN_PIZZAS) == shape(UNIT_FRACTIONS)
+
+
+def test_the_path_in_pizzas_repeats_no_question_of_the_other_one() -> None:
+    def pairs(path: tuple[Part, ...]) -> list[frozenset[int]]:
+        return [frozenset((one.first, one.second)) for part in path for one in part.questions]
+
+    other = pairs(UNIT_FRACTIONS_IN_PIZZAS)
+    assert len(set(other)) == len(other) == 8
+    assert not set(other) & set(pairs(UNIT_FRACTIONS))
+    assert {one.scene for part in UNIT_FRACTIONS_IN_PIZZAS for one in part.questions} == {"pizzas"}

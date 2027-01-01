@@ -1,5 +1,6 @@
 """What the actions of a lesson say about it."""
 
+from datetime import date
 from typing import Literal
 from uuid import UUID
 
@@ -77,6 +78,12 @@ class LessonState(Contract):
     # A default for the answers that the previous release kept, see ADR 0017.
     presentation: Presentation | None = Field(
         default=None, description="None for the lesson that comes with the application."
+    )
+    # A default for the answers that the previous release kept, see ADR 0017.
+    again_on: date | None = Field(
+        default=None,
+        description="When the lesson has ended: from this day, doing it again shows whether it stays. "
+        "Earlier is allowed. None when no day is known.",
     )
 
 

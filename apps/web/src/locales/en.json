@@ -106,7 +106,7 @@
     "nothing": "Nothing written yet.",
     "pending": "Not written down yet.",
     "written": "Written down.",
-    "detail": "Only the adults of the family can read this. A child and your assistants only receive the problem that it leads to. For now, only “Start with” in maths is used.",
+    "detail": "Only the adults of the family can read this. A child and your assistants only receive the problem and the lesson that it leads to. For now, only “Start with” in maths is used: with a challenge, the lesson on fractions starts with pizzas and closer numbers.",
     "problems": {
       "changed": "This was changed somewhere else. Here is what is written now. Choose again if needed.",
       "failed": "There was no clear answer. Your choices are still here. Try again."
@@ -229,7 +229,9 @@
     "next": "Go on",
     "done": "Finished. You found the last ones without help.",
     "doneDetail": "Another day, try again to see if it stays.",
+    "doneFrom": "From {day}, do it again to see if it stays. Earlier is fine too.",
     "toSeeAgain": "That’s enough for this time.",
+    "toSeeAgainFrom": "This one takes time. Do it again from {day}, or do it with somebody.",
     "toSeeAgainDetail": "This one takes time. Try again another day, or do it with somebody.",
     "checking": "Checking…",
     "unknown": "Your lesson cannot be shown.",

@@ -51,3 +51,16 @@ export const outOfScreen = (page: Page) =>
     }
     return found
   })
+
+/** What the adult said stays between two runs. "What was missed" gives strips first, whatever former runs did. */
+export async function startWith(page: Page, child: string, choice: string) {
+  const brief = page.getByRole('region', { name: 'How should a lesson start?' })
+  const line = (label: string) => brief.getByRole('combobox', { name: label })
+  await line('Child').selectOption(child)
+  await line('Subject').selectOption('Maths')
+  await line('Start with').selectOption(choice)
+  await line('When stuck, first give').selectOption('A question')
+  await line('Time for a session').selectOption('15 minutes')
+  await brief.getByRole('button', { name: 'Write it down' }).click()
+  await expect(brief.getByText('Written down.')).toBeVisible()
+}

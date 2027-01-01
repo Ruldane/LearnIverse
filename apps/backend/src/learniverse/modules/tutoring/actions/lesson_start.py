@@ -10,8 +10,8 @@ from learniverse.kernel.language import Language
 from learniverse.modules.assessment.public import Attempts
 from learniverse.modules.lessons.public import AcceptedLessons, QuestionTexts
 from learniverse.modules.tutoring.actions.state import LessonName, LessonState, describe
-from learniverse.modules.tutoring.application import taught
-from learniverse.modules.tutoring.ports import Sessions
+from learniverse.modules.tutoring.application import Starts, taught
+from learniverse.modules.tutoring.ports import Session, Sessions
 
 
 class LessonStartInput(Change):
@@ -22,18 +22,22 @@ class LessonStartInput(Change):
 
 
 def lesson_start(
-    sessions: Sessions, attempts: Attempts, lessons: AcceptedLessons, texts: QuestionTexts
+    sessions: Sessions, attempts: Attempts, lessons: AcceptedLessons, texts: QuestionTexts, starts: Starts
 ) -> Action[LessonStartInput, LessonState]:
+    async def open_one(actor: Actor) -> Session:
+        # The path counts without an accepted lesson only: that one is done as the adult read it.
+        return await sessions.open(actor, await lessons.current(actor), await starts.of(actor))
+
     async def handler(actor: Actor, asked: LessonStartInput) -> LessonState:
         try:
-            session = await sessions.open(actor, await lessons.current(actor))
+            session = await open_one(actor)
         except NoActiveProfile:
             raise ActionRefused("no_active_profile") from None
         lesson = await taught(lessons, actor, session)
         if lesson is None:
-            # An adult took back the one that was open. It ends here, and its answers stay.
+            # An adult took back the one that was open, or a later release wrote it. Its answers stay.
             await sessions.end(actor, session.id)
-            session = await sessions.open(actor, await lessons.current(actor))
+            session = await open_one(actor)
             lesson = await taught(lessons, actor, session)
         if lesson is None:
             raise ActionRefused("question_changed")

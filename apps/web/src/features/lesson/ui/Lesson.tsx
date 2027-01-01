@@ -56,7 +56,7 @@ export function Lesson({ tip }: { tip?: ReactNode }) {
       ) : (
         <>
           <Slip key={at?.state} follow={touched}>
-            <Outside state={at?.state} />
+            <Outside at={at} />
           </Slip>
           <button type="button" onClick={after(start)}>
             {sending ? words.sending : at ? words.again : words.start}
@@ -68,14 +68,21 @@ export function Lesson({ tip }: { tip?: ReactNode }) {
 }
 
 /** Before a lesson, or after its end. */
-function Outside({ state }: { state: At['state'] | undefined }) {
-  const { lesson } = useI18n().texts
-  if (!state) return <p className="statement">{lesson.about}</p>
-  const end = state === 'done' ? 'done' : 'toSeeAgain'
+function Outside({ at }: { at: At | null }) {
+  const { locale, texts } = useI18n()
+  const { lesson } = texts
+  if (!at) return <p className="statement">{lesson.about}</p>
+  const end = at.state === 'done' ? 'done' : 'toSeeAgain'
+  // The day has no hour: without this, it is the day before in America.
+  const day = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: 'UTC' })
   return (
     <>
       <p className="statement">{lesson[end]}</p>
-      <p>{lesson[`${end}Detail`]}</p>
+      <p>
+        {at.again_on
+          ? lesson[`${end}From`].replace('{day}', day.format(new Date(at.again_on)))
+          : lesson[`${end}Detail`]}
+      </p>
     </>
   )
 }

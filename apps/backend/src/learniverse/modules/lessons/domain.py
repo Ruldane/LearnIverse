@@ -48,6 +48,28 @@ UNIT_FRACTIONS = (
     Part(2, (Question("pizzas", 6, 4), Question("pizzas", 3, 8), Question("pizzas", 10, 2))),
 )
 
+# Version 1. The same rows and the same order of the right sides, so the same chance. Every question is in the
+# second situation, and most numbers are closer.
+UNIT_FRACTIONS_IN_PIZZAS = (
+    Part(
+        3,
+        (
+            Question("pizzas", 4, 9),
+            Question("pizzas", 10, 3),
+            Question("pizzas", 6, 5),
+            Question("pizzas", 7, 8),
+            Question("pizzas", 5, 9),
+        ),
+    ),
+    Part(2, (Question("pizzas", 10, 7), Question("pizzas", 2, 7), Question("pizzas", 9, 3))),
+)
+type WrittenPath = Literal["unit_fractions", "unit_fractions_in_pizzas"]
+# By the name that is kept with each lesson.
+WRITTEN_PATHS: Mapping[str, tuple[Part, ...]] = {
+    "unit_fractions": UNIT_FRACTIONS,
+    "unit_fractions_in_pizzas": UNIT_FRACTIONS_IN_PIZZAS,
+}
+
 
 @dataclass(frozen=True)
 class Fact:

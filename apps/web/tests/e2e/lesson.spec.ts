@@ -1,8 +1,8 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-import { again, answer, goOn, sides, startAgain } from './lesson'
-import { haveChildren, openSpace, outOfScreen, signIn, who } from './person'
+import { again, answer, answerRight, goOn, sides, startAgain } from './lesson'
+import { haveChildren, openSpace, outOfScreen, signIn, startWith, who } from './person'
 
 /** Chooses a teacher on the start page, then opens the lesson. */
 async function openWith(page: Page, teacher: string) {
@@ -58,6 +58,7 @@ test('a child does a whole lesson', { tag: '@up' }, async ({ page }) => {
   await signIn(page, 'demo-parent')
   await openSpace(page)
   await haveChildren(page, 'Maya')
+  await startWith(page, 'Maya', 'What was missed')
   await who(page).getByRole('button', { name: 'Open Maya', exact: true }).click()
   await openWith(page, 'Pico')
   await startAgain(page)
@@ -128,6 +129,28 @@ test('a child does a whole lesson', { tag: '@up' }, async ({ page }) => {
   await fits(page)
   expect(problems).toEqual([])
 })
+
+test(
+  'a challenge starts with pizzas, and the end says from which day to do it again',
+  { tag: '@up' },
+  async ({ page }) => {
+    await signIn(page, 'demo-parent')
+    await openSpace(page)
+    await haveChildren(page, 'Eva')
+    await startWith(page, 'Eva', 'A challenge')
+    await who(page).getByRole('button', { name: 'Open Eva', exact: true }).click()
+    await page.getByRole('link', { name: 'Open the lesson' }).click()
+    // The last lesson of a former run may have stopped before its end: that one leads to strips.
+    await startAgain(page)
+    while (!(await again(page).isVisible())) await answerRight(page)
+    await startAgain(page)
+    await expect(page.locator('.pizza')).toHaveCount(2)
+    await fits(page)
+    while (!(await again(page).isVisible())) await answerRight(page)
+    await expect(page.getByText(/^From \w+ \d+, do it again to see if it stays/)).toBeVisible()
+    await fits(page)
+  },
+)
 
 test('an adult finds no lesson, and a way back', { tag: '@up' }, async ({ page }) => {
   await signIn(page, 'demo-parent')

@@ -1,22 +1,9 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-import { haveChildren, openSpace, outOfScreen, password, signIn, who } from './person'
+import { haveChildren, openSpace, outOfScreen, password, signIn, startWith, who } from './person'
 
 const today = (page: Page) => page.getByRole('region', { name: 'What can you do here today?' })
-
-/** What the adult said stays between two runs. */
-async function startWith(page: Page, child: string, choice: string) {
-  const brief = page.getByRole('region', { name: 'How should a lesson start?' })
-  const line = (label: string) => brief.getByRole('combobox', { name: label })
-  await line('Child').selectOption(child)
-  await line('Subject').selectOption('Maths')
-  await line('Start with').selectOption(choice)
-  await line('When stuck, first give').selectOption('A question')
-  await line('Time for a session').selectOption('15 minutes')
-  await brief.getByRole('button', { name: 'Write it down' }).click()
-  await expect(brief.getByText('Written down.')).toBeVisible()
-}
 
 async function problemOf(page: Page, child: string) {
   await who(page)

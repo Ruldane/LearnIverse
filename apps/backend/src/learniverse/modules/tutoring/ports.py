@@ -16,13 +16,15 @@ class Session:
     ended: bool = False
     # The accepted lesson that it follows. None for the written one.
     draft: UUID | None = None
+    # The written one that it follows. A name that this release does not know comes from a later one.
+    path: str = "unit_fractions"
 
 
 class Sessions(Protocol):
     """Lessons of the child who is learning. Each method raises `NoActiveProfile`, and `Unavailable`."""
 
-    async def open(self, actor: Actor, draft: UUID | None) -> Session:
-        """The one that is open, or a new one that follows this lesson. Never two at the same time."""
+    async def open(self, actor: Actor, draft: UUID | None, path: str) -> Session:
+        """The one that is open, or a new one on this lesson or this path. Never two at the same time."""
         ...
 
     async def latest(self, actor: Actor) -> Session | None:
@@ -53,7 +55,7 @@ class EndedSession:
 
 
 class PastSessions(Protocol):
-    """For an adult and one child of their family. Nothing for anybody else."""
+    """For an adult and one child of their family, or for this child. Nothing for anybody else."""
 
     async def last_of(self, actor: Actor, profile_id: UUID) -> list[PastSession]:
         """The last five, the newest first."""

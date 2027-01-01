@@ -7,6 +7,7 @@ from learniverse.modules.learners.public import Profiles, StartingPaces
 from learniverse.modules.lessons.public import AcceptedLessons
 from learniverse.modules.safeguarding.public import Reason
 from learniverse.modules.teachers.public import ChosenTeachers
+from learniverse.modules.tutoring.public import SkillMemory
 from tests.fakes.chosen import SameTeacher
 from tests.fakes.lesson import NoDraft, OneAttemptList, OneSession
 from tests.fakes.oidc import PUBLIC
@@ -25,13 +26,15 @@ def fake_catalog(
     chosen: ChosenTeachers | None = None,
     accepted: AcceptedLessons | None = None,
 ) -> Catalog:
+    sessions, attempts = OneSession(), OneAttemptList()
     return create_catalog(
         profiles or EveryProfile(),
         paces or SameStart(),
         chosen or SameTeacher(),
-        OneSession(),
-        OneAttemptList(),
+        sessions,
+        attempts,
         accepted or NoDraft(),
         NoAlert(),
+        SkillMemory(sessions, attempts),
         PUBLIC,
     )

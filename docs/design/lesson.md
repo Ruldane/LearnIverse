@@ -40,8 +40,9 @@ gesture, and something that covers the pieces. Before a choice, the place stays 
 | After it | One sentence that answers what the child said, or "Not this one.", the same question, the strips cut and one part coloured |
 | "I don't know" | "That's fine.", then the same help |
 | Between two questions | The two pieces of the question that was just answered, for as long as the child wants |
-| End, found without help | "Finished. You found the last ones without help." |
-| End, too hard | "That's enough for this time." Nothing says failed |
+| First question | Two strips, or two pizzas with closer numbers. The server chooses, see [ADR 0052](../adr/0052-the-start-of-a-lesson-is-chosen-once.md). The page never says why |
+| End, found without help | "Finished. You found the last ones without help.", and from which day to do it again. "Earlier is fine too." |
+| End, too hard | "That's enough for this time.", and the next day, or with somebody. Nothing says failed |
 | Without a clear answer | One sentence with a red line, and where the lesson is now |
 | Nobody, or an adult, or the server stopped | "Your lesson cannot be shown." and the way back |
 

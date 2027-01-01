@@ -7,6 +7,8 @@ from learniverse.modules.lessons.domain import (
     MOST_AGREED,
     MOST_PAGE_BYTES,
     UNIT_FRACTIONS,
+    UNIT_FRACTIONS_IN_PIZZAS,
+    WRITTEN_PATHS,
     Accepted,
     ActivityName,
     AgreedPage,
@@ -24,6 +26,7 @@ from learniverse.modules.lessons.domain import (
     Part,
     Question,
     Scene,
+    WrittenPath,
 )
 from learniverse.modules.lessons.ports import (
     AcceptedLessons,
@@ -39,6 +42,8 @@ __all__ = [
     "MOST_AGREED",
     "MOST_PAGE_BYTES",
     "UNIT_FRACTIONS",
+    "UNIT_FRACTIONS_IN_PIZZAS",
+    "WRITTEN_PATHS",
     "Accepted",
     "AcceptedLessons",
     "ActivityName",
@@ -70,5 +75,6 @@ __all__ = [
     "Statements",
     "Worksheet",
     "Worksheets",
+    "WrittenPath",
     "checked",
 ]

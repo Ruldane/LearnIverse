@@ -10,8 +10,25 @@ from typing import Literal
 from uuid import UUID
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.assessment.public import Finished, GivenAnswer, GivenAnswers, Observation, remembered
-from learniverse.modules.lessons.public import UNIT_FRACTIONS, Accepted, AcceptedLessons, Part, Question
+from learniverse.kernel.errors import NoActiveProfile
+from learniverse.modules.assessment.public import (
+    Finished,
+    GivenAnswer,
+    GivenAnswers,
+    Memory,
+    Observation,
+    remembered,
+)
+from learniverse.modules.learners.public import Pace, StartingPaces
+from learniverse.modules.lessons.public import (
+    UNIT_FRACTIONS,
+    WRITTEN_PATHS,
+    Accepted,
+    AcceptedLessons,
+    Part,
+    Question,
+    WrittenPath,
+)
 from learniverse.modules.tutoring.ports import EndedSession, PastSession, PastSessions, Session
 
 
@@ -64,11 +81,55 @@ class Taught:
 
 
 async def taught(lessons: AcceptedLessons, actor: Actor, session: Session) -> Taught | None:
-    """None when an adult took this lesson back."""
+    """None when an adult took this lesson back, or when a later release wrote it."""
     if session.draft is None:
-        return Taught(UNIT_FRACTIONS)
+        written = WRITTEN_PATHS.get(session.path)
+        return Taught(written) if written else None
     accepted = await lessons.of(actor, session.draft)
     return Taught(accepted.lesson.parts, accepted) if accepted else None
+
+
+class SkillMemory:
+    """For an adult and one child of their family, or for this child. Computed again each time."""
+
+    def __init__(self, sessions: PastSessions, answers: GivenAnswers) -> None:
+        self._sessions = sessions
+        self._answers = answers
+
+    async def of(self, actor: Actor, profile_id: UUID) -> Memory | None:
+        """None before the first finished lesson."""
+        past = await self._sessions.ended_of(actor, profile_id)
+        given = await self._answers.of_sessions(actor, profile_id, [one.session.id for one in past])
+        finished = [_finished(one, given.get(one.session.id, ())) for one in past]
+        return remembered(one for one in finished if one)
+
+    async def next_day(self, actor: Actor) -> date | None:
+        """From which day the child of this session does it again. None when nothing is remembered."""
+        memory = await self.of(actor, actor.profile_id) if actor.profile_id else None
+        return memory.again_on if memory else None
+
+
+def path_for(pace: Pace | None, memory: Memory | None) -> WrittenPath:
+    """What an adult said comes first, except a challenge just after a lesson that was too hard."""
+    if pace == "rebuild" or (memory and memory.state == "to_see_again"):
+        return "unit_fractions"
+    found_again = memory is not None and memory.state == "still_there"
+    return "unit_fractions_in_pizzas" if pace == "accelerate" or found_again else "unit_fractions"
+
+
+class Starts:
+    """Where the next written lesson of the child of this session starts."""
+
+    def __init__(self, paces: StartingPaces, memory: SkillMemory) -> None:
+        self._paces = paces
+        self._memory = memory
+
+    async def of(self, actor: Actor) -> WrittenPath:
+        """Raise `NoActiveProfile`."""
+        pace = await self._paces.of(actor, "mathematics")
+        if actor.profile_id is None:
+            raise NoActiveProfile
+        return path_for(pace, await self._memory.of(actor, actor.profile_id))
 
 
 @dataclass(frozen=True)
@@ -98,6 +159,7 @@ class LessonRecords:
     def __init__(self, sessions: PastSessions, answers: GivenAnswers) -> None:
         self._sessions = sessions
         self._answers = answers
+        self._memory = SkillMemory(sessions, answers)
 
     async def of(self, actor: Actor, profile_id: UUID) -> list[LessonRecord]:
         """The last ones, the newest first."""
@@ -107,15 +169,13 @@ class LessonRecords:
 
     async def skills(self, actor: Actor, profile_id: UUID) -> list[PractisedSkill]:
         """Empty before the first finished lesson."""
-        past = await self._sessions.ended_of(actor, profile_id)
-        given = await self._answers.of_sessions(actor, profile_id, [one.session.id for one in past])
-        finished = [_finished(one, given.get(one.session.id, ())) for one in past]
-        memory = remembered(one for one in finished if one)
+        memory = await self._memory.of(actor, profile_id)
         if memory is None:
             return []
         return [PractisedSkill("compare_unit_fractions", memory.state, memory.days, memory.again_on)]
 
 
+# Every path has the same rows, so one of them says how any of them ended.
 def _finished(past: EndedSession, answers: Sequence[GivenAnswer]) -> Finished | None:
     """None when it proves nothing: another release ended it, or an application answered."""
     place = place_after(UNIT_FRACTIONS, [one.observation for one in answers], past.session.help_turn)

@@ -1,4 +1,4 @@
-"""Answers of a child, for an adult. PostgreSQL checks the family, and the query names the child."""
+"""Answers of a child, for an adult or this child. PostgreSQL checks who, each query names the child."""
 
 from collections.abc import Sequence
 from uuid import UUID

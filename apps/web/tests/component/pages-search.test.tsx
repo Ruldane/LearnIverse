@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, test, vi } from 'vitest'
 
@@ -112,6 +112,8 @@ test('brings the line back when the strips have pushed it, unless the person wen
     await vi.waitFor(() => expect(sent).toHaveLength(1))
     sent.pop()?.()
     expect(await text().findByRole('img', { name: 'Line 2 on the page' })).toBeVisible()
+    // The page is drawn first, then the line is brought back: what comes after the drawing is done too.
+    await act(() => Promise.resolve())
     if (leaves) expect(moved).not.toHaveBeenCalled()
     else expect(moved.mock.contexts).toContain(text().getAllByRole('listitem')[1])
   }

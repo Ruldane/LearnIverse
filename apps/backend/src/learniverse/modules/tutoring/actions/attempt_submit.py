@@ -12,7 +12,7 @@ from learniverse.modules.assessment.public import Answer, Answers, Attempt, Atte
 from learniverse.modules.labs.public import longer_part
 from learniverse.modules.lessons.public import AcceptedLessons, QuestionTexts
 from learniverse.modules.tutoring.actions.state import LessonState, describe
-from learniverse.modules.tutoring.application import place_after, taught
+from learniverse.modules.tutoring.application import SkillMemory, place_after, taught
 from learniverse.modules.tutoring.ports import Sessions
 
 
@@ -28,7 +28,11 @@ class AttemptSubmitInput(Change):
 
 
 def attempt_submit(
-    sessions: Sessions, attempts: Attempts, lessons: AcceptedLessons, texts: QuestionTexts
+    sessions: Sessions,
+    attempts: Attempts,
+    lessons: AcceptedLessons,
+    texts: QuestionTexts,
+    memory: SkillMemory,
 ) -> Action[AttemptSubmitInput, LessonState]:
     async def handler(actor: Actor, asked: AttemptSubmitInput) -> LessonState:
         # Held until the answer is kept: two answers to one question never both count.
@@ -57,9 +61,10 @@ def attempt_submit(
             ),
         )
         state = describe(session, lesson, Answers([*observed, observation]), texts, asked.locale)
-        if state.state != "asking":
-            await sessions.end(actor, session.id)
-        return state
+        if state.state == "asking":
+            return state
+        await sessions.end(actor, session.id)
+        return state.model_copy(update={"again_on": await memory.next_day(actor)})
 
     return Action(
         name="attempt_submit",

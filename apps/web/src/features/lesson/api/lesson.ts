@@ -39,6 +39,8 @@ interface Place {
   explanation: 'none' | 'waiting' | Explanation
   /** Null for the lesson that comes with the application. */
   presentation: Presentation | null
+  /** At the end: a day of the calendar, without an hour. Null when no day is known. */
+  again_on: string | null
 }
 
 export type Lesson = Place &
@@ -96,6 +98,7 @@ function isLesson(value: unknown): value is Lesson {
   if (!isOneOf(['none', 'waiting', ...EXPLANATIONS], value.explanation)) return false
   if (!has(value, 'presentation')) return false
   if (value.presentation !== null && !isPresentation(value.presentation)) return false
+  if (!has(value, 'again_on') || !(value.again_on === null || isDay(value.again_on))) return false
   if (!has(value, 'state') || !has(value, 'question')) return false
   return value.state === 'asking'
     ? isQuestion(value.question)
@@ -134,6 +137,8 @@ const isPresentation = (value: unknown): value is Presentation =>
   canBeDrawn(value.example.second) &&
   has(value.example, 'longer') &&
   isOneOf(['first', 'second'], value.example.longer)
+
+const isDay = (value: unknown) => typeof value === 'string' && !Number.isNaN(Date.parse(value))
 
 const isOneOf = (words: readonly string[], value: unknown) => words.some((word) => word === value)
 
