@@ -86,7 +86,8 @@ the same questions on the same tables. `mcp.spec.ts`, part of `e2e`, signs in fo
 ## On GitHub
 
 Every push and every pull request runs the commands of the [runbook](../runbooks/fresh-clone.md) and of this page on new
-machines, in eight groups side by side: `.github/workflows/checks.yml`. A group that fails does not hide the others. No
+machines, in eight groups side by side: `.github/workflows/checks.yml`. A group that fails does not hide the others. Docker
+Compose is older there (2.38.2): a service takes from one file only, never from a file that takes from another. No
 check exists only there: the check `unit` refuses a command that the documents do not have, and the opposite. It also
 refuses an action without its commit, a right to write, and a secret.
 

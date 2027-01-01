@@ -3,10 +3,16 @@
 name: learniverse-evaluation
 
 services:
+  # The same as in integration.yaml, and not taken from it: Compose 2.38 loses `tmpfs` after two `extends`.
   postgres:
     extends:
-      file: integration.yaml
+      file: ../../compose.yaml
       service: postgres
+    networks: !reset []
+    network_mode: none
+    tmpfs: !override [/tmp, "/var/run/postgresql:uid=999,gid=999,mode=0775", "/var/lib/postgresql:uid=999,gid=999,mode=0750"]
+    volumes: !override
+      - ../db/roles.sql:/docker-entrypoint-initdb.d/1-roles.sql:ro
 
   encoder:
     extends:
@@ -21,10 +27,12 @@ services:
 
   evaluation:
     extends:
-      file: integration.yaml
-      service: integration
+      file: checks.yaml
+      service: backend-checks
+    profiles: !reset []
     network_mode: "service:postgres"
     command: ["pytest", "tests/evaluation", "-s"]
+    secrets: [postgres_admin_password, postgres_owner_password, postgres_app_password, postgres_worker_password, postgres_identity_password]
     volumes: !override
       - ../../apps/encoder/evaluation/school:/school:ro
     depends_on:
