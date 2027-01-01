@@ -24,6 +24,7 @@ export interface Question {
 
 /** The words of a lesson that a model proposed and an adult accepted. The example is solved. */
 export interface Presentation {
+  by_ai: boolean
   language: Locale
   objective: string
   explanations: string[]
@@ -116,6 +117,8 @@ const isQuestion = (value: unknown): value is Question =>
   canBeDrawn(value.second)
 
 const isPresentation = (value: unknown): value is Presentation =>
+  has(value, 'by_ai') &&
+  typeof value.by_ai === 'boolean' &&
   has(value, 'language') &&
   isLocale(value.language) &&
   has(value, 'objective') &&

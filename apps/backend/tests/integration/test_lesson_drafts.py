@@ -37,10 +37,10 @@ def test_a_draft_is_asked_written_and_kept(house: House) -> None:
     assert done
     assert done.lesson
     assert (done.id, done.state, done.failure, done.language) == (asked.id, "completed", None, "fr")
-    assert (done.model, done.prompt) == ("fixture/1", "writer/1.1.0")
+    assert (done.model, done.prompt) == ("fixture/1", "writer/1.2.0")
     assert [one.evidence for one in done.lesson.explanations] == [("fact:more-parts",)]
     assert [len(part.questions) for part in done.lesson.parts] == [5, 3]
-    assert house.families.admin(CALLS) == ["writer/1.1.0 ok"]
+    assert house.families.admin(CALLS) == ["writer/1.2.0 ok"]
     assert not house.work(), "nothing waits"
 
 
@@ -93,7 +93,7 @@ def test_a_worker_that_stops_after_the_answer_keeps_one_draft_and_pays_once(hous
     assert done
     assert done.lesson
     assert len(house.gateway.received) == 1
-    assert house.families.admin(CALLS) == ["writer/1.1.0 ok"]
+    assert house.families.admin(CALLS) == ["writer/1.2.0 ok"]
     assert house.families.admin("SELECT count(*) FROM content.lesson_drafts") == [1]
 
 
@@ -165,7 +165,7 @@ def test_a_gateway_that_is_away_is_asked_later(house: House) -> None:
         house.work()
         assert house.last().state == state  # type: ignore[union-attr]
     assert house.last().failure == "unavailable"  # type: ignore[union-attr]
-    assert set(house.families.admin(CALLS)) == {"writer/1.1.0 unavailable"}
+    assert set(house.families.admin(CALLS)) == {"writer/1.2.0 unavailable"}
 
 
 def test_a_person_who_lost_access_gets_no_draft(house: House) -> None:

@@ -8,7 +8,7 @@ from uuid import UUID
 from learniverse.kernel.access import Actor
 from learniverse.kernel.language import Language
 from learniverse.modules.labs.public import Side, longer_part
-from learniverse.modules.lessons.domain import Decision, Draft, Lesson, Question
+from learniverse.modules.lessons.domain import Decision, Draft, Lesson, Question, written_by_ai
 from learniverse.modules.lessons.ports import Drafts, Facts, QuestionTexts
 
 
@@ -84,7 +84,7 @@ class DraftReading:
             state=draft.state,
             failure=draft.failure,
             decision=draft.decision,
-            invented=draft.model.startswith("fixture/") if draft.model else None,
+            invented=not written_by_ai(draft.model) if draft.model else None,
             pages=draft.pages,
             lesson=self._lesson(draft.lesson, draft) if draft.lesson else None,
         )

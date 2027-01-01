@@ -31,7 +31,7 @@ LIMITS = SpendingLimits(family=300_000, everybody=1_000_000)
 NOW = "UPDATE ops.jobs SET due_at = now()"
 CALLS = "SELECT prompt || ' ' || outcome FROM ops.model_calls ORDER BY id"
 OPEN = text("SELECT language, pace, first_help, pages FROM content.open_draft(:job, :attempt)")
-WRITE = text("SELECT content.keep_draft(:job, cast(:lesson AS jsonb), 'fake/1', 'writer/1.1.0') = 'written'")
+WRITE = text("SELECT content.keep_draft(:job, cast(:lesson AS jsonb), 'fake/1', 'writer/1.2.0') = 'written'")
 FINISH = text("SELECT ops.finish_job(:job, :attempt)")
 BRIEF = """
     INSERT INTO learn.briefs (workspace_id, profile_id, subject, pace, first_help, minutes)

@@ -170,6 +170,16 @@ class Accepted:
     id: UUID
     language: Language
     lesson: Lesson
+    model: str
+
+    @property
+    def by_ai(self) -> bool:
+        return written_by_ai(self.model)
+
+
+def written_by_ai(model: str) -> bool:
+    """False for the answer that we invented for the trials."""
+    return not model.startswith("fixture/")
 
 
 def with_pairs(pairs: Mapping[Scene, Sequence[tuple[int, int]]]) -> tuple[Part, ...]:

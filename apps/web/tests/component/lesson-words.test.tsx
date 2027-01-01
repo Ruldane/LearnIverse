@@ -5,6 +5,7 @@ import { expect, test } from 'vitest'
 import { at, confirm, cut, cuts, open, pick, question, says } from './lesson-page'
 
 const WORDS = {
+  by_ai: false,
   language: 'fr',
   objective: 'Dire quelle part est la plus grande.',
   explanations: [
@@ -27,6 +28,30 @@ test('the words come before the first question, in their own language', async ()
   expect(screen.getByText('The strip is cut into 11 equal parts.')).toBeVisible()
   expect(cuts(page)).toBe(2)
 })
+
+test('a child reads that an AI wrote the words, and that it can be wrong', async () => {
+  const words = { ...WORDS, by_ai: true }
+  open({ get: [says({ session: { ...START, presentation: words } })] })
+  expect(await screen.findByText(/^An AI wrote this explanation/)).toHaveTextContent(
+    'It can be wrong.',
+  )
+  expect(screen.getByText(/An adult of your family accepted/)).toBeVisible()
+})
+
+test('no AI is named when none wrote', async () => {
+  open({ get: [says({ session: START })] })
+  await screen.findByText(WORDS.objective)
+  expect(screen.queryByText(/AI/)).toBeNull()
+})
+
+test.each([undefined, 'no'])(
+  'a lesson that does not say who wrote it is not shown: %s',
+  async (by_ai) => {
+    const words = { ...WORDS, by_ai }
+    open({ get: [says({ session: { ...START, presentation: words } })] })
+    expect(await screen.findByText(/^Your lesson cannot be shown/)).toBeVisible()
+  },
+)
 
 test('the child goes to the question, and the keyboard with them', async () => {
   const { page, sent } = open({ get: [says({ session: START })] })

@@ -36,7 +36,7 @@ These are optional. Each one needs something that only they can give, so explain
 
 | Option | Needs | Open |
 |---|---|---|
-| A real AI model. Today one trial question; lessons written by it come with T12-g | A provider key, and each call is paid | [Providers](docs/ai/providers.md) |
+| A real AI model, that writes lessons for an adult to read. Tried once, with an invented child | A provider key, and each call is paid | [Providers](docs/ai/providers.md) |
 | An e-mail when a child asks for help | A mail account | [Alert mail](docs/runbooks/alert-mail.md) |
 | Their own AI application, over MCP | A client that speaks HTTP | [Connect](docs/mcp/connect.md) |
 

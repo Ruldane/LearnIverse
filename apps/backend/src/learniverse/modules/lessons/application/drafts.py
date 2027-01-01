@@ -73,9 +73,9 @@ def checked(draft: LessonDraft, given: Collection[str]) -> Lesson:
     if wrong := [*_texts(draft, given), *_pairs(draft)]:
         raise BadDraft(wrong)
     return Lesson(
-        objective=draft.objective,
+        objective=_printed(draft.objective),
         explanations=tuple(
-            Explained(one.text, tuple(dict.fromkeys(one.evidence))) for one in draft.explanations
+            Explained(_printed(one.text), tuple(dict.fromkeys(one.evidence))) for one in draft.explanations
         ),
         example=(draft.example.one, draft.example.other),
         parts=with_pairs(
@@ -85,6 +85,14 @@ def checked(draft: LessonDraft, given: Collection[str]) -> Lesson:
             }
         ),
     )
+
+
+# Between two letters only: elsewhere the same sign opens or closes a quotation.
+APOSTROPHE = re.compile(r"(?<=\w)'(?=\w)")
+
+
+def _printed(text: str) -> str:
+    return APOSTROPHE.sub("\u2019", text)
 
 
 def _texts(draft: LessonDraft, given: Collection[str]) -> Iterator[str]:

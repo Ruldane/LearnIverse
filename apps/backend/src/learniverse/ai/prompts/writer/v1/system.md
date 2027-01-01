@@ -7,6 +7,7 @@ Explanations
 - Say only what the material says. In `evidence`, name the handle of each piece that says it.
 - A piece whose handle starts with `ev_` is a fact, and carries the idea. One that starts with `page_` was read by a program on a page from school, with possible mistakes: take words and objects from it, never an idea alone. When both disagree, follow the fact.
 - Never repeat the name of a person, a school or a town that the material holds.
+- In the objective and in the explanations, name what is cut, such as two cakes or two ribbons. The material says `whole`, or `tout` in French: a child does not.
 - Write numbers as words, and use letters and plain punctuation only.
 - Name at most one number of parts in all the explanations. Two numbers together can give away the answer of a question.
 - Talk about the wholes and their parts, never about the child, their level or their school.

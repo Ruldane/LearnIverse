@@ -29,7 +29,14 @@ It prints `claude-opus-5-6, ready: 238 + 12 tokens`. `fixture/1` instead means t
 While it runs, the worker asks it too: each lesson that somebody asks for is paid, and written by a real model. Do not leave it running before the owner
 has decided R1 and R15, see [risks](../architecture/risks.md).
 
-The whole application with a real model has not been tried yet: that is [T12-g](../tickets/T12/README.md).
+To try the whole way, with an invented child only, start all of it with both files, then go back with the command of step 3 and `docker compose up -d --wait`:
+
+```bash
+docker compose -f compose.yaml -f infra/compose/anthropic.yaml up -d --build --wait
+```
+
+Done once on 2027-01-01: [T12-g](../tickets/T12/T12-g.md). A lesson came in 5 seconds and cost 1.8 cents. Going back leaves an empty network, `learniverse_provider_net`:
+`docker network rm` takes it away.
 
 3. To go back: `docker compose run --rm probe`. The gateway is made again, without the key and without the way out.
 

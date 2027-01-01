@@ -81,4 +81,4 @@ The child does it with the same [actions](../mcp/tools/lesson.md) as the written
 - Checked does not mean true. "The more parts, the longer each one" passes.
 - Words of numbers are known in French and in English only. Another language needs its words in `WORDS` first.
 - `answer_shown` also refuses sentences that only describe the drawing. It is the price of a check that code can do.
-- A lesson from a draft can use a pair of the [worksheet](../design/worksheet.md), so its paper version needs a look (T12-g).
+- A lesson from a draft can use a pair of the [worksheet](../design/worksheet.md), so the child can meet it twice. The worksheet and its PDF are always ours: a model writes nothing on paper.

@@ -60,7 +60,7 @@ All five describe the lesson with the same words:
 | `state` | `asking`, `done` (found without help), `to_see_again` (the lesson ended before that) |
 | `last` | `independent_correct`, `assisted_correct`, `incorrect`, or `not_observed` when the child did not know |
 | `question` | `scene` (`strips` or `pizzas`), the number of equal parts of the `first` and the `second`, the `statement`, `help` and `help_asked`. Null at the end |
-| `presentation` | Null for the lesson that comes with the application. For one that a model wrote and an adult accepted: `language`, `objective`, `explanations` and a solved `example`. Tell them before the first question, word for word |
+| `presentation` | Null for the lesson that comes with the application. For one that a model wrote and an adult accepted: `by_ai`, `language`, `objective`, `explanations` and a solved `example`. Tell them before the first question, word for word. With `by_ai`, also say once that an AI wrote them |
 | `explanation` | `none`. `waiting`: after this wrong answer, ask the child how they chose, once. They may say nothing. Then what they said |
 
 With `help` at `strips`, show two strips of the same length, cut into these parts, one above the other. No field says which answer

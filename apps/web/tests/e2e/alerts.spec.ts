@@ -10,9 +10,12 @@ test(
     await page.goto('/alerts?lang=en')
     await expect(page.getByText(/^This page is for the person who runs/)).toBeVisible()
     await signIn(page, 'demo-teacher')
-    const answer = page.waitForResponse('**/api/v1/alerts')
     await page.goto('/alerts?lang=en')
-    expect(await (await answer).json()).toMatchObject({ owner: false, alerts: [] })
+    // Asked here: the start page asks the same address, and its answer is lost when the page changes.
+    const answer = await page.evaluate(
+      async () => (await fetch('/api/v1/alerts')).json() as unknown,
+    )
+    expect(answer).toMatchObject({ owner: false, alerts: [] })
     await page.locator('summary').press('Enter')
     await expect(page.getByText(/learniverse\.entrypoints\.owner [0-9a-f-]{36}$/)).toBeVisible()
     for (const width of [320, 1440]) {

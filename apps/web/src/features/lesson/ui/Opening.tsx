@@ -12,7 +12,7 @@ interface Props {
 /** The words of an accepted lesson, and an example that is solved. Nothing is asked here. */
 export function Opening({ words, follow, goOn }: Props) {
   const texts = useI18n().texts.lesson
-  const { language, objective, explanations, example } = words
+  const { by_ai, language, objective, explanations, example } = words
   const shown = { scene: 'strips', ...example } as const
   const piece = texts.strips[example.longer].replace('{parts}', String(example[example.longer]))
   return (
@@ -26,6 +26,7 @@ export function Opening({ words, follow, goOn }: Props) {
             {text}
           </p>
         ))}
+        {by_ai && <p className="note">{texts.opening.byAi}</p>}
         <p className="note">{texts.opening.from}</p>
       </Slip>
       <section className="pieces strips" aria-label={texts.opening.example}>

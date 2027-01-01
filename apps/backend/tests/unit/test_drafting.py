@@ -92,7 +92,7 @@ def test_the_invented_provider_writes_a_lesson_that_code_accepts(want: Wanted) -
     assert [one.evidence for one in kept.lesson.explanations] == [("fact:more-parts",)], (
         "a name, not a handle"
     )
-    assert (kept.model, kept.prompt) == ("fixture/1", "writer/1.1.0")
+    assert (kept.model, kept.prompt) == ("fixture/1", "writer/1.2.0")
     assert accounts.steps == [(JOB, "write")]
     assert desk.opened == [(JOB.actor, JOB.id, JOB.attempt)]
 

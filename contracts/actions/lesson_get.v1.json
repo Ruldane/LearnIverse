@@ -164,8 +164,14 @@
                 "anyOf": [
                   {
                     "additionalProperties": false,
-                    "description": "What to tell the child before the first question. A model wrote it and an adult accepted it.",
+                    "description": "What to tell the child before the first question. An adult accepted it.",
                     "properties": {
+                      "by_ai": {
+                        "default": false,
+                        "description": "`true`: an AI wrote these texts and chose the numbers. Say it to the child, once.",
+                        "title": "By Ai",
+                        "type": "boolean"
+                      },
                       "language": {
                         "description": "Language of these texts. It can differ from the question.",
                         "enum": [

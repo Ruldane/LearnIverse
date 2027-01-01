@@ -54,6 +54,7 @@ class Script:
 
     def __init__(self, *outcomes: Outcome | str) -> None:
         self.outcomes, self.asked = list(outcomes), list[tuple[str, Order]]()
+        self.model = "script/1"
 
     def step(self, name: str) -> "Step":
         return Step(self, name)
@@ -67,7 +68,9 @@ class Step:
         self.script.asked.append((self.name, order))
         said = self.script.outcomes.pop(0)
         outcome = Ok(text=said, usage=USAGE) if isinstance(said, str) else said
-        return Answer(request_id=order.request_id, provider="script", model="script/1", outcome=outcome)
+        return Answer(
+            request_id=order.request_id, provider="script", model=self.script.model, outcome=outcome
+        )
 
 
 def good(**over: object) -> str:
@@ -87,10 +90,10 @@ def test_a_good_draft_is_a_lesson_after_one_order() -> None:
     told = write(script)
     assert isinstance(told, Drafted)
     assert told.lesson.objective == draft().objective
-    assert (told.model, told.prompt, told.repaired) == ("script/1", "writer/1.1.0", False)
+    assert (told.model, told.prompt, told.repaired) == ("script/1", "writer/1.2.0", False)
     assert told.trace.handles["ev_1"] == FACTS[0].source
     ((name, order),) = script.asked
-    assert (name, order.purpose, order.prompt) == ("write", "lesson", "writer/1.1.0")
+    assert (name, order.purpose, order.prompt) == ("write", "lesson", "writer/1.2.0")
     assert order.instructions.startswith((V1 / "system.md").read_text("utf-8").strip())
 
 
@@ -299,6 +302,7 @@ def test_the_rules_speak_of_pages_and_of_names() -> None:
     rules = (V1 / "system.md").read_text("utf-8")
     assert "`page_`" in rules
     assert "name of a person" in rules
+    assert "`tout`" in rules, "a real model wrote `deux touts` to a child"
 
 
 def test_both_orders_are_for_the_same_recipient() -> None:

@@ -13,9 +13,9 @@ Result to prove for the lot: from a page of school to a session, a correction an
 | [T12-f](T12-f.md) | An adult says yes before the pages of a child are sent to a provider, and can take it back | No |
 | [T12-f2](T12-f2.md) | A child says that they are in danger, reads at once who can help, and the owner gets an e-mail | No |
 | [T12-f3](T12-f3.md) | The owner reads the alerts on a page, and each one stays there until it is marked as read | No |
-| T12-g | The whole way is done once with Claude, with an invented child, and its cost and its faults are written down | Yes, after R1 |
+| [T12-g](T12-g.md) | The whole way is done once with Claude, with an invented child, and its cost and its faults are written down | Yes, once |
 
-T12-f2 and T12-f3 were added on 2027-01-01, after the decision of the owner on R1. Until T12-g, the invented provider answers. R1 (what happens when a child says that they are in danger) is decided by the owner before a real model is
+T12-f2 and T12-f3 were added on 2027-01-01, after the decision of the owner on R1. The invented provider answers, except in T12-g. R1 (what happens when a child says that they are in danger) is decided by the owner before a real model is
 reached for a child: see [risks](../../architecture/risks.md). The cutting can change when a ticket teaches something: this page then says why.
 
 T12-e was cut in two on 2027-01-01. Who may see and decide is a matter of database and rights, and its tests are not those of a page.

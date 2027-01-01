@@ -49,8 +49,10 @@ gesture, and something that covers the pieces. Before a choice, the place stays 
 
 They come before the first question, and "Read the explanation again" is under each question. Written above every question, they would push the
 strips down the page. Reading them again is free: nothing is sent, and it is not counted as help. The example is cut, because it is solved and no
-question uses its two numbers together. The words say their own language to a screen reader. The page says that an adult accepted them. It does
-not say that an AI wrote them, because the server does not tell a child who wrote: to decide before T12-g.
+question uses its two numbers together. The words say their own language to a screen reader. The page says that an adult accepted them.
+
+When an AI wrote them, one more sentence says it, and that it can be wrong. It is under the words, in the same slip, and short: the bottom of each page already
+says to show an adult what looks false. The server tells it with `by_ai`, never the name of a model. For the invented provider, nothing is said: no AI wrote.
 
 ## Rules to keep
 

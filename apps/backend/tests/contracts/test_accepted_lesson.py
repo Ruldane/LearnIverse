@@ -1,5 +1,6 @@
 """The five actions of a lesson, when an adult accepted one that a model wrote."""
 
+from dataclasses import replace
 from uuid import UUID
 
 import pytest
@@ -11,7 +12,7 @@ from tests.contracts.test_lesson_actions import Lesson
 from tests.fakes.lesson import NoDraft
 from tests.unit.test_lesson_drafts import GIVEN, IDEA, PAIRS, draft
 
-DRAFT = Accepted(UUID(int=5), "fr", checked(draft(), GIVEN))
+DRAFT = Accepted(UUID(int=5), "fr", checked(draft(), GIVEN), "claude-opus-5-6")
 
 
 def test_the_child_does_the_accepted_lesson_from_its_first_question_to_its_end() -> None:
@@ -30,11 +31,17 @@ def test_the_child_does_the_accepted_lesson_from_its_first_question_to_its_end()
 def test_it_comes_with_its_words_and_a_solved_example() -> None:
     at = Lesson(NoDraft(DRAFT)).start()
     assert at["presentation"] == {
+        "by_ai": True,
         "language": "fr",
         "objective": "Dire quelle part est la plus grande.",
         "explanations": [IDEA],
         "example": {"first": 5, "second": 11, "longer": "first"},
     }, "no source and no name of a model: they are for the adult"
+
+
+def test_a_child_is_told_of_an_ai_only_when_one_wrote() -> None:
+    at = Lesson(NoDraft(replace(DRAFT, model="fixture/1"))).start()
+    assert at["presentation"]["by_ai"] is False
 
 
 def test_help_and_what_the_child_says_follow_the_same_lesson() -> None:

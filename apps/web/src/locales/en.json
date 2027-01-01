@@ -166,6 +166,7 @@
     "again": "Do it again",
     "back": "Back to my sheet",
     "opening": {
+      "byAi": "An AI wrote this explanation and chose the numbers. It can be wrong.",
       "from": "An adult of your family accepted this lesson for you. You can read this again at each question.",
       "example": "An example",
       "solved": "{piece} is the longer piece.",

@@ -42,8 +42,13 @@ class SolvedExample(Contract):
 
 
 class Presentation(Contract):
-    """What to tell the child before the first question. A model wrote it and an adult accepted it."""
+    """What to tell the child before the first question. An adult accepted it."""
 
+    # A default for the answers that the previous release kept, see ADR 0017. No AI had written one.
+    by_ai: bool = Field(
+        default=False,
+        description="`true`: an AI wrote these texts and chose the numbers. Say it to the child, once.",
+    )
     language: Language = Field(description="Language of these texts. It can differ from the question.")
     objective: str = Field(description="What the child will be able to do.")
     explanations: list[str] = Field(description="Give them word for word, in this order.")
@@ -79,6 +84,7 @@ def _presentation(accepted: Accepted) -> Presentation:
     """Without the sources: they are for the adult."""
     first, second = accepted.lesson.example
     return Presentation(
+        by_ai=accepted.by_ai,
         language=accepted.language,
         objective=accepted.lesson.objective,
         explanations=[one.text for one in accepted.lesson.explanations],

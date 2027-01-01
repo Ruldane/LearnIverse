@@ -148,6 +148,7 @@ def test_an_accepted_lesson_is_the_next_one_on_the_page_and_through_an_assistant
     enter(browser, family, leo)
     at = start(browser)
     assert at["presentation"]["objective"] == draft["lesson"]["objective"]
+    assert at["presentation"]["by_ai"] is False, "the invented provider wrote it"
     first = draft["lesson"]["parts"][0][0]
     assert at["question"]["statement"] == first["statement"]
     told = call(assistant(migrated, provider), provider.assistant_token(), "lesson_get", {"locale": "en"})

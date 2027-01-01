@@ -166,6 +166,7 @@
     "again": "Recommencer",
     "back": "Retour à ma feuille",
     "opening": {
+      "byAi": "Une IA a écrit cette explication et choisi les nombres. Elle peut se tromper.",
       "from": "Un adulte de ta famille a accepté cette leçon pour toi. Tu peux relire ceci à chaque question.",
       "example": "Un exemple",
       "solved": "{piece} est le morceau le plus long.",

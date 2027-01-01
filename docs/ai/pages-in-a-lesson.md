@@ -44,7 +44,7 @@ Nothing of it is in a log. Under an explanation, the adult finds the page that t
 ## Known limits
 
 - **Code does not find names.** The page asks the adult to look for them, and a hurried adult can miss one.
-- The rules ask the model to repeat no name. An invented answer does not show that it obeys: T12-g.
+- The rules ask the model to repeat no name. Claude obeyed in the three lessons where a page held a name ([T12-g](prompts/writer.md#with-a-real-model)). It is not a promise.
 - A text with about 1,600 quotation marks or line breaks takes more room once it is sent, and could then be left out of an order. The trace of the
   order says it, the page does not.
 - What a provider keeps, and for how long: [providers](providers.md#before-a-real-text-about-a-child). Risks R1 and R15 come before any real page.

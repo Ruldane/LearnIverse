@@ -259,3 +259,16 @@ def test_everything_that_is_wrong_is_said_at_once_without_a_word_of_the_model() 
         "explanations.0: answer_shown",
         "strips.0: pair_used_twice",
     ]
+
+
+def test_an_apostrophe_is_printed_as_everywhere_else() -> None:
+    """A real model wrote `d'abord`, next to our own words with the sign of a printed page."""
+    said = draft(
+        objective="Dire quelle part est l'autre.",
+        explanations=[{"text": "Regarde d'abord 'le' gâteau.", "evidence": ["ev_1"]}],
+    )
+    lesson = checked(said, GIVEN)
+    assert lesson.objective == "Dire quelle part est l\u2019autre."
+    assert lesson.explanations[0].text == "Regarde d\u2019abord 'le' gâteau.", (
+        "a quotation is not an apostrophe"
+    )

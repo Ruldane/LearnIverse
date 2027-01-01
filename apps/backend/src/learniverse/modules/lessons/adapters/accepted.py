@@ -14,7 +14,9 @@ CURRENT = text("""
     SELECT id FROM content.lesson_drafts
     WHERE profile_id = iam.acting_profile() AND decision = 'accepted'
 """)
-ONE = text("SELECT id, language, lesson FROM content.lesson_drafts WHERE id = :draft AND lesson IS NOT NULL")
+ONE = text(
+    "SELECT id, language, lesson, model FROM content.lesson_drafts WHERE id = :draft AND lesson IS NOT NULL"
+)
 TOLD = TypeAdapter(Accepted)
 
 
