@@ -1,12 +1,16 @@
 # Providers
 
-Who can answer behind [the gateway](gateway.md). Decision: [ADR 0039](../adr/0039-the-habits-of-a-library-are-turned-off.md).
+Who can answer behind [the gateway](gateway.md). Decisions: [ADR 0039](../adr/0039-the-habits-of-a-library-are-turned-off.md)
+and [ADR 0040](../adr/0040-a-refusal-keeps-its-name.md).
 
 | Name | State | Code |
 |---|---|---|
 | `fixture` | The only one that can be started. Invented, free | `adapters/providers/fixture.py` |
 | `anthropic` | Written and tested against a false network. No key reaches it before T11-e | `adapters/providers/anthropic.py` |
-| `openai` | T11-d | |
+| `openai` | Written and tested against a false network. No key exists | `adapters/providers/openai.py` |
+
+Both are asked once, at one address, with the key in one header. `tests/unit/test_providers.py` holds what is the same for both: a new provider is
+one more case there.
 
 ## Anthropic
 
@@ -30,7 +34,33 @@ One request to `https://api.anthropic.com/v1/messages`, with the official librar
 | No connection | `unavailable`, `provider_down` |
 | Anything else, or silence | `unknown` |
 
-### When it says `not_allowed` or `not_accepted`
+## OpenAI
+
+One request to `https://api.openai.com/v1/responses`, with the official library, no second try, and `store` false.
+
+| In the order | In the request |
+|---|---|
+| `instructions` | `instructions` |
+| `material` | One message, written like the one for Anthropic |
+| `answer_schema` | `text.format`, in its strict form: each field is required. A field that can be left out in our class must accept nothing (`null`) |
+| `most_output_tokens` | `max_output_tokens`. What the model thinks counts too |
+
+| What comes back | Outcome |
+|---|---|
+| `completed`, with a text | `ok`, the last text |
+| A part `refusal`, or cut by `content_filter` | `refused` |
+| 400 or 403 with the code of a refusal, such as `invalid_prompt` | `refused`, 0 token |
+| `incomplete` for another reason | `incomplete` |
+| 429, or 503 `server_is_overloaded` | `unavailable`, `busy` |
+| 429 for the credit or a limit, 401, 403, 404 | `unavailable`, `not_allowed` |
+| 400, 422 | `unavailable`, `not_accepted` |
+| No connection | `unavailable`, `provider_down` |
+| `failed`, anything else, or silence | `unknown` |
+
+`OPENAI_CUSTOM_HEADERS`, `OPENAI_ORG_ID` and `OPENAI_PROJECT_ID` stop the process: the library would take them without asking.
+What it writes in its cache has a price of its own, higher than the input: to count when a ceiling is in money.
+
+## When it says `not_allowed` or `not_accepted`
 
 The log of the gateway has one line, such as `anthropic: 400 invalid_request_error, req_...`. It never has the message, which can repeat words of the
 order. The number that starts with `req_` finds the request in the console of Anthropic.
@@ -39,7 +69,9 @@ order. The number that starts with `req_` finds the request in the console of An
 - `not_accepted`: first look at the spending limit that you set at Anthropic, because reaching it gives this answer too. Then at the shape of
   the answer: no recursion, and a list of `minItems` 0 or 1.
 
-### Before a real text about a child
+## Before a real text about a child
 
 Claude Opus 5.6 keeps what it receives for 30 days and cannot be used without that. Claude Sonnet 5.6 has no such condition. The names of the
 fields of a shape are kept up to 24 hours apart from the rest: never put a name or a fact about somebody in a shape.
+OpenAI says not to send personal data of a child under 13 without zero data retention, which it must approve. `store` false is not that: its logs
+against abuse stay up to 30 days.
