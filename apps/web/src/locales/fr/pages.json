@@ -1,0 +1,82 @@
+{
+  "title": "Pages de l’école",
+  "about": "Posez une page sur le tapis, coupez ce qui est autour, puis gardez-la pour un enfant. Rien ne la lit encore. Utilisez seulement des documents fictifs : il n’y a pas de sauvegarde.",
+  "child": "Pour quel enfant ?",
+  "mat": "Le tapis",
+  "empty": "Posez une page ici",
+  "ways": "Déposez-la ou collez-la, ou bien :",
+  "choose": "Choisir des fichiers",
+  "camera": "Prendre une photo",
+  "accepts": "Une photo, une image ou un PDF. Le lieu, la date et l’appareil cachés dans une photo ne sont pas gardés.",
+  "waiting": "Pages qui attendent après celle-ci : {count}.",
+  "opening": "La page s’ouvre…",
+  "picture": "La page sur le tapis",
+  "pdf": "C’est un PDF. Il est gardé tel quel, avec ce qui est écrit dedans, par exemple le nom de son auteur. Ses pages ne sont pas montrées ici.",
+  "cut": "Tirez un bord, ou touchez la page là où vous voulez couper.",
+  "edges": {
+    "left": "Bord gauche",
+    "right": "Bord droit",
+    "top": "Bord du haut",
+    "bottom": "Bord du bas"
+  },
+  "turn": "Tourner",
+  "whole": "Page entière",
+  "keep": "Garder pour {name}",
+  "aside": "Mettre de côté",
+  "preparing": "La page se prépare…",
+  "sending": "La page est en train de partir…",
+  "stop": "Arrêter",
+  "kept": "C’est gardé pour {name}.",
+  "already": "C’était déjà gardé pour {name}. Rien n’a été ajouté.",
+  "problems": {
+    "not_a_page": "Ce fichier n’est pas une image ou un PDF qui peut s’ouvrir ici. Mettez-le de côté, puis prenez la page en photo.",
+    "too_large": "Ce fichier est trop lourd. Un PDF peut faire 50 Mo, une image 15 Mo.",
+    "unreadable": "Ce fichier est abîmé, il n’a donc pas été gardé.",
+    "no_room": "La famille n’a plus de place : 300 Mo et 200 documents au plus. Effacez une page plus bas, puis réessayez.",
+    "busy": "Un autre fichier est en train d’arriver. Attendez un moment, puis réessayez.",
+    "closed": "Cette page ne peut pas être gardée maintenant. Retournez à votre feuille et vérifiez que vous êtes connecté en tant qu’adulte.",
+    "lost": "Il n’y a pas eu de réponse claire. Regardez ce qui est gardé, puis réessayez si la page manque. La même page n’est jamais gardée deux fois.",
+    "stopped": "Vous avez arrêté l’envoi. La page est toujours ici.",
+    "not_drawn": "Cette page ne peut pas être modifiée ici. Reprenez la photo en plus petit, ou gardez-la sans la tourner ni la couper."
+  },
+  "folder": {
+    "title": "Gardé pour {name}",
+    "checking": "Vérification…",
+    "unknown": "Ces pages ne peuvent pas être affichées.",
+    "unknownDetail": "Rechargez la page. Rien n’a été effacé.",
+    "none": "Rien pour l’instant.",
+    "kinds": {
+      "image/jpeg": "Photo",
+      "image/png": "Image",
+      "application/pdf": "PDF"
+    },
+    "see": "Voir",
+    "hide": "Cacher",
+    "download": "Télécharger",
+    "erase": "Effacer",
+    "sure": "Effacer pour toujours ? Personne ne pourra la retrouver.",
+    "yes": "Oui, effacer",
+    "no": "Non, garder",
+    "opening": "La page s’ouvre…",
+    "picture": "La page gardée",
+    "notOpened": "Cette page ne peut pas s’ouvrir maintenant. Réessayez, ou rechargez la page.",
+    "erased": "C’est effacé.",
+    "notErased": "Il n’y a pas eu de réponse claire. Voici ce qui est gardé maintenant."
+  },
+  "closed": {
+    "checking": "Vérification…",
+    "signedOut": "Il faut d’abord se connecter.",
+    "learner": "C’est pour un adulte.",
+    "noChild": "Il faut d’abord ajouter un enfant.",
+    "unknown": "Ces pages ne peuvent pas être affichées.",
+    "detail": "Cela se fait sur la feuille de départ."
+  },
+  "door": {
+    "question": "Une page de l’école à garder ?",
+    "adult": "Gardez-la pour un enfant.",
+    "adultDetail": "Une photo, une image ou un PDF. Seuls les adultes de la famille peuvent la voir. Rien ne la lit encore.",
+    "learner": "Un adulte la garde pour toi.",
+    "learnerDetail": "Donne ta page à un adulte de ta famille. Tu ne peux pas encore voir ici les pages gardées.",
+    "open": "Ouvrir les pochettes"
+  }
+}

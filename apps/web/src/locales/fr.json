@@ -268,7 +268,7 @@
     "question": "Qu’est-ce qui vient ensuite, dans cet ordre ?",
     "empty": "pas encore écrit",
     "steps": {
-      "photo": "Photographier une fiche de l’école"
+      "read": "Lire le texte d’une page gardée"
     }
   }
 }

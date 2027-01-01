@@ -3,6 +3,7 @@ import { Exercise } from '../../design/sheet/Exercise'
 import { Account, useSession, type SessionState } from '../../features/account/public'
 import { FamilySpace, useFamily, type FamilyState } from '../../features/family-space/public'
 import { FirstActivity } from '../../features/first-activity/public'
+import { PagesDoor } from '../../features/imports/public'
 import { LessonDoor } from '../../features/lesson/public'
 import { FamilyProfiles, LearnerProfile } from '../../features/profiles/public'
 import { ServerStatus } from '../../features/server-status/public'
@@ -76,19 +77,29 @@ export function StartPage() {
           <Exercise number={8} question={texts.worksheet.door.question}>
             <WorksheetDoor reader={session === 'signedIn' ? readerOf(family.state) : 'nobody'} />
           </Exercise>
-          <Exercise number={9} question={texts.next.question}>
-            <ol className="blanks">
-              {Object.entries(texts.next.steps).map(([key, step]) => (
-                <li key={key}>
-                  <span>{step}</span>
-                  <span className="blank">{texts.next.empty}</span>
-                </li>
-              ))}
-            </ol>
+          <Exercise number={9} question={texts.pages.door.question}>
+            <PagesDoor reader={session === 'signedIn' ? readerOf(family.state) : 'nobody'} />
+          </Exercise>
+          <Exercise number={10} question={texts.next.question}>
+            <Blanks />
           </Exercise>
         </main>
       </div>
     </div>
+  )
+}
+
+function Blanks() {
+  const { next } = useI18n().texts
+  return (
+    <ol className="blanks">
+      {Object.entries(next.steps).map(([key, step]) => (
+        <li key={key}>
+          <span>{step}</span>
+          <span className="blank">{next.empty}</span>
+        </li>
+      ))}
+    </ol>
   )
 }
 

@@ -1,8 +1,9 @@
 import { useState } from 'react'
 
 import type { Paper } from '../../../design/paper/paper'
+import { save } from '../../../shared/files/save'
 import { useI18n } from '../../../shared/i18n/I18n'
-import { askPdf, save } from '../api/pdf'
+import { askPdf } from '../api/pdf'
 
 /** Two ways to paper. The first one needs nothing from the server, so it never leaves. */
 export function ToPaper({ address, paper }: { address: string; paper: Paper }) {

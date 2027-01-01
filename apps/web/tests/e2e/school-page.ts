@@ -1,0 +1,36 @@
+import type { Page } from '@playwright/test'
+
+/** An invented page on a brown table, lying on its side as a telephone often gives it. Its corners have four colours. */
+export async function schoolPage(page: Page, kind: 'image/jpeg' | 'image/png' | 'image/webp') {
+  const bytes = await page.evaluate(async (type) => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 1600
+    canvas.height = 1200
+    const pen = canvas.getContext('2d')
+    if (!pen) throw new Error('no canvas')
+    pen.fillStyle = '#7a4a24'
+    pen.fillRect(0, 0, 1600, 1200)
+    // Turned a quarter to the right, the page stands: left 10 %, right 90 %, top 20 %, bottom 80 %.
+    pen.translate(320, 1080)
+    pen.rotate(-Math.PI / 2)
+    pen.fillStyle = '#ffffff'
+    pen.fillRect(0, 0, 960, 960)
+    pen.fillStyle = '#23306b'
+    pen.font = '48px sans-serif'
+    pen.fillText('Exercise 4. Invented page.', 120, 200)
+    for (let line = 0; line < 9; line += 1) pen.fillRect(120, 290 + line * 70, 720, 3)
+    const corners = {
+      '#ff0000': [0, 0],
+      '#00ff00': [880, 0],
+      '#0000ff': [0, 880],
+      '#ffff00': [880, 880],
+    }
+    for (const [colour, [x = 0, y = 0]] of Object.entries(corners)) {
+      pen.fillStyle = colour
+      pen.fillRect(x, y, 80, 80)
+    }
+    const made = await new Promise<Blob | null>((done) => canvas.toBlob(done, type, 0.95))
+    return [...new Uint8Array((await made?.arrayBuffer()) ?? new ArrayBuffer(0))]
+  }, kind)
+  return Buffer.from(bytes)
+}

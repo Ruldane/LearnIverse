@@ -2,7 +2,9 @@ import { expect, test } from 'vitest'
 
 import { chooseLocale } from '../../src/shared/i18n/locale'
 import en from '../../src/locales/en.json'
+import enPages from '../../src/locales/en/pages.json'
 import fr from '../../src/locales/fr.json'
+import frPages from '../../src/locales/fr/pages.json'
 
 test.each([
   ['?lang=fr', ['en-US'], 'fr', 'the address wins'],
@@ -15,6 +17,7 @@ test.each([
 
 test('both languages hold exactly the same texts', () => {
   expect(paths(fr)).toEqual(paths(en))
+  expect(paths(frPages)).toEqual(paths(enPages))
 })
 
 function paths(value: unknown, prefix = ''): string[] {

@@ -1,0 +1,82 @@
+{
+  "title": "Pages from school",
+  "about": "Put a page on the mat, cut what is around it, then keep it for one child. Nothing reads it yet. Use fictional documents only: there is no backup.",
+  "child": "For which child?",
+  "mat": "The mat",
+  "empty": "Put a page here",
+  "ways": "Drop it or paste it, or:",
+  "choose": "Choose files",
+  "camera": "Take a photo",
+  "accepts": "A photo, a picture or a PDF. The place, the date and the device hidden inside a photo are not kept.",
+  "waiting": "Pages waiting after this one: {count}.",
+  "opening": "Opening the page…",
+  "picture": "The page on the mat",
+  "pdf": "This is a PDF. It is kept as it is, with what is written inside, such as the name of its author. Its pages are not shown here.",
+  "cut": "Pull an edge, or touch the page where you want to cut.",
+  "edges": {
+    "left": "Left edge",
+    "right": "Right edge",
+    "top": "Top edge",
+    "bottom": "Bottom edge"
+  },
+  "turn": "Turn",
+  "whole": "Whole page",
+  "keep": "Keep it for {name}",
+  "aside": "Put it aside",
+  "preparing": "The page is being prepared…",
+  "sending": "The page is being sent…",
+  "stop": "Stop",
+  "kept": "It is kept for {name}.",
+  "already": "It was already kept for {name}. Nothing was added.",
+  "problems": {
+    "not_a_page": "This file is not a picture or a PDF that can be opened here. Put it aside, then take a photo of the page.",
+    "too_large": "This file is too large. A PDF can be 50 MB, a picture 15 MB.",
+    "unreadable": "This file is damaged, so it was not kept.",
+    "no_room": "The family has no room left: 300 MB and 200 documents at most. Erase a page below, then try again.",
+    "busy": "Another file is being received. Wait a moment, then try again.",
+    "closed": "This page cannot be kept now. Go back to your sheet and check that you are signed in as an adult.",
+    "lost": "There was no clear answer. Look at what is kept, then try again if the page is missing. The same page is never kept twice.",
+    "stopped": "You stopped it. The page is still here.",
+    "not_drawn": "This page cannot be changed here. Take the photo again with fewer points, or do not turn or cut it."
+  },
+  "folder": {
+    "title": "Kept for {name}",
+    "checking": "Checking…",
+    "unknown": "These pages cannot be shown.",
+    "unknownDetail": "Load the page again. Nothing was erased.",
+    "none": "Nothing yet.",
+    "kinds": {
+      "image/jpeg": "Photo",
+      "image/png": "Picture",
+      "application/pdf": "PDF"
+    },
+    "see": "See",
+    "hide": "Hide",
+    "download": "Download",
+    "erase": "Erase",
+    "sure": "Erase it for good? Nobody can bring it back.",
+    "yes": "Yes, erase it",
+    "no": "No, keep it",
+    "opening": "Opening the page…",
+    "picture": "The kept page",
+    "notOpened": "This page cannot be opened now. Try again, or load the page again.",
+    "erased": "It is erased.",
+    "notErased": "There was no clear answer. Here is what is kept now."
+  },
+  "closed": {
+    "checking": "Checking…",
+    "signedOut": "Sign in first.",
+    "learner": "This is for an adult.",
+    "noChild": "Add a child first.",
+    "unknown": "These pages cannot be shown.",
+    "detail": "Go back to your sheet to do it."
+  },
+  "door": {
+    "question": "Do you have a page from school?",
+    "adult": "Keep it for one child.",
+    "adultDetail": "A photo, a picture or a PDF. Only the adults of the family can see it. Nothing reads it yet.",
+    "learner": "An adult keeps it for you.",
+    "learnerDetail": "Give your page to an adult of your family. You cannot see the kept pages here yet.",
+    "open": "Open the folders"
+  }
+}

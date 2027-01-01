@@ -28,4 +28,5 @@ Open the row that matches your question. Do not read the whole table of contents
 | What happens to a photo or a PDF that an adult sends? | [data/documents.md](data/documents.md) |
 | How does the start page behave? | [design/start-page.md](design/start-page.md) |
 | How does the lesson page behave? | [design/lesson.md](design/lesson.md) |
+| How does an adult put a page from school in a folder? | [design/pages-from-school.md](design/pages-from-school.md) |
 | How are the worksheet and its answer key printed? | [design/worksheet.md](design/worksheet.md) |

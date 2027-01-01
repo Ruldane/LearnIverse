@@ -55,6 +55,8 @@ was rejected: it hides the problem. The characters are things of a pencil case, 
 | Lesson, for an adult | "A lesson waits in each profile.", what it does, and that no teacher has reviewed it |
 | Worksheet, for a child | "One worksheet on fractions.", what to take, and the link to the [worksheet](worksheet.md) |
 | Worksheet, for an adult | "One worksheet on fractions, and its answer key apart." and the two links. Signed out, no link |
+| Page from school, for an adult | "Keep it for one child." and the link to the [folders](pages-from-school.md). Signed out, no link |
+| Page from school, for a child | "An adult keeps it for you." and no link |
 | Problem out of reach | "Your problem cannot be shown." in red, and what to do |
 | Profile out of reach | "This profile is closed." in red, and the way back |
 | Opening without a clear answer | One sentence with a red line. Trying again never makes two spaces |

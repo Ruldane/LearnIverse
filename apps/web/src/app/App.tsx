@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { LearnPage } from '../routes/learn/LearnPage'
+import { ImportPage } from '../routes/library/ImportPage'
 import { PrintPage } from '../routes/print/PrintPage'
 import { StartPage } from '../routes/start/StartPage'
 import { I18nProvider } from '../shared/i18n/I18n'
@@ -8,6 +9,7 @@ import type { Locale } from '../shared/i18n/locale'
 
 const PAGES: Record<string, typeof StartPage> = {
   '/learn': LearnPage,
+  '/library/import': ImportPage,
   '/print': PrintPage,
   '/print/answers': PrintPage,
 }

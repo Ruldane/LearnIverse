@@ -1,0 +1,136 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+
+import { useI18n } from '../../../shared/i18n/I18n'
+import { folderOf } from '../api/documents'
+import { useArrivals } from '../model/useArrivals'
+import { useFolder } from '../model/useFolder'
+import { useSending, type Make, type Said } from '../model/useSending'
+import { EmptyMat } from './EmptyMat'
+import { Folder } from './Folder'
+import { OnTheMat } from './OnTheMat'
+import { WithName } from './words'
+
+interface Child {
+  id: string
+  alias: string
+}
+
+/** For an adult: one mat, and one folder for each child. */
+export function Pages(props: { workspaceId: string; learners: readonly [Child, ...Child[]] }) {
+  const { workspaceId, learners } = props
+  const [chosen, setChosen] = useState<string>()
+  const child = learners.find(({ id }) => id === chosen) ?? learners[0]
+  const folder = folderOf(workspaceId, child.id)
+  const known = useFolder(folder)
+  const sending = useSending(folder, known)
+  const { pile, arrive, next } = usePile()
+  const { say } = sending
+  const choose = (id: string) => {
+    say(undefined)
+    setChosen(id)
+  }
+  const keep = async (make: Make) => {
+    if (await sending.send(make)) next()
+  }
+  const aside = () => {
+    say(undefined)
+    next()
+  }
+  return (
+    <div className="desk-of-pages">
+      <Mat
+        {...sending}
+        name={child.alias}
+        pile={pile}
+        arrive={arrive}
+        keep={(make) => void keep(make)}
+        aside={aside}
+      />
+      <div className="folders">
+        <Tabs learners={learners} chosen={child.id} choose={choose} still={sending.busy} />
+        <Folder key={child.id} folder={folder} name={child.alias} known={known} />
+      </div>
+    </div>
+  )
+}
+
+/** The pages that arrived, the first one on the mat. */
+function usePile() {
+  const [pile, setPile] = useState<readonly { id: string; file: File }[]>([])
+  const arrive = useCallback(
+    (files: File[]) =>
+      setPile((before) => [...before, ...files.map((file) => ({ id: crypto.randomUUID(), file }))]),
+    [],
+  )
+  const next = () => setPile((before) => before.slice(1))
+  useArrivals(arrive)
+  return { pile, arrive, next }
+}
+
+function Mat(props: {
+  name: string
+  pile: ReturnType<typeof usePile>['pile']
+  arrive: (files: File[]) => void
+  busy: boolean
+  said: Said | undefined
+  say: (words: undefined) => void
+  keep: (make: Make) => void
+  stop: () => void
+  aside: () => void
+}) {
+  const { pages } = useI18n().texts
+  const { name, pile, arrive, busy, said, say, keep, stop, aside } = props
+  const place = useRef<HTMLElement>(null)
+  const page = pile[0]
+  // What had the keyboard leaves with the page before.
+  const before = useRef(page?.id)
+  useEffect(() => {
+    if (before.current !== page?.id) place.current?.focus()
+    // On an empty mat, the last sentence spoke of a page that left.
+    if (!before.current && page?.id) say(undefined)
+    before.current = page?.id
+  }, [page?.id, say])
+  const good = said === 'kept' || said === 'already'
+  const bad = said && !good && said !== 'preparing' && said !== 'sending'
+  return (
+    <section className="mat" ref={place} tabIndex={-1} aria-label={pages.mat}>
+      <p role="status" className={bad ? 'problem' : undefined}>
+        {(said === 'preparing' || said === 'sending') && pages[said]}
+        {good && <WithName text={pages[said]} name={name} />}
+        {bad && pages.problems[said]}
+      </p>
+      {page ? (
+        <OnTheMat key={page.id} {...{ file: page.file, name, busy, keep, stop, aside }} />
+      ) : (
+        <EmptyMat arrive={arrive} />
+      )}
+      {pile.length > 1 && <p>{pages.waiting.replace('{count}', String(pile.length - 1))}</p>}
+    </section>
+  )
+}
+
+/** The tabs of the folders: ordinary radio buttons. While a page leaves, its child stays the same. */
+function Tabs(props: {
+  learners: readonly Child[]
+  chosen: string
+  choose: (id: string) => void
+  still: boolean
+}) {
+  const { pages } = useI18n().texts
+  return (
+    <fieldset className="tabs" disabled={props.still}>
+      <legend>{pages.child}</legend>
+      {props.learners.map(({ id, alias }) => (
+        <label key={id}>
+          <input
+            type="radio"
+            name="child"
+            checked={id === props.chosen}
+            onChange={() => props.choose(id)}
+          />
+          <bdi>{alias}</bdi>
+        </label>
+      ))}
+    </fieldset>
+  )
+}
