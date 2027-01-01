@@ -9,6 +9,7 @@ NOT_IN_A_WORKSPACE = ["ops.alembic_version", "iam.users", "iam.sessions", "ops.r
 # Who belongs where, and the child that an adult opened to assistants. Their rules are their own.
 # Jobs and their events: a worker finds them before it knows whose they are, through functions only.
 # Files hold a document written by us, the same for everybody. A kept key is hidden from a child.
+# Calls to a model: what was spent outlives the family, so its key has no family. Through functions only.
 # The tests attack them all directly.
 OWN_RULES = [
     "iam.workspaces",
@@ -16,6 +17,8 @@ OWN_RULES = [
     "iam.assistants",
     "ops.jobs",
     "ops.job_events",
+    "ops.model_calls",
+    "ops.model_steps",
     "exports.files",
 ]
 # Tables that every child of a family may read. Adding one here is a decision: write its reason next to it.

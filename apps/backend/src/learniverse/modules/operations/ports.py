@@ -5,7 +5,7 @@ from typing import Protocol
 from uuid import UUID
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.operations.domain import Job, JobNews
+from learniverse.modules.operations.domain import Job, JobNews, ModelCall, ModelResult
 
 
 class JobQueue[Effect](Protocol):
@@ -25,3 +25,14 @@ class JobQueue[Effect](Protocol):
 class JobEvents(Protocol):
     async def since(self, actor: Actor, job: UUID, number: int, /) -> JobNews | None:
         """What happened after this number. None when this person has no such job."""
+
+
+class ModelCalls(Protocol):
+    async def open(self, job: Job, call: ModelCall, /) -> UUID | ModelResult:
+        """Write it down, then it may be sent. What an attempt before got, when there was one.
+
+        Raise `JobRefused` when a ceiling is reached, when the step asked something else, or without access.
+        """
+
+    async def close(self, job: Job, call: UUID, result: ModelResult, /) -> None:
+        """Once. The answer is kept until the job ends, for an attempt that would come after this one."""

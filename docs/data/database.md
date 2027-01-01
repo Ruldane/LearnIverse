@@ -8,7 +8,8 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of a job,
 [ADR 0019](../adr/0019-the-place-in-a-lesson-is-computed.md) for the lessons,
 [ADR 0027](../adr/0027-documents-in-the-database.md) for the documents,
-[ADR 0028](../adr/0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md) for the worker.
+[ADR 0028](../adr/0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md) for the worker,
+[ADR 0038](../adr/0038-a-call-is-written-before-it-is-sent.md) for the calls to a model.
 
 | Database | Owner | Holds |
 |---|---|---|
@@ -20,7 +21,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `postgres` | The operator, inside the container | Everything | Sign in from a service: none has its password |
 | `learniverse_owner` | `migrate` | Change the structure | Open `identity`, bypass row security |
 | `learniverse_app` | `api`, `mcp` | What a migration grants by name | Create, own or alter anything, open `identity` |
-| `learniverse_worker` | `worker` | Call nine functions: four that move a job, two that open the document or the pages of the job it holds, three that write its pictures, its text and its meaning | Read or change any table, ask for a job, open `identity` |
+| `learniverse_worker` | `worker` | Call eleven functions: four that move a job, two that write a call to a model and count its tokens, two that open the document or the pages of the job it holds, three that write its pictures, its text and its meaning | Read or change any table, ask for a job, open `identity` |
 | `learniverse_identity` | `identity` | Everything in `identity` | Open `learniverse` |
 
 | Table | Owner module | Readers | Retention |
@@ -30,6 +31,8 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `ops.jobs` | operations | The operator. The API asks, follows and reads a state, the worker does the rest. Nobody has a right on the table | With the child, the account or the space. No other end yet |
 | `ops.job_events` | operations | The person who asked for the job, through `ops.follow_job` | With the job. A trigger writes it, nobody changes it |
 | `ops.receipts` | operations | `api`, `mcp`, for the child of the session only | One day, then erased at the next change of the same child. With the child or the account |
+| `ops.model_calls` | operations | The operator. `worker` writes through functions, and no role has a right on it. No person in it. See [budgets](../ai/budgets.md) | 90 days. Outlives the family, without its name |
+| `ops.model_steps` | operations | The worker that holds the job, through a function. It can hold an answer that speaks of a child | Until the job ends |
 | `iam.users`, `iam.sessions`, `iam.workspaces`, `iam.memberships`, `iam.assistants` | identity | `api`, `mcp` | See [identity](identity.md) |
 | `learn.followed_programs` | learners | `api`, for adults only. See [ADR 0032](../adr/0032-a-child-follows-a-grade-from-a-closed-list.md) | With the profile, or when an adult erases it. See [identity](identity.md#profiles) |
 | `learn.briefs` | learners | `api`, for adults only. `api` and `mcp` learn where the child of the session starts from `learn.starting_pace` | With the profile, or when an adult erases it. See [identity](identity.md#profiles) |

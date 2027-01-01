@@ -40,6 +40,37 @@ class JobNews:
     events: tuple[JobEvent, ...]
 
 
+@dataclass(frozen=True)
+class ModelCall:
+    """What is written before a model is asked. `digest` stands for the words, which are not kept."""
+
+    step: str
+    digest: str
+    purpose: str
+    prompt: str
+    most_tokens: int
+
+
+@dataclass(frozen=True)
+class ModelResult:
+    """What came back. Without tokens, nothing was done (`unavailable`) or nobody knows (`unknown`)."""
+
+    outcome: str
+    provider: str
+    model: str
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    answer: str | None = None
+
+
+@dataclass(frozen=True)
+class TokenLimits:
+    """For the last 24 hours: one family, and all of them together."""
+
+    family: int
+    everybody: int
+
+
 class JobRefused(Exception):
     """The work cannot be done and trying again would not help. The code is kept, so it holds no free text."""
 

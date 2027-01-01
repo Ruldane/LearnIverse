@@ -23,6 +23,8 @@ It leaves the gateway running. `docker compose --profile ai stop gateway` stops 
 | `answer_schema` | The shape of the answer, made from the class that will check it |
 | `most_output_tokens` | A ceiling, never above the one of the purpose |
 
+A job never calls the gateway alone: it goes through the [receipt and the ceilings](budgets.md).
+
 There is no field for a provider, a model, an address, a tool, a name, a child, a family or a file name. Adding one breaks a test.
 Who writes an order must still keep such words out of `instructions` and `material`: the gateway cannot recognise them.
 
