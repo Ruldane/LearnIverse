@@ -43,4 +43,36 @@ export const turned = ({ left, top, right, bottom }: Cut): Cut => ({
   bottom: right,
 })
 
+/** The paper that stays above and under a line that is cut out, for a height of 1. A fraction can stick out of its line. */
+const MARGIN = 0.4
+
+/** The strip of a line. Its place goes from 0 to 1, and the paper around it is as wide on the four sides. */
+export function around(
+  line: { left: number; top: number; width: number; height: number },
+  across: number,
+  down: number,
+): Cut {
+  const points = Math.max(1, line.height * down) * (1 + 2 * MARGIN)
+  const middle = (line.top + line.height / 2) * 100
+  const high = (points * 50) / down
+  const aside = (Math.max(1, line.height * down) * MARGIN * 100) / across
+  const inside = (place: number) => Math.min(100, Math.max(0, place))
+  return {
+    left: inside(line.left * 100 - aside),
+    top: inside(middle - high),
+    right: inside((line.left + line.width) * 100 + aside),
+    bottom: inside(middle + high),
+  }
+}
+
+/** A strip that is too long for the screen, in pieces. What is at the edge of one is in the next one too. */
+export function folded(strip: Cut, pieces: number, twice: number): Cut[] {
+  const wide = (strip.right - strip.left) / pieces
+  return Array.from({ length: pieces }, (_, at) => ({
+    ...strip,
+    left: Math.max(strip.left, strip.left + wide * at - twice),
+    right: Math.min(strip.right, strip.left + wide * (at + 1) + twice),
+  }))
+}
+
 export const isWhole = (cut: Cut) => EDGES.every((edge) => cut[edge] === WHOLE[edge])

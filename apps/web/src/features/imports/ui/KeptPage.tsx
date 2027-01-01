@@ -4,19 +4,33 @@ import { save } from '../../../shared/files/save'
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Locale } from '../../../shared/i18n/locale'
 import { readPage, type Kept } from '../api/documents'
-import { opened } from '../model/picture'
+import { useKeptPicture } from '../model/useKeptPicture'
 import { Picture } from './Picture'
 
 type Asked = 'nothing' | 'see' | 'download' | 'failed'
 
 /** One line of the folder. The picture is asked for only when somebody wants to see it. */
-export function KeptPage(props: { folder: string; page: Kept; erase: () => Promise<void> }) {
+export function KeptPage(props: {
+  folder: string
+  page: Kept
+  /** Its text lies on the mat. */
+  open: boolean
+  read: () => void
+  erase: () => Promise<void>
+}) {
   const { locale, texts } = useI18n()
   const { folder: words } = texts.pages
-  const { folder, page, erase } = props
+  const { folder, page, open, read, erase } = props
   const [asked, setAsked] = useState<Asked>('nothing')
   const [sure, setSure] = useState(false)
   const id = useId()
+  const reader = useRef<HTMLButtonElement>(null)
+  const before = useRef(open)
+  useEffect(() => {
+    // The button that closed the text went away with the keyboard.
+    if (before.current && !open && document.activeElement === document.body) reader.current?.focus()
+    before.current = open
+  }, [open])
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeStyle: 'short' })
   const download = async () => {
     setAsked('download')
@@ -43,11 +57,21 @@ export function KeptPage(props: { folder: string; page: Kept; erase: () => Promi
             (asked === 'see'
               ? button('hide', () => setAsked('nothing'))
               : button('see', () => setAsked('see')))}
+          <button
+            type="button"
+            ref={reader}
+            id={`${id}text`}
+            aria-labelledby={`${id}text ${id}`}
+            aria-expanded={open}
+            onClick={read}
+          >
+            {words.text}
+          </button>
           {button('download', () => void download())}
           {button('erase', () => setSure(true))}
         </p>
       )}
-      {asked === 'see' && <Seen folder={folder} page={page} failed={() => setAsked('failed')} />}
+      {asked === 'see' && <Seen folder={folder} page={page} />}
       <p role="status">
         {asked === 'download' && words.opening}
         {asked === 'failed' && words.notOpened}
@@ -82,28 +106,11 @@ function Sure({ yes, no }: { yes: () => Promise<void>; no: () => void }) {
   )
 }
 
-function Seen(props: { folder: string; page: Kept; failed: () => void }) {
+function Seen({ folder, page }: { folder: string; page: Kept }) {
   const { folder: words } = useI18n().texts.pages
-  const { folder, page } = props
-  const [picture, setPicture] = useState<ImageBitmap>()
-  const failed = useRef(props.failed)
-  useEffect(() => {
-    const leaving = new AbortController()
-    let found: ImageBitmap | null = null
-    void readPage(folder, page, leaving.signal)
-      .then((file) => file && opened(file.content))
-      .then((open) => {
-        found = open
-        if (leaving.signal.aborted) open?.close()
-        else if (open) setPicture(open)
-        else failed.current()
-      })
-    return () => {
-      leaving.abort()
-      found?.close()
-    }
-  }, [folder, page])
-  return picture ? <Picture picture={picture} name={words.picture} /> : <p>{words.opening}</p>
+  const picture = useKeptPicture(folder, page)
+  if (picture) return <Picture picture={picture} name={words.picture} />
+  return <p role="status">{picture === null ? words.notOpened : words.opening}</p>
 }
 
 /** As people read it on their telephone: 2.4 MB, 300 KB, and never 0. */

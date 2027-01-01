@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs'
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-import { haveChildren, openSpace, outOfScreen, signIn, who } from './person'
+import { openMat } from './library'
+import { outOfScreen, who } from './person'
 import { heldOnItsSide, schoolPage } from './school-page'
 
 // One after the other: the server takes one file at a time from one person, and they share one account.
@@ -11,28 +12,6 @@ test.describe.configure({ mode: 'default' })
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name })
 const edge = (page: Page, name: string) => page.getByRole('slider', { name: `${name} edge` })
-const folder = (page: Page, name: string) => page.getByRole('region', { name: `Kept for ${name}` })
-
-/** Each test has its own children: the tests run at the same time, and what is kept stays between two runs. */
-async function openMat(page: Page, ...names: [string, ...string[]]) {
-  await signIn(page, 'demo-parent')
-  await openSpace(page)
-  await haveChildren(page, ...names)
-  await page.getByRole('link', { name: 'Open the folders' }).click()
-  await page.getByRole('radio', { name: names[0], exact: true }).check()
-  const kept = folder(page, names[0])
-  await expect(kept.getByText('Checking…')).toHaveCount(0)
-  while (await kept.getByRole('listitem').count()) {
-    const before = await kept.getByRole('listitem').count()
-    await kept
-      .getByRole('button', { name: /^Erase/ })
-      .first()
-      .click()
-    await button(page, 'Yes, erase it').click()
-    await expect(kept.getByRole('listitem')).toHaveCount(before - 1)
-  }
-  return kept
-}
 
 const put = async (page: Page, kind: 'image/jpeg' | 'image/png' | 'image/webp', change = same) =>
   page.getByLabel('Choose files').setInputFiles({

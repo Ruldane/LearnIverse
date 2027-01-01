@@ -3,11 +3,13 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useI18n } from '../../../shared/i18n/I18n'
 import { folderOf } from '../api/documents'
 import { useArrivals } from '../model/useArrivals'
+import { useDrafts } from '../model/useDrafts'
 import { useFolder } from '../model/useFolder'
 import { useSending, type Make, type Said } from '../model/useSending'
 import { EmptyMat } from './EmptyMat'
 import { Folder } from './Folder'
 import { OnTheMat } from './OnTheMat'
+import { TextOfPage } from './TextOfPage'
 import { WithName } from './words'
 
 interface Child {
@@ -25,10 +27,15 @@ export function Pages(props: { workspaceId: string; learners: readonly [Child, .
   const sending = useSending(folder, known)
   const { pile, arrive, next } = usePile()
   const { say } = sending
-  const choose = (id: string) => {
-    say(undefined)
-    setChosen(id)
-  }
+  const drafts = useDrafts()
+  const [read, setRead] = useState<string>()
+  const open = known.pages?.find(({ id }) => id === read)
+  const choose = (id: string) =>
+    drafts.leave(() => {
+      say(undefined)
+      setRead(undefined)
+      setChosen(id)
+    })
   const keep = async (make: Make) => {
     if (await sending.send(make)) next()
   }
@@ -38,7 +45,18 @@ export function Pages(props: { workspaceId: string; learners: readonly [Child, .
   }
   return (
     <div className="desk-of-pages">
+      {open && (
+        <TextOfPage
+          key={open.id}
+          folder={folder}
+          page={open}
+          waiting={pile.length}
+          drafts={drafts}
+          close={() => drafts.leave(() => setRead(undefined))}
+        />
+      )}
       <Mat
+        hidden={Boolean(open)}
         {...sending}
         name={child.alias}
         pile={pile}
@@ -48,7 +66,14 @@ export function Pages(props: { workspaceId: string; learners: readonly [Child, .
       />
       <div className="folders">
         <Tabs learners={learners} chosen={child.id} choose={choose} still={sending.busy} />
-        <Folder key={child.id} folder={folder} name={child.alias} known={known} />
+        <Folder
+          key={child.id}
+          folder={folder}
+          name={child.alias}
+          known={known}
+          open={open?.id}
+          read={(id) => id !== open?.id && drafts.leave(() => setRead(id))}
+        />
       </div>
     </div>
   )
@@ -68,6 +93,7 @@ function usePile() {
 }
 
 function Mat(props: {
+  hidden: boolean
   name: string
   pile: ReturnType<typeof usePile>['pile']
   arrive: (files: File[]) => void
@@ -79,7 +105,7 @@ function Mat(props: {
   aside: () => void
 }) {
   const { pages } = useI18n().texts
-  const { name, pile, arrive, busy, said, say, keep, stop, aside } = props
+  const { hidden, name, pile, arrive, busy, said, say, keep, stop, aside } = props
   const place = useRef<HTMLElement>(null)
   const page = pile[0]
   // What had the keyboard leaves with the page before.
@@ -93,7 +119,7 @@ function Mat(props: {
   const good = said === 'kept' || said === 'already'
   const bad = said && !good && said !== 'preparing' && said !== 'sending'
   return (
-    <section className="mat" ref={place} tabIndex={-1} aria-label={pages.mat}>
+    <section className="mat" hidden={hidden} ref={place} tabIndex={-1} aria-label={pages.mat}>
       <p role="status" className={bad ? 'problem' : undefined}>
         {(said === 'preparing' || said === 'sending') && pages[said]}
         {good && <WithName text={pages[said]} name={name} />}

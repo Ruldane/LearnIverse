@@ -7,9 +7,9 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T08, import of documents |
-| Next eligible ticket | T08-d: the adult sees the text next to the page and corrects it, even when two adults do it together. Its sheet is to be written |
+| Next eligible ticket | T08-e: the pages of a PDF are shown in strips too, above what was read. Its sheet is to be written. Then T09 |
 | Handoff | [T08](handoffs/T08.md) |
-| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code. `/print` gives one worksheet to print or to download as a PDF, and its answer key to an adult only. On `/library/import`, an adult puts photos and PDFs from school in the folder of one child. Their text can be read through the API, no page shows it yet |
+| Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code. `/print` gives one worksheet to print or to download as a PDF, and its answer key to an adult only. On `/library/import`, an adult puts photos and PDFs from school in the folder of one child. Their text is read, shown under strips of the page, and corrected line by line |
 
 ## Tickets
 
@@ -49,6 +49,7 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | [T08-a](tickets/T08/T08-a.md) | done | An adult sends a JPEG, PNG or PDF for one child. Only the adults of the family read it, and PostgreSQL hides it from everybody else. A photo loses its place, date and device. 54 rules removed: two did nothing and are gone, the others are noticed after five tests were completed. A photo with two sizes was a real gap, closed. The page came with T08-b |
 | [T08-b](tickets/T08/T08-b.md) | done | In a real browser, an adult turns, cuts, keeps, sees, downloads and erases a page for one child. 59 rules removed, all noticed, ten of them only after tests were completed. A picture that waited 7 seconds before leaving was a real defect, repaired. No real telephone tried |
 | [T08-c](tickets/T08/T08-c.md) | done | A page is opened by a process without a secret, a database or a way out, and a worker that reads no table writes its text once. Both were stopped in the middle of 40 pages. 90 rules removed, all noticed, 17 only after tests were completed. An answer that left before the place was free was a real defect, repaired. No real school page tried |
+| [T08-d](tickets/T08/T08-d.md) | done | In a real browser, a page was read, then corrected under its own strips, and two adults on one line were both heard. 103 rules removed, all noticed, 14 only after tests were completed. On a narrow screen the strips covered the words: seen on a picture, repaired. No real parent tried it, and the pages of a PDF are not shown |
 
 Rest of T08 and T09 to T24: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
 

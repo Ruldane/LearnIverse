@@ -18,6 +18,8 @@ page at a time. Compared structures and the first ten seconds: see [T08-b](../ti
 | Keep it for Leo | The page is prepared, then sent. The child cannot be changed meanwhile, and "Stop" stays |
 | See, Download, Erase | In the folder. Erasing asks once more, and the keyboard waits on "No" |
 
+| Text | The text of the page is asked for once, then takes the place of the mat. A page that waits there stays |
+
 "Take a photo" is shown on a device that is touched with a finger.
 
 ## What the browser changes before sending
@@ -29,6 +31,33 @@ page at a time. Compared structures and the first ten seconds: see [T08-b](../ti
 | A PDF | The file as it is |
 
 The name of a file never leaves. The type comes from the first bytes.
+
+## The text, line by line
+
+The page comes back cut in strips. Under each strip, in a field, is what was read: the two things to compare are one above the other, on
+every screen. Compared structures: see [T08-d](../tickets/T08/T08-d.md).
+
+| Gesture | What happens |
+|---|---|
+| Enter, or leave the field | The line is kept when it changed. Enter goes to the next one |
+| Empty a line | It is left out, and its strip fades |
+| Put back what was read | Only on a line that was corrected |
+| Keep mine, Take the other one | When another adult changed the line meanwhile. Both texts are shown, nothing leaves before the choice |
+| Close, another child, another text, another page of the document | With a line that is not kept: a warning first. The same gesture again leaves without it |
+
+- A strip has paper around it, so that no fraction is cut. When it is longer than the screen, it is folded, and each fold repeats a little
+  of the one before.
+- "Hard to read" is said under a score of 60. Above it nothing is promised: the page says that a mistake can look right.
+- A corrected line is blue like a pen, and says "Corrected."
+- The pages of a PDF are not shown yet: its text comes without strips, and the page says so.
+
+| State of the text | What the person sees |
+|---|---|
+| Asked for, being read | That it takes seconds or minutes, and that the person can come back |
+| It did not work | The reason. "Try again" only when that can help |
+| Nothing certain | That the text cannot be shown now. Never an empty text |
+| No line on the page | That nothing was read, and the two usual reasons |
+| A line without an answer | What was written stays, with "Try again" |
 
 ## States
 
@@ -56,4 +85,4 @@ The name of a file never leaves. The type comes from the first bytes.
 ## Not checked
 
 A real telephone and its camera, the format HEIC, Firefox, Safari, a real screen reader, an adult who has never seen the page.
-Known limits: no percentage while sending, and changing the language loses the pages that wait.
+A line that the program did not see cannot be added, and lines cannot change places. Known limits: no percentage while sending, and changing the language loses the pages that wait.

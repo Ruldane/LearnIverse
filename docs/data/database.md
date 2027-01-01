@@ -38,6 +38,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `assessment.attempts` | assessment | `api`, `mcp`, for the child of the session. Added, never changed. The same adults read it | With the profile |
 | `content.documents` | ingest | `api`, for the adults of the family only. Added or erased, never changed. See [documents](documents.md) | When an adult erases it, or with the profile |
 | `content.readings` | ingest | `api`, for the adults of the family only. It adds an empty one, `worker` writes the text once. See [documents](documents.md#read-the-text) | With the document |
+| `content.corrections` | ingest | `api`, for the adults of the family only. One for each line, replaced by the next one. See [documents](documents.md#correct-a-line) | With the document |
 | `exports.files` | exports | `api`, for whoever is signed in. An answer key is hidden from a child. Names nobody, see [ADR 0026](../adr/0026-a-file-is-kept-for-its-document.md) | Given for one day, then erased when the next file is kept |
 | `assessment.explanations` | assessment | `api`, `mcp`, for the child of the session. Added, never changed. The same adults read it | With the profile |
 

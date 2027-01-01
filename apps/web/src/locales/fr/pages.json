@@ -1,6 +1,6 @@
 {
   "title": "Pages de l’école",
-  "about": "Posez une page sur le tapis, coupez ce qui est autour, puis gardez-la pour un enfant. Rien ne la lit encore. Utilisez seulement des documents fictifs : il n’y a pas de sauvegarde.",
+  "about": "Posez une page sur le tapis, coupez ce qui est autour, puis gardez-la pour un enfant. Vous pouvez ensuite faire lire son texte, et le corriger. Utilisez seulement des documents fictifs : il n’y a pas de sauvegarde.",
   "child": "Pour quel enfant ?",
   "mat": "Le tapis",
   "empty": "Posez une page ici",
@@ -52,6 +52,7 @@
     },
     "see": "Voir",
     "hide": "Cacher",
+    "text": "Texte",
     "download": "Télécharger",
     "erase": "Effacer",
     "sure": "Effacer pour toujours ? Personne ne pourra la retrouver.",
@@ -62,6 +63,47 @@
     "notOpened": "Cette page ne peut pas s’ouvrir maintenant. Réessayez, ou rechargez la page.",
     "erased": "C’est effacé.",
     "notErased": "Il n’y a pas eu de réponse claire. Voici ce qui est gardé maintenant."
+  },
+  "text": {
+    "title": "Le texte de cette page",
+    "close": "Fermer le texte",
+    "waiting": "Pages qui attendent sur le tapis : {count}.",
+    "asking": "Le texte arrive…",
+    "reading": "La page est en train d’être lue. Cela prend quelques secondes, ou quelques minutes pour un long document. Vous pouvez fermer et revenir.",
+    "how": "Sous chaque bande de la page se trouve ce qui a été lu. Corrigez ce qui est faux : une ligne est gardée quand vous la quittez. Videz une ligne qui ne fait pas partie du texte. Une erreur peut avoir l’air juste, relisez donc chaque ligne.",
+    "pdf": "Les pages d’un PDF ne sont pas encore montrées ici. Téléchargez-le pour comparer.",
+    "nothing": "Rien n’a été lu sur cette page. La photo est-elle nette, et dans le bon sens ?",
+    "unknown": "Le texte ne peut pas être affiché maintenant. Rien n’est perdu.",
+    "broken": "La lecture de cette page n’a pas marché.",
+    "again": "Réessayer",
+    "failures": {
+      "locked": "Ce PDF a un mot de passe. Gardez-le de nouveau sans mot de passe.",
+      "too_many_pages": "Ce PDF a plus de 150 pages. Gardez-en une partie plus courte.",
+      "too_slow": "Ce document est trop long à lire. Gardez-en une partie plus courte.",
+      "unreadable": "Ce fichier ne peut pas être ouvert. Prenez plutôt la page en photo.",
+      "document_gone": "Cette page n’est plus là. Rechargez la page."
+    },
+    "sheets": "Pages du document",
+    "sheet": "Page {page} sur {pages}",
+    "before": "Page précédente",
+    "next": "Page suivante",
+    "line": "Ligne {number}",
+    "strip": "Ligne {number} sur la page",
+    "doubtful": "Difficile à lire : regardez de près.",
+    "corrected": "Corrigée.",
+    "out": "Cette ligne est laissée de côté.",
+    "putBack": "Remettre ce qui a été lu",
+    "said": {
+      "sending": "Cette ligne est en train de partir…",
+      "kept": "Gardée.",
+      "lost": "Il n’y a pas eu de réponse claire. Ce que vous avez écrit est toujours ici.",
+      "closed": "Cette ligne ne peut pas être gardée maintenant. Copiez ce que vous avez écrit, puis rechargez la page."
+    },
+    "changed": "Un autre adulte a changé cette ligne pendant que vous écriviez. Voici sa version :",
+    "theyLeftOut": "L’autre adulte a laissé cette ligne de côté.",
+    "mine": "Garder la mienne",
+    "theirs": "Prendre l’autre",
+    "notKept": "Une ligne n’est pas encore gardée. Regardez-la, ou refaites le même geste pour partir sans elle."
   },
   "closed": {
     "checking": "Vérification…",
@@ -74,7 +116,7 @@
   "door": {
     "question": "Une page de l’école à garder ?",
     "adult": "Gardez-la pour un enfant.",
-    "adultDetail": "Une photo, une image ou un PDF. Seuls les adultes de la famille peuvent la voir. Rien ne la lit encore.",
+    "adultDetail": "Une photo, une image ou un PDF. Seuls les adultes de la famille peuvent la voir. Son texte peut être lu, puis vous le corrigez.",
     "learner": "Un adulte la garde pour toi.",
     "learnerDetail": "Donne ta page à un adulte de ta famille. Tu ne peux pas encore voir ici les pages gardées.",
     "open": "Ouvrir les pochettes"

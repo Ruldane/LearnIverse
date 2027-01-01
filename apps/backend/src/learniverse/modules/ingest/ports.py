@@ -5,7 +5,7 @@ from uuid import UUID
 
 from learniverse.kernel.access import Actor
 from learniverse.modules.ingest.domain.documents import Document, Examined, Kind
-from learniverse.modules.ingest.domain.readings import Line, Reading
+from learniverse.modules.ingest.domain.readings import Correction, Line, Place, Reading
 
 
 class Shelf(Protocol):
@@ -34,6 +34,15 @@ class Readings(Protocol):
         ...
 
     async def last(self, actor: Actor, profile_id: UUID, document_id: UUID) -> Reading | None: ...
+
+    async def correct(
+        self, actor: Actor, place: Place, words: str | None, after: UUID | None, /
+    ) -> Correction:
+        """`after` is the version that this person was reading, None when nobody had corrected the line.
+
+        The same words sent again give the same answer. Raise `LineChanged` or `NoSuchLine`.
+        """
+        ...
 
 
 class Extractor(Protocol):

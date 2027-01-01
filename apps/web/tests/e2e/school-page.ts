@@ -35,6 +35,25 @@ export async function schoolPage(page: Page, kind: 'image/jpeg' | 'image/png' | 
   return Buffer.from(bytes)
 }
 
+/** An invented exercise, printed upright. Each line is as high as on a real sheet that fills the photo. */
+export async function printedPage(page: Page, lines: readonly string[]) {
+  const bytes = await page.evaluate(async (texts) => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 1500
+    canvas.height = 2100
+    const pen = canvas.getContext('2d')
+    if (!pen) throw new Error('no canvas')
+    pen.fillStyle = '#ffffff'
+    pen.fillRect(0, 0, 1500, 2100)
+    pen.fillStyle = '#111111'
+    pen.font = '40px sans-serif'
+    for (const [at, text] of texts.entries()) pen.fillText(text, 140, 240 + at * 110)
+    const made = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/jpeg', 0.95))
+    return [...new Uint8Array((await made?.arrayBuffer()) ?? new ArrayBuffer(0))]
+  }, lines)
+  return Buffer.from(bytes)
+}
+
 /** What a telephone writes when it was held on its side: "turn me a quarter to the right". */
 export const heldOnItsSide = (jpeg: Buffer) => {
   const exif = Buffer.from(

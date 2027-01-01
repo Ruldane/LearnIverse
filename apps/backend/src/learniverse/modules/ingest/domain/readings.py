@@ -1,5 +1,6 @@
 """The text of a document, as a program read it. An adult looks at it before anything is done with it."""
 
+import unicodedata
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Literal
@@ -30,6 +31,27 @@ class Line:
 
 
 @dataclass(frozen=True)
+class Place:
+    """One line of one text. `page` and `line` count from 0."""
+
+    profile_id: UUID
+    document_id: UUID
+    reading_id: UUID
+    page: int
+    line: int
+
+
+@dataclass(frozen=True)
+class Correction:
+    """What an adult wrote instead of one line. Without a text, the line is left out."""
+
+    page: int
+    line: int
+    text: str | None
+    version: UUID
+
+
+@dataclass(frozen=True)
 class Reading:
     """`failure` is a code, and only when the reading is over without a text."""
 
@@ -38,12 +60,33 @@ class Reading:
     state: State
     failure: str | None
     pages: list[list[Line]] | None
+    corrections: list[Correction]
 
 
 class CannotRead(Exception):
     def __init__(self, code: Unreadable) -> None:
         super().__init__(code)
         self.code: Unreadable = code
+
+
+class LineChanged(Exception):
+    """Somebody else corrected this line since this person read it."""
+
+
+class NoSuchLine(Exception):
+    """This text has no such line, or this person does not see it."""
+
+
+def one_line(text: str) -> str:
+    """What a person typed or pasted, as one line of plain text. Raise `ValueError` when it is not one."""
+    seen = "".join(
+        letter if letter.isprintable() else " " if letter.isspace() else ""
+        for letter in unicodedata.normalize("NFC", text)
+    )
+    line = " ".join(seen.split())
+    if not 1 <= len(line) <= MOST_LETTERS:
+        raise ValueError("not a line")
+    return line
 
 
 def sound(pages: list[list[Line]]) -> bool:

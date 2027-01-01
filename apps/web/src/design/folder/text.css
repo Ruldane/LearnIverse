@@ -1,0 +1,96 @@
+/* A kept page back on the mat, cut in strips. What was read is typed under each strip, on the same slip of paper. */
+.text-of-page ol {
+  display: grid;
+  max-width: 46rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.text-of-page > p,
+.text-of-page nav {
+  max-width: 46rem;
+  margin-bottom: 0.75rem;
+}
+
+.text-of-page nav {
+  align-items: center;
+}
+
+.text-of-page li {
+  min-width: 0;
+  background: var(--paper);
+  box-shadow: 0 1px 3px rgb(35 48 107 / 40%);
+}
+
+/* Letters as high as the typed ones, or a little more. A strip that is too long is folded. */
+.cut-line {
+  border-bottom: 2px dashed var(--desk-line);
+}
+
+.cut-line span {
+  display: block;
+}
+
+.cut-line canvas {
+  display: block;
+  width: min(100%, 3.5rem * var(--shape));
+}
+
+.text-of-page textarea {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  field-sizing: content;
+  font: 1.125rem / 1.6 var(--print);
+  overflow-wrap: anywhere;
+  resize: none;
+}
+
+/* Inside the paper, so that it covers no word of the line. */
+.text-of-page textarea:focus-visible {
+  outline-offset: -3px;
+}
+
+/* As on the start page, what a person wrote is blue like a pen. The words under it say it too. */
+.text-of-page .corrected textarea {
+  color: var(--pen);
+}
+
+.text-of-page .out .cut-line {
+  opacity: 0.45;
+}
+
+.text-of-page li > p,
+.state {
+  margin: 0;
+  padding: 0 0.75rem 0.5rem;
+}
+
+.state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.state:not(:has(*:not(:empty))) {
+  display: none;
+}
+
+/* Two texts to compare have the whole width, and the buttons are under them. */
+.state .problem {
+  flex-basis: 100%;
+  margin: 0;
+  background: none;
+}
+
+.text-of-page .theirs {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}

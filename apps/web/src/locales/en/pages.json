@@ -1,6 +1,6 @@
 {
   "title": "Pages from school",
-  "about": "Put a page on the mat, cut what is around it, then keep it for one child. Nothing reads it yet. Use fictional documents only: there is no backup.",
+  "about": "Put a page on the mat, cut what is around it, then keep it for one child. You can then have its text read, and correct it. Use fictional documents only: there is no backup.",
   "child": "For which child?",
   "mat": "The mat",
   "empty": "Put a page here",
@@ -52,6 +52,7 @@
     },
     "see": "See",
     "hide": "Hide",
+    "text": "Text",
     "download": "Download",
     "erase": "Erase",
     "sure": "Erase it for good? Nobody can bring it back.",
@@ -62,6 +63,47 @@
     "notOpened": "This page cannot be opened now. Try again, or load the page again.",
     "erased": "It is erased.",
     "notErased": "There was no clear answer. Here is what is kept now."
+  },
+  "text": {
+    "title": "The text of this page",
+    "close": "Close the text",
+    "waiting": "Pages waiting on the mat: {count}.",
+    "asking": "The text is coming…",
+    "reading": "The page is being read. It takes a few seconds, or some minutes for a long document. You can close it and come back.",
+    "how": "Under each strip of the page is what was read. Correct what is wrong: a line is kept when you leave it. Empty a line that is not part of the text. A mistake can look right, so read every line.",
+    "pdf": "The pages of a PDF are not shown here yet. Download it to compare.",
+    "nothing": "Nothing was read on this page. Is the photo clear, and the right way up?",
+    "unknown": "The text cannot be shown now. Nothing was lost.",
+    "broken": "Reading this page did not work.",
+    "again": "Try again",
+    "failures": {
+      "locked": "This PDF has a password. Keep it again without one.",
+      "too_many_pages": "This PDF has more than 150 pages. Keep a shorter part of it.",
+      "too_slow": "This document takes too long to read. Keep a shorter part of it.",
+      "unreadable": "This file cannot be opened. Take a photo of the page instead.",
+      "document_gone": "This page is no longer there. Load the page again."
+    },
+    "sheets": "Pages of the document",
+    "sheet": "Page {page} of {pages}",
+    "before": "Page before",
+    "next": "Next page",
+    "line": "Line {number}",
+    "strip": "Line {number} on the page",
+    "doubtful": "Hard to read: look closely.",
+    "corrected": "Corrected.",
+    "out": "This line is left out.",
+    "putBack": "Put back what was read",
+    "said": {
+      "sending": "This line is leaving…",
+      "kept": "Kept.",
+      "lost": "There was no clear answer. What you wrote is still here.",
+      "closed": "This line cannot be kept now. Copy what you wrote, then load the page again."
+    },
+    "changed": "Another adult changed this line while you were writing. They wrote:",
+    "theyLeftOut": "The other adult left this line out.",
+    "mine": "Keep mine",
+    "theirs": "Take the other one",
+    "notKept": "A line is not kept yet. Look at it, or do the same thing again to leave without it."
   },
   "closed": {
     "checking": "Checking…",
@@ -74,7 +116,7 @@
   "door": {
     "question": "Do you have a page from school?",
     "adult": "Keep it for one child.",
-    "adultDetail": "A photo, a picture or a PDF. Only the adults of the family can see it. Nothing reads it yet.",
+    "adultDetail": "A photo, a picture or a PDF. Only the adults of the family can see it. Its text can be read, then you correct it.",
     "learner": "An adult keeps it for you.",
     "learnerDetail": "Give your page to an adult of your family. You cannot see the kept pages here yet.",
     "open": "Open the folders"

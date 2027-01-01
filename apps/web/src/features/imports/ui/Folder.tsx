@@ -11,9 +11,12 @@ export function Folder(props: {
   folder: string
   name: string
   known: ReturnType<typeof useFolder>
+  /** The page whose text lies on the mat. */
+  open: string | undefined
+  read: (id: string) => void
 }) {
   const { folder: texts } = useI18n().texts.pages
-  const { folder, name, known } = props
+  const { folder, name, known, open, read } = props
   const { pages, again, change } = known
   const [said, setSaid] = useState<'erased' | 'notErased'>()
   const place = useRef<HTMLElement>(null)
@@ -33,7 +36,14 @@ export function Folder(props: {
       {pages?.length ? (
         <ul>
           {pages.map((page) => (
-            <KeptPage key={page.id} folder={folder} page={page} erase={() => erase(page)} />
+            <KeptPage
+              key={page.id}
+              folder={folder}
+              page={page}
+              open={page.id === open}
+              read={() => read(page.id)}
+              erase={() => erase(page)}
+            />
           ))}
         </ul>
       ) : pages === null ? (

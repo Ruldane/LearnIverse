@@ -10,6 +10,7 @@ import '../design/bench/bench.css'
 import '../design/paper/paper.css'
 import '../design/folder/mat.css'
 import '../design/folder/folder.css'
+import '../design/folder/text.css'
 import { chooseLocale } from '../shared/i18n/locale'
 import { App } from './App'
 

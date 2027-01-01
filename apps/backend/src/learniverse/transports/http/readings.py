@@ -3,17 +3,38 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Path
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 
 from learniverse.kernel.access import Actor
 from learniverse.modules.identity.public import SignIn
-from learniverse.modules.ingest.public import Reading, Readings
+from learniverse.modules.ingest.public import (
+    MOST_LETTERS,
+    MOST_LINES,
+    MOST_PAGES,
+    Correction,
+    LineChanged,
+    NoSuchLine,
+    Place,
+    Reading,
+    Readings,
+    one_line,
+)
 from learniverse.modules.learners.public import Profiles
 from learniverse.transports.http.documents import OF_A_CHILD
 from learniverse.transports.http.errors import ApiError
 from learniverse.transports.http.profiles import of_the_family
 
 OF_A_DOCUMENT = f"{OF_A_CHILD}/{{document_id}}/reading"
+
+
+class Written(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    # The version that the person was reading, null when nobody had corrected the line.
+    after: UUID | None
+    # Null when the line is left out.
+    text: Annotated[str, Field(max_length=MOST_LETTERS), AfterValidator(one_line)] | None
 
 
 def create_router(sign_in: SignIn, profiles: Profiles, readings: Readings) -> APIRouter:
@@ -34,5 +55,23 @@ def create_router(sign_in: SignIn, profiles: Profiles, readings: Readings) -> AP
         if reading is None:
             raise ApiError(404, "no_such_document")
         return reading
+
+    @router.put(f"{OF_A_DOCUMENT}/{{reading_id}}/lines/{{page}}/{{line}}")
+    async def correct(
+        profile_id: UUID,
+        document_id: UUID,
+        reading_id: UUID,
+        page: Annotated[int, Path(ge=0, lt=MOST_PAGES)],
+        line: Annotated[int, Path(ge=0, lt=MOST_LINES)],
+        written: Written,
+        actor: Adult,
+    ) -> Correction:
+        place = Place(profile_id, document_id, reading_id, page, line)
+        try:
+            return await readings.correct(actor, place, written.text, written.after)
+        except LineChanged:
+            raise ApiError(409, "line_changed") from None
+        except NoSuchLine:
+            raise ApiError(404, "no_such_line") from None
 
     return router

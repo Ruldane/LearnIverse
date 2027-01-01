@@ -48,11 +48,13 @@ and no way out, and the worker writes the text. Why: [ADR 0028](../adr/0028-a-do
 |---|---|
 | `POST D/{id}/reading` | 202 and the reading. Asked twice, the same one. After a failure, a new one. 404 `no_such_document` |
 | `GET D/{id}/reading` | The last reading. 404 `no_reading` when nobody asked, or when the document is not there |
+| `PUT D/{id}/reading/{reading}/lines/{page}/{line}` | The correction that is kept. 409 `line_changed`, 404 `no_such_line`. See [below](#correct-a-line) |
 
 ```json
 {
   "id": "…", "asked_at": "…", "state": "completed", "failure": null,
-  "pages": [[{"text": "Exercise 4.", "left": 0.1, "top": 0.2, "width": 0.4, "height": 0.03, "how": "recognised", "score": 91}]]
+  "pages": [[{"text": "Exercise 4.", "left": 0.1, "top": 0.2, "width": 0.4, "height": 0.03, "how": "recognised", "score": 91}]],
+  "corrections": [{"page": 0, "line": 0, "text": "Exercise 5.", "version": "…"}]
 }
 ```
 
@@ -72,6 +74,22 @@ A page can have no line. A place goes from 0 to 1 on the page as it is shown. `h
 What is read badly: a fraction with one number above the other, handwriting, spaces inside a sum (`12 + 7 =` gives `12+7=`), a table,
 and **the way up of a page with very few words**: turn it on the mat before keeping it. Nothing read here is used in a lesson before an
 adult has seen it.
+
+### Correct a line
+
+```json
+{ "after": null, "text": "Exercise 5." }
+```
+
+`page` and `line` count from 0. `after` is the `version` of the correction that the person had in front of them, `null` when there was none.
+`text` is `null` when the line is left out.
+
+- What the program read never changes. A correction is kept beside it, and the last one wins only when it names the one before.
+- 409 `line_changed`: somebody else was there first. Read again, show both texts, and let the person choose.
+- The same words sent again give the same correction, also after an answer that was lost.
+- A line is 1 to 5,000 characters. Line breaks become spaces, and invisible characters are taken away.
+- To put a line back, send what was read. Only the last correction is kept, without who wrote it.
+- An adult can correct after another one without a warning when they saw the other text. That is the intent.
 
 When readings wait for long: `docker compose logs worker extractor`. Each line says a type, a size, a duration and a code, never a word of
 the page.
