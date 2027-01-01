@@ -4,6 +4,23 @@ import { expect, test, vi } from 'vitest'
 
 import { App } from '../../src/app/App'
 
+const PROBLEM = {
+  problem: 'flour',
+  run: 1,
+  turn: 1,
+  state: 'asking',
+  last: null,
+  question: {
+    statement: 'A problem.',
+    ask: 'How many?',
+    choices: [],
+    smaller: false,
+    help: null,
+    drawing: null,
+  },
+  solution: null,
+}
+
 const LIST = '/api/v1/actions/teacher_list'
 const CHOICE = '/api/v1/actions/teacher_choose'
 const child = { id: '019b0000-0000-7000-8000-00000000000a', alias: 'Léo' }
@@ -43,7 +60,7 @@ function open(options: { me?: unknown; chosen?: string; list?: Reply; keep?: Rep
       if (answer.ok) chosen = (JSON.parse(init?.body as string) as { teacher: string }).teacher
       return answer
     }
-    return Response.json({ statement: 'A problem.', status: 'ok' })
+    return Response.json({ ...PROBLEM, status: 'ok' })
   })
   vi.stubGlobal('fetch', fetch)
   render(<App locale="en" />)

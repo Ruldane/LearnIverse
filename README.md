@@ -60,7 +60,8 @@ This is the goal. The next section is the truth.
 | Private family spaces: the database itself refuses the rows of another family | ✅ Works |
 | A profile per child: the database refuses the work of a brother or a sister | ✅ Works, still empty |
 | An adult says how a lesson should start for each child, and only adults can read it | ✅ Works |
-| Two children get two different first maths problems, chosen from what the adult said | ✅ Works, three problems, no correction |
+| Two children get two different first maths problems, chosen from what the adult said | ✅ Works, three problems |
+| The child answers that problem one question at a time. Code judges a number or a choice, and a smaller question follows a difficulty | ✅ Works, no teacher has reviewed the questions |
 | A child chooses one of three written teachers, drawn like things of a pencil case | ✅ Works, one sentence each, no conversation |
 | A child compares unit fractions, gets paper strips after a difficulty or when they ask, stops and finds the lesson again | ✅ Works, eight questions, no teacher has reviewed them |
 | An adult reads what each child did in the lesson, as facts, and the child is told | ✅ Works, no level and no advice |

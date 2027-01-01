@@ -9,7 +9,7 @@ from learniverse.modules.safeguarding.public import Reason
 from learniverse.modules.teachers.public import ChosenTeachers
 from learniverse.modules.tutoring.public import SkillMemory
 from tests.fakes.chosen import SameTeacher
-from tests.fakes.lesson import NoDraft, OneAttemptList, OneSession
+from tests.fakes.lesson import NoDraft, OneAttemptList, OneProblemList, OneSession
 from tests.fakes.oidc import PUBLIC
 from tests.fakes.profiles import EveryProfile
 from tests.fakes.starts import SameStart
@@ -33,6 +33,7 @@ def fake_catalog(
         chosen or SameTeacher(),
         sessions,
         attempts,
+        OneProblemList(),
         accepted or NoDraft(),
         NoAlert(),
         SkillMemory(sessions, attempts),

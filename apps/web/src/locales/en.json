@@ -137,11 +137,31 @@
     "failed": "There was no clear answer. Here is who is chosen now. Try again if needed."
   },
   "activity": {
-    "title": "A first maths problem.",
+    "title": "One question at a time.",
     "checking": "Checking…",
     "unknown": "Your problem cannot be shown.",
-    "again": "Load the page again. If nothing changes, tell an adult.",
-    "detail": "Solve it on paper, in your own way. Nobody corrects it here yet."
+    "reload": "Load the page again. If nothing changes, tell an adult.",
+    "detail": "Use paper if you like, in your own way. Your answers are kept: stop when you want.",
+    "confirm": "This is my answer",
+    "sending": "Checking…",
+    "unsure": "I don’t know",
+    "numberFirst": "Write a whole number, with digits.",
+    "chooseFirst": "Choose one first.",
+    "result": {
+      "independent_correct": "Yes, that’s it.",
+      "assisted_correct": "Yes, that’s it, with the help.",
+      "incorrect": "Not this one.",
+      "not_observed": "That’s fine."
+    },
+    "smaller": "Here is a smaller question first.",
+    "back": "The question comes back, with help.",
+    "plates": "{plates} plates with one biscuit each, and {beside} left.",
+    "failed": "There was no clear answer. Here is where your problem is now.",
+    "done": "Finished. You found each answer.",
+    "doneDetail": "Now tell somebody how you did it, in your own way.",
+    "toSeeAgain": "That’s enough for this time. Here is one way to do it.",
+    "toSeeAgainDetail": "Do it again another day, or with somebody.",
+    "again": "Do it again"
   },
   "today": {
     "question": "What can you do here today?",

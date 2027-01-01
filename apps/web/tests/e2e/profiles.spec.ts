@@ -37,7 +37,11 @@ test.describe('the profiles of a family', { tag: '@up' }, () => {
     await who(page).getByRole('button', { name: 'Open Leo', exact: true }).press('Enter')
     await expect(who(page).getByText('Leo', { exact: true })).toBeVisible()
     await expect(page.getByText('Mia')).toHaveCount(0)
-    await expect(page.getByRole('textbox')).toHaveCount(0)
+    // The only field is the one of their own problem: nothing of the adult.
+    const problem = page.getByRole('region', { name: 'What can you do here today?' })
+    await expect(problem.getByRole('button').first()).toBeVisible()
+    const fields = await problem.getByRole('textbox').count()
+    await expect(page.getByRole('textbox')).toHaveCount(fields)
     expect((await reach(page, list)).status).toBe(403)
     expect((await reach(page, '/api/v1/me')).body.acting_as).toBe('learner')
 

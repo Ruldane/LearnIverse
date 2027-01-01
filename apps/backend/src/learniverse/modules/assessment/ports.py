@@ -5,7 +5,14 @@ from typing import Protocol
 from uuid import UUID
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.assessment.domain import Answers, Attempt, Explanation, GivenAnswer
+from learniverse.modules.assessment.domain import (
+    Answers,
+    Attempt,
+    Explanation,
+    GivenAnswer,
+    ProblemAnswer,
+    Run,
+)
 
 
 class Attempts(Protocol):
@@ -19,6 +26,18 @@ class Attempts(Protocol):
 
     async def explain(self, actor: Actor, session: UUID, turn: int, explanation: Explanation) -> None:
         """Once for each answer. The caller checks before that it has none."""
+        ...
+
+
+class ProblemAnswers(Protocol):
+    """Of the child who is learning. An answer is never changed."""
+
+    async def last_run(self, actor: Actor, problem: str) -> Run:
+        """The first run, empty, before any answer."""
+        ...
+
+    async def add(self, actor: Actor, answer: ProblemAnswer) -> bool:
+        """False when this question already has an answer: this one is not kept."""
         ...
 
 

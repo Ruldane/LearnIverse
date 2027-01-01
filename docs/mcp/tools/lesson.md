@@ -4,7 +4,8 @@ Code: `apps/backend/src/learniverse/modules/lessons/actions/`. Why it is built t
 [ADR 0014](../../adr/0014-the-server-applies-a-brief-without-showing-it.md) for the first problem,
 [ADR 0019](../../adr/0019-the-place-in-a-lesson-is-computed.md) for the lesson,
 [ADR 0020](../../adr/0020-help-that-was-asked-is-kept-with-the-lesson.md) for the help,
-[ADR 0021](../../adr/0021-what-a-child-says-is-kept-as-their-word.md) for what the child says.
+[ADR 0021](../../adr/0021-what-a-child-says-is-kept-as-their-word.md) for what the child says,
+[ADR 0054](../../adr/0054-a-problem-is-a-few-questions-that-code-judges.md) for the problem that is answered.
 
 ## `first_activity_get`, version 1
 
@@ -75,7 +76,34 @@ Refusals: the same four as [`profile_get`](profile.md), with `practice:use` for 
 `question_changed`, 409: this lesson does not wait for this answer or this request, read `lesson_get`. It is also the answer for the lesson of
 somebody else, and for one that an adult took back. `lesson_start` then gives another one.
 
+## `problem_get` and `problem_submit`, version 1
+
+The first maths problem, answered one question at a time. Code: `modules/tutoring/actions/`. Contracts: the file of each name in `contracts/actions/`.
+
+| | |
+|---|---|
+| Channels | `POST /api/v1/actions/<name>`, and the MCP tools of the same names. The [start page](../../design/start-page.md) uses them |
+| Scope | `practice:use` |
+| `problem_get` | `locale`, and `again`: `true` when the child wants to do it again. It counts only after the end, and nothing is kept before an answer |
+| `problem_submit` | `problem`, `run` and `turn` as given with the question, `answer`: a whole number, the `id` of a choice, or `unsure`. `locale`, `request_id` |
+| Effect, cost, consent | `problem_submit` keeps an answer. Costs nothing, sends nothing outside |
+
+Both give the same words: `state` and `last` as for a lesson, and `question`.
+
+| Field | Meaning |
+|---|---|
+| `statement`, `ask` | The story, then what to find in it. Word for word |
+| `choices` | Empty when the answer is a whole number. Otherwise the texts to show, in this order |
+| `smaller` | `true`: one part of the question before, after a difficulty. Then that question comes back |
+| `help`, `drawing` | When the question comes back. `drawing` is a fair share after one round: some plates with one biscuit each, and some beside |
+| `solution` | With `to_see_again` only. No field gives the right answer before |
+
+When it is `done`, ask the child to tell how they did it. Do not correct their words: a right number can be found in several ways.
+
+Refusals: as for a lesson. `invalid_input`, 422: a word for a number, or a number for a choice. It is not a mistake of the child, ask again.
+`question_changed`, 409: read `problem_get`. It also comes when an adult changed where a lesson starts, because the problem is then another one.
+
 ## Add a language
 
-Add `content/<language>.json` in the module, with the same names, then the language in `kernel/language.py`. A test compares the numbers
+Add `content/<language>.json` and `content/problems.<language>.json` in the module, with the same names, then the language in `kernel/language.py`. A test compares the numbers
 of each problem between languages. The contract gets a new value: record it.

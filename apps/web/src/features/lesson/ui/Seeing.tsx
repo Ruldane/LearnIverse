@@ -1,7 +1,7 @@
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Observed, Question } from '../api/lesson'
 import { Piece, Words } from './Pieces'
-import { Slip } from './Slip'
+import { Slip } from '../../../design/bench/Slip'
 
 interface Props {
   question: Question

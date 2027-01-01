@@ -1,6 +1,6 @@
 import { useI18n } from '../../../shared/i18n/I18n'
 import { EXPLANATIONS, type Explanation, type Question } from '../api/lesson'
-import { Slip } from './Slip'
+import { Slip } from '../../../design/bench/Slip'
 import { withNumbers } from './words'
 
 interface Props {

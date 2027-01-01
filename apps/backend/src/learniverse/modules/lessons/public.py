@@ -2,10 +2,16 @@
 
 from learniverse.modules.lessons.application.drafts import BadDraft, LessonDraft, checked
 from learniverse.modules.lessons.application.reading import DraftReading, ReadDraft
-from learniverse.modules.lessons.application.worksheets import AnswerKey, Worksheet, Worksheets
+from learniverse.modules.lessons.application.worksheets import (
+    AnswerKey,
+    Worksheet,
+    Worksheets,
+    first_in_maths,
+)
 from learniverse.modules.lessons.domain import (
     MOST_AGREED,
     MOST_PAGE_BYTES,
+    PROBLEMS,
     UNIT_FRACTIONS,
     UNIT_FRACTIONS_IN_PIZZAS,
     WRITTEN_PATHS,
@@ -13,7 +19,9 @@ from learniverse.modules.lessons.domain import (
     ActivityName,
     AgreedPage,
     AgreedText,
+    Ask,
     Asked,
+    ChoiceName,
     Decision,
     Draft,
     Fact,
@@ -26,6 +34,7 @@ from learniverse.modules.lessons.domain import (
     Part,
     Question,
     Scene,
+    Step,
     WrittenPath,
 )
 from learniverse.modules.lessons.ports import (
@@ -34,6 +43,7 @@ from learniverse.modules.lessons.ports import (
     DraftDesk,
     Drafts,
     Facts,
+    ProblemTexts,
     QuestionTexts,
     Statements,
 )
@@ -41,6 +51,7 @@ from learniverse.modules.lessons.ports import (
 __all__ = [
     "MOST_AGREED",
     "MOST_PAGE_BYTES",
+    "PROBLEMS",
     "UNIT_FRACTIONS",
     "UNIT_FRACTIONS_IN_PIZZAS",
     "WRITTEN_PATHS",
@@ -51,8 +62,10 @@ __all__ = [
     "AgreedPages",
     "AgreedText",
     "AnswerKey",
+    "Ask",
     "Asked",
     "BadDraft",
+    "ChoiceName",
     "Decision",
     "Draft",
     "DraftDesk",
@@ -68,13 +81,16 @@ __all__ = [
     "PageChanged",
     "PageSeen",
     "Part",
+    "ProblemTexts",
     "Question",
     "QuestionTexts",
     "ReadDraft",
     "Scene",
     "Statements",
+    "Step",
     "Worksheet",
     "Worksheets",
     "WrittenPath",
     "checked",
+    "first_in_maths",
 ]

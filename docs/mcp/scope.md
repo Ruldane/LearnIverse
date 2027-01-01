@@ -1,7 +1,7 @@
 # MCP scope
 
-State: the process `mcp` offers ten tools, [`profile_get`](tools/profile.md),
-[`first_activity_get`, `worksheet_get`, `lesson_start`, `lesson_get`, `hint_request`, `attempt_submit`, `explanation_submit`](tools/lesson.md),
+State: the process `mcp` offers twelve tools, [`profile_get`](tools/profile.md),
+[`first_activity_get`, `worksheet_get`, `lesson_start`, `lesson_get`, `hint_request`, `attempt_submit`, `explanation_submit`, `problem_get`, `problem_submit`](tools/lesson.md),
 [`teacher_list` and `teacher_choose`](tools/teacher.md), to an adult's own client.
 How to connect one: [connect](connect.md).
 Source: blueprint card [s08b](../../references/blueprint/v1/s08b.md).

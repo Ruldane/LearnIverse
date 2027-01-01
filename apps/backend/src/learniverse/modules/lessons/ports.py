@@ -10,6 +10,7 @@ from learniverse.modules.lessons.domain import (
     Accepted,
     ActivityName,
     AgreedPage,
+    Ask,
     Asked,
     Decision,
     Draft,
@@ -17,6 +18,7 @@ from learniverse.modules.lessons.domain import (
     Kept,
     PageSeen,
     Question,
+    Step,
 )
 
 
@@ -30,6 +32,20 @@ class QuestionTexts(Protocol):
     def of(self, question: Question, language: Language) -> str:
         """The question in words. Never the answer."""
         ...
+
+
+class ProblemTexts(Protocol):
+    """A problem in words. Only `solution` gives an answer."""
+
+    def story(self, step: Step, language: Language) -> str: ...
+
+    def ask(self, ask: Ask, language: Language) -> str: ...
+
+    def choice(self, choice: str, language: Language) -> str: ...
+
+    def help(self, step: Step, language: Language) -> str: ...
+
+    def solution(self, step: Step, language: Language) -> str: ...
 
 
 class Facts(Protocol):

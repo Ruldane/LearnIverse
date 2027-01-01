@@ -10,10 +10,12 @@ from learniverse.modules.assessment.domain import (
     GivenAnswer,
     Memory,
     Observation,
+    ProblemAnswer,
+    Run,
     observe,
     remembered,
 )
-from learniverse.modules.assessment.ports import Attempts, GivenAnswers
+from learniverse.modules.assessment.ports import Attempts, GivenAnswers, ProblemAnswers
 
 __all__ = [
     "WAITS",
@@ -27,6 +29,9 @@ __all__ = [
     "GivenAnswers",
     "Memory",
     "Observation",
+    "ProblemAnswer",
+    "ProblemAnswers",
+    "Run",
     "observe",
     "remembered",
 ]

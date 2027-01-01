@@ -42,6 +42,7 @@ this computer. Copy it without showing it:
 | `tutor.sessions.*` | Find a lesson again: which one, its version, start, end. Show the last five to the adults of the family | With the profile |
 | `assessment.attempts.*` | Choose the next question: the question, the answer from a closed list, with help or not, what was observed, sent by an assistant or not, time. Show them to the adults of the family, and the child is told. No text of the child | With the profile |
 | `assessment.explanations.*` | Answer what the child says about a wrong answer, one of four words, and show it to the adults of the family as their word. The child is told | With the profile |
+| `assessment.problem_answers.*` | Find the next question of a problem: its name, the run, the question, a number or a word of the list, with help or not, what was observed, sent by an assistant or not, time. No adult reads them yet, and the child is told that they are kept. No text of the child | With the profile |
 | `content.documents.*` | Read later what the adult sent for this child: the file, its type, its size, a digest, the date. Not the name of the file, nor the place or the device of a photo. See [documents](documents.md) | When an adult erases it, or with the profile |
 | `content.lesson_drafts.*` | Keep what a model proposed for this child until an adult reads it: the lesson, the language, two choices from closed lists, the model, the rules, two dates, and if an adult accepted it. Not which adult. No word of an adult or of a child, except what a model took from a page | With the profile |
 | `content.page_agreements.*` | Send a page to a provider only as an adult agreed: the words, the recipient, who agreed, two dates. Shown to the adults of the family, without who agreed | With the document or the profile. Who agreed, with the account |
@@ -59,7 +60,7 @@ this computer. Copy it without showing it:
 | Browser | Two random cookies, out of reach of scripts. The ID token passes once in an address at sign-out |
 | API log | The kind of a failure. No access log, because an address can hold a one-time code |
 | Keycloak log | No sign-in event: a person can type a password in the field of the name |
-| Application connected by an adult | What its actions read: today the nickname of the child who is open, the text of their first problem, the teacher that they chose, and in their last lesson the question and whether the last answer was right. It may send it to its own provider |
+| Application connected by an adult | What its actions read: today the nickname of the child who is open, the text of their first problem and what was observed in it, the teacher that they chose, and in their last lesson the question and whether the last answer was right. It may send it to its own provider |
 | E-mail to the owner, when a mail account is given | That a child asked for help, when, and a reference. Not who, not why |
 | Outside this computer | Nothing else |
 

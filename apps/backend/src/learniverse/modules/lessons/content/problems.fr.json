@@ -1,0 +1,42 @@
+{
+  "stories": {
+    "biscuits": "Quatre personnes partagent 12 biscuits en parts égales.",
+    "chocolate": "Une recette pour 4 personnes utilise 100 g de chocolat. Tu cuisines pour 6 personnes.",
+    "flour": "Une recette pour 4 personnes utilise 300 g de farine. Tu as 675 g de farine.",
+    "flour_and_fruit": "La recette pour 4 personnes utilise toujours 300 g de farine. Chaque personne reçoit aussi 50 g de fruits. Tu as 675 g de farine et 360 g de fruits."
+  },
+  "asks": {
+    "share": "Combien de biscuits reçoit une personne ?",
+    "first_round": "Donne un biscuit à chaque personne. Combien de biscuits reste-t-il ?",
+    "calculation": "Quel calcul donne la part d’une personne ?",
+    "six_people": "Combien de grammes de chocolat pour 6 personnes ?",
+    "chocolate_for_one": "Combien de grammes de chocolat pour une personne ?",
+    "portions": "Pour combien de personnes peux-tu cuisiner ?",
+    "flour_for_one": "Combien de grammes de farine pour une personne ?",
+    "portions_with_fruit": "Pour combien de personnes peux-tu cuisiner, avec la farine et les fruits ?",
+    "what_stops": "Qu’est-ce qui t’empêche de cuisiner pour une personne de plus ?"
+  },
+  "choices": {
+    "divide": "12 ÷ 4",
+    "subtract": "12 − 4",
+    "multiply": "12 × 4",
+    "flour": "Il n’y a pas assez de farine",
+    "fruit": "Il n’y a pas assez de fruits"
+  },
+  "help": {
+    "share": "Après un tour, il reste 8 biscuits. Donne encore un biscuit à chaque personne, tour après tour, jusqu’à ce qu’il n’en reste plus.",
+    "calculation": "Les biscuits sont mis en groupes égaux, un pour chaque personne. Quel calcul fait des groupes égaux ?",
+    "six_people": "Il faut 25 g pour une personne. Compte la même chose pour chacune des 6 personnes.",
+    "portions": "Il faut 75 g de farine pour une personne. Combien de fois peux-tu les prendre dans ta farine ?",
+    "portions_with_fruit": "Compte avec la farine seule, puis avec les fruits seuls. Chaque personne a besoin des deux.",
+    "what_stops": "La farine suffit pour 9 personnes. Les fruits suffisent pour 7."
+  },
+  "solutions": {
+    "share": "12 ÷ 4 = 3. Chaque personne reçoit 3 biscuits.",
+    "calculation": "12 ÷ 4. Les 12 biscuits sont mis en 4 groupes égaux.",
+    "six_people": "100 ÷ 4 = 25, donc 25 g pour une personne. 25 × 6 = 150, donc 150 g pour 6 personnes.",
+    "portions": "300 ÷ 4 = 75, donc 75 g pour une personne. 675 ÷ 75 = 9, donc 9 personnes.",
+    "portions_with_fruit": "La farine suffit pour 9 personnes. Pour les fruits, 7 × 50 = 350 et 8 × 50 = 400, c’est trop. Donc 7 personnes.",
+    "what_stops": "Ce sont les fruits : ils suffisent pour 7 personnes, et la farine pour 9."
+  }
+}

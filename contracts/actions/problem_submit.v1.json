@@ -1,0 +1,284 @@
+{
+  "name": "problem_submit",
+  "version": 1,
+  "summary": "Send what the child of this session answered to the question of their maths problem.",
+  "input_schema": {
+    "additionalProperties": false,
+    "description": "What the child said, and to which question. Never whether it is right.",
+    "properties": {
+      "request_id": {
+        "description": "A new random UUID for each new wish. The same one only to send the same request again.",
+        "format": "uuid",
+        "title": "Request Id",
+        "type": "string"
+      },
+      "problem": {
+        "description": "As given by `problem_get`.",
+        "enum": [
+          "biscuits",
+          "chocolate",
+          "flour"
+        ],
+        "title": "Problem",
+        "type": "string"
+      },
+      "run": {
+        "description": "As given with the question.",
+        "maximum": 32767,
+        "minimum": 1,
+        "title": "Run",
+        "type": "integer"
+      },
+      "turn": {
+        "description": "As given with the question.",
+        "maximum": 20,
+        "minimum": 1,
+        "title": "Turn",
+        "type": "integer"
+      },
+      "answer": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "enum": [
+              "divide",
+              "subtract",
+              "multiply",
+              "flour",
+              "fruit"
+            ],
+            "type": "string"
+          },
+          {
+            "const": "unsure",
+            "type": "string"
+          }
+        ],
+        "description": "What the child said, not your own answer: a whole number, the `id` of a choice, or `unsure`.",
+        "title": "Answer"
+      },
+      "locale": {
+        "description": "Language of the next question.",
+        "enum": [
+          "en",
+          "fr"
+        ],
+        "title": "Locale",
+        "type": "string"
+      }
+    },
+    "required": [
+      "request_id",
+      "problem",
+      "run",
+      "turn",
+      "answer",
+      "locale"
+    ],
+    "title": "ProblemSubmitInput",
+    "type": "object"
+  },
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "Where the child is in their problem. The same words as the page.",
+    "properties": {
+      "problem": {
+        "description": "Send it back with the answer. Do not tell it to the child.",
+        "enum": [
+          "biscuits",
+          "chocolate",
+          "flour"
+        ],
+        "title": "Problem",
+        "type": "string"
+      },
+      "run": {
+        "description": "Send it back with the answer. The problem can be done again.",
+        "title": "Run",
+        "type": "integer"
+      },
+      "turn": {
+        "description": "Number of the answer that is expected.",
+        "title": "Turn",
+        "type": "integer"
+      },
+      "state": {
+        "description": "`done`: each question was found. `to_see_again`: the problem ended before that.",
+        "enum": [
+          "asking",
+          "done",
+          "to_see_again"
+        ],
+        "title": "State",
+        "type": "string"
+      },
+      "last": {
+        "anyOf": [
+          {
+            "enum": [
+              "independent_correct",
+              "assisted_correct",
+              "incorrect",
+              "not_observed"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "What was observed in the last answer. `not_observed`: the child did not know.",
+        "title": "Last"
+      },
+      "question": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "description": "One thing to find. It never says which answer is right.",
+            "properties": {
+              "statement": {
+                "description": "The story with its numbers. Give it to the child word for word.",
+                "title": "Statement",
+                "type": "string"
+              },
+              "ask": {
+                "description": "What to find in it now, word for word.",
+                "title": "Ask",
+                "type": "string"
+              },
+              "choices": {
+                "description": "Empty: the answer is a whole number.",
+                "items": {
+                  "additionalProperties": false,
+                  "description": "One possible answer. Nothing says whether it is right.",
+                  "properties": {
+                    "id": {
+                      "description": "What to send when the child says this one.",
+                      "enum": [
+                        "divide",
+                        "subtract",
+                        "multiply",
+                        "flour",
+                        "fruit"
+                      ],
+                      "title": "Id",
+                      "type": "string"
+                    },
+                    "text": {
+                      "description": "What to show or read to the child, word for word.",
+                      "title": "Text",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ],
+                  "title": "ProblemChoice",
+                  "type": "object"
+                },
+                "title": "Choices",
+                "type": "array"
+              },
+              "smaller": {
+                "description": "`true`: one part of the question before, after a difficulty with it.",
+                "title": "Smaller",
+                "type": "boolean"
+              },
+              "help": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Word for word, when the question comes back. Otherwise none.",
+                "title": "Help"
+              },
+              "drawing": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "description": "A fair share after one round.",
+                    "properties": {
+                      "plates": {
+                        "description": "Number of plates, each one with one biscuit on it.",
+                        "title": "Plates",
+                        "type": "integer"
+                      },
+                      "beside": {
+                        "description": "Number of biscuits that are left beside them.",
+                        "title": "Beside",
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "plates",
+                      "beside"
+                    ],
+                    "title": "DrawnPlates",
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "What to draw with the help, when there is something."
+              }
+            },
+            "required": [
+              "statement",
+              "ask",
+              "choices",
+              "smaller",
+              "help",
+              "drawing"
+            ],
+            "title": "ProblemQuestion",
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "None when the problem has ended."
+      },
+      "solution": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "With `to_see_again` only: one way to solve it, for the child, word for word.",
+        "title": "Solution"
+      }
+    },
+    "required": [
+      "problem",
+      "run",
+      "turn",
+      "state",
+      "last",
+      "question",
+      "solution"
+    ],
+    "title": "ProblemState",
+    "type": "object"
+  },
+  "required_scopes": [
+    "practice:use"
+  ],
+  "risk": "write",
+  "consent_purposes": [],
+  "cost_class": "free",
+  "supports_async": false,
+  "audit_kind": "none",
+  "agent_callable": true
+}

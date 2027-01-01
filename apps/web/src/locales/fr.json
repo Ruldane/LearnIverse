@@ -137,11 +137,31 @@
     "failed": "Il n’y a pas eu de réponse claire. Voici qui est choisi maintenant. Réessaie si besoin."
   },
   "activity": {
-    "title": "Un premier problème de maths.",
+    "title": "Une question à la fois.",
     "checking": "Vérification…",
     "unknown": "Ton problème ne peut pas être affiché.",
-    "again": "Recharge la page. Si rien ne change, préviens un adulte.",
-    "detail": "Résous-le sur papier, à ta façon. Personne ne le corrige encore ici."
+    "reload": "Recharge la page. Si rien ne change, préviens un adulte.",
+    "detail": "Prends une feuille si tu veux, et fais à ta façon. Tes réponses sont gardées : arrête-toi quand tu veux.",
+    "confirm": "C’est ma réponse",
+    "sending": "Vérification…",
+    "unsure": "Je ne sais pas",
+    "numberFirst": "Écris un nombre entier, avec des chiffres.",
+    "chooseFirst": "Choisis d’abord.",
+    "result": {
+      "independent_correct": "Oui, c’est ça.",
+      "assisted_correct": "Oui, c’est ça, avec l’aide.",
+      "incorrect": "Ce n’est pas ça.",
+      "not_observed": "Ce n’est pas grave."
+    },
+    "smaller": "Voici d’abord une question plus petite.",
+    "back": "La question revient, avec de l’aide.",
+    "plates": "{plates} assiettes avec un biscuit chacune, et {beside} biscuits qui restent.",
+    "failed": "Il n’y a pas eu de réponse claire. Voici où en est ton problème maintenant.",
+    "done": "Terminé. Tu as trouvé chaque réponse.",
+    "doneDetail": "Maintenant, raconte à quelqu’un comment tu as fait, à ta façon.",
+    "toSeeAgain": "Ça suffit pour cette fois. Voici une façon de faire.",
+    "toSeeAgainDetail": "Refais-le un autre jour, ou avec quelqu’un.",
+    "again": "Recommencer"
   },
   "today": {
     "question": "Que peut-on faire ici aujourd’hui ?",

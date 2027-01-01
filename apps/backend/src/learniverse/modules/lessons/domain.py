@@ -71,6 +71,58 @@ WRITTEN_PATHS: Mapping[str, tuple[Part, ...]] = {
 }
 
 
+# A word that a child can choose, in place of a number.
+ChoiceName = Literal["divide", "subtract", "multiply", "flour", "fruit"]
+
+
+@dataclass(frozen=True)
+class Ask:
+    """One thing to find. `right` never leaves the server before the end."""
+
+    # Kept with each answer: another question needs another name.
+    name: str
+    right: int | ChoiceName
+    choices: tuple[ChoiceName, ...] = ()
+
+
+@dataclass(frozen=True)
+class Plates:
+    """A fair share after one round: one thing on each plate, and what is left."""
+
+    plates: int
+    beside: int
+
+
+@dataclass(frozen=True)
+class Step:
+    """`smaller` comes after a difficulty, once: its answer shows where the difficulty is."""
+
+    story: str
+    ask: Ask
+    smaller: Ask | None = None
+    # Comes with the help.
+    drawing: Plates | None = None
+
+
+_SIX_PEOPLE = Step("chocolate", Ask("six_people", 150), Ask("chocolate_for_one", 25))
+# The name is kept with each answer: a problem with other steps needs another name.
+PROBLEMS: Mapping[ActivityName, tuple[Step, ...]] = {
+    # From a gesture to its calculation, then the same idea with grams.
+    "biscuits": (
+        Step("biscuits", Ask("share", 3), Ask("first_round", 8), Plates(4, 8)),
+        Step("biscuits", Ask("calculation", "divide", ("subtract", "divide", "multiply"))),
+        _SIX_PEOPLE,
+    ),
+    "chocolate": (_SIX_PEOPLE,),
+    # Then a second ingredient, and which of the two decides.
+    "flour": (
+        Step("flour", Ask("portions", 9), Ask("flour_for_one", 75)),
+        Step("flour_and_fruit", Ask("portions_with_fruit", 7)),
+        Step("flour_and_fruit", Ask("what_stops", "fruit", ("flour", "fruit"))),
+    ),
+}
+
+
 @dataclass(frozen=True)
 class Fact:
     """Something true that an explanation can rest on. `name` never changes: a lesson keeps it."""

@@ -30,6 +30,8 @@ async function readAboutLeo(client: Client) {
     'hint_request',
     'lesson_get',
     'lesson_start',
+    'problem_get',
+    'problem_submit',
     'profile_get',
     'teacher_choose',
     'teacher_list',

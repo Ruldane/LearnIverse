@@ -51,7 +51,11 @@ was rejected: it hides the problem. The characters are things of a pencil case, 
 | Teacher, for an adult | "Each child chooses." |
 | Choice without a clear answer | One sentence with a red line, and who is chosen now |
 | Teachers out of reach | "Your teachers cannot be shown." in red. The problem stays |
-| First problem, for a child | "A first maths problem." in pen, then the problem in large print, and where to solve it. Never why this one |
+| First problem, for a child | "One question at a time." in pen. On a slip of paper, what happened to the answer before, then the story in large print and the help when it comes. Under it, what to find, one field or a few choices, "This is my answer" and "I don't know". Never why this problem |
+| Not a whole number, or nothing chosen | One sentence with a red line. What was written stays in the field. It is no mistake, and nothing leaves |
+| A fair share, after a difficulty | Four plates with one biscuit each, and eight biscuits under them. The sentence above says the same |
+| End of the problem | "Finished. You found each answer." and the invitation to tell somebody how. Or "That's enough for this time." and one way to do it. Then "Do it again" |
+| Problem without a clear answer | One sentence with a red line, and the question where the problem is now |
 | Lesson, for a child | "A lesson on fractions." and the link to the [lesson page](lesson.md) |
 | Lesson, for an adult | "A lesson waits in each profile.", what it does, and that no teacher has reviewed it |
 | Worksheet, for a child | "One worksheet on fractions.", what to take, and the link to the [worksheet](worksheet.md) |

@@ -4,6 +4,7 @@ from learniverse.modules.tutoring.application import (
     LessonRecord,
     LessonRecords,
     PractisedSkill,
+    Problems,
     SkillMemory,
     Starts,
 )
@@ -16,6 +17,7 @@ __all__ = [
     "PastSession",
     "PastSessions",
     "PractisedSkill",
+    "Problems",
     "Session",
     "Sessions",
     "SkillMemory",

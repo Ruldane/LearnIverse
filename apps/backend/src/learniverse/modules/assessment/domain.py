@@ -13,7 +13,7 @@ Observation = Literal["independent_correct", "assisted_correct", "incorrect", "n
 Explanation = Literal["bigger_number", "guess", "slip", "other"]
 
 
-def observe(answer: Answer, right: Answer, *, helped: bool) -> Observation:
+def observe(answer: int | str, right: int | str, *, helped: bool) -> Observation:
     if answer == "unsure":
         # Saying "I don't know" is not a mistake.
         return "not_observed"
@@ -59,6 +59,28 @@ class GivenAnswer:
     explanation: Explanation | None
     # The answer, or what was said about it, came from an application.
     by_assistant: bool
+
+
+@dataclass(frozen=True)
+class ProblemAnswer:
+    """One answer to a problem: a number, or a word of its list. Never a text of the child."""
+
+    problem: str
+    # A problem can be done again: each time is another run.
+    run: int
+    turn: int
+    question: str
+    helped: bool
+    answer: int | str
+    observation: Observation
+
+
+@dataclass(frozen=True)
+class Run:
+    """What was observed in one run of a problem, in the order of the answers."""
+
+    number: int
+    observed: Sequence[Observation] = ()
 
 
 @dataclass(frozen=True)

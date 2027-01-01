@@ -4,7 +4,8 @@ from learniverse.actions.catalog import Catalog
 from learniverse.adapters.postgres.transactions import Transactions
 from learniverse.modules.assessment.adapters.attempts import PostgresAttempts
 from learniverse.modules.assessment.adapters.given_answers import PostgresGivenAnswers
-from learniverse.modules.assessment.public import Attempts
+from learniverse.modules.assessment.adapters.problem_answers import PostgresProblemAnswers
+from learniverse.modules.assessment.public import Attempts, ProblemAnswers
 from learniverse.modules.learners.actions.profile_get import profile_get
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
 from learniverse.modules.learners.adapters.starting_paces import PostgresStartingPaces
@@ -12,6 +13,7 @@ from learniverse.modules.learners.public import Profiles, StartingPaces
 from learniverse.modules.lessons.actions.first_activity_get import first_activity_get
 from learniverse.modules.lessons.actions.worksheet_get import worksheet_get
 from learniverse.modules.lessons.adapters.accepted import PostgresAcceptedLessons
+from learniverse.modules.lessons.adapters.problems import WrittenProblems
 from learniverse.modules.lessons.adapters.questions import WrittenQuestions
 from learniverse.modules.lessons.adapters.statements import WrittenStatements
 from learniverse.modules.lessons.adapters.worksheets import WrittenWorksheets
@@ -29,9 +31,11 @@ from learniverse.modules.tutoring.actions.explanation_submit import explanation_
 from learniverse.modules.tutoring.actions.hint_request import hint_request
 from learniverse.modules.tutoring.actions.lesson_get import lesson_get
 from learniverse.modules.tutoring.actions.lesson_start import lesson_start
+from learniverse.modules.tutoring.actions.problem_get import problem_get
+from learniverse.modules.tutoring.actions.problem_submit import problem_submit
 from learniverse.modules.tutoring.adapters.past_sessions import PostgresPastSessions
 from learniverse.modules.tutoring.adapters.sessions import PostgresSessions
-from learniverse.modules.tutoring.public import Sessions, SkillMemory, Starts
+from learniverse.modules.tutoring.public import Problems, Sessions, SkillMemory, Starts
 
 
 def postgres_catalog(begin: Transactions, public_url: str) -> Catalog:
@@ -41,6 +45,7 @@ def postgres_catalog(begin: Transactions, public_url: str) -> Catalog:
         PostgresChosenTeachers(begin),
         PostgresSessions(begin),
         PostgresAttempts(begin),
+        PostgresProblemAnswers(begin),
         PostgresAcceptedLessons(begin),
         PostgresAlerts(begin),
         SkillMemory(PostgresPastSessions(begin), PostgresGivenAnswers(begin)),
@@ -54,12 +59,14 @@ def create_catalog(
     chosen: ChosenTeachers,
     sessions: Sessions,
     attempts: Attempts,
+    problem_answers: ProblemAnswers,
     accepted: AcceptedLessons,
     alerts: Alerts,
     memory: SkillMemory,
     public_url: str,
 ) -> Catalog:
     questions = WrittenQuestions()
+    problems, problem_texts = Problems(paces, problem_answers), WrittenProblems()
     return Catalog(
         [
             profile_get(profiles),
@@ -73,5 +80,7 @@ def create_catalog(
             hint_request(sessions, attempts, accepted, questions),
             attempt_submit(sessions, attempts, accepted, questions, memory),
             explanation_submit(sessions, attempts, accepted, questions),
+            problem_get(problems, problem_texts),
+            problem_submit(problems, problem_answers, problem_texts),
         ]
     )

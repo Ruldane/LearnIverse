@@ -1,7 +1,7 @@
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Presentation } from '../api/lesson'
 import { Piece, Words } from './Pieces'
-import { Slip } from './Slip'
+import { Slip } from '../../../design/bench/Slip'
 
 interface Props {
   words: Presentation

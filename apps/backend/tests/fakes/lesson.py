@@ -6,7 +6,14 @@ from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.assessment.public import Answers, Attempt, Explanation, GivenAnswer
+from learniverse.modules.assessment.public import (
+    Answers,
+    Attempt,
+    Explanation,
+    GivenAnswer,
+    ProblemAnswer,
+    Run,
+)
 from learniverse.modules.lessons.public import Accepted
 from learniverse.modules.tutoring.public import EndedSession, PastSession, Session
 
@@ -68,6 +75,20 @@ class OneAttemptList:
             given = GivenAnswer(one.first, one.second, one.helped, one.answer, one.observation, None, False)
             found.setdefault(one.session, []).append(given)
         return {session: found.get(session, []) for session in sessions}
+
+
+class OneProblemList:
+    def __init__(self) -> None:
+        self.kept: list[ProblemAnswer] = []
+
+    async def last_run(self, actor: Actor, problem: str) -> Run:
+        mine = [one for one in self.kept if one.problem == problem]
+        last = max((one.run for one in mine), default=1)
+        return Run(last, [one.observation for one in mine if one.run == last])
+
+    async def add(self, actor: Actor, answer: ProblemAnswer) -> bool:
+        self.kept.append(answer)
+        return True
 
 
 class NoDraft:

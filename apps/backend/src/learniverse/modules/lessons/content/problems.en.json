@@ -1,0 +1,42 @@
+{
+  "stories": {
+    "biscuits": "Four people share 12 biscuits equally.",
+    "chocolate": "A recipe for 4 people uses 100 g of chocolate. You cook for 6 people.",
+    "flour": "A recipe for 4 people uses 300 g of flour. You have 675 g of flour.",
+    "flour_and_fruit": "The recipe for 4 people still uses 300 g of flour. Each person also gets 50 g of fruit. You have 675 g of flour and 360 g of fruit."
+  },
+  "asks": {
+    "share": "How many biscuits does one person get?",
+    "first_round": "Give one biscuit to each person. How many biscuits are left?",
+    "calculation": "Which calculation gives the share of one person?",
+    "six_people": "How many grams of chocolate for 6 people?",
+    "chocolate_for_one": "How many grams of chocolate for one person?",
+    "portions": "For how many people can you cook?",
+    "flour_for_one": "How many grams of flour for one person?",
+    "portions_with_fruit": "For how many people can you cook, with the flour and the fruit?",
+    "what_stops": "What stops you from cooking for one more person?"
+  },
+  "choices": {
+    "divide": "12 ÷ 4",
+    "subtract": "12 − 4",
+    "multiply": "12 × 4",
+    "flour": "There is not enough flour",
+    "fruit": "There is not enough fruit"
+  },
+  "help": {
+    "share": "After one round, 8 biscuits are left. Give one more to each person, round after round, until none is left.",
+    "calculation": "The biscuits are put in equal groups, one for each person. Which calculation makes equal groups?",
+    "six_people": "One person needs 25 g. Count the same for each of the 6 people.",
+    "portions": "One person needs 75 g of flour. How many times can you take it from your flour?",
+    "portions_with_fruit": "Count with the flour alone, then with the fruit alone. Each person needs both.",
+    "what_stops": "The flour is enough for 9 people. The fruit is enough for 7."
+  },
+  "solutions": {
+    "share": "12 ÷ 4 = 3. Each person gets 3 biscuits.",
+    "calculation": "12 ÷ 4. The 12 biscuits are put in 4 equal groups.",
+    "six_people": "100 ÷ 4 = 25, so 25 g for one person. 25 × 6 = 150, so 150 g for 6 people.",
+    "portions": "300 ÷ 4 = 75, so 75 g for one person. 675 ÷ 75 = 9, so 9 people.",
+    "portions_with_fruit": "The flour is enough for 9 people. For the fruit, 7 × 50 = 350 and 8 × 50 = 400, which is too much. So 7 people.",
+    "what_stops": "The fruit stops you: it is enough for 7 people, and the flour for 9."
+  }
+}

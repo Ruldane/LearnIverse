@@ -4,7 +4,7 @@ import { useI18n } from '../../../shared/i18n/I18n'
 import type { Lesson as At } from '../api/lesson'
 import { useLesson } from '../model/useLesson'
 import { Seeing } from './Seeing'
-import { Slip } from './Slip'
+import { Slip } from '../../../design/bench/Slip'
 import { Turn } from './Turn'
 
 /** For a child. The server judges: this only draws what it says. The tip is shown with the strips, never before. */

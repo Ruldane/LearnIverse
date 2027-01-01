@@ -42,7 +42,7 @@ test(
     await expect(brief.getByLabel('Last day, if there is one')).toHaveValue(tomorrow())
     await who(page).getByRole('button', { name: 'Open Ugo', exact: true }).click()
     const sheet = page.getByRole('region', { name: 'What can you do here today?' })
-    await expect(sheet.getByText(/on paper/)).toBeVisible()
+    await expect(sheet.getByText(/Use paper/)).toBeVisible()
     await expect(sheet).not.toContainText('675')
   },
 )
