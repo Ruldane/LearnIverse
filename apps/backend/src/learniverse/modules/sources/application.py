@@ -18,6 +18,9 @@ class Sources:
     def __init__(self, registry: Registry) -> None:
         self._registry = registry
 
+    def all(self) -> list[Source]:
+        return self._registry.all()
+
     def on(self, day: date) -> list[SourceOnADay]:
         return [
             SourceOnADay(**vars(source), state=state(source, day), allowed=allowed(source))

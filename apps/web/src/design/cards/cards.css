@@ -1,0 +1,91 @@
+/* A box of index cards on the mat. The tab carries the grade, in the words of its school system. */
+.programs .about {
+  max-width: 46rem;
+  margin-block: 1rem;
+}
+
+.at-home {
+  max-width: 46rem;
+  margin-block: 1.75rem 1.25rem;
+}
+
+.territory {
+  margin-top: 2.25rem;
+}
+
+.grade-card {
+  --edge: var(--ink);
+
+  max-width: 46rem;
+  margin-top: 3.5rem;
+  padding: 1.25rem clamp(1rem, 3vw, 1.75rem);
+  position: relative;
+  border-top: 4px solid var(--edge);
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(35 48 107 / 25%);
+}
+
+h2 + .grade-card {
+  margin-top: 2.75rem;
+}
+
+/* Close is not the same as asked for. The sentence says it, the edge only repeats it. */
+.grade-card.related {
+  border-top-style: dashed;
+}
+
+.grade-card h3 {
+  position: absolute;
+  bottom: 100%;
+  inset-inline-start: 0;
+  margin: 0;
+  padding: 0.125rem 1.25rem 0;
+  border-start-start-radius: 0.5rem;
+  border-start-end-radius: 0.5rem;
+  background: var(--paper);
+  color: var(--red);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.grade-card .checked {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.grade-card dl {
+  display: grid;
+  margin: 1rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+  gap: 0.25rem 1.25rem;
+}
+
+.grade-card dt {
+  color: var(--ink-soft);
+}
+
+.grade-card dd {
+  min-width: 0;
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+@media (width >= 40rem) {
+  .grade-card dl {
+    grid-template-columns: max-content 1fr;
+  }
+}
+
+.programs main a {
+  color: var(--pen);
+}
+
+.silent {
+  max-width: 46rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem clamp(1rem, 3vw, 1.75rem);
+  border: 2px dashed var(--ink-soft);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}

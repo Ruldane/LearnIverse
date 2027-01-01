@@ -268,7 +268,7 @@
     "question": "Qu’est-ce qui vient ensuite, dans cet ordre ?",
     "empty": "pas encore écrit",
     "steps": {
-      "read": "Lire le texte d’une page gardée"
+      "program": "Choisir le programme scolaire que suit un enfant"
     }
   }
 }

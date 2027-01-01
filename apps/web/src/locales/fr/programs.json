@@ -1,0 +1,52 @@
+{
+  "title": "Ce que l’école demande",
+  "about": "La première leçon fait comparer deux fractions unitaires, comme 1/3 et 1/6. Voici où des textes officiels en parlent.",
+  "grades": "Chaque classe est écrite comme dans son propre système scolaire. Une classe d’ici n’est pas égale à une classe de là-bas.",
+  "home": {
+    "title": "Ce que vous pouvez voir à la maison",
+    "detail": "Votre enfant prend deux bandes de même longueur, coupe l’une en 3 et l’autre en 6, montre le morceau le plus long, et dit pourquoi il est plus long."
+  },
+  "territories": {
+    "FR": "France",
+    "GB-ENG": "Angleterre",
+    "CA-BC": "Colombie-Britannique, Canada",
+    "US-CA": "Californie, États-Unis"
+  },
+  "relation": {
+    "exact": "Demande cela.",
+    "broader": "Demande cela, et davantage.",
+    "narrower": "Demande une partie de cela.",
+    "related": "Proche, mais ne demande pas cela."
+  },
+  "label": {
+    "found": "Trouvé, mais aucun enseignant ne l’a encore vérifié.",
+    "verified": "Vérifié par une personne nommée et qualifiée.",
+    "to_look_at_again": "À vérifier de nouveau : le texte ou sa vérification n’est plus à jour."
+  },
+  "text": "Texte",
+  "from": "Publié par",
+  "where": "Où",
+  "read": "Ouvert le",
+  "kind": {
+    "program": "Programme officiel",
+    "guidance": "Guide officiel. Il explique le programme et ne le remplace pas."
+  },
+  "page": ", page {page} du fichier",
+  "notRead": "Nous n’avons pas pu ouvrir ce texte, donc nous n’en disons rien :",
+  "nothing": "Les textes que nous y avons lus n’en parlent pas.",
+  "checking": "Vérification…",
+  "closed": {
+    "signedOut": "Il faut d’abord se connecter.",
+    "learner": "C’est pour un adulte.",
+    "unknown": "Ces textes ne peuvent pas être affichés.",
+    "detail": "Il faut revenir à la feuille de départ."
+  },
+  "door": {
+    "question": "Que demande l’école ?",
+    "adult": "Voyez ce que des textes officiels disent de cette leçon.",
+    "adultDetail": "La France, l’Angleterre et la Colombie-Britannique pour commencer. Aucun enseignant ne l’a encore vérifié.",
+    "learner": "C’est pour un adulte.",
+    "learnerDetail": "Tu n’en as pas besoin pour apprendre.",
+    "open": "Voir les textes"
+  }
+}

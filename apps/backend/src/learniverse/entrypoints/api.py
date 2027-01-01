@@ -16,6 +16,8 @@ from learniverse.adapters.postgres.readiness import schema_is_ready
 from learniverse.adapters.postgres.transactions import Transactions
 from learniverse.bootstrap.catalog import postgres_catalog
 from learniverse.modules.assessment.adapters.given_answers import PostgresGivenAnswers
+from learniverse.modules.curriculum.adapters.written import WrittenPassages
+from learniverse.modules.curriculum.public import Programs
 from learniverse.modules.exports.adapters.files import PostgresFiles
 from learniverse.modules.exports.adapters.renderer import HttpRenderer
 from learniverse.modules.exports.public import Exports, Renderer
@@ -48,6 +50,7 @@ from learniverse.transports.http import (
     lessons,
     me,
     profiles,
+    programs,
     readings,
     sources,
     worksheets,
@@ -93,7 +96,9 @@ def build(
     business.include_router(lessons.create_router(sign_in, children, records))
     exports = Exports(PostgresFiles(begin), renderer)
     business.include_router(worksheets.create_router(sign_in, Worksheets(WrittenWorksheets()), exports))
-    business.include_router(sources.create_router(sign_in, Sources(WrittenSources())))
+    registry = Sources(WrittenSources())
+    business.include_router(sources.create_router(sign_in, registry))
+    business.include_router(programs.create_router(sign_in, Programs(WrittenPassages(), registry)))
     business.include_router(assistant.create_router(sign_in, children, PostgresAssistants(begin)))
     dispatcher = Dispatcher(
         postgres_catalog(begin, oidc.public_url), PostgresRefusals(begin), PostgresReceipts(begin)

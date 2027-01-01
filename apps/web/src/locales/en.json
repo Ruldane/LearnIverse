@@ -268,7 +268,7 @@
     "question": "What comes next, in this order?",
     "empty": "not written yet",
     "steps": {
-      "read": "Read the text of a page that you kept"
+      "program": "Choose the school program that a child follows"
     }
   }
 }

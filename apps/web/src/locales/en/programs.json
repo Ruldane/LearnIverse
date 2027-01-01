@@ -1,0 +1,52 @@
+{
+  "title": "What schools ask for",
+  "about": "The first lesson compares two unit fractions, such as 1/3 and 1/6. Here is where official school texts speak about it.",
+  "grades": "Each grade is written as its own school system writes it. A grade in one place does not equal a grade in another.",
+  "home": {
+    "title": "What you can see at home",
+    "detail": "Your child takes two strips of the same length, cuts one in 3 and the other in 6, shows the longer piece, and says why it is longer."
+  },
+  "territories": {
+    "FR": "France",
+    "GB-ENG": "England",
+    "CA-BC": "British Columbia, Canada",
+    "US-CA": "California, United States"
+  },
+  "relation": {
+    "exact": "Asks for this.",
+    "broader": "Asks for this, and for more.",
+    "narrower": "Asks for a part of this.",
+    "related": "Close, but does not ask for this."
+  },
+  "label": {
+    "found": "Found, but no teacher has checked it yet.",
+    "verified": "Checked by a named and qualified person.",
+    "to_look_at_again": "To be checked again: the text or its check is out of date."
+  },
+  "text": "Text",
+  "from": "Published by",
+  "where": "Where",
+  "read": "Opened on",
+  "kind": {
+    "program": "Official program",
+    "guidance": "Official guide. It explains the program and does not replace it."
+  },
+  "page": ", page {page} of the file",
+  "notRead": "We could not open this text, so we say nothing about it:",
+  "nothing": "The texts that we read there do not speak about it.",
+  "checking": "Checking…",
+  "closed": {
+    "signedOut": "Sign in first.",
+    "learner": "This is for an adult.",
+    "unknown": "These texts cannot be shown.",
+    "detail": "Go back to your sheet."
+  },
+  "door": {
+    "question": "What do schools ask for?",
+    "adult": "See what official texts say about this lesson.",
+    "adultDetail": "France, England and British Columbia to begin with. No teacher has checked it yet.",
+    "learner": "This is for an adult.",
+    "learnerDetail": "You do not need it to learn.",
+    "open": "See the texts"
+  }
+}

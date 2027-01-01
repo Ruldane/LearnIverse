@@ -1,0 +1,62 @@
+[
+  {
+    "skill": "compare_unit_fractions",
+    "source": "fr-fractions-guide-2025",
+    "language": "fr",
+    "grade": "CE1",
+    "relation": "broader",
+    "section": "Cours élémentaire première année",
+    "page": 3,
+    "url": "https://eduscol.education.gouv.fr/sites/default/files/document/les-fractionsv2pdf-111831.pdf",
+    "says": {
+      "en": "From the fourth part of the school year, children compare fractions in simple cases. Handling objects helps them see that 1/3 is more than 1/6, although 3 is less than 6.",
+      "fr": "À partir de la quatrième période de l’année, les enfants comparent des fractions dans des cas simples. Manipuler aide à voir que 1/3 est plus grand que 1/6, alors que 3 est plus petit que 6."
+    },
+    "review": null
+  },
+  {
+    "skill": "compare_unit_fractions",
+    "source": "gb-eng-maths-2013",
+    "language": "en",
+    "grade": "Year 3",
+    "relation": "broader",
+    "section": "Year 3, Number - fractions",
+    "page": null,
+    "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study",
+    "says": {
+      "en": "Children compare unit fractions and put them in order. They do the same with fractions that have the same denominator.",
+      "fr": "Les enfants comparent des fractions unitaires et les rangent dans l’ordre. Ils font de même avec des fractions qui ont le même dénominateur."
+    },
+    "review": null
+  },
+  {
+    "skill": "compare_unit_fractions",
+    "source": "ca-bc-maths-2016",
+    "language": "en",
+    "grade": "Mathematics 3",
+    "relation": "related",
+    "section": "Content, fraction concepts",
+    "page": null,
+    "url": "https://curriculum.gov.bc.ca/curriculum/mathematics/3/core",
+    "says": {
+      "en": "Children share a whole into equal parts, with objects, drawings and symbols. Comparing two fractions is not mentioned.",
+      "fr": "Les enfants partagent un tout en parts égales, avec des objets, des dessins et des symboles. Comparer deux fractions n’y est pas mentionné."
+    },
+    "review": null
+  },
+  {
+    "skill": "compare_unit_fractions",
+    "source": "ca-bc-maths-2016",
+    "language": "en",
+    "grade": "Mathematics 4",
+    "relation": "related",
+    "section": "Content, ordering and comparing fractions",
+    "page": null,
+    "url": "https://curriculum.gov.bc.ca/curriculum/mathematics/4/core",
+    "says": {
+      "en": "Children compare fractions that have the same denominator, and place fractions near zero, one half or one whole. Unit fractions are not mentioned.",
+      "fr": "Les enfants comparent des fractions qui ont le même dénominateur, et situent des fractions près de zéro, d’un demi ou d’un entier. Les fractions unitaires n’y sont pas mentionnées."
+    },
+    "review": null
+  }
+]

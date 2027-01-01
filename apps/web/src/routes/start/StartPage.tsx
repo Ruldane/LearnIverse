@@ -6,6 +6,7 @@ import { FirstActivity } from '../../features/first-activity/public'
 import { PagesDoor } from '../../features/imports/public'
 import { LessonDoor } from '../../features/lesson/public'
 import { FamilyProfiles, LearnerProfile } from '../../features/profiles/public'
+import { ProgramsDoor } from '../../features/programs/public'
 import { ServerStatus } from '../../features/server-status/public'
 import { Teacher } from '../../features/teacher/public'
 import { WorksheetDoor } from '../../features/worksheet/public'
@@ -80,7 +81,10 @@ export function StartPage() {
           <Exercise number={9} question={texts.pages.door.question}>
             <PagesDoor reader={session === 'signedIn' ? readerOf(family.state) : 'nobody'} />
           </Exercise>
-          <Exercise number={10} question={texts.next.question}>
+          <Exercise number={10} question={texts.programs.door.question}>
+            <ProgramsDoor reader={session === 'signedIn' ? readerOf(family.state) : 'nobody'} />
+          </Exercise>
+          <Exercise number={11} question={texts.next.question}>
             <Blanks />
           </Exercise>
         </main>

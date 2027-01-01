@@ -32,3 +32,29 @@ The registry is `apps/backend/src/learniverse/modules/sources/content/registry.j
 5. Leave `review` empty. Only a named and qualified person fills it: `by`, `on`, `until`.
 6. A new edition is a new entry. Write its `id` in `replaced_by` of the old one, and keep the old one.
 7. Say on the card of `references/curricula/` what the data cannot say. Run `backend-checks`.
+
+## Passages
+
+What a source says of a skill of ours. Why it is never a table of grades:
+[ADR 0031](../adr/0031-a-passage-is-tied-to-a-skill-never-a-grade-to-a-grade.md). The page: [what schools ask for](../design/programs.md).
+
+The file is `apps/backend/src/learniverse/modules/curriculum/content/passages.json`. It is checked with the registry when the API starts.
+
+`GET /api/v1/programs/compare_unit_fractions` with `locale`, for an adult. 401 `not_signed_in`, 403 `adult_only`. One entry for each territory
+of the registry: `jurisdiction`, `passages`, and `not_read`, the sources that nobody could open. Both lists may be empty.
+
+| `relation` | The source asks for |
+|---|---|
+| `exact` | This skill |
+| `broader` | This skill and more |
+| `narrower` | A part of it |
+| `related` | Something close, not this |
+
+| `label`, for today in UTC | When |
+|---|---|
+| `to_look_at_again` | The review of the passage has ended, or the source, or a text it depends on, is out of date, not in force yet or to review again |
+| `verified` | The passage was reviewed, and the source and each text it depends on are `reviewed` |
+| `found` | Every other case |
+
+To add one: open the source today, copy the name of the grade and of the section as they are written there, say in our words what it asks, in
+every language, and leave `review` empty. The source must be in the registry with its `read_on`.
