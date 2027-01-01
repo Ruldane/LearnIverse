@@ -27,6 +27,28 @@ async function fits(page: Page) {
 const widths = (page: Page, part: string) =>
   page.locator(part).evaluateAll((all) => all.map((one) => one.getBoundingClientRect().width))
 
+/** Where the keyboard is at the very moment when the page changes, before the browser draws. */
+const focusWhenAnswered = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<string | undefined>((resolve) => {
+        new MutationObserver((_, observer) => {
+          const buttons = Array.from(document.querySelectorAll('main button'))
+          if (!buttons.some((button) => button.textContent === 'Go on')) return
+          observer.disconnect()
+          resolve(document.activeElement?.className)
+        }).observe(document.body, { childList: true, subtree: true })
+      }),
+  )
+
+async function answerAndKeepThePlace(page: Page) {
+  const focus = focusWhenAnswered(page)
+  await (await sides(page)).right.check({ force: true })
+  await answer(page).click()
+  expect(await focus).toContain('slip')
+  await goOn(page).click()
+}
+
 test('a child does a whole lesson', { tag: '@up' }, async ({ page }) => {
   test.slow()
   const problems: string[] = []
@@ -87,21 +109,7 @@ test('a child does a whole lesson', { tag: '@up' }, async ({ page }) => {
   await expect(page.locator('.taken')).toHaveCount(0)
 
   // A key pressed as soon as the answer is on the page must start from the answer.
-  const focus = page.evaluate(
-    () =>
-      new Promise<string | undefined>((resolve) => {
-        new MutationObserver((_, observer) => {
-          const buttons = Array.from(document.querySelectorAll('main button'))
-          if (!buttons.some((button) => button.textContent === 'Go on')) return
-          observer.disconnect()
-          resolve(document.activeElement?.className)
-        }).observe(document.body, { childList: true, subtree: true })
-      }),
-  )
-  await (await sides(page)).right.check({ force: true })
-  await answer(page).click()
-  expect(await focus).toContain('slip')
-  await goOn(page).click()
+  await answerAndKeepThePlace(page)
 
   // From here, the keyboard alone.
   await page.getByRole('radio').first().focus()
