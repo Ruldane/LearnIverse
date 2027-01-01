@@ -6,7 +6,8 @@ Why it is built this way: [ADR 0006](../adr/0006-database-roles-and-migrations.m
 [ADR 0013](../adr/0013-a-brief-is-closed-choices.md) for what adults say,
 [ADR 0016](../adr/0016-a-job-is-finished-by-its-last-claim.md) for the jobs, [ADR 0017](../adr/0017-one-request-one-effect.md) for
 the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of a job,
-[ADR 0019](../adr/0019-the-place-in-a-lesson-is-computed.md) for the lessons.
+[ADR 0019](../adr/0019-the-place-in-a-lesson-is-computed.md) for the lessons,
+[ADR 0027](../adr/0027-documents-in-the-database.md) for the documents.
 
 | Database | Owner | Holds |
 |---|---|---|
@@ -33,6 +34,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `learn.profiles` | learners | `api`, `mcp` | See [identity](identity.md#profiles) |
 | `tutor.sessions` | tutoring | `api`, `mcp`, for the child of the session. An adult of the family reads it, `api` only, see [ADR 0023](../adr/0023-an-adult-reads-facts-and-the-child-knows.md) | With the profile |
 | `assessment.attempts` | assessment | `api`, `mcp`, for the child of the session. Added, never changed. The same adults read it | With the profile |
+| `content.documents` | ingest | `api`, for the adults of the family only. Added or erased, never changed. See [documents](documents.md) | When an adult erases it, or with the profile |
 | `exports.files` | exports | `api`, for whoever is signed in. An answer key is hidden from a child. Names nobody, see [ADR 0026](../adr/0026-a-file-is-kept-for-its-document.md) | Given for one day, then erased when the next file is kept |
 | `assessment.explanations` | assessment | `api`, `mcp`, for the child of the session. Added, never changed. The same adults read it | With the profile |
 
@@ -74,7 +76,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON learn.drafts TO learniverse_app;
 - A table that a whole family shares refers to `iam.workspaces` and leaves the profile out. Declare it in
   `SHARED_IN_A_FAMILY`, `tests/integration/row_security.py`, with the reason: every child will read it.
 - A table that only adults may read replaces the profile condition with `(SELECT iam.acting_profile()) IS NULL`, like
-  `learn.briefs`.
+  `learn.briefs` and `content.documents`.
 - A table of the child that adults may also read keeps the rule of the child and gets a second one, `FOR SELECT` only, like
   `tutor.sessions`. It opens the whole family: each query of an adult names the child.
 - In the code, open the transaction with the `Actor` of the session: `kernel/access.py`. For an adult, the workspace can come
