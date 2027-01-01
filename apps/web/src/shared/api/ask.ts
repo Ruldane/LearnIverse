@@ -10,3 +10,6 @@ export async function ask(address: string, options: RequestInit): Promise<unknow
 
 export const has = <Key extends string>(value: unknown, key: Key): value is Record<Key, unknown> =>
   typeof value === 'object' && value !== null && key in value
+
+export const isDay = (value: unknown) =>
+  typeof value === 'string' && !Number.isNaN(Date.parse(value))

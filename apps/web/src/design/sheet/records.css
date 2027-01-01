@@ -22,3 +22,39 @@
 .record li {
   padding-block: 0.25rem;
 }
+
+/* What an adult replaced: a line each, and a gesture to put it back. */
+.before {
+  max-width: 38rem;
+  margin-top: 1.25rem;
+}
+
+.before h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.before ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.before li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.25rem;
+  border-bottom: 1px solid var(--rule);
+  gap: 0 1rem;
+}
+
+.before li > span {
+  flex: 1 1 14rem;
+}
+
+.before small {
+  display: block;
+  font-size: 0.9375rem;
+}

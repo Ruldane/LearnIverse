@@ -1,10 +1,10 @@
 import { useI18n } from '../../../shared/i18n/I18n'
-import { CHOICES, type Answers } from '../api/briefs'
+import { CHOICES } from '../api/briefs'
+import type { Draft } from '../model/useDrafts'
+import { DayLine } from '../../../design/sheet/DayLine'
 import { Line } from '../../../design/sheet/Line'
 
-export type Draft = { [Name in keyof Answers]?: Answers[Name] | undefined }
-
-/** The three answers about one subject. */
+/** The three answers about one subject, and how long they are used. */
 export function Choices({ shown, choose }: { shown: Draft; choose: (next: Draft) => void }) {
   const { locale, texts: all } = useI18n()
   const { brief: texts } = all
@@ -35,6 +35,11 @@ export function Choices({ shown, choose }: { shown: Draft; choose: (next: Draft)
         empty={texts.choose}
         choices={CHOICES.minutes.map((count) => [String(count), length.format(count)])}
         choose={(name) => choose({ minutes: CHOICES.minutes.find((one) => String(one) === name) })}
+      />
+      <DayLine
+        label={texts.until}
+        value={shown.until ?? ''}
+        choose={(day) => choose({ until: day || null })}
       />
     </>
   )

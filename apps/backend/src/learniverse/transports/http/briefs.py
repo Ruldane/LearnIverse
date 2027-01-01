@@ -1,5 +1,6 @@
 """What an adult says about how a child learns."""
 
+from datetime import date
 from typing import Annotated
 from uuid import UUID
 
@@ -33,6 +34,8 @@ class Answers(BaseModel):
     pace: Pace
     first_help: FirstHelp
     minutes: Minutes
+    until: date | None = None
+    paused: bool = False
 
 
 def create_router(sign_in: SignIn, profiles: Profiles, briefs: Briefs) -> APIRouter:
@@ -46,7 +49,7 @@ def create_router(sign_in: SignIn, profiles: Profiles, briefs: Briefs) -> APIRou
     @router.put(f"{OF_A_CHILD}/{{subject}}")
     async def write(profile_id: UUID, subject: Subject, said: Answers, actor: Adult) -> SavedBrief:
         try:
-            brief = Brief(subject, said.pace, said.first_help, said.minutes)
+            brief = Brief(subject, **said.model_dump(exclude={"after"}))
             return await briefs.write(actor, profile_id, brief, said.after)
         except BriefChanged:
             raise ApiError(409, "brief_changed") from None

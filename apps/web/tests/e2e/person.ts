@@ -27,12 +27,13 @@ export const who = (page: Page) => page.getByRole('region', { name: 'Who is lear
 
 /** Profiles stay between two runs too. */
 export async function haveChildren(page: Page, ...names: string[]) {
-  await expect(who(page).getByRole('textbox')).toBeVisible()
+  const nickname = who(page).getByLabel('Nickname of the child')
+  await expect(nickname).toBeVisible()
   for (const name of names) {
     const open = who(page).getByRole('button', { name: `Open ${name}`, exact: true })
     if (!(await open.isVisible())) {
-      await who(page).getByRole('textbox').fill(name)
-      await who(page).getByRole('textbox').press('Enter')
+      await nickname.fill(name)
+      await nickname.press('Enter')
     }
     await expect(open).toBeVisible()
   }

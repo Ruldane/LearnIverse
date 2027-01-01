@@ -52,11 +52,28 @@ class Brief:
     pace: Pace
     first_help: FirstHelp
     minutes: Minutes
+    # The last day it is used, in UTC. None: until an adult changes it.
+    until: date | None
+    paused: bool
+
+
+@dataclass(frozen=True)
+class FormerBrief:
+    """Answers that others replaced. An adult can put them back."""
+
+    pace: Pace
+    first_help: FirstHelp
+    minutes: Minutes
+    replaced_on: date
 
 
 @dataclass(frozen=True)
 class SavedBrief(Brief):
     version: UUID
+    # Not on pause, and its last day is not over.
+    counts: bool
+    # The last one first, five at most.
+    before: list[FormerBrief]
 
 
 @dataclass(frozen=True)

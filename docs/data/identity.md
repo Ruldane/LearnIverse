@@ -35,6 +35,8 @@ this computer. Copy it without showing it:
 | `learn.followed_programs.follows` | Show what a text asks of the grade of a child in maths. The code of a grade, `unknown` or `not_listed`, never the name of a school | When an adult erases it, or with the profile |
 | `learn.followed_programs.said_on` | Say when it was true: a grade lasts one school year | Same |
 | `learn.followed_programs.version` | Refuse a change made on an old page | Same |
+| `learn.briefs.until`, `paused` | Stop using the answers after a day, or for a while | Same |
+| `learn.former_briefs.*` | Put back what was replaced: three answers from the same lists, and when. Not who wrote them | Five at most. When an adult erases the answers, or with the profile |
 | `learn.briefs.version` | Refuse a change made on an old page | Same |
 | `learn.chosen_teachers.teacher` | Show the child the teacher that they chose. A name from a closed list | With the profile |
 | `tutor.sessions.*` | Find a lesson again: which one, its version, start, end. Show the last five to the adults of the family | With the profile |
@@ -87,7 +89,7 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 | `GET P` | The profiles of the space: `id`, `alias`. Empty for a space of somebody else. 403 `adult_only` for a child |
 | `POST P` with `alias` | 201 and the profile. 409 `alias_taken`, 422 `alias_invalid`, 404 `no_such_space`, 403 `adult_only` |
 | `GET P/{profile_id}/briefs` | How a lesson starts, one for each subject that has answers. 403 `adult_only`, 404 `no_such_profile` |
-| `PUT P/{profile_id}/briefs/{subject}` with `after`, `pace`, `first_help`, `minutes` | The answers and their new `version`. `after` is the version that was read, or null. 409 `brief_changed` |
+| `PUT P/{profile_id}/briefs/{subject}` with `after`, `pace`, `first_help`, `minutes`, and if wanted `until`, `paused` | The answers, their new `version`, `counts` (used today or not) and `before`, the last five that were replaced. `after` is the version that was read, or null. Without `until` and `paused`: no last day, no pause. 409 `brief_changed` |
 | `DELETE P/{profile_id}/briefs/{subject}` | 204, even when there was nothing |
 | `GET P/{profile_id}/lessons` | The last five lessons of the child, the newest first: `started_at`, `state`, `answers`. 403 `adult_only`, 404 `no_such_profile` |
 | `P/{profile_id}/documents` | See [documents](documents.md) |

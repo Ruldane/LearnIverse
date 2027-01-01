@@ -46,6 +46,7 @@ ASK = text("""
     FROM new, learn.profiles AS profile
     LEFT JOIN learn.briefs AS brief ON brief.workspace_id = profile.workspace_id
         AND brief.profile_id = profile.id AND brief.subject = 'mathematics'
+        AND learn.counts(brief.until, brief.paused)
     WHERE profile.id = :profile_id AND iam.acting_profile() IS NULL
 """)
 # A refusal is final, and only a refused draft is ever replaced: a late click brings none back.

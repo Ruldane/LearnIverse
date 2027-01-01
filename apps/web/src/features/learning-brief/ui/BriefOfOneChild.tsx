@@ -1,10 +1,12 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useRef, type FormEvent } from 'react'
 
 import { Answer } from '../../../design/sheet/Answer'
 import { useI18n } from '../../../shared/i18n/I18n'
-import type { Subject } from '../api/briefs'
+import type { Brief, Subject } from '../api/briefs'
 import { useBriefs } from '../model/useBriefs'
-import { Choices, type Draft } from './Choices'
+import { useDrafts, type Draft } from '../model/useDrafts'
+import { Before } from './Before'
+import { Choices } from './Choices'
 
 export function BriefOfOneChild(props: {
   workspaceId: string
@@ -13,9 +15,8 @@ export function BriefOfOneChild(props: {
 }) {
   const { brief: texts } = useI18n().texts
   const { subject } = props
-  const { briefs, problem, write, erase, forget } = useBriefs(props.workspaceId, props.profileId)
-  // What was chosen and not sent yet, for each subject.
-  const [drafts, setDrafts] = useState<{ [Name in Subject]?: Draft | undefined }>({})
+  const { briefs, problem, writing, ...acts } = useBriefs(props.workspaceId, props.profileId)
+  const { draft, choose, settle } = useDrafts(subject)
   const save = useRef<HTMLButtonElement>(null)
   if (!briefs) {
     return (
@@ -24,48 +25,98 @@ export function BriefOfOneChild(props: {
       </Answer>
     )
   }
-  const draft = drafts[subject]
   const written = briefs[subject]
   const shown: Draft = { ...written, ...draft }
 
-  const keep = (next: Draft | undefined) => setDrafts((before) => ({ ...before, [subject]: next }))
-  const choose = (next: Draft) => {
-    forget()
-    keep({ ...draft, ...next })
-  }
   const send = async (event: FormEvent) => {
     event.preventDefault()
     const { pace, first_help, minutes } = shown
     if (!pace || !first_help || !minutes) return
-    if (await write(subject, { pace, first_help, minutes })) keep(undefined)
+    const { until = null, paused = false } = { ...shown, paused: written?.paused }
+    if (await acts.write(subject, { pace, first_help, minutes, until, paused })) settle()
   }
-  const remove = async () => {
-    if (!(await erase(subject))) return
-    keep(undefined)
-    // The button that was pressed is gone.
-    save.current?.focus()
+  // What is being chosen stays there: only what is written waits, or is used again.
+  const pause = ({ pace, first_help, minutes, until, paused }: Brief) =>
+    acts.write(subject, { pace, first_help, minutes, until, paused: !paused })
+  // The button that was pressed goes away. Somebody who went elsewhere is left there.
+  const thenSave = async (act: Promise<boolean>) => {
+    const pressed = document.activeElement
+    if (!(await act)) return
+    settle()
+    if ([pressed, document.body].includes(document.activeElement)) save.current?.focus()
   }
   return (
     <form onSubmit={(event) => void send(event)}>
-      <Choices shown={shown} choose={choose} />
+      <Choices
+        shown={shown}
+        choose={(next) => {
+          acts.forget()
+          choose(next)
+        }}
+      />
       {problem && (
         <p className="problem" role="alert">
           {texts.problems[problem]}
         </p>
       )}
       <p className="note" role="status">
-        {draft ? texts.pending : written ? texts.written : texts.nothing}
+        {writing ? texts.writing : draft ? texts.pending : <State written={written} />}
       </p>
       <div className="actions">
-        <button type="submit" ref={save}>
+        <button type="submit" ref={save} aria-disabled={writing}>
           {texts.save}
         </button>
         {written && (
-          <button type="button" onClick={() => void remove()}>
-            {texts.erase}
-          </button>
+          <Changes
+            written={written}
+            writing={writing}
+            pause={() => void pause(written)}
+            remove={() => void thenSave(acts.erase(subject))}
+          />
         )}
       </div>
+      <Before
+        list={written?.before ?? []}
+        writing={writing}
+        putBack={(answers) =>
+          void thenSave(acts.write(subject, { ...answers, until: null, paused: false }))
+        }
+      />
     </form>
   )
+}
+
+/** What can be done with what is written. */
+function Changes(props: {
+  written: Brief
+  writing: boolean
+  pause: () => void
+  remove: () => void
+}) {
+  const { brief: texts } = useI18n().texts
+  const { paused, counts } = props.written
+  return (
+    <>
+      {(counts || paused) && (
+        <button type="button" aria-disabled={props.writing} onClick={props.pause}>
+          {paused ? texts.resume : texts.pause}
+        </button>
+      )}
+      <button type="button" aria-disabled={props.writing} onClick={props.remove}>
+        {texts.erase}
+      </button>
+    </>
+  )
+}
+
+/** Whether what is written is used today. */
+function State({ written }: { written: Brief | undefined }) {
+  const { locale, texts } = useI18n()
+  const { brief: words } = texts
+  if (!written) return words.nothing
+  if (written.paused) return words.onPause
+  if (!written.until) return words.written
+  const day = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' })
+  const said = written.counts ? words.writtenUntil : words.over
+  return said.replace('{day}', day.format(new Date(written.until)))
 }

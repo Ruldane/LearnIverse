@@ -38,6 +38,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `iam.users`, `iam.sessions`, `iam.workspaces`, `iam.memberships`, `iam.assistants` | identity | `api`, `mcp` | See [identity](identity.md) |
 | `learn.followed_programs` | learners | `api`, for adults only. See [ADR 0032](../adr/0032-a-child-follows-a-grade-from-a-closed-list.md) | With the profile, or when an adult erases it. See [identity](identity.md#profiles) |
 | `learn.briefs` | learners | `api`, for adults only. `api` and `mcp` learn where the child of the session starts from `learn.starting_pace` | With the profile, or when an adult erases it. See [identity](identity.md#profiles) |
+| `learn.former_briefs` | learners | `api`, for adults only. Only a trigger of `learn.briefs` writes. See [ADR 0053](../adr/0053-what-an-adult-said-can-end-wait-and-go-back.md) | Five for a child and a subject. With the brief, so an erasure takes all |
 | `learn.chosen_teachers` | teachers | `api`, `mcp`, for the child of the session only | With the profile |
 | `learn.profiles` | learners | `api`, `mcp` | See [identity](identity.md#profiles) |
 | `tutor.sessions` | tutoring | `api`, `mcp`, for the child of the session. An adult of the family reads it, `api` only, see [ADR 0023](../adr/0023-an-adult-reads-facts-and-the-child-knows.md) | With the profile |

@@ -120,7 +120,8 @@ class TestTheDatabaseAlone:
             change = (
                 "UPDATE learn.briefs SET pace = :pace WHERE profile_id = :child AND subject = 'mathematics'"
             )
-            found.admin(change, child=child, pace=pace)
+            with found.api(found.ana, found.anas) as adult:
+                adult.execute(text(change), {"child": child, "pace": pace})
         return found
 
     def test_the_function_answers_for_the_child_of_the_session(self, families: Families) -> None:

@@ -4,8 +4,8 @@ import {
   eraseBrief,
   readBriefs,
   writeBrief,
-  type Answers,
   type Briefs,
+  type Said,
   type Subject,
 } from '../api/briefs'
 
@@ -17,6 +17,7 @@ export function useBriefs(workspaceId: string, profileId: string) {
   const [briefs, setBriefs] = useState<Briefs | null>()
   const [problem, setProblem] = useState<'changed' | 'failed'>()
   const busy = useRef(false)
+  const [writing, setWriting] = useState(false)
 
   useEffect(() => {
     const leaving = new AbortController()
@@ -30,14 +31,16 @@ export function useBriefs(workspaceId: string, profileId: string) {
   const once = useCallback(async (change: () => Promise<boolean>) => {
     if (busy.current) return false
     busy.current = true
+    setWriting(true)
     setProblem(undefined)
     const settled = await change()
     busy.current = false
+    setWriting(false)
     return settled
   }, [])
 
   /** True when the page shows what the server holds, even if somebody else wrote it. */
-  const write = (subject: Subject, answers: Answers) =>
+  const write = (subject: Subject, answers: Said) =>
     once(async () => {
       const after = briefs?.[subject]?.version ?? null
       const said = await writeBrief(workspaceId, profileId, subject, answers, after, soon())
@@ -61,5 +64,5 @@ export function useBriefs(workspaceId: string, profileId: string) {
       return false
     })
 
-  return { briefs, problem, write, erase, forget: () => setProblem(undefined) }
+  return { briefs, problem, writing, write, erase, forget: () => setProblem(undefined) }
 }

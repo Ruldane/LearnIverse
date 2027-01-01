@@ -98,14 +98,24 @@
       "picture": "Un dessin"
     },
     "minutes": "Durée d’une séance",
+    "until": "Dernier jour, s’il y en a un",
     "choose": "Choisir…",
     "save": "Noter",
     "erase": "Effacer",
+    "pause": "Mettre en pause",
+    "resume": "Utiliser à nouveau",
     "checking": "Vérification…",
     "unknown": "Impossible à dire.",
     "nothing": "Rien de noté encore.",
     "pending": "Pas encore noté.",
+    "writing": "En train de noter…",
     "written": "C’est noté.",
+    "writtenUntil": "C’est noté. Utilisé jusqu’au {day}.",
+    "onPause": "En pause. Une leçon commence comme si rien n’était noté.",
+    "over": "Le dernier jour était le {day}. Une leçon commence comme si rien n’était noté.",
+    "before": "Ce qui était noté avant",
+    "replacedOn": "Remplacé le {day}",
+    "putBack": "Remettre",
     "detail": "Seuls les adultes de la famille peuvent lire ceci. Un enfant et vos assistants reçoivent seulement le problème et la leçon qui en découlent. Pour l’instant, seul « Commencer par » en maths est utilisé : avec un défi, la leçon sur les fractions commence par des pizzas et des nombres plus proches.",
     "problems": {
       "changed": "Ceci a été changé ailleurs. Voici ce qui est noté maintenant. Choisissez à nouveau si besoin.",
@@ -150,7 +160,9 @@
       "to_see_again": "Arrêtée, à revoir un autre jour."
     },
     "memory": {
-      "skills": { "compare_unit_fractions": "Comparer une part de deux bandes, ou de deux pizzas" },
+      "skills": {
+        "compare_unit_fractions": "Comparer une part de deux bandes, ou de deux pizzas"
+      },
       "states": {
         "found_once": "Trouvé sans aide un jour. Pour savoir si c’est resté, à refaire à partir du {day}.",
         "still_there": "Trouvé sans aide {days} jours différents, assez espacés. À refaire à partir du {day}.",

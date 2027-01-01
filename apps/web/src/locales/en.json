@@ -98,14 +98,24 @@
       "picture": "A drawing"
     },
     "minutes": "Time for a session",
+    "until": "Last day, if there is one",
     "choose": "Choose…",
     "save": "Write it down",
     "erase": "Erase",
+    "pause": "Pause",
+    "resume": "Use again",
     "checking": "Checking…",
     "unknown": "Impossible to say.",
     "nothing": "Nothing written yet.",
     "pending": "Not written down yet.",
+    "writing": "Writing it down…",
     "written": "Written down.",
+    "writtenUntil": "Written down. Used until {day}.",
+    "onPause": "On pause. A lesson starts as if nothing was written.",
+    "over": "The last day was {day}. A lesson starts as if nothing was written.",
+    "before": "What was written before",
+    "replacedOn": "Replaced on {day}",
+    "putBack": "Put back",
     "detail": "Only the adults of the family can read this. A child and your assistants only receive the problem and the lesson that it leads to. For now, only “Start with” in maths is used: with a challenge, the lesson on fractions starts with pizzas and closer numbers.",
     "problems": {
       "changed": "This was changed somewhere else. Here is what is written now. Choose again if needed.",
@@ -150,7 +160,9 @@
       "to_see_again": "Stopped, to see again another day."
     },
     "memory": {
-      "skills": { "compare_unit_fractions": "Comparing one part of two strips, or of two pizzas" },
+      "skills": {
+        "compare_unit_fractions": "Comparing one part of two strips, or of two pizzas"
+      },
       "states": {
         "found_once": "Found without help on one day. To know if it stays, do it again from {day}.",
         "still_there": "Found without help on {days} days, far enough apart. Worth doing again from {day}.",

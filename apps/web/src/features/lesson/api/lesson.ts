@@ -1,4 +1,4 @@
-import { ask, has } from '../../../shared/api/ask'
+import { ask, has, isDay } from '../../../shared/api/ask'
 import { act } from '../../../shared/api/change'
 import { isLocale, type Locale } from '../../../shared/i18n/locale'
 
@@ -137,8 +137,6 @@ const isPresentation = (value: unknown): value is Presentation =>
   canBeDrawn(value.example.second) &&
   has(value.example, 'longer') &&
   isOneOf(['first', 'second'], value.example.longer)
-
-const isDay = (value: unknown) => typeof value === 'string' && !Number.isNaN(Date.parse(value))
 
 const isOneOf = (words: readonly string[], value: unknown) => words.some((word) => word === value)
 

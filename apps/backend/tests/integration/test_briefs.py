@@ -37,10 +37,10 @@ def write(
 
 
 def read(browser: TestClient, child: str) -> dict[str, dict[str, Any]]:
-    """The answers of one child, by subject, without their version."""
+    """The three answers of one child, by subject."""
     found = {brief.pop("subject"): brief for brief in browser.get(f"{child}/briefs").json()}
-    assert all(UUID(brief.pop("version")) for brief in found.values())
-    return found
+    assert all(UUID(brief["version"]) for brief in found.values())
+    return {subject: {word: brief[word] for word in CHALLENGE} for subject, brief in found.items()}
 
 
 def refusal(answer: Response) -> tuple[int, str]:

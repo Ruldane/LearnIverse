@@ -7,7 +7,7 @@ judge. What they found again later is remembered, and an adult decides each last
 |---|---|
 | [T13-a](T13-a.md) | An adult reads, for one skill, on how many days apart a child found it without help, and from which day to do it again |
 | [T13-b](T13-b.md) | A lesson starts where the child is: what an adult said and what is remembered choose strips or pizzas. The child reads from which day to do it again |
-| T13-c | What an adult said about a subject can be for a time only, put on pause, or taken back to what it was before |
+| [T13-c](T13-c.md) | What an adult said about a subject can be for a time only, put on pause, or taken back to what it was before |
 | T13-d | The two problems of the blueprint for the sixth grade, a recipe and a fair share, are answered on the page and judged by code |
 | T13-e | The child and the adult each read what is used today. A lasting change is proposed from facts, and an adult accepts it or not |
 

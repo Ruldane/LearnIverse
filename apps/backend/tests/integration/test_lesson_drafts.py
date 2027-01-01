@@ -102,11 +102,21 @@ def test_it_follows_what_the_adult_had_said_when_they_asked(house: House) -> Non
     house.families.admin(BRIEF, subject="french", pace="accelerate", child=house.leo)
     house.families.admin(BRIEF, subject="mathematics", pace="accelerate", child=house.zoe)
     house.ask()
-    house.families.admin("UPDATE learn.briefs SET pace = 'accelerate', first_help = 'example'")
+    with house.families.api(house.families.ana, house.families.anas) as adult:
+        adult.execute(text("UPDATE learn.briefs SET pace = 'accelerate', first_help = 'example'"))
     house.work()
     [order] = house.gateway.received
     assert "three explanations" in order.instructions
     assert "to imagine or to draw" in order.instructions
+
+
+@pytest.mark.parametrize("change", ["paused = true", "until = current_date - 2"])
+def test_it_follows_nothing_that_no_longer_counts(house: House, change: str) -> None:
+    house.families.admin(BRIEF, subject="mathematics", pace="rebuild", child=house.leo)
+    house.families.admin(f"UPDATE learn.briefs SET {change}")
+    house.ask()
+    assert house.families.admin("SELECT pace FROM content.lesson_drafts") == [None]
+    assert house.families.admin("SELECT first_help FROM content.lesson_drafts") == [None]
 
 
 def test_a_change_of_the_adult_between_two_attempts_changes_nothing(house: House) -> None:
