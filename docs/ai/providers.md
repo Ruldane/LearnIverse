@@ -22,6 +22,9 @@ docker compose -f compose.yaml -f infra/compose/anthropic.yaml run --rm --build 
 
 It prints `claude-opus-5-6, ready: 238 + 12 tokens`. `fixture/1` instead means that the second file was not taken.
 
+While it runs, the worker asks it too: each lesson that somebody asks for is paid, and written by a real model. Do not leave it running before the owner
+has decided R1 and R15, see [risks](../architecture/risks.md).
+
 3. To go back: `docker compose run --rm probe`. The gateway is made again, without the key and without the way out.
 
 To change the key: replace the file, run the command of step 2, then withdraw the old key at Anthropic.

@@ -56,4 +56,17 @@ An amount is a whole number of millionths of a dollar: 1,000,000 is one dollar. 
 To add a model or change a price: open the page of prices of the provider, change the table and the day above it, then the test that holds the figures.
 A region, a cache or a fast mode costs more: the table has to say it before an order asks for one.
 
-The two ceilings are given to `PostgresCalls`, as `SpendingLimits`. Nothing sets them yet: the first job that asks a model will read them from `.env` (T12).
+## The two ceilings
+
+In `.env`, in whole cents of a dollar, for the last 24 hours:
+
+| Setting | Usual | What it stops |
+|---|---|---|
+| `AI_CENTS_A_DAY_FOR_A_FAMILY` | 30 | One family |
+| `AI_CENTS_A_DAY_FOR_ALL` | 100 | All families together |
+
+Before the answer, a lesson counts 8 cents at most, and 8 more if it is repaired. So one always fits while the family has spent less than 13. 0 stops all spending, and also the
+invented provider, because a call is counted before anybody knows who answers.
+
+After a change: `docker compose up --detach --wait worker`. What is not a whole number, or more than 99999, stops the worker, and its log says which
+setting. When a line is not in `.env`, the usual value is taken.

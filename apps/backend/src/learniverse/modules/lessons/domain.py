@@ -2,7 +2,11 @@
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Literal
+from uuid import UUID
+
+from learniverse.kernel.language import Language
 
 type ActivityName = Literal["biscuits", "chocolate", "flour"]
 # Not a `type` statement: it would become a reference in the public contract.
@@ -53,7 +57,7 @@ class Fact:
 
 @dataclass(frozen=True)
 class Explained:
-    """`evidence` holds the handles of what says it."""
+    """`evidence` says what it rests on: the handles of one order, then the names of the sources."""
 
     text: str
     evidence: tuple[str, ...]
@@ -67,6 +71,38 @@ class Lesson:
     explanations: tuple[Explained, ...]
     example: tuple[int, int]
     parts: tuple[Part, ...]
+
+
+@dataclass(frozen=True)
+class Asked:
+    """What an adult had chosen when they asked for a draft. None when they had said nothing."""
+
+    language: str
+    pace: str | None
+    first_help: str | None
+
+
+@dataclass(frozen=True)
+class Kept:
+    """What is written of a draft, once."""
+
+    lesson: Lesson
+    model: str
+    prompt: str
+
+
+@dataclass(frozen=True)
+class Draft:
+    """For adults. `failure` is a code. The last three come together, when it is completed."""
+
+    id: UUID
+    language: Language
+    asked_at: datetime
+    state: Literal["queued", "running", "completed", "failed"]
+    failure: str | None
+    lesson: Lesson | None
+    model: str | None
+    prompt: str | None
 
 
 def with_pairs(pairs: Mapping[Scene, Sequence[tuple[int, int]]]) -> tuple[Part, ...]:

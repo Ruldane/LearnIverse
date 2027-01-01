@@ -1,8 +1,7 @@
-# The only process that talks to an AI provider, and the command that tries it. Profile `ai`: not started with the application,
-# because nothing uses it before T12. compose.yaml includes this file: docker compose run --rm --build probe
+# The only process that talks to an AI provider, and the command that tries it: docker compose run --rm --build probe
+# compose.yaml includes this file. Nothing waits for the gateway: without it, a lesson is asked later.
 
 x-backend: &backend
-  profiles: [ai]
   build:
     context: ../../apps/backend
     target: runtime
@@ -17,6 +16,7 @@ x-backend: &backend
 services:
   gateway:
     <<: *backend
+    restart: on-failure
     environment:
       # The invented provider. A real one comes with its key and its way out, in anthropic.yaml.
       AI_PROVIDER: fixture
@@ -33,6 +33,7 @@ services:
 
   probe:
     <<: *backend
+    profiles: [tools]
     environment:
       GATEWAY_ORIGIN: http://gateway:8000
       GATEWAY_TOKEN_FILE: /run/secrets/gateway_token

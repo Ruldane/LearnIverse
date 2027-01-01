@@ -1,0 +1,63 @@
+"""Drafts in PostgreSQL, for the adults who ask. It hides them from children and from other families."""
+
+from uuid import UUID
+
+from pydantic import TypeAdapter
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncConnection
+
+from learniverse.kernel.access import Actor
+from learniverse.kernel.language import Language
+from learniverse.modules.lessons.adapters.draft_desk import KIND
+from learniverse.modules.lessons.adapters.transactions import Begin
+from learniverse.modules.lessons.domain import Draft
+
+# Two adults who ask together ask one after the other. It ends with the transaction.
+ONE_AT_A_TIME = text("SELECT pg_advisory_xact_lock(hashtextextended('content.lesson_drafts ' || :child, 0))")
+# A lesson was written, or the job says where it is. Between two attempts there is no failure yet.
+LAST = text("""
+    SELECT draft.id, draft.language, draft.asked_at, draft.lesson, draft.model, draft.prompt,
+           CASE WHEN draft.lesson IS NULL THEN coalesce(job.state, 'failed') ELSE 'completed' END AS state,
+           CASE WHEN draft.lesson IS NULL AND coalesce(job.state, 'failed') = 'failed'
+                THEN coalesce(job.failure, 'worker_lost') END AS failure
+    FROM content.lesson_drafts AS draft
+    LEFT JOIN LATERAL ops.job_state(draft.job_id) AS job ON true
+    WHERE draft.profile_id = :profile_id
+    ORDER BY draft.id DESC LIMIT 1
+""")
+# A child sees their own profile, so this says by itself that only an adult asks.
+ASK = text("""
+    WITH new AS (SELECT uuidv7() AS id)
+    INSERT INTO content.lesson_drafts (workspace_id, id, profile_id, job_id, language, pace, first_help)
+    SELECT profile.workspace_id, new.id, profile.id, ops.ask_job(:kind, new.id),
+           :language, brief.pace, brief.first_help
+    FROM new, learn.profiles AS profile
+    LEFT JOIN learn.briefs AS brief ON brief.workspace_id = profile.workspace_id
+        AND brief.profile_id = profile.id AND brief.subject = 'mathematics'
+    WHERE profile.id = :profile_id AND iam.acting_profile() IS NULL
+""")
+TOLD = TypeAdapter(Draft)
+
+
+class PostgresDrafts:
+    def __init__(self, begin: Begin) -> None:
+        self._begin = begin
+
+    async def ask(self, actor: Actor, profile_id: UUID, language: Language) -> Draft | None:
+        """The one that is there, whatever its language, unless it failed. None without this child."""
+        async with self._begin(actor) as connection:
+            await connection.execute(ONE_AT_A_TIME, {"child": str(profile_id)})
+            last = await _last(connection, profile_id)
+            if last and last.state != "failed":
+                return last
+            await connection.execute(ASK, {"profile_id": profile_id, "language": language, "kind": KIND})
+            return await _last(connection, profile_id)
+
+    async def last(self, actor: Actor, profile_id: UUID) -> Draft | None:
+        async with self._begin(actor) as connection:
+            return await _last(connection, profile_id)
+
+
+async def _last(connection: AsyncConnection, profile_id: UUID) -> Draft | None:
+    row = (await connection.execute(LAST, {"profile_id": profile_id})).mappings().one_or_none()
+    return TOLD.validate_python(dict(row)) if row else None

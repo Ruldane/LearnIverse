@@ -9,7 +9,8 @@ Try it. It prints `fixture/1, ready: 0 + 0 tokens`:
 docker compose run --rm --build probe
 ```
 
-It leaves the gateway running. `docker compose --profile ai stop gateway` stops it. Nothing in the application uses it before T12.
+The gateway starts with the application. The worker asks it for [a lesson](lesson-drafts.md#keep-a-draft). Nothing else waits for it: when it is stopped,
+a lesson fails with `unavailable` and the rest works.
 
 ## What is sent, and what is not
 

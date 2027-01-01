@@ -6,7 +6,7 @@ Reviewed on 2026-12-31 against blueprint edition 1.0. A row leaves the table onl
 
 | Id | Severity | Gap | Consequence | Handled by |
 |---|---|---|---|---|
-| R1 | High | No protocol when a learner discloses distress, abuse or danger to the tutor | The product would improvise with a minor. A refusal or a generic answer can harm | Owner decision before T12 reaches a real model, and before any pilot |
+| R1 | High | No protocol when a learner discloses distress, abuse or danger to the tutor | The product would improvise with a minor. A refusal or a generic answer can harm | Decided by the owner on 2027-01-01: an e-mail goes by itself to the administrator, who is the owner of the application and not an adult of the family. Nothing sends one yet. Still to decide before T12-g and before any pilot: what the child reads at once, whether the adults of the family are told |
 | R2 | High | Encryption is required for guardian notes and agent checkpoints, but no key ownership, rotation or recovery is described | Unreadable data after a restore, or keys stored next to the data | Avoided in T04-a: closed choices, no text ([ADR 0013](../adr/0013-a-brief-is-closed-choices.md)). An ADR is required before the first free note, reused by T17 |
 | R3 | Medium | No way to invite a second guardian, a teacher or a class is described | Families and classes cannot be formed without an operator | Ticket to add between T02 and T18 |
 | R4 | Medium | Evaluation asks for qualified human reviewers and curriculum validators. Nobody is named | "Validated" states cannot be reached honestly | Owner, before T09 closes. Until then the state stays "unreviewed" |

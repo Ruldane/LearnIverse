@@ -19,7 +19,7 @@ from learniverse.ai.context.compiler import (
 from learniverse.ai.context.wanted import Prompt, Wanted, wanted
 from learniverse.ai.gateway.budgets import most_tokens
 from learniverse.kernel.language import Language
-from learniverse.modules.learners.public import Brief, FirstHelp, Pace
+from learniverse.modules.learners.public import FirstHelp, Pace
 from learniverse.modules.lessons.adapters.facts import WrittenFacts
 from learniverse.modules.lessons.public import LessonDraft
 
@@ -68,7 +68,7 @@ def test_each_choice_changes_what_is_asked() -> None:
 
 
 def test_what_an_adult_did_not_say_is_the_middle_and_nothing_more() -> None:
-    unsaid = made(want=wanted(None, "en")).order.instructions
+    unsaid = made(want=wanted("en", None, None)).order.instructions
     assert unsaid == made(want=Wanted(language="en", pace="steady", first_help=None)).order.instructions
     assert unsaid != made(want=Wanted(language="en", pace="steady", first_help="question")).order.instructions
 
@@ -83,10 +83,14 @@ def test_only_closed_choices_enter() -> None:
         assert all(isinstance(one, str) or get_origin(one) is Literal for one in closed), kind
 
 
-def test_of_a_brief_only_two_choices_are_taken() -> None:
-    brief = Brief(subject="mathematics", pace="rebuild", first_help="example", minutes=30)
-    assert wanted(brief, "fr") == Wanted(language="fr", pace="rebuild", first_help="example")
-    assert "30" not in made(want=wanted(brief, "fr")).order.instructions
+def test_choices_that_were_kept_are_read_again() -> None:
+    assert wanted("fr", "rebuild", "example") == Wanted(language="fr", pace="rebuild", first_help="example")
+
+
+@pytest.mark.parametrize("said", [("de", "steady", None), ("fr", "gifted", None), ("fr", "steady", "Leo")])
+def test_a_word_that_is_not_a_choice_is_refused(said: tuple[str, str, str | None]) -> None:
+    with pytest.raises(ValueError, match="literal"):
+        wanted(*said)
 
 
 @pytest.mark.parametrize("pace", PACES)

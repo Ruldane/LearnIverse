@@ -1,10 +1,10 @@
 # The writer of a lesson
 
-State: ready, and nothing calls it yet. It was never run with a real model: that is T12-g.
+State: a [job](../lesson-drafts.md#keep-a-draft) calls it, with the invented provider. It was never run with a real model: that is T12-g.
 Decision: [ADR 0045](../../adr/0045-a-refused-draft-is-asked-again-once.md). Code: `ai/writer/writing.py`. Files: `ai/prompts/writer/v1/`.
 
 ```python
-told = await Writer().write(step, wanted(brief, "fr"), passages)
+told = await Writer().write(step, wanted("fr", "steady", None), passages)
 ```
 
 `step("write")` and `step("repair")` give the gateway for one order each. In a job they come from `Accounts.step`, so each one has its

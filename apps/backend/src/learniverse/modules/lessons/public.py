@@ -5,20 +5,28 @@ from learniverse.modules.lessons.application.worksheets import AnswerKey, Worksh
 from learniverse.modules.lessons.domain import (
     UNIT_FRACTIONS,
     ActivityName,
+    Asked,
+    Draft,
     Fact,
+    Kept,
     Lesson,
     Part,
     Question,
     Scene,
 )
-from learniverse.modules.lessons.ports import QuestionTexts, Statements
+from learniverse.modules.lessons.ports import DraftDesk, Facts, QuestionTexts, Statements
 
 __all__ = [
     "UNIT_FRACTIONS",
     "ActivityName",
     "AnswerKey",
+    "Asked",
     "BadDraft",
+    "Draft",
+    "DraftDesk",
     "Fact",
+    "Facts",
+    "Kept",
     "Lesson",
     "LessonDraft",
     "Part",

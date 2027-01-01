@@ -1,10 +1,10 @@
 # What is sent to a model
 
-State: the order of a lesson can be compiled. Nothing sends it yet: [T12](../tickets/T12/README.md).
+State: a [job](lesson-drafts.md#keep-a-draft) sends the order of a lesson, to the invented provider only: [T12](../tickets/T12/README.md).
 Decision: [ADR 0044](../adr/0044-what-is-sent-has-no-place-for-a-child.md). Code: `ai/context/wanted.py` and `ai/context/compiler.py`.
 
 ```python
-result = compiled(prompt, wanted(brief, "fr"), passages, LessonDraft, request_id)
+result = compiled(prompt, wanted("fr", "steady", None), passages, LessonDraft, request_id)
 ```
 
 `result.order` goes to the [gateway](gateway.md) through [the receipts](budgets.md). `result.trace` stays with us: `handles` says which passage is `ev_1`.

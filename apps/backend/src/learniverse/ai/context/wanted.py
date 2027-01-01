@@ -3,8 +3,10 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 
+from pydantic import TypeAdapter
+
 from learniverse.kernel.language import Language
-from learniverse.modules.learners.public import Brief, FirstHelp, Pace
+from learniverse.modules.learners.public import FirstHelp, Pace
 
 
 @dataclass(frozen=True)
@@ -26,11 +28,12 @@ class Wanted:
     first_help: FirstHelp | None
 
 
-def wanted(brief: Brief | None, language: Language) -> Wanted:
-    """The minutes are left out: a lesson has a fixed number of questions, so they would change nothing."""
-    if brief is None:
-        return Wanted(language, "steady", None)
-    return Wanted(language, brief.pace, brief.first_help)
+CHOICES = TypeAdapter(Wanted)
+
+
+def wanted(language: str, pace: str | None, first_help: str | None) -> Wanted:
+    """From what was kept when somebody asked. Raise `ValueError` for a word that is not a choice."""
+    return CHOICES.validate_python({"language": language, "pace": pace or "steady", "first_help": first_help})
 
 
 # About the explanations, never about who reads them: a model could repeat it to the child.

@@ -32,9 +32,9 @@ def _network(name: str) -> dict[str, Any]:
     return network
 
 
-def test_only_the_command_that_tries_it_reaches_the_gateway() -> None:
+def test_only_the_worker_and_the_command_that_tries_it_reach_the_gateway() -> None:
     near = {name for name, service in _services().items() if "gateway_net" in service.get("networks", [])}
-    assert near == {"gateway", "probe"}
+    assert near == {"gateway", "probe", "worker"}
 
 
 def test_the_usual_gateway_reaches_nobody_and_has_no_key() -> None:
@@ -45,9 +45,9 @@ def test_the_usual_gateway_reaches_nobody_and_has_no_key() -> None:
     assert _network("gateway_net")["internal"] is True
 
 
-def test_the_proof_is_read_by_both_ends_only() -> None:
+def test_the_proof_is_read_by_who_asks_and_who_answers_only() -> None:
     near = {name for name, one in _services().items() if "gateway_token" in one.get("secrets", [])}
-    assert near == {"gateway", "probe"}
+    assert near == {"gateway", "probe", "worker"}
 
 
 def test_the_key_and_the_way_out_are_for_the_gateway_only() -> None:
@@ -68,8 +68,21 @@ def test_no_other_file_knows_the_key() -> None:
     assert [path.name for path, text in told.items() if "anthropic.yaml" in text] == []
 
 
-def test_it_is_not_started_with_the_application() -> None:
-    assert [_services()[name]["profiles"] for name in ("gateway", "probe")] == [["ai"], ["ai"]]
+def test_it_starts_with_the_application_and_its_trial_does_not() -> None:
+    assert [_services()[name].get("profiles") for name in ("gateway", "probe")] == [None, ["tools"]]
+
+
+def test_the_worker_has_two_ceilings_and_no_other_word_about_a_provider() -> None:
+    """The same ones as in the example of the settings."""
+    worker = _services()["worker"]["environment"]
+    told = {name: value for name, value in worker.items() if name.startswith(("AI_", "ANTHROPIC", "OPENAI"))}
+    example = dict(
+        line.split("=", 1)
+        for line in (ROOT / ".env.example").read_text(encoding="utf-8").splitlines()
+        if line.startswith("AI_CENTS")
+    )
+    assert example == {"AI_CENTS_A_DAY_FOR_A_FAMILY": "30", "AI_CENTS_A_DAY_FOR_ALL": "100"}
+    assert told == {name: f"${{{name}:-{value}}}" for name, value in example.items()}
 
 
 def test_the_application_includes_it() -> None:

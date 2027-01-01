@@ -2,9 +2,11 @@
 
 from dataclasses import dataclass
 from typing import Protocol
+from uuid import UUID
 
+from learniverse.kernel.access import Actor
 from learniverse.kernel.language import Language
-from learniverse.modules.lessons.domain import ActivityName, Question
+from learniverse.modules.lessons.domain import ActivityName, Asked, Fact, Kept, Question
 
 
 class Statements(Protocol):
@@ -16,6 +18,24 @@ class Statements(Protocol):
 class QuestionTexts(Protocol):
     def of(self, question: Question, language: Language) -> str:
         """The question in words. Never the answer."""
+        ...
+
+
+class Facts(Protocol):
+    def of(self, language: Language, /) -> list[Fact]:
+        """What a written explanation may rest on, the most useful first."""
+        ...
+
+
+class DraftDesk[Effect](Protocol):
+    """What a worker reaches, for the job that it holds."""
+
+    async def open(self, actor: Actor, job_id: UUID, attempt: int, /) -> Asked | None:
+        """None when the draft is gone, or when this attempt does not hold the job."""
+        ...
+
+    def writing(self, job_id: UUID, kept: Kept, gone: Exception, /) -> Effect:
+        """Write the lesson once. The effect raises `gone` when the draft is no longer there."""
         ...
 
 

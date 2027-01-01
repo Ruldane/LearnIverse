@@ -1,7 +1,8 @@
 # Lessons that a model writes
 
-State: the shape and its checks exist. Nothing asks a model for a lesson yet: [T12](../tickets/T12/README.md) says what comes next.
-Decision: [ADR 0043](../adr/0043-a-model-proposes-words-and-pairs-of-numbers.md). Code: `modules/lessons/application/drafts.py`.
+State: a job asks the invented provider for a lesson and keeps it. No page and no route asks for one yet: [T12](../tickets/T12/README.md).
+Decisions: [ADR 0043](../adr/0043-a-model-proposes-words-and-pairs-of-numbers.md) and [ADR 0046](../adr/0046-a-draft-belongs-to-adults-until-one-accepts-it.md).
+Code: `modules/lessons/application/drafts.py` checks, `ai/writer/drafting.py` is the job, `modules/lessons/adapters/drafts.py` keeps.
 
 ## Who decides what
 
@@ -28,6 +29,23 @@ Decision: [ADR 0043](../adr/0043-a-model-proposes-words-and-pairs-of-numbers.md)
 | `same_numbers`, `pair_used_twice` | Not a question, or one that was already answered |
 
 What has the wrong shape (a field too many, six questions, a number of 13) is refused before, by `asking`: see [gateway](gateway.md).
+
+## Keep a draft
+
+`PostgresDrafts.ask(adult, child, language)` gives the last draft of the child, or adds one and its job `write_lesson` when there is none or when the last
+one failed. `last` only reads. Both give nothing to a child and to another family.
+
+1. The two choices of the adult, pace and first help, are copied in the draft at once. What they change later is for the next one.
+2. The worker takes the job in a loop of its own, and sends each order through its [receipt](budgets.md).
+3. The lesson is written once, in the transaction that ends the job. Its explanations then name their source, such as `fact:more-parts`.
+
+| `failure` | Why | What helps |
+|---|---|---|
+| `unavailable` | The gateway or the provider did not answer three times, in about half a minute | `docker compose ps gateway`, then [providers](providers.md) |
+| `needs_evidence`, `not_usable`, `refused`, `incomplete`, `unknown` | See [the writer](prompts/writer.md#what-comes-back) | Ask again. It is paid again |
+| `family_budget_spent`, `budget_spent` | A [ceiling](budgets.md#the-two-ceilings) is reached | Wait, or raise it |
+| `draft_gone` | The child was erased in the meantime | |
+| `access_ended`, `worker_lost`, `broken`, `order_changed` | See [the jobs](../data/database.md#read-the-jobs) and [the receipts](budgets.md) | |
 
 ## Known limits
 

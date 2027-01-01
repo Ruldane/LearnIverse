@@ -1,7 +1,7 @@
 """From what an adult chose to a lesson that code accepts, in two orders at most. See ADR 0045."""
 
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 from uuid import uuid4
 
@@ -77,4 +77,10 @@ def _judged(made: Compiled, told: Told[Written], *, repaired: bool) -> Drafted |
         lesson = checked(told.value.lesson, made.trace.handles)
     except BadDraft as bad:
         return bad.wrong
+    # A handle means nothing after its order.
+    named = [
+        replace(one, evidence=tuple(made.trace.handles[handle] for handle in one.evidence))
+        for one in lesson.explanations
+    ]
+    lesson = replace(lesson, explanations=tuple(named))
     return Drafted(lesson, told.model, made.order.prompt, made.trace, repaired)

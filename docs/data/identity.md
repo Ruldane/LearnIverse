@@ -41,6 +41,7 @@ this computer. Copy it without showing it:
 | `assessment.attempts.*` | Choose the next question: the question, the answer from a closed list, with help or not, what was observed, sent by an assistant or not, time. Show them to the adults of the family, and the child is told. No text of the child | With the profile |
 | `assessment.explanations.*` | Answer what the child says about a wrong answer, one of four words, and show it to the adults of the family as their word. The child is told | With the profile |
 | `content.documents.*` | Read later what the adult sent for this child: the file, its type, its size, a digest, the date. Not the name of the file, nor the place or the device of a photo. See [documents](documents.md) | When an adult erases it, or with the profile |
+| `content.lesson_drafts.*` | Keep what a model proposed for this child until an adult reads it: the lesson, the language, two choices from closed lists, the model, the rules, a date. No word of an adult or of a child | With the profile |
 | `iam.assistants.*` | Know which child the assistants of an adult act for, and since when | With the choice, the profile or the account |
 | `ops.refusals.*` | See an application that insists: hour, channel, action, code, adult, count. No child, nothing of what was sent | At the first refusal after 30 days, or with the account |
 | `ops.jobs.*` | Finish long work once: who asked, for which child, kind, an identifier, state, times. No content | With the child, the account or the space |

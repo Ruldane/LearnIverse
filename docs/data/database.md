@@ -21,7 +21,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `postgres` | The operator, inside the container | Everything | Sign in from a service: none has its password |
 | `learniverse_owner` | `migrate` | Change the structure | Open `identity`, bypass row security |
 | `learniverse_app` | `api`, `mcp` | What a migration grants by name | Create, own or alter anything, open `identity` |
-| `learniverse_worker` | `worker` | Call eleven functions: four that move a job, two that write a call to a model and count its tokens, two that open the document or the pages of the job it holds, three that write its pictures, its text and its meaning | Read or change any table, ask for a job, open `identity` |
+| `learniverse_worker` | `worker` | Call thirteen functions: four that move a job, two that write a call to a model and count its tokens, three that open the document, the pages or the lesson to write of the job it holds, four that write its pictures, its text, its meaning and its lesson | Read or change any table, ask for a job, open `identity` |
 | `learniverse_identity` | `identity` | Everything in `identity` | Open `learniverse` |
 
 | Table | Owner module | Readers | Retention |
@@ -44,6 +44,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `content.readings` | ingest | `api`, for the adults of the family only. It adds an empty one, `worker` writes the text once. See [documents](documents.md#read-the-text) | With the document |
 | `content.reading_pictures` | ingest | `api`, for the adults of the family only. `worker` writes them once, before the text. See [documents](documents.md#the-picture-of-a-page) | With the document |
 | `content.corrections` | ingest | `api`, for the adults of the family only. One for each line, replaced by the next one. See [documents](documents.md#correct-a-line) | With the document |
+| `content.lesson_drafts` | lessons | `api`, for the adults of the family only. It adds an empty one with the choices of the adult, `worker` writes the lesson once. See [lessons that a model writes](../ai/lesson-drafts.md#keep-a-draft) | With the profile |
 | `search.pages` | retrieval | `api`, for the adults of the family only. Two triggers write it, in the transaction that writes a text or a correction. See [documents](documents.md#find-a-page) | With the document |
 | `search.passages` | retrieval | `api`, for the adults of the family only. `worker` writes them for one version of a page, a correction erases them. Text can be guessed from them, so they are as private as the text | With the page, at its next correction, or with the document |
 | `exports.files` | exports | `api`, for whoever is signed in. An answer key is hidden from a child. Names nobody, see [ADR 0026](../adr/0026-a-file-is-kept-for-its-document.md) | Given for one day, then erased when the next file is kept |
@@ -116,7 +117,8 @@ docker compose exec postgres psql --dbname learniverse --command "SELECT kind, s
 
 `access_ended`: the person was removed. `unavailable`: something did not answer three times. `worker_lost`: the worker stopped
 three times on this job. `broken`: a defect, the log of the worker has the same identifier. `document_gone`: erased before its text
-was written. The other codes are with [what asked for the job](documents.md#read-the-text).
+was written. The other codes are with what asked for the job: [a text](documents.md#read-the-text) or
+[a lesson](../ai/lesson-drafts.md#keep-a-draft).
 
 A module that asks for a job calls `ops.ask_job(kind, target)` in the transaction that writes what the job is about. The target
 is the identifier of that row.
