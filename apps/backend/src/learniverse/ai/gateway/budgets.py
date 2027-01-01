@@ -15,15 +15,20 @@ from learniverse.ai.gateway.contracts import (
     Unknown,
     Usage,
 )
+from learniverse.ai.gateway.prices import most_cost, real_cost
 from learniverse.modules.operations.public import Job, ModelCall, ModelCalls, ModelResult
 
 # What a provider adds around an order: its own words, and the marks between ours.
 OVERHEAD = 1_000
 
 
-def most_tokens(order: Order) -> int:
+def most_read(order: Order) -> int:
     """Never under the real figure: a token is one byte at least. About three times too much in French."""
-    return len(order.model_dump_json().encode()) + OVERHEAD + order.most_output_tokens
+    return len(order.model_dump_json().encode()) + OVERHEAD
+
+
+def most_tokens(order: Order) -> int:
+    return most_read(order) + order.most_output_tokens
 
 
 class Accounts:
@@ -42,17 +47,20 @@ class _Step:
     async def ask(self, order: Order) -> Answer:
         """Raise `JobRefused` when a ceiling is reached, and `Unavailable` when nothing can be written."""
         digest = sha256(order.model_dump_json(exclude={"request_id"}).encode()).hexdigest()
+        most = most_cost(most_read(order), order.most_output_tokens)
         opened = await self._calls.open(
-            self._job, ModelCall(self._name, digest, order.purpose, order.prompt, most_tokens(order))
+            self._job, ModelCall(self._name, digest, order.purpose, order.prompt, most_tokens(order), most)
         )
         if isinstance(opened, ModelResult):
             return _again(order.request_id, opened)
         try:
             answer = await self._gateway.ask(order.model_copy(update={"request_id": opened}))
         except OrderRefused:
-            await self._calls.close(self._job, opened, ModelResult("unavailable", "none", "none"))
+            await self._calls.close(self._job, opened, ModelResult("unavailable", "none", "none"), None)
             raise
-        await self._calls.close(self._job, opened, _result(answer))
+        usage = getattr(answer.outcome, "usage", None)
+        cost = real_cost(answer.model, usage) if usage else None
+        await self._calls.close(self._job, opened, _result(answer), cost)
         return answer.model_copy(update={"request_id": order.request_id})
 
 

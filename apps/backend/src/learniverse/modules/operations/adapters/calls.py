@@ -8,12 +8,16 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.operations.domain import Job, JobRefused, ModelCall, ModelResult, TokenLimits
+from learniverse.modules.operations.domain import Job, JobRefused, ModelCall, ModelResult, SpendingLimits
 
 OPEN = text("""
-    SELECT * FROM ops.open_call(:job, :attempt, :step, :asked, :purpose, :prompt, :most, :family, :everybody)
+    SELECT * FROM ops.open_call(
+        :job, :attempt, :step, :asked, :purpose, :prompt, :most, :cost, :family, :everybody
+    )
 """)
-CLOSE = text("SELECT ops.close_call(:call, :outcome, :provider, :model, :input, :output, :answer)")
+CLOSE = text("""
+    SELECT ops.close_call(:call, :outcome, :provider, :model, :input, :output, :answer, :cost)
+""")
 
 
 class Begin(Protocol):
@@ -21,7 +25,7 @@ class Begin(Protocol):
 
 
 class PostgresCalls:
-    def __init__(self, begin: Begin, limits: TokenLimits) -> None:
+    def __init__(self, begin: Begin, limits: SpendingLimits) -> None:
         self._begin, self._limits = begin, limits
 
     async def open(self, job: Job, call: ModelCall) -> UUID | ModelResult:
@@ -33,6 +37,7 @@ class PostgresCalls:
             "purpose": call.purpose,
             "prompt": call.prompt,
             "most": call.most_tokens,
+            "cost": call.most_cost,
             "family": self._limits.family,
             "everybody": self._limits.everybody,
         }
@@ -49,7 +54,7 @@ class PostgresCalls:
             )
         raise JobRefused(row.verdict)
 
-    async def close(self, job: Job, call: UUID, result: ModelResult) -> None:
+    async def close(self, job: Job, call: UUID, result: ModelResult, cost: int | None) -> None:
         told = {
             "call": call,
             "outcome": result.outcome,
@@ -58,6 +63,7 @@ class PostgresCalls:
             "input": result.input_tokens,
             "output": result.output_tokens,
             "answer": result.answer,
+            "cost": cost,
         }
         async with self._begin(job.actor) as connection:
             await connection.execute(CLOSE, told)

@@ -34,5 +34,8 @@ class ModelCalls(Protocol):
         Raise `JobRefused` when a ceiling is reached, when the step asked something else, or without access.
         """
 
-    async def close(self, job: Job, call: UUID, result: ModelResult, /) -> None:
-        """Once. The answer is kept until the job ends, for an attempt that would come after this one."""
+    async def close(self, job: Job, call: UUID, result: ModelResult, cost: int | None, /) -> None:
+        """Once. The answer is kept until the job ends, for an attempt that would come after this one.
+
+        Without a cost, an answer counts at the most that was written before.
+        """

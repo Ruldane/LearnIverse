@@ -9,7 +9,7 @@ from learniverse.ai.gateway.budgets import Accounts
 from learniverse.ai.gateway.contracts import Answer, Order
 from learniverse.modules.operations.adapters.calls import PostgresCalls
 from learniverse.modules.operations.adapters.jobs import Effect, PostgresJobs
-from learniverse.modules.operations.public import Job, TokenLimits, Worker
+from learniverse.modules.operations.public import Job, SpendingLimits, Worker
 from tests.fakes.provider import order
 from tests.integration.conftest import url
 
@@ -23,7 +23,7 @@ class Silent:
 
 async def main(database: str) -> None:
     begin = Transactions(async_engine(url("learniverse_worker", database)))
-    accounts = Accounts(Silent(), PostgresCalls(begin, TokenLimits(10_000, 10_000)))
+    accounts = Accounts(Silent(), PostgresCalls(begin, SpendingLimits(10**9, 10**9)))
 
     async def work(job: Job) -> Effect:
         await accounts.step(job, "plan").ask(order())

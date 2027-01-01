@@ -1,7 +1,7 @@
 # 0038: A call is written before it is sent, and counts at its most until its price is known
 
 - Date: 2027-01-01
-- State: Accepted
+- State: Accepted. The unit of the ceilings changed with [ADR 0042](0042-a-ceiling-is-in-money.md)
 - Ticket: [T11-b](../tickets/T11/T11-b.md)
 
 ## Context

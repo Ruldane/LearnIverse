@@ -49,6 +49,7 @@ class ModelCall:
     purpose: str
     prompt: str
     most_tokens: int
+    most_cost: int
 
 
 @dataclass(frozen=True)
@@ -64,8 +65,8 @@ class ModelResult:
 
 
 @dataclass(frozen=True)
-class TokenLimits:
-    """For the last 24 hours: one family, and all of them together."""
+class SpendingLimits:
+    """In millionths of a dollar, for the last 24 hours: one family, and all of them together."""
 
     family: int
     everybody: int

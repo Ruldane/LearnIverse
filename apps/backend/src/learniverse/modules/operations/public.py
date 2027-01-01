@@ -8,7 +8,7 @@ from learniverse.modules.operations.domain import (
     JobRefused,
     ModelCall,
     ModelResult,
-    TokenLimits,
+    SpendingLimits,
 )
 from learniverse.modules.operations.ports import JobEvents, ModelCalls
 
@@ -21,6 +21,6 @@ __all__ = [
     "ModelCall",
     "ModelCalls",
     "ModelResult",
-    "TokenLimits",
+    "SpendingLimits",
     "Worker",
 ]

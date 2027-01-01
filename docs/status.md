@@ -7,7 +7,7 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | | |
 |---|---|
 | Active lot | T11, the gateway: the only process that talks to an AI provider |
-| Next eligible ticket | T11-f: ceilings in money, from the tokens and the price of each model. Its sheet is to be written. T10 is finished. T09 is closed by a person only: see R4 |
+| Next eligible ticket | T12-a: the first part of the context compiler and of the validated generation, with invented children only. T12 is to be cut into tickets first. T10 is finished. T09 is closed by a person only: see R4 |
 | Handoff | [T11](handoffs/T11.md) |
 | Application | A start page on `127.0.0.1:8080` where a fictional person signs in, opens a family space, adds children, says how a lesson should start for each, opens the profile of one, and opens one to an MCP client. A child finds one maths problem to solve on paper, chosen from what the adult said, and chooses one of three written teachers. Nothing corrects that problem. On `/learn`, the child does a first lesson on fractions, judged by code. `/print` gives one worksheet to print or to download as a PDF, and its answer key to an adult only. On `/library/import`, an adult puts photos and PDFs from school in the folder of one child. Their text is read, shown under strips of the page, and corrected line by line. They find a page by its words, or perhaps by its meaning. On `/programs`, an adult sees where official texts ask for what the lesson teaches, and says which program a child follows |
 
@@ -63,12 +63,13 @@ Updated: 2027-01-01. States: not started, in progress, done. "Done" means that t
 | [T11-c](tickets/T11/T11-c.md) | done | Every answer and error of Anthropic has a tested name, against a false network. The library tries once, follows no redirection and takes nothing from the environment. 47 rules removed, all noticed after three tests were added. No key was used and nothing was paid |
 | [T11-d](tickets/T11/T11-d.md) | done | OpenAI like Anthropic, and the promises of both are tested by the same tests. A refusal that arrives as an error is still a refusal, and an empty account is not "busy". 112 rules of both removed: nine not noticed at first, eight after tests were completed, one is repeated by a second one. No key exists, nothing was paid |
 | [T11-e](tickets/T11/T11-e.md) | done | The first real call: Claude Opus 5.6 answered `ready`, with 238 + 12 tokens. The key is readable by one process only, and only when somebody starts Anthropic. Who asks proves it, or the order is not read. 36 rules removed, all noticed but one, which is repeated by a second one. Nothing in the application uses it |
+| [T11-f](tickets/T11/T11-f.md) | done | Ceilings in money. Each call has a cost in millionths of a dollar: the most before the answer, the price of the model after it. A model without a price never counts for nothing. 38 rules removed, all noticed but one, which the table repeats. The amounts are set with the first job that asks a model |
 
-T12 to T24: not started. T11-f: not started. Order and dependencies: [roadmap](tickets/roadmap.md).
+T12 to T24: not started. T11 is finished, except a key for OpenAI, which only the owner can give. Order and dependencies: [roadmap](tickets/roadmap.md).
 
 ## Waiting for the owner
 
-None of these blocks T11-f. The full list is in [risks](architecture/risks.md).
+R1 is needed before T12 ends. The full list is in [risks](architecture/risks.md).
 
 | Decision | Needed before |
 |---|---|

@@ -11,9 +11,11 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 
 from learniverse.adapters.postgres.connection import async_engine
+from learniverse.adapters.postgres.migrations import upgrade
 from learniverse.adapters.postgres.transactions import Transactions
-from learniverse.ai.gateway.budgets import Accounts, most_tokens
+from learniverse.ai.gateway.budgets import Accounts, most_read
 from learniverse.ai.gateway.contracts import Answer, Order, Unknown
+from learniverse.ai.gateway.prices import most_cost
 from learniverse.kernel.access import Actor
 from learniverse.modules.operations.adapters.calls import PostgresCalls
 from learniverse.modules.operations.adapters.jobs import Effect, PostgresJobs
@@ -22,21 +24,22 @@ from learniverse.modules.operations.public import (
     JobRefused,
     ModelCall,
     ModelResult,
-    TokenLimits,
+    SpendingLimits,
     Worker,
 )
 from tests.fakes.provider import order
-from tests.integration.conftest import url
+from tests.integration.conftest import connect, url
 from tests.integration.families import Families
 from tests.integration.job_worker import writes
 from tests.integration.test_jobs import STATE, ask
 
-LIMITS = TokenLimits(family=1000, everybody=1500)
+# In millionths of a dollar, like every amount here.
+LIMITS = SpendingLimits(family=1000, everybody=1500)
 GOOD = ModelResult("ok", "fake", "fake/1", 70, 30, '{"lesson":"Bravo"}')
 OPEN = text("""
-    SELECT * FROM ops.open_call(:job, 1, 'plan', repeat('a', 64), 'probe', 'probe/1.0.0', 1000, 1000, 1500)
+    SELECT * FROM ops.open_call(:job, 1, 'plan', repeat('a', 64), 'probe', 'probe/1.0.0', 9, 1000, 1000, 1500)
 """)
-SPENT = "SELECT outcome || ' ' || tokens FROM ops.model_calls ORDER BY id"
+SPENT = "SELECT outcome || ' ' || cost FROM ops.model_calls ORDER BY id"
 ANSWERS = "SELECT coalesce(answer, '') FROM ops.model_steps ORDER BY job_id, step"
 REVOKE = "UPDATE iam.memberships SET revoked_at = now()"
 CLAIM = text("SELECT * FROM ops.claim_job(ARRAY['note'], 60)")
@@ -70,11 +73,11 @@ def taken(families: Families, job: UUID) -> Job:
 
 
 def call(step: str = "plan", digest: str = "a" * 64, most: int = 400) -> ModelCall:
-    return ModelCall(step, digest, "probe", "probe/1.0.0", most)
+    return ModelCall(step, digest, "probe", "probe/1.0.0", 9, most)
 
 
 def using[Told](
-    families: Families, use: Callable[[PostgresCalls], Awaitable[Told]], limits: TokenLimits = LIMITS
+    families: Families, use: Callable[[PostgresCalls], Awaitable[Told]], limits: SpendingLimits = LIMITS
 ) -> Told:
     async def told() -> Told:
         engine = async_engine(url("learniverse_worker", families.database))
@@ -87,7 +90,7 @@ def using[Told](
 
 
 def opened(
-    families: Families, job: Job, asked: ModelCall | None = None, limits: TokenLimits = LIMITS
+    families: Families, job: Job, asked: ModelCall | None = None, limits: SpendingLimits = LIMITS
 ) -> UUID | ModelResult:
     return using(families, lambda calls: calls.open(job, asked or call()), limits)
 
@@ -98,8 +101,10 @@ def sent(families: Families, job: Job, asked: ModelCall | None = None) -> UUID:
     return number
 
 
-def closed(families: Families, job: Job, number: UUID, result: ModelResult = GOOD) -> None:
-    using(families, lambda calls: calls.close(job, number, result))
+def closed(
+    families: Families, job: Job, number: UUID, result: ModelResult = GOOD, cost: int | None = 100
+) -> None:
+    using(families, lambda calls: calls.close(job, number, result, cost))
 
 
 def refused(families: Families, job: Job, asked: ModelCall | None = None) -> str:
@@ -143,7 +148,7 @@ def test_the_next_attempt_never_sends_what_may_have_been_received(families: Fami
 
 
 def test_what_was_certainly_not_done_can_be_sent_again(families: Families, job: Job) -> None:
-    closed(families, job, sent(families, job), ModelResult("unavailable", "none", "none"))
+    closed(families, job, sent(families, job), ModelResult("unavailable", "none", "none"), None)
     assert families.admin(SPENT) == ["unavailable 0"]
     number = sent(families, taken(families, job.id), call(digest="b" * 64))
     assert families.admin(SPENT) == ["unavailable 0", "unknown 400"]
@@ -170,24 +175,24 @@ def test_a_late_answer_corrects_the_count(families: Families, job: Job) -> None:
 def test_an_answer_is_written_once(families: Families, job: Job) -> None:
     number = sent(families, job)
     closed(families, job, number)
-    closed(families, job, number, ModelResult("unavailable", "none", "none"))
+    closed(families, job, number, ModelResult("unavailable", "none", "none"), None)
     assert families.admin(SPENT) == ["ok 100"]
 
 
 def test_a_family_that_reaches_its_ceiling_stops_nobody_else(families: Families, job: Job) -> None:
     sent(families, job, call("one", most=600))
-    assert refused(families, job, call("two", most=401)) == "family_tokens_spent"
+    assert refused(families, job, call("two", most=401)) == "family_budget_spent"
     assert families.admin("SELECT step FROM ops.model_steps") == ["one"]
     sent(families, job, call("two", most=400))
     other = held(families, families.ben, families.bens)
-    assert refused(families, other, call(most=501)) == "tokens_spent"
+    assert refused(families, other, call(most=501)) == "budget_spent"
     sent(families, other, call(most=500))
     assert families.admin(SPENT) == ["unknown 600", "unknown 400", "unknown 500"]
 
 
 def test_what_is_known_gives_the_rest_back(families: Families, job: Job) -> None:
     number = sent(families, job, call("one", most=1000))
-    assert refused(families, job, call("two", most=1)) == "family_tokens_spent"
+    assert refused(families, job, call("two", most=1)) == "family_budget_spent"
     closed(families, job, number)
     sent(families, job, call("two", most=900))
 
@@ -195,7 +200,7 @@ def test_what_is_known_gives_the_rest_back(families: Families, job: Job) -> None
 def test_what_was_spent_yesterday_does_not_count_and_is_erased_later(families: Families, job: Job) -> None:
     sent(families, job, call("one", most=1000))
     families.admin("UPDATE ops.model_calls SET created_at = now() - interval '23 hours'")
-    assert refused(families, job, call("two", most=1)) == "family_tokens_spent"
+    assert refused(families, job, call("two", most=1)) == "family_budget_spent"
     families.admin("UPDATE ops.model_calls SET created_at = now() - interval '25 hours'")
     sent(families, job, call("two", most=1000))
     families.admin("UPDATE ops.model_calls SET created_at = now() - interval '91 days'")
@@ -203,7 +208,49 @@ def test_what_was_spent_yesterday_does_not_count_and_is_erased_later(families: F
     assert families.admin(SPENT) == ["unknown 1000"]
 
 
-def test_two_orders_for_the_last_tokens(families: Families, job: Job) -> None:
+def test_an_answer_without_a_price_counts_at_the_most(families: Families, job: Job) -> None:
+    closed(families, job, sent(families, job), cost=None)
+    assert families.admin(SPENT) == ["ok 400"]
+    assert opened(families, taken(families, job.id)) == GOOD, "the answer is not lost"
+
+
+def test_the_tokens_stay_written_next_to_the_cost(families: Families, job: Job) -> None:
+    number = sent(families, job)
+    assert families.admin("SELECT tokens || ' ' || cost FROM ops.model_calls") == ["9 400"]
+    closed(families, job, number, cost=0)
+    assert families.admin("SELECT tokens || ' ' || cost FROM ops.model_calls") == ["100 0"]
+
+
+def test_a_day_can_cost_more_than_a_small_number_holds(families: Families, job: Job) -> None:
+    dear = 3_000_000_000
+    large = SpendingLimits(2 * dear, 2 * dear)
+    assert opened(families, job, call("one", most=dear), large)
+    assert opened(families, job, call("two", most=dear), large)
+    with pytest.raises(JobRefused, match="family_budget_spent"):
+        opened(families, job, call("three", most=1), large)
+
+
+def test_lines_written_before_the_prices_count_at_the_most(database: str) -> None:
+    owner, admin = connect("learniverse_owner", database), connect("postgres", database)
+    upgrade(owner, target="0025")
+    with admin.begin() as connection:
+        connection.execute(
+            text("""
+                INSERT INTO ops.model_calls
+                    (purpose, prompt, most_tokens, outcome, input_tokens, output_tokens)
+                VALUES ('probe', 'probe/1.0.0', 1000, 'ok', 5, 5),
+                       ('probe', 'probe/1.0.0', 7, 'unknown', NULL, NULL),
+                       ('probe', 'probe/1.0.0', 9, 'unavailable', NULL, NULL)
+            """)
+        )
+    upgrade(owner)
+    with admin.connect() as connection:
+        costs = connection.execute(text("SELECT cost FROM ops.model_calls ORDER BY id")).scalars().all()
+        forced = text("SELECT relforcerowsecurity FROM pg_class WHERE oid = 'ops.model_calls'::regclass")
+        assert (costs, connection.execute(forced).scalar_one()) == ([20_000, 140, 0], True)
+
+
+def test_two_orders_for_the_last_cents(families: Families, job: Job) -> None:
     """The second one waits until the first one is counted, then is refused."""
     other = held(families, families.ana, families.anas)
     with families.worker(families.ana, families.anas) as first:
@@ -214,7 +261,7 @@ def test_two_orders_for_the_last_tokens(families: Families, job: Job) -> None:
         ):
             second.execute(text("SET LOCAL lock_timeout = '300ms'"))
             second.execute(OPEN, {"job": other.id})
-    assert refused(families, other, call(most=1)) == "family_tokens_spent"
+    assert refused(families, other, call(most=1)) == "family_budget_spent"
     assert families.admin(SPENT) == ["unknown 1000"]
 
 
@@ -294,9 +341,10 @@ def test_nobody_reads_the_tables(families: Families, job: Job, role: str, table:
     [
         call("Léo"),
         call(digest="Léo"),
-        call(most=0),
-        ModelCall("plan", "a" * 64, "Un mot", "p/1.0.0", 1),
-        ModelCall("plan", "a" * 64, "probe", "Un mot", 1),
+        call(most=-1),
+        ModelCall("plan", "a" * 64, "probe", "p/1.0.0", 0, 1),
+        ModelCall("plan", "a" * 64, "Un mot", "p/1.0.0", 1, 1),
+        ModelCall("plan", "a" * 64, "probe", "Un mot", 1, 1),
     ],
 )
 def test_no_free_text_enters(families: Families, job: Job, wrong: ModelCall) -> None:
@@ -311,12 +359,12 @@ def test_a_killed_worker_leaves_unknown_behind_and_nothing_is_sent_again(familie
     with subprocess.Popen(command, stdout=subprocess.PIPE, text=True) as worker:
         assert worker.stdout and worker.stdout.readline() == "sent\n"
         worker.kill()
-    most = most_tokens(order())
+    most = most_cost(most_read(order()), order().most_output_tokens)
     assert families.admin(SPENT) == [f"unknown {most}"]
 
     async def replaced() -> None:
         begin = Transactions(engine := async_engine(url("learniverse_worker", families.database)))
-        accounts = Accounts(Never(), PostgresCalls(begin, TokenLimits(10_000, 10_000)))
+        accounts = Accounts(Never(), PostgresCalls(begin, SpendingLimits(10**9, 10**9)))
 
         async def work(job: Job) -> Effect:
             answer = await accounts.step(job, "plan").ask(order())

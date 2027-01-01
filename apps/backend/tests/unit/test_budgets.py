@@ -6,7 +6,7 @@ from uuid import UUID, uuid4
 import pytest
 from tests.fakes.provider import REQUEST, order
 
-from learniverse.ai.gateway.budgets import OVERHEAD, Accounts, most_tokens
+from learniverse.ai.gateway.budgets import OVERHEAD, Accounts, most_read, most_tokens
 from learniverse.ai.gateway.contracts import (
     Answer,
     Incomplete,
@@ -19,6 +19,7 @@ from learniverse.ai.gateway.contracts import (
     Unknown,
     Usage,
 )
+from learniverse.ai.gateway.prices import most_cost
 from learniverse.kernel.access import Actor
 from learniverse.modules.operations.public import Job, ModelCall, ModelResult
 
@@ -32,18 +33,20 @@ class FakeCalls:
         self.before = before
         self.opened: list[tuple[Job, ModelCall]] = []
         self.closed: list[tuple[Job, UUID, ModelResult]] = []
+        self.costs: list[int | None] = []
 
     async def open(self, job: Job, call: ModelCall) -> UUID | ModelResult:
         self.opened.append((job, call))
         return self.before or CALL
 
-    async def close(self, job: Job, call: UUID, result: ModelResult) -> None:
+    async def close(self, job: Job, call: UUID, result: ModelResult, cost: int | None) -> None:
         self.closed.append((job, call, result))
+        self.costs.append(cost)
 
 
 class FakeGateway:
-    def __init__(self, calls: FakeCalls, outcome: Outcome | Exception) -> None:
-        self.calls, self.outcome = calls, outcome
+    def __init__(self, calls: FakeCalls, outcome: Outcome | Exception, model: str = "fake/1") -> None:
+        self.calls, self.outcome, self.model = calls, outcome, model
         self.received: list[Order] = []
 
     async def ask(self, order: Order) -> Answer:
@@ -52,7 +55,7 @@ class FakeGateway:
         self.received.append(order)
         if isinstance(self.outcome, Exception):
             raise self.outcome
-        return Answer(request_id=order.request_id, provider="fake", model="fake/1", outcome=self.outcome)
+        return Answer(request_id=order.request_id, provider="fake", model=self.model, outcome=self.outcome)
 
 
 def ask(
@@ -68,7 +71,7 @@ def test_an_order_is_written_down_then_sent_then_corrected() -> None:
     calls, gateway, answer = ask(Ok(text="{}", usage=USAGE))
     [(job, call)] = calls.opened
     assert (job, call.step, call.purpose, call.prompt) == (JOB, "plan", "probe", "probe/1.0.0")
-    assert call.most_tokens == most_tokens(order())
+    assert (call.most_tokens, call.most_cost) == (most_tokens(order()), most_cost(most_read(order()), 50))
     assert calls.closed == [(JOB, CALL, ModelResult("ok", "fake", "fake/1", 7, 3, "{}"))]
     assert gateway.received == [order(request_id=CALL)], "the two logs name the same call"
     assert answer == Answer(
@@ -106,6 +109,27 @@ def test_what_an_attempt_before_got_is_not_asked_again(before: ModelResult, outc
     calls, gateway, answer = ask(Unknown(), before)
     assert (gateway.received, calls.closed) == ([], [])
     assert (answer.request_id, answer.outcome) == (REQUEST, outcome)
+
+
+@pytest.mark.parametrize(
+    ("model", "outcome", "cost"),
+    [
+        ("claude-opus-5-6", Ok(text="{}", usage=USAGE), 7 * 4 + 3 * 20),
+        ("claude-opus-5-6", Refused(usage=USAGE), 7 * 4 + 3 * 20),
+        ("claude-opus-5-6", Incomplete(usage=USAGE), 7 * 4 + 3 * 20),
+        ("fixture/1", Ok(text="{}", usage=USAGE), 0),
+        ("claude-opus-9", Ok(text="{}", usage=USAGE), None),
+        ("claude-opus-5-6", Unknown(), None),
+        ("claude-opus-5-6", Unavailable(reason="busy"), None),
+    ],
+)
+def test_the_cost_is_the_one_of_the_model_that_answered(
+    model: str, outcome: Outcome, cost: int | None
+) -> None:
+    calls = FakeCalls()
+    answer = asyncio.run(Accounts(FakeGateway(calls, outcome, model), calls).step(JOB, "plan").ask(order()))
+    assert calls.costs == [cost]
+    assert answer.outcome == outcome, "an answer that is paid for is never lost because of a count"
 
 
 def test_an_order_that_the_gateway_refuses_costs_nothing() -> None:

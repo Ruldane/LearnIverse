@@ -45,5 +45,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0039](0039-the-habits-of-a-library-are-turned-off.md) | The habits of a provider's library are turned off | Accepted |
 | [0040](0040-a-refusal-keeps-its-name.md) | A refusal keeps its name, whatever its form | Accepted |
 | [0041](0041-the-key-comes-with-a-second-file.md) | The key and the way out come with a second file | Accepted |
+| [0042](0042-a-ceiling-is-in-money.md) | A ceiling is in money | Accepted |
 
 Template: [0000-template.md](0000-template.md).
