@@ -11,6 +11,8 @@ from learniverse.kernel.language import Language
 type ActivityName = Literal["biscuits", "chocolate", "flour"]
 # Not a `type` statement: it would become a reference in the public contract.
 Scene = Literal["strips", "pizzas"]
+# What an adult says about a draft. A refusal is final.
+Decision = Literal["accepted", "refused"]
 
 
 @dataclass(frozen=True)
@@ -93,7 +95,7 @@ class Kept:
 
 @dataclass(frozen=True)
 class Draft:
-    """For adults. `failure` is a code. The last three come together, when it is completed."""
+    """For adults. `failure` is a code. Lesson, model and prompt come together, when it is completed."""
 
     id: UUID
     language: Language
@@ -103,6 +105,16 @@ class Draft:
     lesson: Lesson | None
     model: str | None
     prompt: str | None
+    decision: Decision | None
+
+
+@dataclass(frozen=True)
+class Accepted:
+    """A written lesson, for the child who does it, or for an adult who reads what was answered."""
+
+    id: UUID
+    language: Language
+    lesson: Lesson
 
 
 def with_pairs(pairs: Mapping[Scene, Sequence[tuple[int, int]]]) -> tuple[Part, ...]:

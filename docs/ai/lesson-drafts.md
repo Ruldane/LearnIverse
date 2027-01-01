@@ -1,14 +1,15 @@
 # Lessons that a model writes
 
-State: a job asks the invented provider for a lesson and keeps it. No page and no route asks for one yet: [T12](../tickets/T12/README.md).
-Decisions: [ADR 0043](../adr/0043-a-model-proposes-words-and-pairs-of-numbers.md) and [ADR 0046](../adr/0046-a-draft-belongs-to-adults-until-one-accepts-it.md).
+State: a job asks the invented provider for a lesson and keeps it, and an adult decides about it. No page shows it yet: [T12](../tickets/T12/README.md).
+Decisions: [ADR 0043](../adr/0043-a-model-proposes-words-and-pairs-of-numbers.md), [ADR 0046](../adr/0046-a-draft-belongs-to-adults-until-one-accepts-it.md) and
+[ADR 0047](../adr/0047-an-adult-accepts-and-can-take-it-back.md).
 Code: `modules/lessons/application/drafts.py` checks, `ai/writer/drafting.py` is the job, `modules/lessons/adapters/drafts.py` keeps.
 
 ## Who decides what
 
 | Part of a lesson | Model | Code | Person |
 |---|---|---|---|
-| Objective and explanations | Writes them | Refuses what is not plain words | Says if they are true (T12-e) |
+| Objective and explanations | Writes them | Refuses what is not plain words | Says if they are true |
 | Evidence of an explanation | Names a handle | Checks that we gave it | Says if the passage says it |
 | Numbers of the questions and of the example | Chooses pairs | From 2 to 12, never equal, never twice | |
 | Side of the right answer | Has no place for it | As in the written lesson, so that guessing fails | |
@@ -33,7 +34,7 @@ What has the wrong shape (a field too many, six questions, a number of 13) is re
 ## Keep a draft
 
 `PostgresDrafts.ask(adult, child, language)` gives the last draft of the child, or adds one and its job `write_lesson` when there is none or when the last
-one failed. `last` only reads. Both give nothing to a child and to another family.
+one failed or was refused. `last` only reads. Both give nothing to a child and to another family.
 
 1. The two choices of the adult, pace and first help, are copied in the draft at once. What they change later is for the next one.
 2. The worker takes the job in a loop of its own, and sends each order through its [receipt](budgets.md).
@@ -47,7 +48,30 @@ one failed. `last` only reads. Both give nothing to a child and to another famil
 | `draft_gone` | The child was erased in the meantime | |
 | `access_ended`, `worker_lost`, `broken`, `order_changed` | See [the jobs](../data/database.md#read-the-jobs) and [the receipts](budgets.md) | |
 
+## Read a draft and decide
+
+For an adult of the family, under `/api/v1/workspaces/{workspace_id}/profiles/{profile_id}/lesson-draft`. Code: `transports/http/lesson_drafts.py`.
+
+| Route | What it does | Refusals |
+|---|---|---|
+| `GET` | The last draft, with its `state` and its `failure` | `no_draft`, 404 |
+| `POST` `{"language"}` | Asks for one, or gives the one that is there | |
+| `PUT` `/{draft_id}/decision` `{"decision"}` | `accepted` or `refused`, about this draft | `draft_changed`, 409: not written yet, refused before, or not of this child |
+
+A child gets `adult_only`, 403, and somebody of another family `no_such_profile`, 404. `invented` is true when no model wrote the lesson.
+The adult reads the right answer of each question, and under each explanation the passages on which it rests.
+
+| From | `accepted` | `refused` |
+|---|---|---|
+| Written, no decision | The next lesson that the child starts | Never shown |
+| Accepted | Nothing changes | Taken back: it stops at once, even in the middle, and the answers stay |
+| Refused | 409: ask for another one | Nothing changes |
+
+The child does it with the same [actions](../mcp/tools/lesson.md) as the written lesson. A rule of PostgreSQL shows a child their accepted lesson only.
+
 ## Known limits
+
+- The text keeps the language that was asked, and the question follows the page. A child can read one in French and the other in English.
 
 - Checked does not mean true. "The more parts, the longer each one" passes.
 - Words of numbers are known in French and in English only. Another language needs its words in `WORDS` first.

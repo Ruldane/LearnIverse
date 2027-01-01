@@ -8,8 +8,9 @@ from learniverse.kernel.access import Actor
 from learniverse.kernel.errors import NoActiveProfile
 from learniverse.kernel.language import Language
 from learniverse.modules.assessment.public import Attempts
-from learniverse.modules.lessons.public import QuestionTexts
+from learniverse.modules.lessons.public import AcceptedLessons, QuestionTexts
 from learniverse.modules.tutoring.actions.state import LessonState, describe
+from learniverse.modules.tutoring.application import taught
 from learniverse.modules.tutoring.ports import Sessions
 
 
@@ -26,7 +27,7 @@ class LessonGetResult(Contract):
 
 
 def lesson_get(
-    sessions: Sessions, attempts: Attempts, texts: QuestionTexts
+    sessions: Sessions, attempts: Attempts, lessons: AcceptedLessons, texts: QuestionTexts
 ) -> Action[LessonGetInput, LessonGetResult]:
     async def handler(actor: Actor, asked: LessonGetInput) -> LessonGetResult:
         try:
@@ -35,8 +36,12 @@ def lesson_get(
             raise ActionRefused("no_active_profile") from None
         if session is None:
             return LessonGetResult(session=None)
+        lesson = await taught(lessons, actor, session)
+        if lesson is None:
+            # An adult took it back. The next start gives another one.
+            return LessonGetResult(session=None)
         answers = await attempts.of(actor, session.id)
-        state = describe(session, answers, texts, asked.locale)
+        state = describe(session, lesson, answers, texts, asked.locale)
         if session.ended and state.state == "asking":
             # Another release ended it. It takes no answer, so the child would stay in front of it.
             return LessonGetResult(session=None)

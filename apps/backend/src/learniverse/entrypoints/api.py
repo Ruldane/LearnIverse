@@ -30,8 +30,11 @@ from learniverse.modules.ingest.adapters.shelf import PostgresShelf
 from learniverse.modules.learners.adapters.briefs import PostgresBriefs
 from learniverse.modules.learners.adapters.followed_programs import PostgresFollowedPrograms
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
+from learniverse.modules.lessons.adapters.drafts import PostgresDrafts
+from learniverse.modules.lessons.adapters.facts import WrittenFacts
+from learniverse.modules.lessons.adapters.questions import WrittenQuestions
 from learniverse.modules.lessons.adapters.worksheets import WrittenWorksheets
-from learniverse.modules.lessons.public import Worksheets
+from learniverse.modules.lessons.public import DraftReading, Worksheets
 from learniverse.modules.operations.adapters.job_events import PostgresJobEvents
 from learniverse.modules.operations.adapters.receipts import PostgresReceipts
 from learniverse.modules.operations.adapters.refusals import PostgresRefusals
@@ -52,6 +55,7 @@ from learniverse.transports.http import (
     followed_programs,
     health,
     jobs,
+    lesson_drafts,
     lessons,
     me,
     profiles,
@@ -106,6 +110,8 @@ def build(
     business.include_router(search.create_router(sign_in, children, finder))
     records = LessonRecords(PostgresPastSessions(begin), PostgresGivenAnswers(begin))
     business.include_router(lessons.create_router(sign_in, children, records))
+    drafts = DraftReading(PostgresDrafts(begin), WrittenFacts(), WrittenQuestions())
+    business.include_router(lesson_drafts.create_router(sign_in, children, drafts))
     exports = Exports(PostgresFiles(begin), renderer)
     business.include_router(worksheets.create_router(sign_in, Worksheets(WrittenWorksheets()), exports))
     registry = Sources(WrittenSources())

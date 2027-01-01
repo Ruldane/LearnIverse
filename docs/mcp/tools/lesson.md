@@ -60,6 +60,7 @@ All five describe the lesson with the same words:
 | `state` | `asking`, `done` (found without help), `to_see_again` (the lesson ended before that) |
 | `last` | `independent_correct`, `assisted_correct`, `incorrect`, or `not_observed` when the child did not know |
 | `question` | `scene` (`strips` or `pizzas`), the number of equal parts of the `first` and the `second`, the `statement`, `help` and `help_asked`. Null at the end |
+| `presentation` | Null for the lesson that comes with the application. For one that a model wrote and an adult accepted: `language`, `objective`, `explanations` and a solved `example`. Tell them before the first question, word for word |
 | `explanation` | `none`. `waiting`: after this wrong answer, ask the child how they chose, once. They may say nothing. Then what they said |
 
 With `help` at `strips`, show two strips of the same length, cut into these parts, one above the other. No field says which answer
@@ -68,7 +69,7 @@ they ask for it.
 
 Refusals: the same four as [`profile_get`](profile.md), with `practice:use` for `missing_scope`. `request_reused`, 409.
 `question_changed`, 409: this lesson does not wait for this answer or this request, read `lesson_get`. It is also the answer for the lesson of
-somebody else.
+somebody else, and for one that an adult took back. `lesson_start` then gives another one.
 
 ## Add a language
 

@@ -44,7 +44,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `content.readings` | ingest | `api`, for the adults of the family only. It adds an empty one, `worker` writes the text once. See [documents](documents.md#read-the-text) | With the document |
 | `content.reading_pictures` | ingest | `api`, for the adults of the family only. `worker` writes them once, before the text. See [documents](documents.md#the-picture-of-a-page) | With the document |
 | `content.corrections` | ingest | `api`, for the adults of the family only. One for each line, replaced by the next one. See [documents](documents.md#correct-a-line) | With the document |
-| `content.lesson_drafts` | lessons | `api`, for the adults of the family only. It adds an empty one with the choices of the adult, `worker` writes the lesson once. See [lessons that a model writes](../ai/lesson-drafts.md#keep-a-draft) | With the profile |
+| `content.lesson_drafts` | lessons | `api`, for the adults of the family. It adds an empty one with the choices of the adult, `worker` writes the lesson once, and `api` changes the decision only. `api` and `mcp` show a child the accepted one, for reading. See [lessons that a model writes](../ai/lesson-drafts.md#keep-a-draft) | With the profile |
 | `search.pages` | retrieval | `api`, for the adults of the family only. Two triggers write it, in the transaction that writes a text or a correction. See [documents](documents.md#find-a-page) | With the document |
 | `search.passages` | retrieval | `api`, for the adults of the family only. `worker` writes them for one version of a page, a correction erases them. Text can be guessed from them, so they are as private as the text | With the page, at its next correction, or with the document |
 | `exports.files` | exports | `api`, for whoever is signed in. An answer key is hidden from a child. Names nobody, see [ADR 0026](../adr/0026-a-file-is-kept-for-its-document.md) | Given for one day, then erased when the next file is kept |
@@ -91,6 +91,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON learn.drafts TO learniverse_app;
   `learn.briefs` and `content.documents`.
 - A table of the child that adults may also read keeps the rule of the child and gets a second one, `FOR SELECT` only, like
   `tutor.sessions`. It opens the whole family: each query of an adult names the child.
+- A table of the adults where a child may read some rows gets a second rule, `FOR SELECT` only, which names the child and the state, like
+  `content.lesson_drafts`. Any other row that points to it holds the child in its key.
 - In the code, open the transaction with the `Actor` of the session: `kernel/access.py`. For an adult, the workspace can come
   from a request, `actor.at(workspace_id)`, because PostgreSQL checks it. The profile never does.
 

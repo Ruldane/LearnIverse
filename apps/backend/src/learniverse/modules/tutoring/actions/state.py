@@ -8,8 +8,9 @@ from pydantic import Field
 from learniverse.actions.catalog import Contract
 from learniverse.kernel.language import Language
 from learniverse.modules.assessment.public import Answers, Explanation, Observation
-from learniverse.modules.lessons.public import UNIT_FRACTIONS, QuestionTexts, Scene
-from learniverse.modules.tutoring.application import place_after
+from learniverse.modules.labs.public import Side, longer_part
+from learniverse.modules.lessons.public import Accepted, QuestionTexts, Scene
+from learniverse.modules.tutoring.application import Taught, place_after
 from learniverse.modules.tutoring.ports import Session
 
 LessonName = Literal["unit_fractions"]
@@ -32,6 +33,23 @@ class AskedQuestion(Contract):
     )
 
 
+class SolvedExample(Contract):
+    """Solved for the child. No question of the lesson uses these two numbers."""
+
+    first: int = Field(description="Number of equal parts of the first strip.")
+    second: int = Field(description="Number of equal parts of the second strip, of the same length.")
+    longer: Side = Field(description="The one with the longer part.")
+
+
+class Presentation(Contract):
+    """What to tell the child before the first question. A model wrote it and an adult accepted it."""
+
+    language: Language = Field(description="Language of these texts. It can differ from the question.")
+    objective: str = Field(description="What the child will be able to do.")
+    explanations: list[str] = Field(description="Give them word for word, in this order.")
+    example: SolvedExample
+
+
 class LessonState(Contract):
     """Where the child is. The same words as the page."""
 
@@ -51,11 +69,28 @@ class LessonState(Contract):
         description="`waiting`: after this wrong answer, the child may say how they chose, or say nothing. "
         "Then what they said. It is their own word, never a conclusion about them.",
     )
+    # A default for the answers that the previous release kept, see ADR 0017.
+    presentation: Presentation | None = Field(
+        default=None, description="None for the lesson that comes with the application."
+    )
 
 
-def describe(session: Session, answers: Answers, texts: QuestionTexts, language: Language) -> LessonState:
+def _presentation(accepted: Accepted) -> Presentation:
+    """Without the sources: they are for the adult."""
+    first, second = accepted.lesson.example
+    return Presentation(
+        language=accepted.language,
+        objective=accepted.lesson.objective,
+        explanations=[one.text for one in accepted.lesson.explanations],
+        example=SolvedExample(first=first, second=second, longer=longer_part(first, second)),
+    )
+
+
+def describe(
+    session: Session, lesson: Taught, answers: Answers, texts: QuestionTexts, language: Language
+) -> LessonState:
     observed = answers.observed
-    place = place_after(UNIT_FRACTIONS, observed, session.help_turn)
+    place = place_after(lesson.parts, observed, session.help_turn)
     asked = None
     if question := place.question:
         asked = AskedQuestion(
@@ -77,4 +112,5 @@ def describe(session: Session, answers: Answers, texts: QuestionTexts, language:
         last=last,
         question=asked,
         explanation=(answers.explanation or "waiting") if explained else "none",
+        presentation=_presentation(lesson.accepted) if lesson.accepted else None,
     )

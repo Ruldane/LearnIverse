@@ -6,7 +6,16 @@ from uuid import UUID
 
 from learniverse.kernel.access import Actor
 from learniverse.kernel.language import Language
-from learniverse.modules.lessons.domain import ActivityName, Asked, Fact, Kept, Question
+from learniverse.modules.lessons.domain import (
+    Accepted,
+    ActivityName,
+    Asked,
+    Decision,
+    Draft,
+    Fact,
+    Kept,
+    Question,
+)
 
 
 class Statements(Protocol):
@@ -24,6 +33,32 @@ class QuestionTexts(Protocol):
 class Facts(Protocol):
     def of(self, language: Language, /) -> list[Fact]:
         """What a written explanation may rest on, the most useful first."""
+        ...
+
+
+class Drafts(Protocol):
+    """For an adult and one child of their family. Nothing for anybody else."""
+
+    async def last(self, actor: Actor, profile_id: UUID, /) -> Draft | None: ...
+
+    async def ask(self, actor: Actor, profile_id: UUID, language: Language, /) -> Draft | None:
+        """The one that is there, unless it failed or was refused. None without this child."""
+        ...
+
+    async def decide(
+        self, actor: Actor, profile_id: UUID, draft_id: UUID, decision: Decision, /
+    ) -> Draft | None:
+        """None when this draft does not wait for that: not of this child, not written, or refused before."""
+        ...
+
+
+class AcceptedLessons(Protocol):
+    async def current(self, actor: Actor, /) -> UUID | None:
+        """The accepted one of the child who is learning. There is one at most."""
+        ...
+
+    async def of(self, actor: Actor, draft: UUID, /) -> Accepted | None:
+        """A child reads the ones that are accepted now. An adult reads all those of their family."""
         ...
 
 

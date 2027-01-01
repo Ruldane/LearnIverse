@@ -10,9 +10,9 @@ from learniverse.kernel.access import Actor
 from learniverse.kernel.language import Language
 from learniverse.modules.assessment.public import Answer, Answers, Attempt, Attempts, observe
 from learniverse.modules.labs.public import longer_part
-from learniverse.modules.lessons.public import UNIT_FRACTIONS, QuestionTexts
+from learniverse.modules.lessons.public import AcceptedLessons, QuestionTexts
 from learniverse.modules.tutoring.actions.state import LessonState, describe
-from learniverse.modules.tutoring.application import place_after
+from learniverse.modules.tutoring.application import place_after, taught
 from learniverse.modules.tutoring.ports import Sessions
 
 
@@ -28,15 +28,16 @@ class AttemptSubmitInput(Change):
 
 
 def attempt_submit(
-    sessions: Sessions, attempts: Attempts, texts: QuestionTexts
+    sessions: Sessions, attempts: Attempts, lessons: AcceptedLessons, texts: QuestionTexts
 ) -> Action[AttemptSubmitInput, LessonState]:
     async def handler(actor: Actor, asked: AttemptSubmitInput) -> LessonState:
         # Held until the answer is kept: two answers to one question never both count.
         session = await sessions.hold(actor, asked.session_id)
-        if session is None:
+        lesson = await taught(lessons, actor, session) if session else None
+        if session is None or lesson is None:
             raise ActionRefused("question_changed")
         observed = (await attempts.of(actor, session.id)).observed
-        place = place_after(UNIT_FRACTIONS, observed, session.help_turn)
+        place = place_after(lesson.parts, observed, session.help_turn)
         question = place.question
         if question is None or asked.turn != len(observed) + 1:
             raise ActionRefused("question_changed")
@@ -55,7 +56,7 @@ def attempt_submit(
                 observation,
             ),
         )
-        state = describe(session, Answers([*observed, observation]), texts, asked.locale)
+        state = describe(session, lesson, Answers([*observed, observation]), texts, asked.locale)
         if state.state != "asking":
             await sessions.end(actor, session.id)
         return state

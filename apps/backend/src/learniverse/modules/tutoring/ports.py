@@ -14,13 +14,15 @@ class Session:
     # The last question for which the child asked for help before answering.
     help_turn: int | None = None
     ended: bool = False
+    # The accepted lesson that it follows. None for the written one.
+    draft: UUID | None = None
 
 
 class Sessions(Protocol):
     """Lessons of the child who is learning. Each method raises `NoActiveProfile`, and `Unavailable`."""
 
-    async def open(self, actor: Actor) -> Session:
-        """The one that is open, or a new one. Never two at the same time."""
+    async def open(self, actor: Actor, draft: UUID | None) -> Session:
+        """The one that is open, or a new one that follows this lesson. Never two at the same time."""
         ...
 
     async def latest(self, actor: Actor) -> Session | None:
@@ -31,7 +33,7 @@ class Sessions(Protocol):
         """Until the end of the transaction, nobody else answers. None when it is not open, or not theirs."""
         ...
 
-    async def show_help(self, actor: Actor, session: UUID, turn: int) -> Session:
+    async def show_help(self, actor: Actor, session: UUID, turn: int) -> None:
         """For a lesson that is held."""
         ...
 

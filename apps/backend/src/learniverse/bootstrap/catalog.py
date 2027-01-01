@@ -10,10 +10,11 @@ from learniverse.modules.learners.adapters.starting_paces import PostgresStartin
 from learniverse.modules.learners.public import Profiles, StartingPaces
 from learniverse.modules.lessons.actions.first_activity_get import first_activity_get
 from learniverse.modules.lessons.actions.worksheet_get import worksheet_get
+from learniverse.modules.lessons.adapters.accepted import PostgresAcceptedLessons
 from learniverse.modules.lessons.adapters.questions import WrittenQuestions
 from learniverse.modules.lessons.adapters.statements import WrittenStatements
 from learniverse.modules.lessons.adapters.worksheets import WrittenWorksheets
-from learniverse.modules.lessons.public import Worksheets
+from learniverse.modules.lessons.public import AcceptedLessons, Worksheets
 from learniverse.modules.teachers.actions.teacher_choose import teacher_choose
 from learniverse.modules.teachers.actions.teacher_list import teacher_list
 from learniverse.modules.teachers.adapters.chosen import PostgresChosenTeachers
@@ -35,6 +36,7 @@ def postgres_catalog(begin: Transactions, public_url: str) -> Catalog:
         PostgresChosenTeachers(begin),
         PostgresSessions(begin),
         PostgresAttempts(begin),
+        PostgresAcceptedLessons(begin),
         public_url,
     )
 
@@ -45,6 +47,7 @@ def create_catalog(
     chosen: ChosenTeachers,
     sessions: Sessions,
     attempts: Attempts,
+    accepted: AcceptedLessons,
     public_url: str,
 ) -> Catalog:
     questions = WrittenQuestions()
@@ -55,10 +58,10 @@ def create_catalog(
             worksheet_get(Worksheets(WrittenWorksheets()), f"{public_url}/print"),
             teacher_list(WrittenTeachers(), chosen),
             teacher_choose(chosen),
-            lesson_get(sessions, attempts, questions),
-            lesson_start(sessions, attempts, questions),
-            hint_request(sessions, attempts, questions),
-            attempt_submit(sessions, attempts, questions),
-            explanation_submit(sessions, attempts, questions),
+            lesson_get(sessions, attempts, accepted, questions),
+            lesson_start(sessions, attempts, accepted, questions),
+            hint_request(sessions, attempts, accepted, questions),
+            attempt_submit(sessions, attempts, accepted, questions),
+            explanation_submit(sessions, attempts, accepted, questions),
         ]
     )

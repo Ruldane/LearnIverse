@@ -11,8 +11,8 @@ from uuid import UUID
 
 from learniverse.kernel.access import Actor
 from learniverse.modules.assessment.public import GivenAnswer, GivenAnswers, Observation
-from learniverse.modules.lessons.public import UNIT_FRACTIONS, Part, Question
-from learniverse.modules.tutoring.ports import PastSession, PastSessions
+from learniverse.modules.lessons.public import UNIT_FRACTIONS, Accepted, AcceptedLessons, Part, Question
+from learniverse.modules.tutoring.ports import PastSession, PastSessions, Session
 
 
 @dataclass(frozen=True)
@@ -53,6 +53,22 @@ def place_after(
         else:
             return Place(None)
     return Place(None, reached=True)
+
+
+@dataclass(frozen=True)
+class Taught:
+    """The questions of one lesson, with the words that an adult accepted. None for the written one."""
+
+    parts: Sequence[Part]
+    accepted: Accepted | None = None
+
+
+async def taught(lessons: AcceptedLessons, actor: Actor, session: Session) -> Taught | None:
+    """None when an adult took this lesson back."""
+    if session.draft is None:
+        return Taught(UNIT_FRACTIONS)
+    accepted = await lessons.of(actor, session.draft)
+    return Taught(accepted.lesson.parts, accepted) if accepted else None
 
 
 @dataclass(frozen=True)

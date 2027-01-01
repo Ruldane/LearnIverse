@@ -8,8 +8,9 @@ from learniverse.kernel.access import Actor
 from learniverse.kernel.errors import NoActiveProfile
 from learniverse.kernel.language import Language
 from learniverse.modules.assessment.public import Attempts
-from learniverse.modules.lessons.public import QuestionTexts
+from learniverse.modules.lessons.public import AcceptedLessons, QuestionTexts
 from learniverse.modules.tutoring.actions.state import LessonName, LessonState, describe
+from learniverse.modules.tutoring.application import taught
 from learniverse.modules.tutoring.ports import Sessions
 
 
@@ -21,14 +22,22 @@ class LessonStartInput(Change):
 
 
 def lesson_start(
-    sessions: Sessions, attempts: Attempts, texts: QuestionTexts
+    sessions: Sessions, attempts: Attempts, lessons: AcceptedLessons, texts: QuestionTexts
 ) -> Action[LessonStartInput, LessonState]:
     async def handler(actor: Actor, asked: LessonStartInput) -> LessonState:
         try:
-            session = await sessions.open(actor)
+            session = await sessions.open(actor, await lessons.current(actor))
         except NoActiveProfile:
             raise ActionRefused("no_active_profile") from None
-        return describe(session, await attempts.of(actor, session.id), texts, asked.locale)
+        lesson = await taught(lessons, actor, session)
+        if lesson is None:
+            # An adult took back the one that was open. It ends here, and its answers stay.
+            await sessions.end(actor, session.id)
+            session = await sessions.open(actor, await lessons.current(actor))
+            lesson = await taught(lessons, actor, session)
+        if lesson is None:
+            raise ActionRefused("question_changed")
+        return describe(session, lesson, await attempts.of(actor, session.id), texts, asked.locale)
 
     return Action(
         name="lesson_start",

@@ -175,6 +175,82 @@
         "default": "none",
         "description": "`waiting`: after this wrong answer, the child may say how they chose, or say nothing. Then what they said. It is their own word, never a conclusion about them.",
         "title": "Explanation"
+      },
+      "presentation": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "description": "What to tell the child before the first question. A model wrote it and an adult accepted it.",
+            "properties": {
+              "language": {
+                "description": "Language of these texts. It can differ from the question.",
+                "enum": [
+                  "en",
+                  "fr"
+                ],
+                "title": "Language",
+                "type": "string"
+              },
+              "objective": {
+                "description": "What the child will be able to do.",
+                "title": "Objective",
+                "type": "string"
+              },
+              "explanations": {
+                "description": "Give them word for word, in this order.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Explanations",
+                "type": "array"
+              },
+              "example": {
+                "additionalProperties": false,
+                "description": "Solved for the child. No question of the lesson uses these two numbers.",
+                "properties": {
+                  "first": {
+                    "description": "Number of equal parts of the first strip.",
+                    "title": "First",
+                    "type": "integer"
+                  },
+                  "second": {
+                    "description": "Number of equal parts of the second strip, of the same length.",
+                    "title": "Second",
+                    "type": "integer"
+                  },
+                  "longer": {
+                    "enum": [
+                      "first",
+                      "second"
+                    ],
+                    "type": "string",
+                    "description": "The one with the longer part."
+                  }
+                },
+                "required": [
+                  "first",
+                  "second",
+                  "longer"
+                ],
+                "title": "SolvedExample",
+                "type": "object"
+              }
+            },
+            "required": [
+              "language",
+              "objective",
+              "explanations",
+              "example"
+            ],
+            "title": "Presentation",
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "None for the lesson that comes with the application."
       }
     },
     "required": [

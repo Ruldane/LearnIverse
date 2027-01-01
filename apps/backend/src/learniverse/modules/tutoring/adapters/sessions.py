@@ -12,21 +12,23 @@ from learniverse.modules.tutoring.ports import Session
 
 # In one statement: two pages that start at the same moment receive the same lesson.
 OPEN = text("""
-    INSERT INTO tutor.sessions (workspace_id, profile_id, lesson, lesson_version)
-    SELECT workspace_id, id, 'unit_fractions', 1 FROM learn.profiles WHERE id = iam.acting_profile()
+    INSERT INTO tutor.sessions (workspace_id, profile_id, lesson, lesson_version, draft_id)
+    SELECT workspace_id, id, 'unit_fractions', 1, cast(:draft AS uuid) FROM learn.profiles
+    WHERE id = iam.acting_profile()
     ON CONFLICT (workspace_id, profile_id) WHERE ended_at IS NULL DO UPDATE SET ended_at = NULL
-    RETURNING id, help_turn, false AS ended
+    RETURNING id, help_turn, draft_id, false AS ended
 """)
 # From the profile: no row for an adult, or for a profile that is out of reach.
 LATEST = text("""
-    SELECT last.id, last.help_turn, last.ended_at IS NOT NULL AS ended FROM learn.profiles
+    SELECT last.id, last.help_turn, last.draft_id, last.ended_at IS NOT NULL AS ended FROM learn.profiles
     LEFT JOIN (
-        SELECT id, help_turn, ended_at FROM tutor.sessions ORDER BY ended_at DESC NULLS FIRST LIMIT 1
+        SELECT id, help_turn, draft_id, ended_at FROM tutor.sessions
+        ORDER BY ended_at DESC NULLS FIRST LIMIT 1
     ) AS last ON true
     WHERE learn.profiles.id = iam.acting_profile()
 """)
 HOLD = text("""
-    SELECT id, help_turn, false AS ended FROM tutor.sessions
+    SELECT id, help_turn, draft_id, false AS ended FROM tutor.sessions
     WHERE id = :session AND ended_at IS NULL FOR UPDATE
 """)
 HELP = text("UPDATE tutor.sessions SET help_turn = :turn WHERE id = :session")
@@ -34,16 +36,16 @@ END = text("UPDATE tutor.sessions SET ended_at = now() WHERE id = :session")
 
 
 def _session(row: Row[Any]) -> Session:
-    return Session(row.id, row.help_turn, row.ended)
+    return Session(row.id, row.help_turn, row.ended, row.draft_id)
 
 
 class PostgresSessions:
     def __init__(self, begin: Begin) -> None:
         self._begin = begin
 
-    async def open(self, actor: Actor) -> Session:
+    async def open(self, actor: Actor, draft: UUID | None) -> Session:
         async with self._begin(actor) as connection:
-            opened = (await connection.execute(OPEN)).one_or_none()
+            opened = (await connection.execute(OPEN, {"draft": draft})).one_or_none()
         if opened is None:
             raise NoActiveProfile
         return _session(opened)
@@ -60,10 +62,9 @@ class PostgresSessions:
             row = (await connection.execute(HOLD, {"session": session})).one_or_none()
         return _session(row) if row else None
 
-    async def show_help(self, actor: Actor, session: UUID, turn: int) -> Session:
+    async def show_help(self, actor: Actor, session: UUID, turn: int) -> None:
         async with self._begin(actor) as connection:
             await connection.execute(HELP, {"session": session, "turn": turn})
-        return Session(session, turn)
 
     async def end(self, actor: Actor, session: UUID) -> None:
         async with self._begin(actor) as connection:

@@ -10,13 +10,13 @@ from learniverse.kernel.access import Actor
 from learniverse.kernel.language import Language
 from learniverse.modules.lessons.adapters.draft_desk import KIND
 from learniverse.modules.lessons.adapters.transactions import Begin
-from learniverse.modules.lessons.domain import Draft
+from learniverse.modules.lessons.domain import Decision, Draft
 
 # Two adults who ask together ask one after the other. It ends with the transaction.
 ONE_AT_A_TIME = text("SELECT pg_advisory_xact_lock(hashtextextended('content.lesson_drafts ' || :child, 0))")
 # A lesson was written, or the job says where it is. Between two attempts there is no failure yet.
 LAST = text("""
-    SELECT draft.id, draft.language, draft.asked_at, draft.lesson, draft.model, draft.prompt,
+    SELECT draft.id, draft.language, draft.asked_at, draft.lesson, draft.model, draft.prompt, draft.decision,
            CASE WHEN draft.lesson IS NULL THEN coalesce(job.state, 'failed') ELSE 'completed' END AS state,
            CASE WHEN draft.lesson IS NULL AND coalesce(job.state, 'failed') = 'failed'
                 THEN coalesce(job.failure, 'worker_lost') END AS failure
@@ -36,6 +36,14 @@ ASK = text("""
         AND brief.profile_id = profile.id AND brief.subject = 'mathematics'
     WHERE profile.id = :profile_id AND iam.acting_profile() IS NULL
 """)
+# A refusal is final, and only a refused draft is ever replaced: a late click brings none back.
+# Said twice, it is the same decision.
+DECIDE = text("""
+    UPDATE content.lesson_drafts AS draft SET decision = :decision,
+           decided_at = CASE WHEN draft.decision = :decision THEN draft.decided_at ELSE now() END
+    WHERE draft.id = :draft_id AND draft.profile_id = :profile_id AND draft.lesson IS NOT NULL
+      AND (draft.decision IS NULL OR draft.decision = :decision OR :decision = 'refused')
+""")
 TOLD = TypeAdapter(Draft)
 
 
@@ -44,13 +52,22 @@ class PostgresDrafts:
         self._begin = begin
 
     async def ask(self, actor: Actor, profile_id: UUID, language: Language) -> Draft | None:
-        """The one that is there, whatever its language, unless it failed. None without this child."""
+        """The one that is there, whatever its language, unless it failed or was refused."""
         async with self._begin(actor) as connection:
             await connection.execute(ONE_AT_A_TIME, {"child": str(profile_id)})
             last = await _last(connection, profile_id)
-            if last and last.state != "failed":
+            if last and last.state != "failed" and last.decision != "refused":
                 return last
             await connection.execute(ASK, {"profile_id": profile_id, "language": language, "kind": KIND})
+            return await _last(connection, profile_id)
+
+    async def decide(
+        self, actor: Actor, profile_id: UUID, draft_id: UUID, decision: Decision
+    ) -> Draft | None:
+        said = {"profile_id": profile_id, "draft_id": draft_id, "decision": decision}
+        async with self._begin(actor) as connection:
+            if not (await connection.execute(DECIDE, said)).rowcount:
+                return None
             return await _last(connection, profile_id)
 
     async def last(self, actor: Actor, profile_id: UUID) -> Draft | None:

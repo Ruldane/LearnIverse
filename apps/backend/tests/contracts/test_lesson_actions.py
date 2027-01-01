@@ -10,6 +10,7 @@ import pytest
 
 from learniverse.actions.dispatcher import ActionRefused, Caller, Dispatcher
 from learniverse.kernel.access import Actor
+from learniverse.modules.lessons.public import AcceptedLessons
 from learniverse.modules.tutoring.actions.state import LessonState
 from tests.fakes.actions import Receipts, Trace
 from tests.fakes.catalog import fake_catalog
@@ -19,8 +20,8 @@ CHILD = Actor(UUID(int=8), UUID(int=9), LEO.id)
 
 
 class Lesson:
-    def __init__(self) -> None:
-        self._dispatcher = Dispatcher(fake_catalog(), Trace(), Receipts())
+    def __init__(self, accepted: AcceptedLessons | None = None) -> None:
+        self._dispatcher = Dispatcher(fake_catalog(accepted=accepted), Trace(), Receipts())
 
     def ask(self, name: str, scope: str = "practice:use", **asked: Any) -> dict[str, Any]:
         caller = Caller(CHILD, frozenset({scope}), "http")
@@ -236,7 +237,9 @@ def test_an_application_is_told_to_say_who_reads() -> None:
 
 def test_nothing_says_which_answer_is_right() -> None:
     at = Lesson().start()
-    assert set(at) == {"session_id", "lesson", "turn", "state", "last", "question", "explanation"}
+    words = {"session_id", "lesson", "turn", "state", "last", "question", "explanation", "presentation"}
+    assert set(at) == words
+    assert at["presentation"] is None, "the written lesson"
     assert set(at["question"]) == {"scene", "first", "second", "statement", "help", "help_asked"}
 
 

@@ -10,8 +10,9 @@ from learniverse.actions.dispatcher import ActionRefused
 from learniverse.kernel.access import Actor
 from learniverse.kernel.language import Language
 from learniverse.modules.assessment.public import Attempts, Explanation
-from learniverse.modules.lessons.public import QuestionTexts
+from learniverse.modules.lessons.public import AcceptedLessons, QuestionTexts
 from learniverse.modules.tutoring.actions.state import LessonState, describe
+from learniverse.modules.tutoring.application import taught
 from learniverse.modules.tutoring.ports import Sessions
 
 
@@ -28,19 +29,20 @@ class ExplanationSubmitInput(Change):
 
 
 def explanation_submit(
-    sessions: Sessions, attempts: Attempts, texts: QuestionTexts
+    sessions: Sessions, attempts: Attempts, lessons: AcceptedLessons, texts: QuestionTexts
 ) -> Action[ExplanationSubmitInput, LessonState]:
     async def handler(actor: Actor, asked: ExplanationSubmitInput) -> LessonState:
         # Held until it is kept: one answer never has two explanations.
         session = await sessions.hold(actor, asked.session_id)
-        if session is None:
+        lesson = await taught(lessons, actor, session) if session else None
+        if session is None or lesson is None:
             raise ActionRefused("question_changed")
         answers = await attempts.of(actor, session.id)
-        state = describe(session, answers, texts, asked.locale)
+        state = describe(session, lesson, answers, texts, asked.locale)
         if state.explanation != "waiting" or asked.turn != state.turn:
             raise ActionRefused("question_changed")
         await attempts.explain(actor, session.id, state.turn - 1, asked.explanation)
-        return describe(session, replace(answers, explanation=asked.explanation), texts, asked.locale)
+        return describe(session, lesson, replace(answers, explanation=asked.explanation), texts, asked.locale)
 
     return Action(
         name="explanation_submit",
