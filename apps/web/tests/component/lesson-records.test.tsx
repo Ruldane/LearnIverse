@@ -81,6 +81,38 @@ test('writes each answer as a fact, behind a gesture', async () => {
   expect(records.getByText(/not a level/)).toBeVisible()
 })
 
+const wrong = (turn: number, first: number, second: number, what: string) => ({
+  turn,
+  first,
+  second,
+  what,
+})
+
+test('says what looked wrong to the child, and for which question', async () => {
+  const troubles = [wrong(1, 3, 6, 'judged'), wrong(2, 8, 4, 'drawing')]
+  const records = await open({ [LEO]: says({ ...lesson('asking', given()), troubles }) })
+  const summary = await records.findByText(/Not finished yet/)
+  // Seen without opening: an adult who does not open the lesson must know.
+  expect(summary).toHaveTextContent('Something looked wrong to the child: 2.')
+  expect(records.getByText(/the drawing/)).not.toBeVisible()
+  await userEvent.click(summary)
+  const list = within(records.getByRole('list', { name: 'What looked wrong to the child' }))
+  expect(list.getAllByRole('listitem').map((one) => one.textContent)).toEqual([
+    '1/3 or 1/6: what the page said about the answer.',
+    '1/8 or 1/4: the drawing.',
+  ])
+  expect(records.getByText(/It is about the page, not about the child/)).toBeVisible()
+})
+
+test.each<[string, object]>([
+  ['nothing looked wrong', { troubles: [] }],
+  ['the server does not know it yet', {}],
+])('says nothing about it when %s', async (_case, more) => {
+  const records = await open({ [LEO]: says({ ...lesson('done', given()), ...more }) })
+  expect(await records.findByText(/Finished/)).not.toHaveTextContent(/looked wrong/)
+  expect(records.queryByText(/It is about the page/)).toBeNull()
+})
+
 test.each([
   ['asking', 'Not finished yet'],
   ['to_see_again', 'Stopped, to see again another day'],
@@ -108,6 +140,8 @@ test.each<[string, Reply]>([
   ['a state is unknown', says(lesson('weak', given()))],
   ['an answer is unknown', says(lesson('done', given({ answer: 'both' })))],
   ['a word of the child is unknown', says(lesson('done', given({ explanation: 'weak' })))],
+  ['a trouble is unknown', says({ ...lesson('done'), troubles: [wrong(1, 3, 6, 'child')] })],
+  ['a trouble has no question', says({ ...lesson('done'), troubles: [{ what: 'words' }] })],
 ])('does not say "no lesson" when %s', async (_case, reply) => {
   const records = await open({ [LEO]: reply })
   expect(await records.findByText('The lessons cannot be shown.')).toBeVisible()

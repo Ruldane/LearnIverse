@@ -17,6 +17,7 @@ type Scope = Literal[
     "profile:read",
     "teacher:read",
     "teacher:write",
+    "trouble:report",
     "view:read",
     "view:write",
     "world:read",

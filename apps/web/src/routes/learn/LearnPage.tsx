@@ -1,4 +1,13 @@
-import { HowToSee, Lesson, Places, useView, useWorld } from '../../features/lesson/public'
+import {
+  askedAt,
+  HowToSee,
+  Lesson,
+  Places,
+  Trouble,
+  useLesson,
+  useView,
+  useWorld,
+} from '../../features/lesson/public'
 import { TalkLink } from '../../features/talk/public'
 import { Companion, Tip, useChosenTeacher } from '../../features/teacher/public'
 import { useI18n } from '../../shared/i18n/I18n'
@@ -13,6 +22,7 @@ export function LearnPage() {
   const teacher = useChosenTeacher(locale)
   const { world, moved, unsure, choose } = useWorld()
   const seen = useView()
+  const now = useLesson(locale)
   const calm = seen.view?.calm
   return (
     <div className={`${world ? SPACE[world] : 'bench'}${calm ? ' calm' : ''}`}>
@@ -31,6 +41,7 @@ export function LearnPage() {
           {teacher && <Companion teacher={teacher} />}
         </div>
         <Lesson
+          now={now}
           world={world}
           view={seen.view}
           moved={moved || seen.moved}
@@ -38,7 +49,9 @@ export function LearnPage() {
         />
       </main>
       {world && !calm && <Places world={world} unsure={unsure} choose={choose} />}
-      <footer>{lesson.trouble}</footer>
+      <footer>
+        <Trouble at={askedAt(now.place)} talk={<TalkLink />} />
+      </footer>
     </div>
   )
 }

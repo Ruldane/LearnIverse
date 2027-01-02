@@ -68,7 +68,7 @@ def test_an_adult_reads_the_answers_as_they_were_given(
     answer(browser, at, "unsure")
     as_adult(browser, provider)
     [lesson] = read(browser, family, leo)
-    assert set(lesson) == {"started_at", "state", "answers"}
+    assert set(lesson) == {"started_at", "state", "answers", "troubles"}
     assert lesson["state"] == "asking"
     assert short(lesson) == [
         (3, 6, False, "second", "incorrect", "bigger_number"),

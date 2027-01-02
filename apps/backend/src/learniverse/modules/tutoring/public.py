@@ -11,7 +11,15 @@ from learniverse.modules.tutoring.application.records import (
     ProblemRecords,
 )
 from learniverse.modules.tutoring.application.today import Today, TodayForAdults, UsedToday
-from learniverse.modules.tutoring.ports import EndedSession, PastSession, PastSessions, Session, Sessions
+from learniverse.modules.tutoring.ports import (
+    EndedSession,
+    PastSession,
+    PastSessions,
+    Session,
+    Sessions,
+    Trouble,
+    Troubles,
+)
 
 __all__ = [
     "EndedSession",
@@ -30,6 +38,8 @@ __all__ = [
     "Starts",
     "Today",
     "TodayForAdults",
+    "Trouble",
+    "Troubles",
     "UsedToday",
     "reasons_to_change",
 ]

@@ -10,6 +10,7 @@ import permissionEn from '../../locales/en/permission.json'
 import placesEn from '../../locales/en/places.json'
 import programsEn from '../../locales/en/programs.json'
 import talkEn from '../../locales/en/talk.json'
+import troubleEn from '../../locales/en/trouble.json'
 import viewEn from '../../locales/en/view.json'
 import webEn from '../../locales/en/web.json'
 import workshopEn from '../../locales/en/workshop.json'
@@ -23,6 +24,7 @@ import permissionFr from '../../locales/fr/permission.json'
 import placesFr from '../../locales/fr/places.json'
 import programsFr from '../../locales/fr/programs.json'
 import talkFr from '../../locales/fr/talk.json'
+import troubleFr from '../../locales/fr/trouble.json'
 import viewFr from '../../locales/fr/view.json'
 import webFr from '../../locales/fr/web.json'
 import workshopFr from '../../locales/fr/workshop.json'
@@ -39,6 +41,7 @@ const EN = {
   places: placesEn,
   programs: programsEn,
   talk: talkEn,
+  trouble: troubleEn,
   view: viewEn,
   web: webEn,
   workshop: workshopEn,
@@ -59,6 +62,7 @@ const TEXTS: Record<Locale, Texts> = {
     places: placesFr,
     programs: programsFr,
     talk: talkFr,
+    trouble: troubleFr,
     view: viewFr,
     web: webFr,
     workshop: workshopFr,

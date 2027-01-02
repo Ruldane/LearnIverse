@@ -1,8 +1,9 @@
 """What this module needs from the outside."""
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Protocol
+from typing import Literal, Protocol
 from uuid import UUID
 
 from learniverse.kernel.access import Actor
@@ -63,4 +64,30 @@ class PastSessions(Protocol):
 
     async def ended_of(self, actor: Actor, profile_id: UUID) -> list[EndedSession]:
         """The last fifty that ended, the oldest first."""
+        ...
+
+
+# The child touches a sentence. No word of a child is kept.
+type What = Literal["words", "drawing", "judged", "other"]
+
+
+@dataclass(frozen=True)
+class Trouble:
+    """Something that looked wrong to the child, and the question that they had in front of them."""
+
+    turn: int
+    first: int
+    second: int
+    what: What
+
+
+class Troubles(Protocol):
+    async def keep(self, actor: Actor, session: UUID, trouble: Trouble) -> None:
+        """For the child of this lesson. The same one twice is kept once."""
+        ...
+
+    async def of_sessions(
+        self, actor: Actor, profile_id: UUID, sessions: Sequence[UUID]
+    ) -> Mapping[UUID, Sequence[Trouble]]:
+        """For an adult and one child of their family. A lesson without any is left out."""
         ...

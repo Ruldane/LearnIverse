@@ -73,6 +73,7 @@ export function open(replies: {
   choose?: Reply[]
   view?: Reply[]
   keepView?: Reply[]
+  trouble?: Reply[]
   address?: string
   locale?: 'en' | 'fr'
 }) {
@@ -87,6 +88,7 @@ export function open(replies: {
     '/api/v1/actions/world_choose': replies.choose ?? [says({ world: 'mat' })],
     '/api/v1/actions/view_get': replies.view ?? [says({ letters: 'usual', one_at_a_time: false })],
     '/api/v1/actions/view_choose': replies.keepView ?? [],
+    '/api/v1/actions/trouble_report': replies.trouble ?? [],
     '/api/v1/actions/teacher_list': replies.teachers ?? [chose(null)],
   }
   const fetch = vi.fn<typeof globalThis.fetch>(async (address) => {

@@ -1,5 +1,8 @@
 """The catalog of the product, without a database."""
 
+from collections.abc import Sequence
+from uuid import UUID
+
 from learniverse.actions.catalog import Catalog
 from learniverse.bootstrap.catalog import create_catalog
 from learniverse.kernel.access import Actor
@@ -7,7 +10,7 @@ from learniverse.modules.learners.public import Profiles, StartingPaces, View, W
 from learniverse.modules.lessons.public import AcceptedLessons
 from learniverse.modules.safeguarding.public import Reason
 from learniverse.modules.teachers.public import ChosenTeachers
-from learniverse.modules.tutoring.public import SkillMemory
+from learniverse.modules.tutoring.public import SkillMemory, Trouble
 from tests.fakes.chosen import SameTeacher
 from tests.fakes.lesson import NoDraft, OneAttemptList, OneProblemList, OneSession
 from tests.fakes.oidc import PUBLIC
@@ -36,6 +39,16 @@ class NoAlert:
         """Nobody is told."""
 
 
+class NoTrouble:
+    async def keep(self, actor: Actor, session: UUID, trouble: Trouble) -> None:
+        """Nobody reads it."""
+
+    async def of_sessions(
+        self, actor: Actor, profile_id: UUID, sessions: Sequence[UUID]
+    ) -> dict[UUID, list[Trouble]]:
+        return {}
+
+
 def fake_catalog(
     profiles: Profiles | None = None,
     paces: StartingPaces | None = None,
@@ -54,6 +67,7 @@ def fake_catalog(
         OneProblemList(),
         accepted or NoDraft(),
         NoAlert(),
+        NoTrouble(),
         sessions,
         SkillMemory(sessions, attempts),
         PUBLIC,

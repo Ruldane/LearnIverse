@@ -1,0 +1,73 @@
+{
+  "name": "trouble_report",
+  "version": 1,
+  "summary": "Tell the adults of the family that something looks wrong to the child in this lesson.",
+  "input_schema": {
+    "additionalProperties": false,
+    "description": "A closed choice only: no word of a child is taken. The server finds the question.",
+    "properties": {
+      "request_id": {
+        "description": "A new random UUID for each new wish. The same one only to send the same request again.",
+        "format": "uuid",
+        "title": "Request Id",
+        "type": "string"
+      },
+      "session_id": {
+        "description": "As given by `lesson_start` or `lesson_get`.",
+        "format": "uuid",
+        "title": "Session Id",
+        "type": "string"
+      },
+      "turn": {
+        "description": "Number of the answer: the one that is expected, or one before.",
+        "maximum": 20,
+        "minimum": 1,
+        "title": "Turn",
+        "type": "integer"
+      },
+      "what": {
+        "enum": [
+          "words",
+          "drawing",
+          "judged",
+          "other"
+        ],
+        "type": "string",
+        "description": "The sentence that the child touched."
+      }
+    },
+    "required": [
+      "request_id",
+      "session_id",
+      "turn",
+      "what"
+    ],
+    "title": "TroubleReportInput",
+    "type": "object"
+  },
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "Kept for the adults of the family. It does not say that somebody read it.",
+    "properties": {
+      "kept": {
+        "const": true,
+        "title": "Kept",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "kept"
+    ],
+    "title": "TroubleReportResult",
+    "type": "object"
+  },
+  "required_scopes": [
+    "trouble:report"
+  ],
+  "risk": "write",
+  "consent_purposes": [],
+  "cost_class": "free",
+  "supports_async": false,
+  "audit_kind": "none",
+  "agent_callable": false
+}

@@ -80,7 +80,14 @@ def test_a_contract_keeps_the_words_written_beside_a_shared_part() -> None:
 def test_what_stays_off_the_tools_of_an_assistant_is_a_closed_list() -> None:
     """A reason is written in docs/mcp/scope.md for each one."""
     hidden = {action.name for action in fake_catalog() if not action.agent_callable}
-    assert hidden == {"alert_raise", "view_choose", "view_get", "world_choose", "world_get"}
+    assert hidden == {
+        "alert_raise",
+        "trouble_report",
+        "view_choose",
+        "view_get",
+        "world_choose",
+        "world_get",
+    }
 
 
 def test_every_contract_is_the_recorded_one() -> None:

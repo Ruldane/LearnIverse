@@ -44,6 +44,7 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `learn.chosen_worlds` | learners | `api`, for the child of the session only. See [ADR 0064](../adr/0064-the-place-of-a-child-is-theirs-alone.md) | With the profile |
 | `learn.chosen_views` | learners | `api`, for the child of the session only. See [ADR 0066](../adr/0066-a-child-chooses-how-a-lesson-is-seen.md) | With the profile |
 | `learn.profiles` | learners | `api`, `mcp` | See [identity](identity.md#profiles) |
+| `tutor.troubles` | tutoring | `api`, added by the child of the session, never changed. An adult of the family reads it. See [ADR 0067](../adr/0067-a-child-says-that-something-looks-wrong.md) | With the lesson |
 | `tutor.sessions` | tutoring | `api`, `mcp`, for the child of the session. An adult of the family reads it, `api` only, see [ADR 0023](../adr/0023-an-adult-reads-facts-and-the-child-knows.md) | With the profile |
 | `assessment.attempts` | assessment | `api`, `mcp`, for the child of the session. Added, never changed. The same adults read it | With the profile |
 | `content.documents` | ingest | `api`, for the adults of the family only. Added or erased, never changed. See [documents](documents.md) | When an adult erases it, or with the profile |

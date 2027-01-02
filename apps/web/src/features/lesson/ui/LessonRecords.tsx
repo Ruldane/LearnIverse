@@ -5,6 +5,7 @@ import { Line } from '../../../design/sheet/Line'
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { GivenAnswer, LessonRecord, PractisedSkill } from '../api/records'
 import { useRecords } from '../model/useRecords'
+import { LookedWrong } from './LookedWrong'
 import { ProblemRecords } from './ProblemRecords'
 import { withNumbers } from './words'
 
@@ -87,13 +88,15 @@ function Remembered({ skill }: { skill: PractisedSkill }) {
 /** Closed at first: a brother or a sister may stand next to the adult. */
 function OneLesson({ record }: { record: LessonRecord }) {
   const { locale, texts } = useI18n()
-  const { state, answers, started_at } = record
+  const { state, answers, started_at, troubles = [] } = record
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeStyle: 'short' })
   return (
     <details className="record">
       <summary>
         <strong>{day.format(new Date(started_at))}</strong> {texts.records.states[state]}{' '}
-        {texts.records.count.replace('{count}', String(answers.length))}
+        {texts.records.count.replace('{count}', String(answers.length))}{' '}
+        {troubles.length > 0 &&
+          texts.trouble.read.count.replace('{count}', String(troubles.length))}
       </summary>
       <ol>
         {answers.map((given, place) => (
@@ -102,6 +105,7 @@ function OneLesson({ record }: { record: LessonRecord }) {
           </li>
         ))}
       </ol>
+      {troubles.length > 0 && <LookedWrong troubles={troubles} />}
     </details>
   )
 }

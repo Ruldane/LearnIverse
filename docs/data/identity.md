@@ -42,6 +42,7 @@ this computer. Copy it without showing it:
 | `learn.chosen_worlds.world` | Open the lesson where the child chose to work. A name from a closed list, that no adult reads | With the profile |
 | `learn.chosen_views.*` | Show the lesson as the child chose: one of three sizes of letters, one thing at a time or not. It can say how a child sees or reads, so no adult and no assistant reads it, and nothing is concluded from it | With the profile |
 | `tutor.sessions.*` | Find a lesson again: which one, its version, start, end. Show the last five to the adults of the family | With the profile |
+| `tutor.troubles.*` | Find what looked wrong to the child: the lesson, the number of the question and its two numbers, one of four sentences. The adults of the family read it, and the child is told before the touch. No text of the child, no time | With the lesson |
 | `assessment.attempts.*` | Choose the next question: the question, the answer from a closed list, with help or not, what was observed, sent by an assistant or not, time. Show them to the adults of the family, and the child is told. No text of the child | With the profile |
 | `assessment.explanations.*` | Answer what the child says about a wrong answer, one of four words, and show it to the adults of the family as their word. The child is told | With the profile |
 | `assessment.problem_answers.*` | Find the next question of a problem: its name, the run, the question, a number or a word of the list, with help or not, what was observed, sent by an assistant or not, time. The adults of the family read the last five runs, and the child is told before they answer. No text of the child | With the profile |
@@ -94,12 +95,13 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 | `GET P/{profile_id}/briefs` | How a lesson starts, one for each subject that has answers. 403 `adult_only`, 404 `no_such_profile` |
 | `PUT P/{profile_id}/briefs/{subject}` with `after`, `pace`, `first_help`, `minutes`, and if wanted `until`, `paused` | The answers, their new `version`, `counts` (used today or not) and `before`, the last five that were replaced. `after` is the version that was read, or null. Without `until` and `paused`: no last day, no pause. 409 `brief_changed` |
 | `DELETE P/{profile_id}/briefs/{subject}` | 204, even when there was nothing |
-| `GET P/{profile_id}/lessons` | The last five lessons of the child, the newest first: `started_at`, `state`, `answers`. 403 `adult_only`, 404 `no_such_profile` |
+| `GET P/{profile_id}/lessons` | The last five lessons of the child, the newest first: `started_at`, `state`, `answers`, and `troubles`: what looked wrong to the child, with `turn`, `first`, `second`, `what`. 403 `adult_only`, 404 `no_such_profile` |
 | `GET P/{profile_id}/problems?locale=en` | The last five times of the problem: `started_at`, `state`, and for each answer the story, the question, what was said, with the help or not, and what was observed. Same refusals |
 | `GET P/{profile_id}/today` | The `problem`, the start of the next `lesson`, `because`: what decided, `pace`: what counts today of what is written, `waiting`, and `proposal`: null, or another `pace` with its facts and what it would give. Reading it changes nothing. Same refusals. See [ADR 0055](../adr/0055-what-is-used-today-is-read-by-both.md) and [ADR 0056](../adr/0056-a-change-is-proposed-and-an-adult-decides.md) |
 | `P/{profile_id}/documents` | See [documents](documents.md) |
 | `POST /api/v1/actions/teacher_choose` | For a child, in their own profile. See [the action](../mcp/tools/teacher.md) |
 | `POST /api/v1/actions/world_get`, `world_choose` with `world`, `request_id` | For a child: where they work, `mat`, `harbour`, `workshop`, or null before a choice. 409 `no_active_profile`. On the page only |
+| `POST /api/v1/actions/trouble_report` with `session_id`, `turn`, `what`, `request_id` | For a child: what looks wrong in their last lesson, `words`, `drawing`, `judged` or `other`. 409 `question_changed`, `no_active_profile`. On the page only |
 | `POST /api/v1/actions/view_get`, `view_choose` with `letters`, `one_at_a_time`, `request_id` | For a child: how they see a lesson, `usual`, `large` or `largest`, one thing at a time or not. Same refusal. On the page only |
 | `GET /api/v1/grades` | The grades that an adult can choose: `id`, `jurisdiction`, `language`, `name`. 401 `not_signed_in`, 403 `adult_only` |
 | `GET P/{profile_id}/programs` | What the child follows, one for each subject that has an answer. 403 `adult_only`, 404 `no_such_profile` |

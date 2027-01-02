@@ -1,0 +1,28 @@
+{
+  "title": "Something looks wrong",
+  "ask": "What looks wrong on this page?",
+  "reader": "You do not have to write. The adults of your family can read it.",
+  "what": {
+    "words": "What is written",
+    "drawing": "The drawing",
+    "judged": "What the page says about my answer",
+    "other": "Something else"
+  },
+  "notThePage": "Is it about you, and not about this page?",
+  "sending": "One moment…",
+  "kept": "It is kept. The adults of your family can read it. You can go on with your lesson.",
+  "lost": "We are not sure that it is kept. Show this page to an adult.",
+  "show": "Something looks wrong on this page? Show it to an adult.",
+  "read": {
+    "count": "Something looked wrong to the child: {count}.",
+    "title": "What looked wrong to the child",
+    "line": "{pieces}: {what}.",
+    "what": {
+      "words": "what is written",
+      "drawing": "the drawing",
+      "judged": "what the page said about the answer",
+      "other": "something else"
+    },
+    "detail": "It is about the page, not about the child. Look at the question together. A lesson that you accepted can be taken back at any time."
+  }
+}

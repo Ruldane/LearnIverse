@@ -57,6 +57,7 @@ from learniverse.modules.sources.adapters.looks import PostgresLooks
 from learniverse.modules.sources.adapters.written import WrittenSources
 from learniverse.modules.sources.public import Sources
 from learniverse.modules.tutoring.adapters.past_sessions import PostgresPastSessions
+from learniverse.modules.tutoring.adapters.troubles import PostgresTroubles
 from learniverse.modules.tutoring.public import (
     LessonRecords,
     ProblemRecords,
@@ -146,7 +147,7 @@ def build(
     finder = Finder(PostgresSearch(begin), encoder)
     business.include_router(search.create_router(sign_in, children, finder))
     past, given = PostgresPastSessions(begin), PostgresGivenAnswers(begin)
-    records = LessonRecords(past, given)
+    records = LessonRecords(past, given, PostgresTroubles(begin))
     problem_records = ProblemRecords(PostgresGivenProblemAnswers(begin), WrittenProblems())
     memory = SkillMemory(past, given)
     starts = Starts(PostgresStartingPaces(begin), memory, PostgresAcceptedLessons(begin))

@@ -59,6 +59,10 @@ test(
 
     for (const place of WORLDS) {
       await places(page).getByRole('button', { name: place }).click()
+      // Pointed at is not chosen, here too.
+      const other = places(page).locator('[aria-pressed="false"]').first()
+      await other.hover()
+      await expect(other).toHaveCSS('background-color', 'rgb(255, 255, 255)')
       await fits(page)
       await page.getByRole('link', { name: 'Français' }).click()
       await expect(page.getByRole('link', { name: 'English' })).toBeVisible()

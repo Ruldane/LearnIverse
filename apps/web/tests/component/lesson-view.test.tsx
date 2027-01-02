@@ -123,7 +123,7 @@ test.each([
   expect(screen.queryByRole('navigation')).toBeNull()
   expect(screen.getByRole('link', { name: 'Back to my sheet' })).toBeVisible()
   expect(screen.getByRole('link', { name: /talk/i })).toBeVisible()
-  expect(screen.getByText(/Something looks wrong on this page/)).toBeVisible()
+  expect(screen.getByRole('button', { name: 'Something looks wrong' })).toBeVisible()
 
   await userEvent.click(screen.getByText('Something else'))
   await userEvent.click(inside.getByRole('button', { name: 'Help me first' }))

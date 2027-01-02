@@ -75,6 +75,24 @@ At the top of every place, three letters A that grow, then "One thing at a time"
 | Put away | Where to work, the languages, the number of the answer |
 | Never put away | The way out, "Talk to someone", what to do when something looks wrong, what adults can read |
 
+## Something looks wrong
+
+At the bottom of every place. Decision: [ADR 0067](../adr/0067-a-child-says-that-something-looks-wrong.md).
+
+| Structure | Verdict |
+|---|---|
+| A window over the page, with a list of problems | Rejected: it hides what looks wrong, and a child has to find the way out |
+| A slip of paper that opens under its button, the question still there above | Chosen: the child can look again before they say |
+
+| State | What the child sees |
+|---|---|
+| Closed | One button, "Something looks wrong". The next question closes it again |
+| Open | Who can read it, four sentences, then "Is it about you, and not about this page?" with "Talk to someone". Nothing is sent yet |
+| Sending | "One moment…". The other sentences do nothing |
+| Kept | "It is kept", who can read it, and that the lesson can go on. The keyboard is there |
+| Not sure | "Show this page to an adult", and the four sentences stay |
+| No lesson, or a lesson that cannot be shown | The former sentence, without a button: no question can be named |
+
 ## Rules to keep
 
 - Before a difficulty, no strip and no pizza of a question is cut: the drawing would be the answer.
@@ -94,7 +112,8 @@ At the top of every place, three letters A that grow, then "One thing at a time"
 - After "Go on without saying", a new visit asks how they chose once more.
 - Touching "Go on" twice too fast skips the pieces, never a question.
 - The help is a drawing. Its text gives the number of parts, not which piece is longer.
-- "Something looks wrong" sends the child to an adult. Nothing is sent to anybody.
+- "Something looks wrong" is for the lesson only. Before a lesson, and on the other pages, the child shows the page to an adult.
+- Nobody is called when a child says that something looks wrong. An adult sees it when they open "What was done".
 
 ## Not checked
 

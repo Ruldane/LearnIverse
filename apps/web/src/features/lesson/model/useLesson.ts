@@ -13,6 +13,7 @@ import {
   type Observed,
   type Question,
 } from '../api/lesson'
+import type { Asked } from '../api/trouble'
 
 const TIMEOUT_MS = 5_000
 const soon = () => AbortSignal.timeout(TIMEOUT_MS)
@@ -22,6 +23,18 @@ export type Place =
   | { step: 'at'; lesson: Lesson }
   /** The question that was just answered stays, until the child goes on to `then`. */
   | { step: 'seeing'; question: Question; last: Observed; then: Lesson }
+
+/** The question that the child has in front of them. Null without a lesson, when no question can be named. */
+export function askedAt(place: Place): Asked | null {
+  if (place.step === 'seeing') return asked(place.then, place.then.turn - 1)
+  if (place.step !== 'at') return null
+  const { lesson } = place
+  // At the end, no answer is expected: it is about the last one.
+  return asked(lesson, lesson.question ? lesson.turn : lesson.turn - 1)
+}
+
+const asked = ({ session_id }: Lesson, turn: number): Asked | null =>
+  turn > 0 ? { session: session_id, turn } : null
 
 const placeOf = (lesson: Lesson | null | undefined): Place =>
   lesson ? { step: 'at', lesson } : { step: lesson === null ? 'none' : 'unknown' }

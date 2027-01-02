@@ -1,5 +1,7 @@
 export { Lesson } from './ui/Lesson'
 export { Places } from './ui/Places'
+export { Trouble } from './ui/Trouble'
+export { askedAt, useLesson } from './model/useLesson'
 export { HowToSee } from './ui/HowToSee'
 export { useWorld } from './model/useWorld'
 export { useView } from './model/useView'

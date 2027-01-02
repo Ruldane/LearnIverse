@@ -18,7 +18,7 @@ from learniverse.modules.assessment.public import (
 from learniverse.modules.lessons.public import PROBLEMS, UNIT_FRACTIONS, ProblemTexts
 from learniverse.modules.tutoring.application.lessons import SkillMemory, place_after
 from learniverse.modules.tutoring.application.problems import problem_after
-from learniverse.modules.tutoring.ports import PastSession, PastSessions
+from learniverse.modules.tutoring.ports import PastSession, PastSessions, Trouble, Troubles
 
 
 @dataclass(frozen=True)
@@ -29,6 +29,8 @@ class LessonRecord:
     # The same words as the page of the child.
     state: Literal["asking", "done", "to_see_again"]
     answers: Sequence[GivenAnswer]
+    # What looked wrong to the child. It is about the page, never about them.
+    troubles: Sequence[Trouble]
 
 
 @dataclass(frozen=True)
@@ -65,16 +67,19 @@ class ProblemRecord:
 
 
 class LessonRecords:
-    def __init__(self, sessions: PastSessions, answers: GivenAnswers) -> None:
+    def __init__(self, sessions: PastSessions, answers: GivenAnswers, troubles: Troubles) -> None:
         self._sessions = sessions
         self._answers = answers
+        self._troubles = troubles
         self._memory = SkillMemory(sessions, answers)
 
     async def of(self, actor: Actor, profile_id: UUID) -> list[LessonRecord]:
         """The last ones, the newest first."""
         past = await self._sessions.last_of(actor, profile_id)
-        given = await self._answers.of_sessions(actor, profile_id, [one.session.id for one in past])
-        return [_record(one, given.get(one.session.id, ())) for one in past]
+        which = [one.session.id for one in past]
+        given = await self._answers.of_sessions(actor, profile_id, which)
+        said = await self._troubles.of_sessions(actor, profile_id, which)
+        return [_record(one, given.get(one.session.id, ()), said.get(one.session.id, ())) for one in past]
 
     async def skills(self, actor: Actor, profile_id: UUID) -> list[PractisedSkill]:
         """Empty before the first finished lesson."""
@@ -84,13 +89,13 @@ class LessonRecords:
         return [PractisedSkill("compare_unit_fractions", memory.state, memory.days, memory.again_on)]
 
 
-def _record(past: PastSession, answers: Sequence[GivenAnswer]) -> LessonRecord:
+def _record(past: PastSession, answers: Sequence[GivenAnswer], troubles: Sequence[Trouble]) -> LessonRecord:
     session = past.session
     place = place_after(UNIT_FRACTIONS, [one.observation for one in answers], session.help_turn)
     # One that another release ended does not wait for an answer, even when a question is left.
     waits = place.question is not None and not session.ended
     state: Literal["asking", "done", "to_see_again"] = "done" if place.reached else "to_see_again"
-    return LessonRecord(past.started_at, "asking" if waits else state, answers)
+    return LessonRecord(past.started_at, "asking" if waits else state, answers, troubles)
 
 
 class ProblemRecords:

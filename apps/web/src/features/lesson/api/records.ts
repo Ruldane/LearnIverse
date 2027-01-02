@@ -1,4 +1,5 @@
 import { ask, has } from '../../../shared/api/ask'
+import { TROUBLES, type What } from './trouble'
 import { EXPLANATIONS, type Choice, type Explanation, type Observed } from './lesson'
 
 export interface GivenAnswer {
@@ -12,10 +13,20 @@ export interface GivenAnswer {
   by_assistant: boolean
 }
 
+/** What looked wrong to the child, and the question that they had in front of them. */
+export interface SeenTrouble {
+  turn: number
+  first: number
+  second: number
+  what: What
+}
+
 export interface LessonRecord {
   started_at: string
   state: 'asking' | 'done' | 'to_see_again'
   answers: GivenAnswer[]
+  /** Absent from the previous release. */
+  troubles?: SeenTrouble[]
 }
 
 /** What is remembered of one skill: days and answers, never a level. */
@@ -69,7 +80,13 @@ const isRecord = (said: unknown): said is LessonRecord =>
   among(['asking', 'done', 'to_see_again'], said.state) &&
   has(said, 'answers') &&
   Array.isArray(said.answers) &&
-  (said.answers as unknown[]).every(isAnswer)
+  (said.answers as unknown[]).every(isAnswer) &&
+  (!has(said, 'troubles') || isListOf(isTrouble, said.troubles))
+
+const isTrouble = (said: unknown): said is SeenTrouble =>
+  ['turn', 'first', 'second'].every((name) => has(said, name) && typeof said[name] === 'number') &&
+  has(said, 'what') &&
+  among(TROUBLES, said.what)
 
 const isAnswer = (said: unknown): said is GivenAnswer =>
   has(said, 'first') &&

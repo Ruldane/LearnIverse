@@ -1,0 +1,28 @@
+{
+  "title": "Quelque chose semble faux",
+  "ask": "Qu’est-ce qui semble faux sur cette page ?",
+  "reader": "Tu n’as rien à écrire. Les adultes de ta famille peuvent le lire.",
+  "what": {
+    "words": "Ce qui est écrit",
+    "drawing": "Le dessin",
+    "judged": "Ce que la page dit de ma réponse",
+    "other": "Autre chose"
+  },
+  "notThePage": "Ça parle de toi, et pas de cette page ?",
+  "sending": "Un instant…",
+  "kept": "C’est gardé. Les adultes de ta famille peuvent le lire. Tu peux continuer ta leçon.",
+  "lost": "Nous ne sommes pas sûrs que ce soit gardé. Montre cette page à un adulte.",
+  "show": "Quelque chose semble faux sur cette page ? Montre-la à un adulte.",
+  "read": {
+    "count": "Quelque chose a semblé faux à l’enfant : {count}.",
+    "title": "Ce qui a semblé faux à l’enfant",
+    "line": "{pieces} : {what}.",
+    "what": {
+      "words": "ce qui est écrit",
+      "drawing": "le dessin",
+      "judged": "ce que la page a dit de la réponse",
+      "other": "autre chose"
+    },
+    "detail": "Cela parle de la page, pas de l’enfant. Regardez la question ensemble. Une leçon que vous avez acceptée peut être retirée à tout moment."
+  }
+}

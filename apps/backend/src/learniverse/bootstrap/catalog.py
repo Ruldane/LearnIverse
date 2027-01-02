@@ -40,9 +40,19 @@ from learniverse.modules.tutoring.actions.lesson_start import lesson_start
 from learniverse.modules.tutoring.actions.problem_get import problem_get
 from learniverse.modules.tutoring.actions.problem_submit import problem_submit
 from learniverse.modules.tutoring.actions.today_get import today_get
+from learniverse.modules.tutoring.actions.trouble_report import trouble_report
 from learniverse.modules.tutoring.adapters.past_sessions import PostgresPastSessions
 from learniverse.modules.tutoring.adapters.sessions import PostgresSessions
-from learniverse.modules.tutoring.public import PastSessions, Problems, Sessions, SkillMemory, Starts, Today
+from learniverse.modules.tutoring.adapters.troubles import PostgresTroubles
+from learniverse.modules.tutoring.public import (
+    PastSessions,
+    Problems,
+    Sessions,
+    SkillMemory,
+    Starts,
+    Today,
+    Troubles,
+)
 
 
 def postgres_catalog(begin: Transactions, public_url: str) -> Catalog:
@@ -58,6 +68,7 @@ def postgres_catalog(begin: Transactions, public_url: str) -> Catalog:
         PostgresProblemAnswers(begin),
         PostgresAcceptedLessons(begin),
         PostgresAlerts(begin),
+        PostgresTroubles(begin),
         past,
         SkillMemory(past, PostgresGivenAnswers(begin)),
         public_url,
@@ -75,6 +86,7 @@ def create_catalog(
     problem_answers: ProblemAnswers,
     accepted: AcceptedLessons,
     alerts: Alerts,
+    troubles: Troubles,
     past: PastSessions,
     memory: SkillMemory,
     public_url: str,
@@ -99,6 +111,7 @@ def create_catalog(
             hint_request(sessions, attempts, accepted, questions),
             attempt_submit(sessions, attempts, accepted, questions, memory),
             explanation_submit(sessions, attempts, accepted, questions),
+            trouble_report(sessions, attempts, accepted, troubles),
             problem_get(problems, problem_texts),
             problem_submit(problems, problem_answers, problem_texts),
         ]
