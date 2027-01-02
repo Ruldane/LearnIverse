@@ -75,6 +75,26 @@ At the top of every place, three letters A that grow, then "One thing at a time"
 | Put away | Where to work, the languages, the number of the answer |
 | Never put away | The way out, "Talk to someone", what to do when something looks wrong, what adults can read |
 
+## Listen
+
+At the top of every place, next to how the lesson is seen. Decision: [ADR 0068](../adr/0068-the-voice-of-the-device-reads-what-is-written.md).
+
+| Structure | Verdict |
+|---|---|
+| A small loudspeaker next to each sentence and each piece | Rejected: eight more buttons, and some of them on a piece that is also touched to answer |
+| One button that reads the page in its order, and marks the words that are heard | Chosen: the child follows with their eyes, and a touch on a piece still means one thing |
+
+| State | What the child sees |
+|---|---|
+| No voice of this device | No button. The written words are there |
+| Ready | A loudspeaker and "Listen" |
+| Reading | A square and "Stop". The words that are heard have a yellow background and a line under them |
+| Something changed, or "Stop" | Silence at once, and "Listen" again. It starts from the top |
+| One part has no voice here | The rest is read, then "One part was not read" |
+| The voice says nothing | "The voice of this device does not work here. Ask an adult to read with you." |
+
+What is read: the slip, the names of the pieces, the help, the tip of the teacher, the ways to explain a choice, and "I don't know". On paper, somebody reads.
+
 ## Something looks wrong
 
 At the bottom of every place. Decision: [ADR 0067](../adr/0067-a-child-says-that-something-looks-wrong.md).
@@ -108,6 +128,8 @@ At the bottom of every place. Decision: [ADR 0067](../adr/0067-a-child-says-that
 
 ## Known limits
 
+- "Listen" reads the words of the lesson, not the names of the other buttons, and it is on the lesson page only.
+- While it reads, the page does not follow: on a phone, the marked words can be under the edge of the screen.
 - Larger letters are for the lesson only. On the other pages of a child, the browser sets the size.
 - After "Go on without saying", a new visit asks how they chose once more.
 - Touching "Go on" twice too fast skips the pieces, never a question.

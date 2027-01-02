@@ -71,5 +71,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0065](0065-a-place-has-its-own-page-on-paper.md) | A place has its own page on paper, asked by the name of the place | Accepted |
 | [0066](0066-a-child-chooses-how-a-lesson-is-seen.md) | A child chooses how a lesson is seen, and nobody else learns it | Accepted |
 | [0067](0067-a-child-says-that-something-looks-wrong.md) | A child says that something looks wrong, and the adults of the family read it | Accepted |
+| [0068](0068-the-voice-of-the-device-reads-what-is-written.md) | The voice of the device reads what is written, and no other voice does | Accepted |
 
 Template: [0000-template.md](0000-template.md).

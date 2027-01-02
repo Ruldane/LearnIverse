@@ -1,0 +1,37 @@
+{
+  "title": "Listen to the lesson",
+  "listen": "Listen",
+  "stop": "Stop",
+  "mute": "The voice of this device does not work here. Ask an adult to read with you.",
+  "partly": "One part was not read: this device has no voice for its language.",
+  "fractions": {
+    "one": "one",
+    "over": "{n} over {d}",
+    "part": [
+      "half",
+      "third",
+      "quarter",
+      "fifth",
+      "sixth",
+      "seventh",
+      "eighth",
+      "ninth",
+      "tenth",
+      "eleventh",
+      "twelfth"
+    ],
+    "parts": [
+      "halves",
+      "thirds",
+      "quarters",
+      "fifths",
+      "sixths",
+      "sevenths",
+      "eighths",
+      "ninths",
+      "tenths",
+      "elevenths",
+      "twelfths"
+    ]
+  }
+}

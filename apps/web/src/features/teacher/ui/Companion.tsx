@@ -17,7 +17,7 @@ export function Companion({ teacher }: { teacher: Teacher }) {
 export function Tip({ teacher }: { teacher: Teacher }) {
   const { texts } = useI18n()
   return (
-    <p className="tip">
+    <p className="tip" data-aloud>
       <strong>{texts.teacher.tip.replace('{name}', teacher.name)}</strong> {teacher.looking}
     </p>
   )

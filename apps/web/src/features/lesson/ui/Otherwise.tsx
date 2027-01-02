@@ -18,7 +18,7 @@ export function Otherwise({ cut, unsure, help, calm, more }: Props) {
   return (
     <div className="otherwise">
       <Besides calm={calm}>
-        <button type="button" onClick={unsure}>
+        <button type="button" onClick={unsure} data-aloud>
           {lesson.unsure}
         </button>
         {!cut && <HelpFirst help={help} />}

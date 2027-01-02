@@ -64,6 +64,7 @@ This is the goal. The next section is the truth.
 | The child answers that problem one question at a time. Code judges a number or a choice, and a smaller question follows a difficulty | ✅ Works, no teacher has reviewed the questions |
 | A child chooses one of three written teachers, drawn like things of a pencil case | ✅ Works, one sentence each, no conversation |
 | A child compares unit fractions, gets paper strips after a difficulty or when they ask, stops and finds the lesson again | ✅ Works, eight questions, no teacher has reviewed them |
+| A child listens to the lesson, with a voice that stays on their device, and the words that are heard are marked | ✅ Works where the device has a voice for the language |
 | An adult reads what each child did in the lesson and in the problem, as facts, and the child is told | ✅ Works, no level and no advice |
 | The child and the adult each read what is used today. The adult reads why, the child never does | ✅ Works |
 | When lessons on several days do not agree with what the adult wrote, a change is proposed with its facts. Only the adult changes it | ✅ Works, two cases, no teacher has reviewed them |

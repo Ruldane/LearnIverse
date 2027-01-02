@@ -9,6 +9,7 @@ Open the row that matches your question. Do not read the whole table of contents
 | How is a ticket written? | [tickets/README.md](tickets/README.md) |
 | What did the last session hand over? | [handoffs/](handoffs/README.md) |
 | How do I start on a new computer? | [runbooks/fresh-clone.md](runbooks/fresh-clone.md) |
+| Why does my child not see "Listen"? | [runbooks/voices.md](runbooks/voices.md) |
 | How do I receive an e-mail when a child asks for help? | [runbooks/alert-mail.md](runbooks/alert-mail.md) |
 | What are the system boundaries? | [architecture/context.md](architecture/context.md) |
 | Which module owns this data or code? | [architecture/module-map.md](architecture/module-map.md) |

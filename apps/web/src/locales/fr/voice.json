@@ -1,0 +1,37 @@
+{
+  "title": "Écouter la leçon",
+  "listen": "Écouter",
+  "stop": "Arrêter",
+  "mute": "La voix de cet appareil ne marche pas ici. Demande à un adulte de lire avec toi.",
+  "partly": "Une partie n’a pas été lue : cet appareil n’a pas de voix pour sa langue.",
+  "fractions": {
+    "one": "un",
+    "over": "{n} sur {d}",
+    "part": [
+      "demi",
+      "tiers",
+      "quart",
+      "cinquième",
+      "sixième",
+      "septième",
+      "huitième",
+      "neuvième",
+      "dixième",
+      "onzième",
+      "douzième"
+    ],
+    "parts": [
+      "demis",
+      "tiers",
+      "quarts",
+      "cinquièmes",
+      "sixièmes",
+      "septièmes",
+      "huitièmes",
+      "neuvièmes",
+      "dixièmes",
+      "onzièmes",
+      "douzièmes"
+    ]
+  }
+}

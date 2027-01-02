@@ -15,8 +15,12 @@ export function Words({ question, side, cut }: Props) {
   const parts = String(question[side])
   return (
     <>
-      <strong>{lesson[question.scene][side].replace('{parts}', parts)}</strong>
-      {cut && <span className="cut-into">{lesson.cut.replace('{parts}', parts)}</span>}
+      <strong data-aloud>{lesson[question.scene][side].replace('{parts}', parts)}</strong>
+      {cut && (
+        <span className="cut-into" data-aloud>
+          {lesson.cut.replace('{parts}', parts)}
+        </span>
+      )}
     </>
   )
 }

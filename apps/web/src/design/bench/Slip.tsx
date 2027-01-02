@@ -8,7 +8,7 @@ export function Slip({ follow, children }: { follow: boolean; children: ReactNod
     if (follow) slip.current?.focus()
   }, [follow])
   return (
-    <div className="slip" ref={slip} tabIndex={-1}>
+    <div className="slip" ref={slip} tabIndex={-1} data-aloud-each>
       {children}
     </div>
   )

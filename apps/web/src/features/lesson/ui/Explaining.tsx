@@ -22,13 +22,13 @@ export function Explaining({ question, follow, explain, sayNothing }: Props) {
       <ul className="ways">
         {EXPLANATIONS.map((explanation) => (
           <li key={explanation}>
-            <button type="button" onClick={() => explain(explanation)}>
+            <button type="button" onClick={() => explain(explanation)} data-aloud>
               {withNumbers(texts.ways[explanation], question)}
             </button>
           </li>
         ))}
         <li>
-          <button type="button" className="quiet" onClick={sayNothing}>
+          <button type="button" className="quiet" onClick={sayNothing} data-aloud>
             {texts.nothing}
           </button>
         </li>

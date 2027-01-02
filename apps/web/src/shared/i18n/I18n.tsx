@@ -12,6 +12,7 @@ import programsEn from '../../locales/en/programs.json'
 import talkEn from '../../locales/en/talk.json'
 import troubleEn from '../../locales/en/trouble.json'
 import viewEn from '../../locales/en/view.json'
+import voiceEn from '../../locales/en/voice.json'
 import webEn from '../../locales/en/web.json'
 import workshopEn from '../../locales/en/workshop.json'
 import fr from '../../locales/fr.json'
@@ -26,6 +27,7 @@ import programsFr from '../../locales/fr/programs.json'
 import talkFr from '../../locales/fr/talk.json'
 import troubleFr from '../../locales/fr/trouble.json'
 import viewFr from '../../locales/fr/view.json'
+import voiceFr from '../../locales/fr/voice.json'
 import webFr from '../../locales/fr/web.json'
 import workshopFr from '../../locales/fr/workshop.json'
 import type { Locale } from './locale'
@@ -43,6 +45,7 @@ const EN = {
   talk: talkEn,
   trouble: troubleEn,
   view: viewEn,
+  voice: voiceEn,
   web: webEn,
   workshop: workshopEn,
 }
@@ -64,6 +67,7 @@ const TEXTS: Record<Locale, Texts> = {
     talk: talkFr,
     trouble: troubleFr,
     view: viewFr,
+    voice: voiceFr,
     web: webFr,
     workshop: workshopFr,
   },

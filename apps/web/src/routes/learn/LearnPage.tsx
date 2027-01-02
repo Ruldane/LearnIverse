@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+
 import {
   askedAt,
   HowToSee,
@@ -10,6 +12,7 @@ import {
 } from '../../features/lesson/public'
 import { TalkLink } from '../../features/talk/public'
 import { Companion, Tip, useChosenTeacher } from '../../features/teacher/public'
+import { Listen } from '../../features/voice/public'
 import { useI18n } from '../../shared/i18n/I18n'
 import { LanguageLinks } from '../../shared/i18n/LanguageLinks'
 
@@ -24,6 +27,7 @@ export function LearnPage() {
   const seen = useView()
   const now = useLesson(locale)
   const calm = seen.view?.calm
+  const written = useRef<HTMLElement>(null)
   return (
     <div className={`${world ? SPACE[world] : 'bench'}${calm ? ' calm' : ''}`}>
       <header>
@@ -34,8 +38,12 @@ export function LearnPage() {
         <TalkLink />
         {!calm && <LanguageLinks />}
       </header>
-      {seen.view && <HowToSee {...seen} view={seen.view} />}
-      <main>
+      <div className="tools">
+        {seen.view && <HowToSee {...seen} view={seen.view} />}
+        {/* "Checking…" is not worth a voice, and the lesson that comes next would cut it. */}
+        {world && seen.view && now.place.step !== 'checking' && <Listen page={written} />}
+      </div>
+      <main ref={written}>
         <div className="lesson-head">
           <h1>{lesson.title}</h1>
           {teacher && <Companion teacher={teacher} />}

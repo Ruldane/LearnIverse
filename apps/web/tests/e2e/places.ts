@@ -27,7 +27,7 @@ export async function fits(page: Page) {
     expect(await outOfScreen(page)).toEqual([])
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     for (const target of await page
-      .locator('main button, .places button, .how-to-see button, footer button')
+      .locator('main button, .places button, .how-to-see button, footer button, .listen button')
       .all()) {
       expect((await target.boundingBox())?.height).toBeGreaterThanOrEqual(48)
     }

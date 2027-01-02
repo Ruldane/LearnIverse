@@ -85,7 +85,9 @@ function Example({ words: { example }, goOn }: Pick<Props, 'words' | 'goOn'>) {
             <Piece question={shown} side={side} cut />
           </div>
         ))}
-        <p className="seen">{texts.opening.solved.replace('{piece}', piece)}</p>
+        <p className="seen" data-aloud>
+          {texts.opening.solved.replace('{piece}', piece)}
+        </p>
       </section>
       <button type="button" onClick={goOn}>
         {texts.opening.goOn}

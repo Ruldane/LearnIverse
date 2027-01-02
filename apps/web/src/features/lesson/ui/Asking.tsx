@@ -62,7 +62,7 @@ export function Asking({ lesson, follow, tip, sending, answer, help, calm, more 
         ))}
         <label className="choice unsure">
           {radio('unsure')}
-          <strong>{texts.unsure}</strong>
+          <strong data-aloud>{texts.unsure}</strong>
         </label>
       </div>
       {forgotten && !chosen && (
