@@ -9,13 +9,14 @@ Design: [ADR 0004](../adr/0004-checks-container.md).
 | `links` | A relative link to a missing or untracked file, or to a missing heading | That external links work |
 | `assets` | A skill or agent with a missing section, a wrong name, an unknown skill, or a write scope that contradicts its tools. An entry file that lost an invariant | That an agent obeys |
 | `boundaries` | A forbidden import, a vendor SDK outside its adapter, an import cycle, a catch-all file name | Dynamic imports, React imports: see Web below |
-| `format`, `lint` | Badly formatted or suspicious Python: tooling, backend, extractor, encoder, fetcher and speaker | |
-| `types` | Untyped tooling code | Types of the backend, the extractor, the encoder, the fetcher and the speaker: see below |
+| `format`, `lint` | Badly formatted or suspicious Python: tooling, backend, extractor, encoder, fetcher, speaker and listener | |
+| `types` | Untyped tooling code | Types of the backend, the extractor, the encoder, the fetcher, the speaker and the listener: see below |
 | `unit` | A regression of the checks themselves, a GitHub workflow that differs from the documents, a model file without its digest | That GitHub ran it: see the page Actions |
 | `all` | Any of the above | That the application works |
 
-Seven files written by a package manager are exempt from `lines`, by exact path, in `scripts/checks/file_size.py`:
-`pnpm-lock.yaml`, `apps/backend/uv.lock`, `apps/encoder/uv.lock`, `apps/extractor/uv.lock`, `apps/fetcher/uv.lock`, `apps/speaker/uv.lock` and `infra/checks/requirements.txt`.
+Eight files written by a package manager are exempt from `lines`, by exact path, in `scripts/checks/file_size.py`:
+`pnpm-lock.yaml`, `apps/backend/uv.lock`, `apps/encoder/uv.lock`, `apps/extractor/uv.lock`, `apps/fetcher/uv.lock`, `apps/listener/uv.lock`, `apps/speaker/uv.lock`
+and `infra/checks/requirements.txt`.
 A folder is never exempt.
 
 `nothing to check yet` means that the check ran on zero files. It is not a proof.
@@ -66,6 +67,12 @@ huggingface.co. To change the model: [ADR 0034](../adr/0034-a-local-model-chosen
 `docker compose run --rm --build speaker-checks` runs the types and tests of `apps/speaker`, offline, with the real voices, and with a false program that breaks when
 it is told to. Less than one minute, after a first build that takes 130 MB from huggingface.co. To change a voice: [ADR 0070](../adr/0070-a-voice-of-our-own-chosen-by-measure.md), then
 `infra/models.lock.json`, the `Dockerfile` and the credits of [voices](../runbooks/voices.md#the-voices-of-learniverse) together. No check can say that a voice is pleasant: a person listens.
+
+## Listener
+
+`docker compose run --rm --build listener-checks` runs the types and tests of `apps/listener`, offline, with the real models and ten sentences that our own voices said. Less than one minute, after a
+first build that takes 83 MB from huggingface.co. To add a way to say an answer: `words.py`, then a test. To change a model: [ADR 0072](../adr/0072-what-a-child-says-becomes-one-of-four-answers.md),
+then `infra/models.lock.json` and the `Dockerfile` together. No check proves that a real child is understood: nobody was recorded.
 
 ## Search
 
@@ -126,7 +133,7 @@ docker compose build checks
 docker compose run --rm checks all
 ```
 
-For the backend, edit `apps/backend/pyproject.toml`, then rebuild its lockfile. The same in `apps/extractor`, `apps/encoder`, `apps/fetcher` and `apps/speaker`:
+For the backend, edit `apps/backend/pyproject.toml`, then rebuild its lockfile. The same in `apps/extractor`, `apps/encoder`, `apps/fetcher`, `apps/listener` and `apps/speaker`:
 
 ```bash
 docker run --rm -v ./apps/backend:/app -w /app ghcr.io/astral-sh/uv:0.13.7-python3.13-trixie-slim uv lock

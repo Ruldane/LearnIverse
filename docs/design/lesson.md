@@ -138,6 +138,36 @@ Next to "Voice and speed", and only when an adult opened it for this child. Deci
 
 When the page does not know, it says so and shows no button. It never says "closed" for a microphone that could be open.
 
+## Say the answer
+
+Under the pieces, in the three places, and only when an adult said yes to this. Decision: [ADR 0072](../adr/0072-what-a-child-says-becomes-one-of-four-answers.md).
+
+| Structure | Verdict |
+|---|---|
+| A microphone at the top, next to "Listen" | Rejected: far from the pieces that are named, and next to a trial that looks the same and does something else |
+| A strip under the pieces, with its own border: the button, what was understood, "Yes" and "No" | Chosen: it reads as another way to give the same answer, and the pieces stay above |
+
+| State | What the child sees |
+|---|---|
+| Nobody allowed it, or nobody can tell | Nothing. With a yes to try only, "Try the microphone" and nothing here |
+| Ready | "Hold and say your answer", that two touches do the same, what can be said, and that somebody can be talked to |
+| Asking | That the browser can ask too. Who let go of the button to answer it is not cut: another touch ends |
+| Open | "The microphone is open. Say your answer.", a square and "I have said it", five steps that move. "Listen" is silent |
+| Understanding | "One moment…" |
+| Understood | "I heard: 1/3 of the first strip", with the same words as next to the piece. "Yes, this is my answer" or "No". Nothing is chosen above, and the lesson knows nothing yet |
+| No | "Say it again, or touch your answer." The keyboard is on the button |
+| Something else | "I did not understand an answer. That happens, and it is not a mistake." Never what the computer believed to hear |
+| No sound | "I heard no sound. Come closer to the microphone". Nothing left the page |
+| The service is down, slow or strange | "This does not work right now. Your answer was not given." |
+| An adult took it back | The strip goes, with the same sentence as for the trial. What was being understood is thrown away |
+| Six seconds | It ends alone, and what was said is understood |
+| The page is hidden or left, or another question comes | It closes, and nothing is sent or kept |
+
+By key: Enter or Space begins, and ends. By touch: 56 pixels high, and it does not shrink while it is held. On paper: nothing, because a sheet does not listen.
+
+The adult answers another question than for the trial, with another button: "Let Leo say their answers". The page says before it that the sound leaves the page, where it goes, and that nobody is warned
+if the child says something else. "Only let Leo try the microphone" goes back.
+
 ## Something looks wrong
 
 At the bottom of every place. Decision: [ADR 0067](../adr/0067-a-child-says-that-something-looks-wrong.md).
@@ -174,7 +204,8 @@ At the bottom of every place. Decision: [ADR 0067](../adr/0067-a-child-says-that
 - "Listen" reads the words of the lesson, not the names of the other buttons, and it is on the lesson page only.
 - While it reads, the page does not follow: on a phone, the marked words can be under the edge of the screen.
 - The page of the lesson learns that the microphone was opened when it is loaded again. That it was closed, it learns within about a second while the microphone is open.
-- "Listen" can speak while the microphone is open: the bar then moves for the voice of the computer.
+- "Another way to say it" is not understood: only the answers of the question, in the language of the page.
+- What was understood can be wrong: this is why the child confirms it. A child who cannot read it can touch "Listen" first, but "Listen" does not read this sentence.
 - Larger letters are for the lesson only. On the other pages of a child, the browser sets the size.
 - After "Go on without saying", a new visit asks how they chose once more.
 - Touching "Go on" twice too fast skips the pieces, never a question.

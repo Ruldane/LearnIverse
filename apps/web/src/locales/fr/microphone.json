@@ -1,11 +1,13 @@
 {
   "adult": {
     "title": "Micro",
-    "detail": "Fermé tant que vous ne l’ouvrez pas, pour un enfant à la fois. L’enfant peut alors essayer le micro sur la page de la leçon, une fois qu’elle est rechargée. Le son reste dans cette page : personne ne l’entend, rien n’est gardé et rien n’est envoyé. Le navigateur demande aussi. Répondre avec la voix sera une autre question.",
+    "detail": "Fermé tant que vous ne l’ouvrez pas, pour un enfant à la fois. L’enfant peut alors essayer le micro sur la page de la leçon, une fois qu’elle est rechargée. Le son reste dans cette page : personne ne l’entend, rien n’est gardé et rien n’est envoyé. Le navigateur demande aussi.",
+    "detailAnswering": "Dire ses réponses demande un autre oui. À chaque fois, le son de la réponse sort de la page, six secondes au plus. L’ordinateur de Learniverse y cherche une des réponses de la question, puis le jette. Rien ne va sur Internet, personne ne l’entend et aucun mot n’est écrit. L’enfant lit ce qui a été compris avant que cela compte. Si l’enfant dit autre chose, par exemple ce qui l’inquiète, personne n’est prévenu.",
     "checking": "Vérification…",
     "unknown": "Nous ne pouvons pas dire en ce moment pour qui le micro est ouvert. Rechargez la page.",
     "nothing": "Fermé.",
     "trying": "Peut être essayé.",
+    "answering": "Peut dire ses réponses.",
     "who": {
       "nothing": {
         "me": "Fermé par vous, {day}.",
@@ -14,10 +16,18 @@
       "trying": {
         "me": "Ouvert par vous, {day}.",
         "other": "Ouvert par un autre adulte, {day}."
+      },
+      "answering": {
+        "me": "Ouvert par vous, {day}.",
+        "other": "Ouvert par un autre adulte, {day}."
       }
     },
     "open": "Laisser {name} essayer le micro",
-    "close": "Fermer le micro de {name}",
+    "wishes": {
+      "nothing": "Fermer le micro de {name}",
+      "answering": "Laisser {name} dire ses réponses"
+    },
+    "less": "Laisser {name} seulement essayer le micro",
     "refused": {
       "closed": "Ce n’est pas possible en ce moment. Rechargez la page et vérifiez que vous avez ouvert une session d’adulte.",
       "lost": "Il n’y a pas eu de réponse claire. Ce qui est affiché ici a été relu ensuite."
@@ -38,5 +48,21 @@
       "none": "Aucun micro ne marche sur cet appareil. Tu peux faire toute la leçon sans lui.",
       "impossible": "Ce navigateur ne peut pas ouvrir de micro ici. Tu peux faire toute la leçon sans lui."
     }
+  },
+  "say": {
+    "title": "Dis ta réponse",
+    "say": "Maintiens et dis ta réponse",
+    "done": "J’ai fini",
+    "how": "Garde le bouton enfoncé pendant que tu parles. Ou touche-le une fois pour commencer, et encore une fois pour finir.",
+    "hearing": "Le micro est ouvert. Dis ta réponse.",
+    "understanding": "Un instant…",
+    "heard": "J’ai entendu :",
+    "yes": "Oui, c’est ma réponse",
+    "no": "Non",
+    "again": "Dis-la encore, ou touche ta réponse.",
+    "nothing": "Je n’ai pas compris de réponse. Ça arrive, et ce n’est pas une erreur. Dis-la encore, ou touche ta réponse.",
+    "silent": "Je n’ai entendu aucun son. Approche-toi du micro, ou touche ta réponse.",
+    "trouble": "Ça ne marche pas en ce moment. Ta réponse n’a pas été donnée. Touche-la, ou dis-la plus tard.",
+    "only": "Tu peux dire le nom d’un morceau, « le premier », « le deuxième » ou « je ne sais pas ». L’ordinateur comprend seulement les réponses, et ne garde rien. Si quelque chose t’inquiète, une personne est là pour ça : « {talk} », en haut."
   }
 }

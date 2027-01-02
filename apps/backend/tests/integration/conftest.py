@@ -14,6 +14,7 @@ from sqlalchemy.pool import NullPool
 from learniverse.adapters.postgres.migrations import upgrade
 from tests.fakes.encoder import FakeEncoder
 from tests.fakes.engine import FakeEngine
+from tests.fakes.listener import FakeListener
 from tests.fakes.oidc import FakeProvider
 from tests.fakes.renderer import FakeRenderer
 from tests.fakes.speaker import FakeSpeaker
@@ -89,6 +90,11 @@ def speaker() -> FakeSpeaker:
 
 
 @pytest.fixture
+def listener() -> FakeListener:
+    return FakeListener()
+
+
+@pytest.fixture
 def browser(
     migrated: str,
     provider: FakeProvider,
@@ -96,9 +102,16 @@ def browser(
     encoder: FakeEncoder,
     engine: FakeEngine,
     speaker: FakeSpeaker,
+    listener: FakeListener,
 ) -> Iterator[TestClient]:
     database = url("learniverse_app", migrated)
     with visit(
-        database, provider, renderer=renderer, encoder=encoder, engine=engine, speaker=speaker
+        database,
+        provider,
+        renderer=renderer,
+        encoder=encoder,
+        engine=engine,
+        speaker=speaker,
+        listener=listener,
     ) as client:
         yield client

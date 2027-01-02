@@ -4,13 +4,14 @@ from fastapi.testclient import TestClient
 from sqlalchemy.engine import URL
 
 from learniverse.adapters.oidc.settings import OidcSettings
-from learniverse.entrypoints.api import build
+from learniverse.entrypoints.api import Voices, build
 from learniverse.modules.exports.public import Renderer
 from learniverse.modules.ingest.public import Engine
-from learniverse.modules.media.public import Speaker
+from learniverse.modules.media.public import Listener, Speaker
 from learniverse.modules.retrieval.public import Encoder
 from tests.fakes.encoder import FakeEncoder
 from tests.fakes.engine import FakeEngine
+from tests.fakes.listener import FakeListener
 from tests.fakes.oidc import CLIENT_ID, CLIENT_SECRET, INTERNAL, ISSUER, PUBLIC, FakeProvider
 from tests.fakes.renderer import FakeRenderer
 from tests.fakes.speaker import FakeSpeaker
@@ -28,12 +29,13 @@ def visit(
     recipient: str = "fixture",
     engine: Engine | None = None,
     speaker: Speaker | None = None,
+    listener: Listener | None = None,
 ) -> TestClient:
     settings = OidcSettings(address, ISSUER, INTERNAL, CLIENT_ID, CLIENT_SECRET)
     printer, meaning = renderer or FakeRenderer(), encoder or FakeEncoder()
-    voice = speaker or FakeSpeaker()
+    voices = Voices(speaker or FakeSpeaker(), listener or FakeListener())
     app = build(
-        database, settings, printer, meaning, voice, recipient, engine or FakeEngine(), provider.transport
+        database, settings, printer, meaning, voices, recipient, engine or FakeEngine(), provider.transport
     )
     return TestClient(app, address, follow_redirects=False)
 

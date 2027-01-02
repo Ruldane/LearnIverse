@@ -1,5 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
+import { button, closeFor, microphones, openLesson, tracks, watchTracks } from './microphone'
 import { fits, onTheMat, places } from './places'
 import { haveChildren, openSpace, outOfScreen, signIn } from './person'
 
@@ -15,48 +16,6 @@ test.use({
     ],
   },
 })
-
-const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
-const microphones = (page: Page) => page.getByRole('region', { name: 'Microphone', exact: true })
-
-/** The tracks that the page opened, as the browser itself knows them. */
-async function watchTracks(page: Page) {
-  await page.addInitScript(() => {
-    const tracks: MediaStreamTrack[] = []
-    Object.defineProperty(window, 'tracks', { value: tracks })
-    // Missing on a page that is not safe.
-    if (!('mediaDevices' in navigator)) return
-    const { mediaDevices } = navigator
-    const ask = mediaDevices.getUserMedia.bind(mediaDevices)
-    mediaDevices.getUserMedia = async (wish) => {
-      const stream = await ask(wish)
-      tracks.push(...stream.getTracks())
-      return stream
-    }
-  })
-}
-const tracks = (page: Page) =>
-  page.evaluate(() =>
-    (window as unknown as { tracks: MediaStreamTrack[] }).tracks.map(
-      ({ readyState }) => readyState,
-    ),
-  )
-
-/** What a former run left open is closed first. */
-async function closeFor(page: Page, child: string) {
-  const place = microphones(page)
-  const close = place.getByRole('button', { name: `Close the microphone of ${child}` })
-  const open = place.getByRole('button', { name: `Let ${child} try the microphone` })
-  await expect(close.or(open)).toBeVisible()
-  if (await close.isVisible()) await close.click()
-  await expect(open).toBeVisible()
-}
-
-async function openLesson(page: Page, child: string) {
-  await button(page, `Open ${child}`).click()
-  await page.getByRole('link', { name: 'Open the lesson' }).click()
-  await expect(page.locator('.statement')).toBeVisible()
-}
 
 test(
   'an adult opens the microphone for one child, and takes it back in the middle of the lesson',

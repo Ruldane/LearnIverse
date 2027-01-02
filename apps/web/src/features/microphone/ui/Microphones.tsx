@@ -10,7 +10,7 @@ interface Child {
   alias: string
 }
 
-/** For an adult: one line for each child, with what is true now and the one thing that can be done. */
+/** For an adult: one line for each child, with what is true now and what can be done. */
 export function Microphones(props: { workspaceId: string; learners: readonly Child[] }) {
   const { adult: texts } = useI18n().texts.microphone
   const { workspaceId, learners } = props
@@ -21,6 +21,7 @@ export function Microphones(props: { workspaceId: string; learners: readonly Chi
     <section className="microphones" aria-labelledby={title}>
       <h3 id={title}>{texts.title}</h3>
       <p className="note">{texts.detail}</p>
+      <p className="note">{texts.detailAnswering}</p>
       <div role="status">{said && <p className="problem">{texts.refused[said]}</p>}</div>
       {choices && (
         <ul>
@@ -59,7 +60,12 @@ function Line(props: {
   const { alias, choice, busy, change } = props
   const { allows, last } = choice
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeStyle: 'short' })
-  const open = allows === 'trying'
+  // The first one opens or closes. The second one says for what.
+  const wishes: Allows[] = [
+    allows === 'nothing' ? 'trying' : 'nothing',
+    allows === 'answering' ? 'trying' : 'answering',
+  ]
+  const toDo = { ...words.wishes, trying: words[allows === 'nothing' ? 'open' : 'less'] }
   return (
     <li>
       <p>
@@ -68,13 +74,12 @@ function Line(props: {
         {last &&
           ` ${words.who[allows][last.by_me ? 'me' : 'other'].replace('{day}', day.format(new Date(last.at)))}`}
       </p>
-      <button
-        type="button"
-        aria-disabled={busy}
-        onClick={() => change(open ? 'nothing' : 'trying')}
-      >
-        <WithName text={open ? words.close : words.open} name={alias} />
-      </button>
+      {wishes.map((wish, place) => (
+        // The same place keeps the keyboard, whatever it says next.
+        <button key={place} type="button" aria-disabled={busy} onClick={() => change(wish)}>
+          <WithName text={toDo[wish]} name={alias} />
+        </button>
+      ))}
     </li>
   )
 }

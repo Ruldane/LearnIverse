@@ -17,6 +17,7 @@ LOCKFILES = frozenset(
         "apps/encoder/uv.lock",
         "apps/extractor/uv.lock",
         "apps/fetcher/uv.lock",
+        "apps/listener/uv.lock",
         "apps/speaker/uv.lock",
         "infra/checks/requirements.txt",
     }

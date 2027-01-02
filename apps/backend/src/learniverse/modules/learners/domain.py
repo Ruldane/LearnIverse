@@ -17,8 +17,9 @@ type Minutes = Literal[10, 15, 20, 30]
 type World = Literal["mat", "harbour", "workshop"]
 type Letters = Literal["usual", "large", "largest"]
 type Speed = Literal["slow", "usual", "quick"]
-# What an adult allows with the microphone. Trying it: the sound stays in the page. See ADR 0071.
-type Allows = Literal["nothing", "trying"]
+# What an adult allows with the microphone. Trying it: the sound stays in the page, see ADR 0071.
+# Answering: it also leaves the page, to become one of four answers. See ADR 0072.
+type Allows = Literal["nothing", "trying", "answering"]
 
 # An adult does not know, or did not find it. Every other answer is the code of a grade of `curriculum`.
 WITHOUT_GRADE = ("unknown", "not_listed")

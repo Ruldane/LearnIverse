@@ -1,0 +1,51 @@
+/* To say an answer, under the pieces: the other way to give the same one. */
+.say-it {
+  max-width: 44rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 2px dashed var(--ink);
+  background: var(--paper);
+}
+
+.say-it p {
+  margin: 0.5rem 0 0;
+}
+
+.say-it .hearing {
+  margin-block: 0.75rem 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Held for some seconds: a finger selects nothing, and moves nothing. */
+.bench .say-it .say {
+  display: inline-flex;
+  min-width: min(100%, 19rem);
+  min-height: 3.5rem;
+  align-items: center;
+  margin: 0;
+  gap: 0.75rem;
+  font-size: 1.125rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.understood {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+  gap: 0.5rem 0.75rem;
+}
+
+.understood p {
+  width: 100%;
+}
+
+/* Nobody speaks to a sheet of paper. */
+@media print {
+  .say-it {
+    display: none;
+  }
+}

@@ -1,33 +1,34 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { mayTry } from '../api/mine'
 import { tryIt, type Trial } from './tryIt'
+import type { Microphone } from './useMicrophone'
 
-/** The microphone of a child. `may` is true once it is certain that an adult allowed it. */
-export function useTrial() {
-  const [may, setMay] = useState(false)
+const OPEN: readonly Trial[] = ['asking', 'hearing', 'heard']
+
+/** To see that one is heard. `may` is true once it is certain that an adult allowed it. */
+export function useTrial({ allows, take, closed }: Microphone) {
   const [trial, setTrial] = useState<Trial>('closed')
   const [level, setLevel] = useState(0)
   const stopping = useRef<() => void>(undefined)
-
-  useEffect(() => {
-    const leaving = new AbortController()
-    void mayTry(leaving.signal).then((answer) => {
-      if (!leaving.signal.aborted) setMay(answer === true)
-    })
-    return () => {
-      leaving.abort()
-      stopping.current?.()
-    }
-  }, [])
-
-  const start = useCallback(() => {
-    stopping.current?.()
-    stopping.current = tryIt((now) => {
-      setTrial(now)
-      if (now === 'takenBack') setMay(false)
-    }, setLevel)
-  }, [])
   const stop = useCallback(() => stopping.current?.(), [])
-  return { may, trial, level, start, stop }
+  const start = useCallback(
+    () =>
+      take(() => {
+        stopping.current = tryIt((now) => {
+          setTrial(now)
+          if (!OPEN.includes(now)) closed(now === 'takenBack')
+        }, setLevel)
+        return stopping.current
+      }),
+    [take, closed],
+  )
+  useEffect(() => stop, [stop])
+  return {
+    may: !!allows && allows !== 'nothing',
+    open: OPEN.includes(trial),
+    trial,
+    level,
+    start,
+    stop,
+  }
 }

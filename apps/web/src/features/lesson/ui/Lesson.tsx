@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Lesson as At } from '../api/lesson'
+import type { Speak } from './Turn'
 import type { View } from '../api/view'
 import type { useLesson } from '../model/useLesson'
 import type { World } from '../../../shared/world'
@@ -20,10 +21,11 @@ interface Props {
   /** The child changed it: what follows is read. */
   moved: boolean
   tip?: ReactNode
+  speak?: Speak
 }
 
 /** For a child. The server judges: this only draws what it says. The tip is shown with the strips, never before. */
-export function Lesson({ now, world, view, moved, tip }: Props) {
+export function Lesson({ now, world, view, moved, tip, speak }: Props) {
   const { lesson: words } = useI18n().texts
   const { place, failed, sending, start, answer, help, explain, goOn } = now
   // On arrival the page is read from its top. After a gesture, what follows it is read.
@@ -69,6 +71,7 @@ export function Lesson({ now, world, view, moved, tip }: Props) {
           at={at}
           follow={follow}
           tip={tip}
+          speak={speak}
           sending={sending}
           after={after}
           answer={(choice) => answer(at, choice)}

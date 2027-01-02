@@ -11,19 +11,21 @@ interface Props {
   page: RefObject<HTMLElement | null>
   speed: Speed
   chooseSpeed: (speed: Speed) => unknown
+  /** A microphone is open. */
+  hushed: boolean
 }
 
 /** A voice of this device when it has one, and ours when it has none. */
-export function Listen({ page, speed, chooseSpeed }: Props) {
+export function Listen({ page, speed, chooseSpeed, hushed }: Props) {
   const { locale, texts } = useI18n()
   const { voice } = texts
   const voices = useVoices(locale)
-  const { state, listen, sample, stop } = useAloud(page)
+  const { state, listen, sample, stop } = useAloud(page, hushed)
   const [open, setOpen] = useState(false)
   const reading = state === 'reading'
   return (
     <section className="listen" aria-label={voice.title}>
-      <button type="button" onClick={reading ? stop : () => listen(speed)}>
+      <button type="button" aria-disabled={hushed} onClick={reading ? stop : () => listen(speed)}>
         <Loudspeaker on={reading} />
         {reading ? voice.stop : voice.listen}
       </button>

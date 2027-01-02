@@ -1,7 +1,7 @@
 import { ask, has, isDay } from '../../../shared/api/ask'
 
-/** What an adult allows a child. Trying: the sound stays in the page of the child. */
-export type Allows = 'nothing' | 'trying'
+/** What an adult allows a child. Trying: the sound stays in the page. Answering: it also goes to be understood. */
+export type Allows = 'nothing' | 'trying' | 'answering'
 
 export interface Choice {
   allows: Allows
@@ -49,11 +49,14 @@ export async function choose(
   }
 }
 
+const ALLOWED: readonly unknown[] = ['nothing', 'trying', 'answering']
+export const isAllowed = (said: unknown): said is Allows => ALLOWED.includes(said)
+
 const isChoice = (said: unknown): said is Choice & { profile_id: string } =>
   has(said, 'profile_id') &&
   typeof said.profile_id === 'string' &&
   has(said, 'allows') &&
-  (said.allows === 'nothing' || said.allows === 'trying') &&
+  isAllowed(said.allows) &&
   has(said, 'last') &&
   (said.last === null ||
     (has(said.last, 'by_me') &&

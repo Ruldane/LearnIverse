@@ -34,8 +34,8 @@ test('it is closed for each child, and an adult opens it for one', async () => {
     ],
   })
   expect(await lines()).toEqual([
-    'LéoClosed.Let Léo try the microphone',
-    'MiaClosed.Let Mia try the microphone',
+    'LéoClosed.Let Léo try the microphoneLet Léo say their answers',
+    'MiaClosed.Let Mia try the microphoneLet Mia say their answers',
   ])
   const place = await form('Microphone')
   expect(place.getByText(/The sound stays in that page/)).toBeVisible()
@@ -43,7 +43,7 @@ test('it is closed for each child, and an adult opens it for one', async () => {
   const close = await place.findByRole('button', { name: 'Close the microphone of Léo' })
   expect(close).toHaveFocus()
   expect((await lines())[0]).toMatch(/^LéoCan be tried\. Opened by you, January 2, 2027/)
-  expect((await lines())[1]).toBe('MiaClosed.Let Mia try the microphone')
+  expect((await lines())[1]).toBe('MiaClosed.Let Mia try the microphoneLet Mia say their answers')
   await userEvent.click(close)
   await place.findByRole('button', { name: 'Let Léo try the microphone' })
   expect((await lines())[0]).toMatch(/^LéoClosed\. Closed by you, January 2, 2027/)
@@ -75,7 +75,11 @@ test.each([
 
 test('a child who is missing in the answer has no line that says closed', async () => {
   open({ [LIST]: [json([one(leo, 'nothing')])] })
-  await waitFor(async () => expect(await lines()).toEqual(['LéoClosed.Let Léo try the microphone']))
+  await waitFor(async () =>
+    expect(await lines()).toEqual([
+      'LéoClosed.Let Léo try the microphoneLet Léo say their answers',
+    ]),
+  )
   const place = await form('Microphone')
   expect(place.getByText(/We cannot tell now/)).toBeVisible()
 })
@@ -131,4 +135,36 @@ test('without a child, there is nothing to open', async () => {
   await screen.findByText(/Who is learning/)
   await screen.findByLabelText('Nickname of the child')
   expect(screen.queryByRole('region', { name: 'Microphone' })).toBeNull()
+})
+
+test('to say an answer is another question, and another button', async () => {
+  const sent = open({
+    [LIST]: [json([one(leo, 'trying', last(true)), one(mia, 'nothing')])],
+    [`PUT ${OF_LEO}`]: [
+      json(one(leo, 'answering', last(true))),
+      json(one(leo, 'trying', last(true))),
+      json(one(leo, 'nothing', last(true))),
+    ],
+  })
+  const place = await form('Microphone')
+  const names = () =>
+    place.getAllByRole('button', { name: /Léo/ }).map((button) => button.textContent)
+  const allow = await place.findByRole('button', { name: 'Let Léo say their answers' })
+  expect(names()).toEqual(['Close the microphone of Léo', 'Let Léo say their answers'])
+  expect(place.getByText(/the sound of the answer leaves the page/)).toBeVisible()
+  expect(place.getByText(/nobody is warned/)).toBeVisible()
+  await userEvent.click(allow)
+  await waitFor(async () =>
+    expect((await lines())[0]).toMatch(/^LéoCan say their answers\. Opened by you/),
+  )
+  expect(names()).toEqual(['Close the microphone of Léo', 'Only let Léo try the microphone'])
+  await userEvent.click(place.getByRole('button', { name: 'Only let Léo try the microphone' }))
+  await waitFor(async () => expect((await lines())[0]).toMatch(/^LéoCan be tried/))
+  await userEvent.click(place.getByRole('button', { name: 'Close the microphone of Léo' }))
+  await waitFor(async () => expect((await lines())[0]).toMatch(/^LéoClosed/))
+  expect(sent('PUT').map(([, wish]) => wish)).toEqual([
+    { allows: 'answering' },
+    { allows: 'trying' },
+    { allows: 'nothing' },
+  ])
 })

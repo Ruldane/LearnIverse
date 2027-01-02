@@ -58,3 +58,20 @@ The speed follows the child. The voice stays in this browser, for everybody who 
 | `docker compose ps speaker`, on the computer of Learniverse. Then `docker compose up --detach --wait speaker` | It has to say `healthy`. It needs up to 0.9 GB of memory |
 | Another browser on the same device | Some browsers list voices that they cannot use |
 | The sound of the device, then "Listen" again | The page hears nothing itself: it only knows that the voice never began |
+
+## A child says their answers
+
+On the start page, part "Microphone", an adult touches "Let Leo say their answers". On the page of the lesson, once it is loaded again, the child holds "Hold and say your answer", speaks, lets go, reads
+what was understood, and says yes or no. The container `listener` only knows the answers of the question: "one third", "the first one", "the pizza with four friends", "I don't know". Nothing goes to the
+Internet and nothing is kept ([ADR 0072](../adr/0072-what-a-child-says-becomes-one-of-four-answers.md)). Nobody is warned by what a child says there.
+
+It was made with [Vosk](https://alphacephei.com/vosk/), a free program, and its small models for English and French, under the license [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+## The page does not understand what a child says
+
+| What the page says | What to try |
+|---|---|
+| "I did not understand an answer" | The language of the page is the one that is understood. The name of a piece, or "the first one", works better than a whole sentence |
+| "I heard no sound" | "Try the microphone", at the top: the bar has to move. Then the microphone that the browser uses, in its settings |
+| "This does not work right now" | `docker compose ps listener`, on the computer of Learniverse. Then `docker compose up --detach --wait listener`. It has to say `healthy`, and needs 0.3 GB of memory |
+| "This browser cannot open a microphone here" | The address has to begin with `https://`, or the page is opened on the computer of Learniverse itself |

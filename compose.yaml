@@ -1,7 +1,7 @@
 # The application, then its browser tests. The checks that need no network are in the file below.
 name: learniverse
 
-include: [infra/compose/checks.yaml, infra/compose/gateway.yaml, infra/compose/fetcher.yaml, infra/compose/speaker.yaml]
+include: [infra/compose/checks.yaml, infra/compose/gateway.yaml, infra/compose/fetcher.yaml, infra/compose/listener.yaml, infra/compose/speaker.yaml]
 
 x-backend: &backend
   build:
@@ -112,6 +112,7 @@ services:
       OIDC_CLIENT_SECRET_FILE: /run/secrets/identity_client_secret
       RENDERER_ORIGIN: http://renderer:8000
       ENCODER_ORIGIN: http://encoder:8000
+      LISTENER_ORIGIN: http://listener:8000
       SPEAKER_ORIGIN: http://speaker:8000
       # The name that an adult reads before they agree to send a page. The same as in gateway.yaml, or nothing leaves.
       AI_PROVIDER: fixture

@@ -75,5 +75,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0069](0069-a-speed-follows-the-child-a-voice-stays-on-the-device.md) | A speed follows the child, and a voice stays on the device | Accepted |
 | [0070](0070-a-voice-of-our-own-chosen-by-measure.md) | Where the device has no voice, one of ours reads, chosen by measure | Accepted |
 | [0071](0071-a-yes-to-the-microphone-is-asked-again-while-it-is-open.md) | A yes to the microphone is for what the adult read, and is asked again while it is open | Accepted |
+| [0072](0072-what-a-child-says-becomes-one-of-four-answers.md) | What a child says becomes one of four answers, and the words stay in a container | Accepted |
 
 Template: [0000-template.md](0000-template.md).

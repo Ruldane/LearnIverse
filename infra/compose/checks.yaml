@@ -63,6 +63,15 @@ services:
     image: learniverse-speaker-checks
     mem_limit: 1g
 
+  # Types and tests of the listener, with the real models.
+  listener-checks:
+    <<: *offline
+    build:
+      context: ../../apps/listener
+      target: checks
+    image: learniverse-listener-checks
+    mem_limit: 1g
+
   # Format, lint, types, import rules and component tests of the web application.
   web-checks:
     <<: *offline

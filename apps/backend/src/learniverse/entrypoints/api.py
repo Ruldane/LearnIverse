@@ -3,6 +3,7 @@
 import os
 from collections.abc import AsyncIterator, Mapping
 from contextlib import asynccontextmanager
+from typing import NamedTuple
 
 import httpx2
 from fastapi import APIRouter, Depends, FastAPI
@@ -48,8 +49,9 @@ from learniverse.modules.lessons.adapters.problems import WrittenProblems
 from learniverse.modules.lessons.adapters.questions import WrittenQuestions
 from learniverse.modules.lessons.adapters.worksheets import WrittenWorksheets
 from learniverse.modules.lessons.public import DraftReading, Worksheets
+from learniverse.modules.media.adapters.listener import HttpListener
 from learniverse.modules.media.adapters.speaker import HttpSpeaker
-from learniverse.modules.media.public import Speaker
+from learniverse.modules.media.public import Listener, Speaker, SpokenAnswers
 from learniverse.modules.operations.adapters.job_events import PostgresJobEvents
 from learniverse.modules.operations.adapters.receipts import PostgresReceipts
 from learniverse.modules.operations.adapters.refusals import PostgresRefusals
@@ -93,9 +95,17 @@ from learniverse.transports.http import (
     searches,
     sources,
     speech,
+    spoken_answers,
     worksheets,
     workspaces,
 )
+
+
+class Voices(NamedTuple):
+    """Ours, that reads a passage, and who understands the one of a child."""
+
+    speaker: Speaker
+    listener: Listener
 
 
 def create_app(is_ready: health.Probe) -> FastAPI:
@@ -104,6 +114,12 @@ def create_app(is_ready: health.Probe) -> FastAPI:
     errors.install(app)
     app.include_router(health.create_router(is_ready))
     return app
+
+
+def _voices(sign_in: SignIn, microphones: PostgresMicrophones, voices: Voices) -> APIRouter:
+    router = speech.create_router(sign_in, voices.speaker)
+    router.include_router(spoken_answers.create_router(sign_in, SpokenAnswers(microphones, voices.listener)))
+    return router
 
 
 def _worksheets(sign_in: SignIn, begin: Transactions, renderer: Renderer) -> APIRouter:
@@ -127,7 +143,7 @@ def build(
     oidc: OidcSettings,
     renderer: Renderer,
     encoder: Encoder,
-    speaker: Speaker,
+    voices: Voices,
     recipient: str,
     search_by: Engine,
     transport: httpx2.AsyncBaseTransport | None = None,
@@ -155,7 +171,9 @@ def build(
     business.include_router(me.create_router(sign_in, spaces, children))
     business.include_router(workspaces.create_router(sign_in, spaces))
     business.include_router(profiles.create_router(sign_in, children, oidc.public_url))
-    business.include_router(microphones.create_router(sign_in, PostgresMicrophones(begin)))
+    allowed = PostgresMicrophones(begin)
+    business.include_router(microphones.create_router(sign_in, allowed))
+    business.include_router(_voices(sign_in, allowed, voices))
     business.include_router(briefs.create_router(sign_in, children, PostgresBriefs(begin)))
     business.include_router(documents.create_router(sign_in, children, PostgresShelf(begin)))
     given_addresses = imports.create_router(sign_in, children, PostgresDoors(begin), PostgresImports(begin))
@@ -172,7 +190,6 @@ def build(
     business.include_router(lessons.create_router(sign_in, children, records, problem_records, today))
     business.include_router(_written_lessons(sign_in, children, begin, recipient))
     business.include_router(_worksheets(sign_in, begin, renderer))
-    business.include_router(speech.create_router(sign_in, speaker))
     registry = Sources(WrittenSources(), PostgresLooks(begin))
     business.include_router(sources.create_router(sign_in, registry))
     business.include_router(programs.create_router(sign_in, Programs(WrittenPassages(), registry)))
@@ -202,13 +219,13 @@ def search_engine(environment: Mapping[str, str]) -> Engine:
 def from_environment() -> FastAPI:
     renderer = HttpRenderer(os.environ["RENDERER_ORIGIN"])
     encoder = HttpEncoder(os.environ["ENCODER_ORIGIN"])
-    speaker = HttpSpeaker(os.environ["SPEAKER_ORIGIN"])
+    voices = Voices(HttpSpeaker(os.environ["SPEAKER_ORIGIN"]), HttpListener(os.environ["LISTENER_ORIGIN"]))
     return build(
         database_url(os.environ),
         oidc_settings(os.environ),
         renderer,
         encoder,
-        speaker,
+        voices,
         os.environ["AI_PROVIDER"],
         search_engine(os.environ),
     )

@@ -10,7 +10,7 @@ import {
   useView,
   useWorld,
 } from '../../features/lesson/public'
-import { TryMicrophone } from '../../features/microphone/public'
+import { SayIt, TryMicrophone, useMicrophone } from '../../features/microphone/public'
 import { TalkLink } from '../../features/talk/public'
 import { Companion, Tip, useChosenTeacher } from '../../features/teacher/public'
 import { Listen } from '../../features/voice/public'
@@ -27,6 +27,7 @@ export function LearnPage() {
   const { world, moved, unsure, choose } = useWorld()
   const seen = useView()
   const now = useLesson(locale)
+  const microphone = useMicrophone()
   const calm = seen.view?.calm
   const written = useRef<HTMLElement>(null)
   return (
@@ -46,10 +47,11 @@ export function LearnPage() {
           <Listen
             page={written}
             speed={seen.view.speed}
+            hushed={microphone.open}
             chooseSpeed={(speed) => seen.view && seen.choose({ ...seen.view, speed })}
           />
         )}
-        <TryMicrophone />
+        <TryMicrophone microphone={microphone} />
       </div>
       <main ref={written}>
         <div className="lesson-head">
@@ -62,6 +64,7 @@ export function LearnPage() {
           view={seen.view}
           moved={moved || seen.moved}
           tip={teacher && <Tip teacher={teacher} />}
+          speak={(now) => <SayIt microphone={microphone} {...now} />}
         />
       </main>
       {world && !calm && <Places world={world} unsure={unsure} choose={choose} />}

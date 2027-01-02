@@ -1,0 +1,29 @@
+[project]
+name = "learniverse-listener"
+version = "0.0.0"
+requires-python = "==3.13.*"
+# It recognizes words that are in a list, and nothing else. See ADR 0072.
+dependencies = ["vosk==0.3.45"]
+
+[dependency-groups]
+dev = ["mypy", "pytest"]
+
+# The image puts src on PYTHONPATH. Nothing is built or published.
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = ["error"]
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+files = ["src", "tests"]
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = "vosk"
+ignore_missing_imports = true

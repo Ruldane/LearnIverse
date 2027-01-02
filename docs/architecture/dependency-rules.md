@@ -27,7 +27,7 @@ Rules that hold everywhere, assembly included:
 3. Catch-all file names (`utils.py`, `helpers.py`, `service.py`, `models.py`, `all_agents.py`) are refused.
 4. A file outside these layers is refused. A new layer needs an ADR.
 
-`apps/extractor`, `apps/encoder`, `apps/fetcher` and `apps/speaker` are other processes, each with its own image and lockfile. They import nothing from the backend, and
+`apps/extractor`, `apps/encoder`, `apps/fetcher`, `apps/listener` and `apps/speaker` are other processes, each with its own image and lockfile. They import nothing from the backend, and
 the backend nothing from them: they speak over HTTP. The `boundaries` check does not read them.
 
 ## React application

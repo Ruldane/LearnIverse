@@ -1,11 +1,13 @@
 {
   "adult": {
     "title": "Microphone",
-    "detail": "Closed until you open it, for one child at a time. The child can then try the microphone on the page of the lesson, once it is loaded again. The sound stays in that page: nobody hears it, nothing is kept and nothing is sent. The browser asks too. To answer with the voice will be another question.",
+    "detail": "Closed until you open it, for one child at a time. The child can then try the microphone on the page of the lesson, once it is loaded again. The sound stays in that page: nobody hears it, nothing is kept and nothing is sent. The browser asks too.",
+    "detailAnswering": "To say their answers is another yes. Each time the child does it, the sound of the answer leaves the page, six seconds at most. The computer of Learniverse looks in it for one of the answers of the question, then throws it away. Nothing goes to the Internet, nobody hears it, and no word is written. The child reads what was understood before it counts. If the child says something else, such as what worries them, nobody is warned.",
     "checking": "Checking…",
     "unknown": "We cannot tell now for whom the microphone is open. Load the page again.",
     "nothing": "Closed.",
     "trying": "Can be tried.",
+    "answering": "Can say their answers.",
     "who": {
       "nothing": {
         "me": "Closed by you, {day}.",
@@ -14,10 +16,18 @@
       "trying": {
         "me": "Opened by you, {day}.",
         "other": "Opened by another adult, {day}."
+      },
+      "answering": {
+        "me": "Opened by you, {day}.",
+        "other": "Opened by another adult, {day}."
       }
     },
     "open": "Let {name} try the microphone",
-    "close": "Close the microphone of {name}",
+    "wishes": {
+      "nothing": "Close the microphone of {name}",
+      "answering": "Let {name} say their answers"
+    },
+    "less": "Only let {name} try the microphone",
     "refused": {
       "closed": "This cannot be done now. Load the page again and check that you are signed in as an adult.",
       "lost": "There was no clear answer. What is shown here was read again after it."
@@ -38,5 +48,21 @@
       "none": "No microphone works on this device. You can do the whole lesson without it.",
       "impossible": "This browser cannot open a microphone here. You can do the whole lesson without it."
     }
+  },
+  "say": {
+    "title": "Say your answer",
+    "say": "Hold and say your answer",
+    "done": "I have said it",
+    "how": "Hold the button while you speak. Or touch it once to begin, and once more to end.",
+    "hearing": "The microphone is open. Say your answer.",
+    "understanding": "One moment…",
+    "heard": "I heard:",
+    "yes": "Yes, this is my answer",
+    "no": "No",
+    "again": "Say it again, or touch your answer.",
+    "nothing": "I did not understand an answer. That happens, and it is not a mistake. Say it again, or touch your answer.",
+    "silent": "I heard no sound. Come closer to the microphone, or touch your answer.",
+    "trouble": "This does not work right now. Your answer was not given. Touch it, or say it again later.",
+    "only": "You can say the name of a piece, “the first one”, “the second one” or “I don’t know”. The computer only understands the answers, and keeps nothing. If something worries you, a person is there for that: “{talk}”, at the top."
   }
 }

@@ -18,12 +18,13 @@ from sqlalchemy.exc import DBAPIError
 from learniverse.adapters.oidc.settings import OidcSettings
 from learniverse.adapters.postgres.connection import async_engine
 from learniverse.adapters.postgres.transactions import Transactions
-from learniverse.entrypoints.api import build
+from learniverse.entrypoints.api import Voices, build
 from learniverse.kernel.access import Actor
 from learniverse.modules.operations.adapters.job_events import PostgresJobEvents
 from learniverse.modules.operations.public import JobEvent, JobNews
 from tests.fakes.encoder import FakeEncoder
 from tests.fakes.engine import FakeEngine
+from tests.fakes.listener import FakeListener
 from tests.fakes.oidc import CLIENT_ID, CLIENT_SECRET, INTERNAL, ISSUER, PUBLIC, FakeProvider
 from tests.fakes.renderer import FakeRenderer
 from tests.fakes.speaker import FakeSpeaker
@@ -233,7 +234,7 @@ def address(migrated: str, provider: FakeProvider) -> Iterator[str]:
         settings,
         FakeRenderer(),
         FakeEncoder(),
-        FakeSpeaker(),
+        Voices(FakeSpeaker(), FakeListener()),
         "fixture",
         FakeEngine(),
         provider.transport,

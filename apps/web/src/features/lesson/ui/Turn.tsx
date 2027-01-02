@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
-import type { Choice, Explanation, Lesson, Question } from '../api/lesson'
+import type { Choice, Explanation, Lesson, Question, Side } from '../api/lesson'
 import type { World } from '../../../shared/world'
 import { Around } from './Around'
 import { Asking } from './Asking'
@@ -11,6 +11,14 @@ import { Loading } from './Loading'
 import { Opening } from './Opening'
 import { Reading } from './Reading'
 
+/** Draws how to say an answer. Undefined where nobody can. */
+export type Speak = (now: {
+  pieces: Pick<Question, Side>
+  names: Record<Choice, string>
+  sending: boolean
+  answer: (choice: Choice) => void
+}) => ReactNode
+
 interface Props {
   world: World
   /** One thing at a time. */
@@ -18,6 +26,7 @@ interface Props {
   at: Lesson & { question: Question }
   follow: boolean
   tip: ReactNode
+  speak: Speak | undefined
   sending: boolean
   /** Does the gesture, then lets the keyboard follow it. */
   after: (gesture: () => unknown) => () => void
@@ -30,18 +39,8 @@ interface Props {
 const ANSWERING = { mat: Asking, harbour: Loading, workshop: Concluding }
 
 /** One question: the words of the lesson before the first one, then the answer, and what the child says about it. */
-export function Turn({
-  world,
-  calm,
-  at,
-  follow,
-  tip,
-  sending,
-  after,
-  answer,
-  help,
-  explain,
-}: Props) {
+export function Turn(props: Props) {
+  const { world, calm, at, follow, tip, speak, sending, after, answer, help, explain } = props
   const { opening } = useI18n().texts.lesson
   // The answer about which the child said nothing. The page asks again after a new visit.
   const [silent, setSilent] = useState<string>()
@@ -91,6 +90,7 @@ export function Turn({
       {opening.again}
     </button>
   )
+  const give = (choice: Choice) => after(() => answer(choice))()
   return (
     <>
       <Answering
@@ -99,12 +99,36 @@ export function Turn({
         follow={follow}
         tip={calm ? null : tip}
         sending={sending}
-        answer={(choice) => after(() => answer(choice))()}
+        answer={give}
         help={after(help)}
         calm={calm}
         more={calm && again}
       />
+      {speak && (
+        <Aloud
+          key={`say ${stage}`}
+          speak={speak}
+          question={question}
+          sending={sending}
+          answer={give}
+        />
+      )}
       {!calm && again}
     </>
   )
+}
+
+/** To say the same answers, by the names that are written next to the pieces. */
+function Aloud(props: {
+  speak: Speak
+  question: Question
+  sending: boolean
+  answer: (choice: Choice) => void
+}) {
+  const { speak, question, sending, answer } = props
+  const { lesson } = useI18n().texts
+  const name = (side: Side) =>
+    lesson[question.scene][side].replace('{parts}', String(question[side]))
+  const names = { first: name('first'), second: name('second'), unsure: lesson.unsure }
+  return speak({ pieces: question, names, sending, answer })
 }

@@ -64,6 +64,8 @@ export const cut: Reply = () => Promise.reject(new TypeError('network'))
 /** What our own voice gives. */
 export const sound: Reply = () => new Response(new Blob(['RIFF'], { type: 'audio/wav' }))
 
+const SPOKEN = '/api/v1/microphone/answer'
+
 /** Each list is played in order, and its last reply stays. */
 export function open(replies: {
   get?: Reply[]
@@ -79,6 +81,7 @@ export function open(replies: {
   trouble?: Reply[]
   speech?: Reply[]
   microphone?: Reply[]
+  spoken?: Reply[]
   address?: string
   locale?: 'en' | 'fr'
 }) {
@@ -95,11 +98,12 @@ export function open(replies: {
     '/api/v1/actions/view_choose': replies.keepView ?? [],
     '/api/v1/actions/trouble_report': replies.trouble ?? [],
     '/api/v1/speech': replies.speech ?? [sound],
+    [SPOKEN]: replies.spoken ?? [],
     '/api/v1/microphone': replies.microphone ?? [says({ allows: 'nothing' })],
     '/api/v1/actions/teacher_list': replies.teachers ?? [chose(null)],
   }
   const fetch = vi.fn<typeof globalThis.fetch>(async (address) => {
-    const list = lists[address as string]
+    const list = lists[(address as string).split('?')[0] ?? '']
     const reply = list && list.length > 1 ? list.shift() : list?.[0]
     return reply ? reply() : new Response('', { status: 500 })
   })
@@ -120,7 +124,16 @@ export function open(replies: {
       .map(([, init]) => init?.signal?.aborted)
   /** How many times the page asked if an adult still says yes. */
   const asks = () => fetch.mock.calls.filter(([address]) => address === '/api/v1/microphone').length
-  return { sent, said, dropped, asks, page: page.container, leave: page.unmount }
+  /** The sounds that left the page, with the address that says what they can be. */
+  const spoke = () =>
+    fetch.mock.calls
+      .filter(([address]) => (address as string).startsWith(SPOKEN))
+      .map(([address, init]) => ({
+        address: address as string,
+        sound: init?.body as ArrayBuffer,
+        dropped: () => init?.signal?.aborted,
+      }))
+  return { sent, said, dropped, asks, spoke, page: page.container, leave: page.unmount }
 }
 
 export const choices = () => within(screen.getByRole('radiogroup'))

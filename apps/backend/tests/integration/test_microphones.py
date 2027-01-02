@@ -84,7 +84,7 @@ def test_an_adult_takes_it_back_while_the_child_is_there(
     browser.cookies.clear()
     sign_in(browser, provider)
     adult = dict(browser.cookies)
-    for allows in ("nothing", "trying", "nothing"):
+    for allows in ("nothing", "trying", "answering", "trying", "answering", "nothing"):
         become(adult)
         assert choose(browser, family, leo, allows)[0] == 200
         become(child)
@@ -247,7 +247,7 @@ class TestTheDatabaseAlone:
         with_the_code(families, said)
 
     def test_the_same_wishes_at_the_same_time_are_one_choice(self, families: Families) -> None:
-        wishes: list[Allows] = ["trying", "nothing"] * 5
+        wishes: list[Allows] = ["trying", "answering", "nothing"] * 3
 
         async def said(microphones: PostgresMicrophones) -> None:
             ana = Actor(families.ana, families.anas)

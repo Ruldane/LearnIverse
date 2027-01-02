@@ -1,0 +1,25 @@
+# Tells which answer a child said, where an adult allowed it. compose.yaml includes this file. It keeps nothing. ADR 0072.
+# Nothing waits for it: when it is down, the page says so and the pieces can still be touched. It takes 0.3 GB.
+
+services:
+  listener:
+    build:
+      context: ../../apps/listener
+      target: runtime
+    image: learniverse-listener
+    init: true
+    restart: on-failure
+    read_only: true
+    mem_limit: 768m
+    pids_limit: 128
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Of speaker.yaml. Another network would take one of the few ranges of Docker. The speaker has no reason to ask it, and no secret.
+    networks: [voice_net]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      start_period: 60s
+      start_interval: 1s
+      retries: 3

@@ -50,6 +50,26 @@
           "sha256": "3b3efdbcdcae930c40d8255527170ec5c87bf05e510b67f53d75fd028df40f43"
         }
       ]
+    },
+    {
+      "name": "vosk-models",
+      "used_by": "apps/listener",
+      "source": "https://huggingface.co/rhasspy/vosk-models",
+      "revision": "8e5f85a35b402c35022b5af62c101dd6a06d0219",
+      "license": "Apache-2.0, as the list of models of alphacephei.com says. The same bytes: their MD5 was compared with it",
+      "license_read_on": "2027-01-02",
+      "files": [
+        {
+          "path": "en/vosk-model-small-en-us-0.15.zip",
+          "bytes": 41205931,
+          "sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498"
+        },
+        {
+          "path": "fr/vosk-model-small-fr-0.22.zip",
+          "bytes": 42233323,
+          "sha256": "cabf6180e177eb9b3a9a9d43a437bd5e549f3a7d09525e5d69a3fed787be12ad"
+        }
+      ]
     }
   ]
 }
