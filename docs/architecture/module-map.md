@@ -16,7 +16,7 @@ Only the owner writes to its tables. Others use `public.py`, a typed port or an 
 | lessons | Objectives, blocks, versions, evidence | Validated document per role, first written problem, worksheet and answer key | T04, T06, T07 |
 | assessment | Items, answers, rubrics, mastery | Observation and next action | T06 |
 | labs | Activities and evaluators | Versioned capability catalog | T06, T20 |
-| media | Audio, illustrations, transcripts | Validated asset and retention | T16 |
+| media | The voice that reads a passage where the device has none. It keeps nothing. Later illustrations and transcripts | A sound, through a port to the speaker. Later a validated asset and its retention | T16 |
 | exports | Printing and downloads | A file made once and kept for a day, through a port to the renderer | T07 |
 | classrooms | Groups, review, assignment | Frozen copy per recipient | T19 |
 | operations | Refused calls, quotas, jobs, audit, cost | Available budget, trace identifiers | T03, T05 |

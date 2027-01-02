@@ -77,7 +77,8 @@ At the top of every place, three letters A that grow, then "One thing at a time"
 
 ## Listen
 
-At the top of every place, next to how the lesson is seen. Decision: [ADR 0068](../adr/0068-the-voice-of-the-device-reads-what-is-written.md).
+At the top of every place, next to how the lesson is seen. Decisions: [ADR 0068](../adr/0068-the-voice-of-the-device-reads-what-is-written.md),
+[ADR 0070](../adr/0070-a-voice-of-our-own-chosen-by-measure.md).
 
 | Structure | Verdict |
 |---|---|
@@ -86,12 +87,12 @@ At the top of every place, next to how the lesson is seen. Decision: [ADR 0068](
 
 | State | What the child sees |
 |---|---|
-| No voice of this device | No button. The written words are there |
+| No voice of this device | The same button: a voice of ours reads. A second button for it would ask a child which computer speaks |
 | Ready | A loudspeaker and "Listen" |
 | Reading | A square and "Stop". The words that are heard have a yellow background and a line under them |
 | Something changed, or "Stop" | Silence at once, and "Listen" again. It starts from the top |
-| One part has no voice here | The rest is read, then "One part was not read" |
-| The voice says nothing | "The voice of this device does not work here. Ask an adult to read with you." |
+| The voice of the device says nothing | Ours reads instead, from the same words |
+| No voice at all | "This voice does not work right now. Try again, or ask an adult to read with you." |
 
 Next to it, "Voice and speed". Decision: [ADR 0069](../adr/0069-a-speed-follows-the-child-a-voice-stays-on-the-device.md).
 
@@ -102,7 +103,7 @@ Next to it, "Voice and speed". Decision: [ADR 0069](../adr/0069-a-speed-follows-
 
 | State | What the child sees |
 |---|---|
-| Closed | One button. With one voice only, it says "Speed" |
+| Closed | One button. With one voice only, or with ours, it says "Speed" |
 | Open | The voices with a number, six at most, then "Slowly", "As usual", "Faster". The button that opened the strip does not move |
 | A touch | One sentence with that voice and that speed. The lesson that was being read stops |
 | Not kept | "We are not sure that this is kept for next time", as for the letters |

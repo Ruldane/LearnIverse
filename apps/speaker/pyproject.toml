@@ -1,0 +1,25 @@
+[project]
+name = "learniverse-speaker"
+version = "0.0.0"
+requires-python = "==3.13.*"
+# Run as a program, by its command line. Nothing here imports it: see ADR 0070.
+dependencies = ["piper-tts"]
+
+[dependency-groups]
+dev = ["mypy", "pytest"]
+
+# The image puts src on PYTHONPATH. Nothing is built or published.
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = ["error"]
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+files = ["src", "tests"]
+explicit_package_bases = true

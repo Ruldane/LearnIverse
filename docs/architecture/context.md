@@ -18,6 +18,7 @@ flowchart TD
     Worker --> ML["encoder, local model, no way out"]
     API --> ML
     API --> Render["renderer, no way out"]
+    API --> Voice["speaker, local voices, no way out"]
     Worker --> Parser["extractor, no keys"]
     Worker --> Fetcher["fetcher, no keys, closed"]
     Worker --> Gateway["gateway, only holder of provider keys"]
@@ -38,6 +39,7 @@ flowchart TD
 | A search to an engine | The name of a question of ours, never words. An adult allowed searches, and it is checked just before. Counted before it leaves | Done with an invented engine, [ADR 0062](../adr/0062-a-search-is-chosen-by-its-name.md) |
 | A family to the web | An adult opened the door, and gives the address. Read when they ask, just before the address leaves, and when the file is kept | Done, [ADR 0058](../adr/0058-the-door-of-a-family-is-closed-until-an-adult-opens-it.md) |
 | Encoder | Receives the words of one page or of one question. No key, no database, no outgoing network, no word in its log | Done. The worker and the API ask it, on a network of their own, [ADR 0035](../adr/0035-the-meaning-of-a-page-belongs-to-one-version-of-its-text.md) |
+| Speaker | Receives one passage and its language, and nothing about who listens. No key, no database, no outgoing network, no word in its log. Only the API shares its network | Done, [ADR 0070](../adr/0070-a-voice-of-our-own-chosen-by-measure.md) |
 | Worker to gateway | A closed order, without a name or a child. Keys stay in the gateway, which has no database and no password | The order, its refusals and its network are done with an invented provider, [ADR 0037](../adr/0037-one-process-asks-a-provider.md). Receipt and budget: done on the side of the worker, [ADR 0038](../adr/0038-a-call-is-written-before-it-is-sent.md). Who asks proves it, and the key comes with a second file, [ADR 0041](../adr/0041-the-key-comes-with-a-second-file.md). The worker asks it for a lesson, [ADR 0046](../adr/0046-a-draft-belongs-to-adults-until-one-accepts-it.md) |
 | A page of a child to a provider | An adult said yes to these words for this recipient, and did not take it back. Checked before each order | Done with an invented provider, [ADR 0048](../adr/0048-a-yes-is-for-one-page-and-its-words.md) |
 | Model output to a lesson | Schema, computations and evidence handles validated before saving | Done, [ADR 0043](../adr/0043-a-model-proposes-words-and-pairs-of-numbers.md). What is saved is hidden from the child, [ADR 0046](../adr/0046-a-draft-belongs-to-adults-until-one-accepts-it.md). An adult accepts it, and can take it back, [ADR 0047](../adr/0047-an-adult-accepts-and-can-take-it-back.md) |

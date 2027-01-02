@@ -66,9 +66,6 @@ test(
     await page.getByRole('link', { name: 'Open the lesson' }).click()
     await onTheMat(page)
     await startAgain(page)
-    // The browser of the tests has no voice at all: no promise is made.
-    await expect(listen(page)).toHaveCount(0)
-
     await giveVoices(page, 'near')
     for (const place of ['On the mat', 'At the harbour', 'In the workshop']) {
       await places(page).getByRole('button', { name: place }).click()

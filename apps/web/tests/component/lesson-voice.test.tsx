@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { device, voice } from './device-voice'
+import { player } from './our-voice'
 import { open, says } from './lesson-page'
 
 const named = (name: string, more: Partial<SpeechSynthesisVoice> = {}) =>
@@ -213,7 +214,7 @@ test('a voice that says nothing is not hidden, and another one can be tried', as
   await settings()
   await press('2. Susan')
   ends()
-  expect(await screen.findByRole('alert')).toHaveTextContent(/does not work here/)
+  expect(await screen.findByRole('alert')).toHaveTextContent(/This voice does not work right now/)
   await press('1. Hazel')
   expect(screen.queryByRole('alert')).toBeNull()
 })
@@ -247,9 +248,26 @@ test('the choices are put away until they are asked for, and again after', async
   expect(screen.queryByRole('group', { name: 'Speed' })).toBeNull()
 })
 
-test('without a voice of this device, there is nothing to choose', async () => {
+test('without a voice of this device, there is a speed to choose, and a remote voice is no choice', async () => {
   device(FAR)
-  open({})
-  await screen.findByText('Compare 1/3 and 1/6.')
-  expect(screen.queryByRole('button', { name: 'Voice and speed' })).toBeNull()
+  const ours = player()
+  const { said } = open({ keepView: [speedIs('slow')] })
+  await press('Speed')
+  expect(screen.queryByRole('group', { name: 'Voice' })).toBeNull()
+  await press('Slowly')
+  await ours.begins()
+  expect(said()).toEqual([{ text: SAMPLE, language: 'en' }])
+  expect(ours.made.at(-1)?.playbackRate).toBe(0.75)
+})
+
+test('a voice that was chosen and says nothing is not replaced by another one', async () => {
+  // The child would believe that they heard the one that they touched.
+  const { ends } = device(HAZEL, SUSAN)
+  player()
+  const { said } = open({})
+  await settings()
+  await press('2. Susan')
+  ends()
+  expect(await screen.findByRole('alert')).toBeVisible()
+  expect(said()).toEqual([])
 })

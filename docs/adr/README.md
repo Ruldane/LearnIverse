@@ -73,5 +73,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0067](0067-a-child-says-that-something-looks-wrong.md) | A child says that something looks wrong, and the adults of the family read it | Accepted |
 | [0068](0068-the-voice-of-the-device-reads-what-is-written.md) | The voice of the device reads what is written, and no other voice does | Accepted |
 | [0069](0069-a-speed-follows-the-child-a-voice-stays-on-the-device.md) | A speed follows the child, and a voice stays on the device | Accepted |
+| [0070](0070-a-voice-of-our-own-chosen-by-measure.md) | Where the device has no voice, one of ours reads, chosen by measure | Accepted |
 
 Template: [0000-template.md](0000-template.md).

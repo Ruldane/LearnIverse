@@ -1,9 +1,20 @@
 # A voice to listen to the lesson
 
-For an adult whose child does not see "Listen" at the top of a lesson.
+For an adult whose child does not hear the lesson, or who wants another voice.
 
-The button appears when the device has a voice **of its own** for the language of the page. Many voices that a browser offers are not on the device: they send the text to a company. Learniverse never
-uses them ([ADR 0068](../adr/0068-the-voice-of-the-device-reads-what-is-written.md)).
+"Listen" is at the top of every lesson. It reads with a voice **of the device** when there is one for the language of the page. When there is none, a voice of Learniverse reads, made by the computer
+where Learniverse runs. Many voices that a browser offers send the text to a company: they are never used ([ADR 0068](../adr/0068-the-voice-of-the-device-reads-what-is-written.md)).
+
+## The voices of Learniverse
+
+Made by [Piper](https://github.com/OHF-Voice/piper1-gpl), a free program, in the container `speaker`. Nothing of it goes to the Internet ([ADR 0070](../adr/0070-a-voice-of-our-own-chosen-by-measure.md)).
+
+| Language | Voice | Recordings | License |
+|---|---|---|---|
+| English | `cori`, British | Cori Samuel, a reader of LibriVox, in the [Hi-Fi Multi-Speaker English TTS Dataset](https://www.openslr.org/109/) of NVIDIA | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| French | `siwis`, of France | The [SIWIS French Speech Synthesis Database](https://datashare.is.ed.ac.uk/handle/10283/2353), University of Edinburgh | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+The voices were trained by the Piper project on these recordings, and are used as they were published.
 
 ## See what the device has
 
@@ -23,6 +34,8 @@ An empty list just after the page opens can be too early: run the line once more
 
 ## Add one
 
+A voice of the device is used first, and it can be chosen.
+
 | Device | Where (not run by us: the names can differ in your version) |
 |---|---|
 | Windows 11 | Settings, "Time & language", "Speech", "Manage voices", "Add voices". Then close the browser completely and open it again |
@@ -41,5 +54,7 @@ The speed follows the child. The voice stays in this browser, for everybody who 
 
 | What to try | Why |
 |---|---|
+| "Listen" again, a minute later | The container can be busy or starting |
+| `docker compose ps speaker`, on the computer of Learniverse. Then `docker compose up --detach --wait speaker` | It has to say `healthy`. It needs up to 0.9 GB of memory |
 | Another browser on the same device | Some browsers list voices that they cannot use |
 | The sound of the device, then "Listen" again | The page hears nothing itself: it only knows that the voice never began |

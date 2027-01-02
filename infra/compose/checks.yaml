@@ -54,6 +54,15 @@ services:
     image: learniverse-encoder-checks
     mem_limit: 2g
 
+  # Types and tests of the speaker, with the real voices.
+  speaker-checks:
+    <<: *offline
+    build:
+      context: ../../apps/speaker
+      target: checks
+    image: learniverse-speaker-checks
+    mem_limit: 1g
+
   # Format, lint, types, import rules and component tests of the web application.
   web-checks:
     <<: *offline

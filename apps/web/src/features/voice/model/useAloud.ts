@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 
 import { readAloud } from './readAloud'
-import { say, type End, type Speed } from './say'
+import { say, type End } from './say'
+import type { Speed } from './telling'
 
 /** Reads a page, or one sentence to try a voice, when it is asked and never by itself. Silence when the child leaves. */
 export function useAloud(page: RefObject<HTMLElement | null>) {
@@ -19,7 +20,8 @@ export function useAloud(page: RefObject<HTMLElement | null>) {
   const sample = (text: string, language: string, speed: Speed) => {
     stop()
     setState('trying')
-    silence.current = say([{ text, language }], speed, setState)
+    // Another voice in its place would say that this one works.
+    silence.current = say([{ text, language }], speed, setState, false)
   }
 
   useEffect(() => {

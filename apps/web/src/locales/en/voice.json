@@ -8,8 +8,7 @@
   "speed": "Speed",
   "speeds": { "slow": "Slowly", "usual": "As usual", "quick": "Faster" },
   "sample": "Hello. This is how I read your lesson.",
-  "mute": "The voice of this device does not work here. Ask an adult to read with you.",
-  "partly": "One part was not read: this device has no voice for its language.",
+  "mute": "This voice does not work right now. Try again, or ask an adult to read with you.",
   "fractions": {
     "one": "one",
     "over": "{n} over {d}",

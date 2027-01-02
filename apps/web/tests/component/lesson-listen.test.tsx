@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { device, voice } from './device-voice'
+import { player } from './our-voice'
 import { at, chose, confirm, open, pick, question, says } from './lesson-page'
 
 const EN = voice('en-GB')
@@ -68,27 +69,28 @@ test('the words of an accepted lesson are read in their own language', async () 
     ['Une part est plus grande.', 'fr-FR'],
   ])
   expect(both.said.at(-1)).toEqual(['one half of the first strip is the longer piece.', 'en-GB'])
-  expect(screen.queryByText(/One part was not read/)).toBeNull()
+  expect(first.said()).toEqual([])
   first.leave()
 
+  // Each passage has the voice that it can have, in its order.
   const one = device(EN)
-  open({ get: get() })
+  const ours = player()
+  const second = open({ get: get() })
   await listen()
+  await ours.begins()
+  expect(second.said()).toEqual(
+    ['Tu compares un tiers et un sixième.', 'Une part est plus grande.'].map((text) => ({
+      text,
+      language: 'fr',
+    })),
+  )
+  expect(one.said).toEqual([])
+  ours.ends()
+  await ours.begins()
+  ours.ends()
   one.finish()
+  expect(one.texts().at(-1)).toBe('one half of the first strip is the longer piece.')
   expect(one.texts()).not.toContain('Une part est plus grande.')
-  expect(one.texts()).toContain('one half of the first strip is the longer piece.')
-  expect(screen.getByText(/One part was not read/)).toBeVisible()
-})
-
-test.each([
-  ['has no voice', []],
-  ['has a voice for another language only', [FR]],
-  ['has only a voice that is remote', [voice('en-US', { localService: false, default: true })]],
-])('there is no button when the device %s', async (_case, voices) => {
-  device(...voices)
-  open({})
-  await ready()
-  expect(screen.queryByRole('button', { name: 'Listen' })).toBeNull()
 })
 
 test.each(['get', 'world', 'view'] as const)(
@@ -118,12 +120,6 @@ test('a lesson that cannot be shown says so aloud', async () => {
   await listen()
   finish()
   expect(texts()[0]).toBe('Your lesson cannot be shown.')
-})
-
-test('there is no button when the browser cannot speak', async () => {
-  open({})
-  await ready()
-  expect(screen.queryByRole('button', { name: 'Listen' })).toBeNull()
 })
 
 test('a remote voice is never used, even when the browser prefers it', async () => {
@@ -195,34 +191,48 @@ test('leaving is silence', async () => {
   expect(synthesis.cancel).toHaveBeenCalledTimes(2)
 })
 
-const MUTE = /The voice of this device does not work here/
-
 test.each(['ends', 'fails'] as const)(
-  'a voice that says nothing is not taken for a voice that spoke (%s)',
+  'a voice that says nothing is not taken for a voice that spoke: ours reads (%s)',
   async (how) => {
     const heard = device(EN)
-    open({})
+    const ours = player()
+    const { said } = open({})
     await listen()
     heard[how]()
-    expect(await screen.findByRole('alert')).toHaveTextContent(MUTE)
+    await ours.begins()
+    expect(marked()).toEqual(['Compare 1/3 and 1/6.'])
+    ours.ends()
+    await ours.begins()
+    // It is not tried again for each passage.
     expect(heard.texts()).toHaveLength(1)
-    // It can be tried again.
-    await listen()
+    expect(said().map(({ text }) => text)).toEqual([
+      'Compare one third and one sixth.',
+      'one third of the first strip',
+      'one sixth of the second strip',
+    ])
     expect(screen.queryByRole('alert')).toBeNull()
+    // The next time it has its chance.
+    await userEvent.click(screen.getByRole('button', { name: 'Stop' }))
+    await listen()
+    expect(heard.texts()).toHaveLength(2)
   },
 )
 
-test('a voice that never starts is given up', async () => {
-  const { synthesis } = device(EN)
-  open({})
+test('a voice that never starts is given up, and it cannot come back in the middle', async () => {
+  const { synthesis, endsLate } = device(EN)
+  player()
+  const { said } = open({})
   const button = await screen.findByRole('button', { name: 'Listen' })
   vi.useFakeTimers()
   fireEvent.click(button)
   act(() => void vi.advanceTimersByTime(4_000))
-  expect(screen.queryByRole('alert')).toBeNull()
+  expect(said()).toEqual([])
   act(() => void vi.advanceTimersByTime(2_000))
-  expect(screen.getByRole('alert')).toHaveTextContent(MUTE)
+  expect(said()).toHaveLength(1)
   expect(synthesis.cancel).toHaveBeenCalled()
+  endsLate()
+  expect(said()).toHaveLength(1)
+  expect(screen.queryByRole('alert')).toBeNull()
 })
 
 test('a voice that started has all its time', async () => {

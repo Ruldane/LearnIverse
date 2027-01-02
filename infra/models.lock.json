@@ -20,6 +20,36 @@
           "sha256": "03d923bb1850ebdccb068e2f3abd8aa43fe81c50d07d037ef103fe3d0fb78e3b"
         }
       ]
+    },
+    {
+      "name": "piper-voices",
+      "used_by": "apps/speaker",
+      "source": "https://huggingface.co/rhasspy/piper-voices",
+      "revision": "8d2c956a41f53fda9e69322732b123196795ab29",
+      "license": "CC-BY-4.0, for the recordings of both voices. The credits are in docs/runbooks/voices.md",
+      "license_read_on": "2027-01-02",
+      "files": [
+        {
+          "path": "en/en_GB/cori/medium/en_GB-cori-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "2e0a55e140de672aa19b182602b407607bd2e6c35fc6020c0b1516053c02e995"
+        },
+        {
+          "path": "en/en_GB/cori/medium/en_GB-cori-medium.onnx.json",
+          "bytes": 6354,
+          "sha256": "7204f5ead17759278419129290e51ebb414f09f7ac6cd0e567532592956bbbac"
+        },
+        {
+          "path": "fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx",
+          "bytes": 63221984,
+          "sha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef"
+        },
+        {
+          "path": "fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx.json",
+          "bytes": 6369,
+          "sha256": "3b3efdbcdcae930c40d8255527170ec5c87bf05e510b67f53d75fd028df40f43"
+        }
+      ]
     }
   ]
 }

@@ -1,10 +1,12 @@
+import { askOurs } from '../api/ours'
 import { localVoice } from '../api/voices'
 import { spoken } from './spoken'
+import type { Speed } from './telling'
+import { withOurs } from './withOurs'
+import { withTheDevice } from './withTheDevice'
 
-export type Speed = 'slow' | 'usual' | 'quick'
-
-/** How it ended. "mute": this device offers a voice, and says nothing. "partly": a passage has no voice here. */
-export type End = 'quiet' | 'partly' | 'mute'
+/** How it ended. "mute": no voice could say it. */
+export type End = 'quiet' | 'mute'
 
 export interface Passage {
   text: string
@@ -13,56 +15,86 @@ export interface Passage {
   place?: HTMLElement
 }
 
-// Measured with three voices of Windows. Slow lasts 24 % longer in Chrome and 39 % in Edge, quick 10 % and 20 % less.
-// Chrome does nothing at all with 1.25.
-const RATE: Record<Speed, number> = { slow: 0.6, usual: 1, quick: 1.5 }
-
 // A voice of a device starts in less than half a second. One that never starts would leave the child waiting.
-const TO_START_MS = 5_000
+const DEVICE_MS = 5_000
+// Ours needs half a second, and nine on a small computer that is busy. The server gives up after thirteen.
+const OURS_MS = 15_000
 
-/** One passage after the other. Gives back the way to silence. */
-export function say(passages: Passage[], speed: Speed, tell: (end: End) => void): () => void {
-  const left = passages.filter(({ language }) => localVoice(language))
-  const atTheEnd = left.length < passages.length ? 'partly' : 'quiet'
-  let over = false
+/**
+ * One passage after the other: with a voice of this device, or else with ours. Gives back the way to silence.
+ * `orOurs`: ours also takes the place of a voice of the device that says nothing.
+ */
+export function say(
+  passages: Passage[],
+  speed: Speed,
+  tell: (end: End) => void,
+  orOurs: boolean,
+): () => void {
+  const asked = new AbortController()
+  const sounds = new Map<Passage, Promise<Blob | null>>()
+  let at = 0
+  let deviceWorks = true
+  // What a voice tells after its turn is not listened to.
+  let turn = 0
   let waiting = 0
+  let quiet: () => void = () => undefined
 
-  function finish(end: End) {
-    if (over) return
-    over = true
+  const voiceFor = ({ language }: Passage) => (deviceWorks ? localVoice(language) : undefined)
+
+  function soundOf(passage: Passage) {
+    const { text, language } = passage
+    const sound = sounds.get(passage) ?? askOurs(spoken(text, language), language, asked.signal)
+    sounds.set(passage, sound)
+    return sound
+  }
+
+  function silence() {
+    turn += 1
     clearTimeout(waiting)
     passages.forEach(({ place }) => delete place?.dataset.saying)
-    speechSynthesis.cancel()
+    quiet()
+    quiet = () => undefined
+  }
+
+  function finish(end: End) {
+    silence()
+    asked.abort()
     tell(end)
   }
 
   function next() {
-    const passage = left.shift()
-    if (!passage) return finish(atTheEnd)
-    const { place, text, language } = passage
-    const words = new SpeechSynthesisUtterance(spoken(text, language))
-    const voice = localVoice(language)
-    // Without this, the browser takes the voice that it prefers, and it can be a remote one.
-    if (!voice) return finish('mute')
-    words.voice = voice
-    words.lang = voice.lang
-    words.rate = RATE[speed]
-    let started = false
-    words.onstart = () => {
-      started = true
-      clearTimeout(waiting)
-      if (place && !over) place.dataset.saying = ''
+    const passage = passages[at]
+    if (!passage) return finish('quiet')
+    const mine = ++turn
+    const inTurn = (then: () => void) => () => {
+      if (mine === turn) then()
     }
-    words.onend = () => {
-      delete place?.dataset.saying
-      if (over) return
-      // Some browsers list voices and end each sentence at once, without a sound.
-      if (started) next()
-      else finish('mute')
+    const voice = voiceFor(passage)
+    const telling = {
+      starts: inTurn(() => {
+        clearTimeout(waiting)
+        if (passage.place) passage.place.dataset.saying = ''
+        const after = passages[at + 1]
+        // Made while this one is heard, so that nobody waits between the two.
+        if (after && !voiceFor(after)) void soundOf(after)
+      }),
+      ends: inTurn(() => {
+        delete passage.place?.dataset.saying
+        quiet = () => undefined
+        at += 1
+        next()
+      }),
+      fails: inTurn(() => {
+        if (!voice || !orOurs) return finish('mute')
+        silence()
+        deviceWorks = false
+        next()
+      }),
     }
-    words.onerror = () => finish('mute')
-    waiting = window.setTimeout(() => finish('mute'), TO_START_MS)
-    speechSynthesis.speak(words)
+    waiting = window.setTimeout(telling.fails, voice ? DEVICE_MS : OURS_MS)
+    quiet = voice
+      ? withTheDevice(spoken(passage.text, passage.language), voice, speed, telling)
+      : withOurs(soundOf(passage), speed, telling)
   }
 
   next()

@@ -61,6 +61,9 @@ export const chose = (chosen: string | null) =>
   })
 export const cut: Reply = () => Promise.reject(new TypeError('network'))
 
+/** What our own voice gives. */
+export const sound: Reply = () => new Response(new Blob(['RIFF'], { type: 'audio/wav' }))
+
 /** Each list is played in order, and its last reply stays. */
 export function open(replies: {
   get?: Reply[]
@@ -74,6 +77,7 @@ export function open(replies: {
   view?: Reply[]
   keepView?: Reply[]
   trouble?: Reply[]
+  speech?: Reply[]
   address?: string
   locale?: 'en' | 'fr'
 }) {
@@ -89,6 +93,7 @@ export function open(replies: {
     '/api/v1/actions/view_get': replies.view ?? [says({ letters: 'usual', one_at_a_time: false })],
     '/api/v1/actions/view_choose': replies.keepView ?? [],
     '/api/v1/actions/trouble_report': replies.trouble ?? [],
+    '/api/v1/speech': replies.speech ?? [sound],
     '/api/v1/actions/teacher_list': replies.teachers ?? [chose(null)],
   }
   const fetch = vi.fn<typeof globalThis.fetch>(async (address) => {
@@ -102,7 +107,16 @@ export function open(replies: {
     fetch.mock.calls
       .filter(([address]) => address === `/api/v1/actions/${action}`)
       .map(([, init]) => JSON.parse(init?.body as string) as Record<string, unknown>)
-  return { sent, page: page.container, leave: page.unmount }
+  /** What our own voice was asked to say, and the way to know if nobody waits for it any more. */
+  const said = () =>
+    fetch.mock.calls
+      .filter(([address]) => address === '/api/v1/speech')
+      .map(([, init]) => JSON.parse(init?.body as string) as { text: string; language: string })
+  const dropped = () =>
+    fetch.mock.calls
+      .filter(([address]) => address === '/api/v1/speech')
+      .map(([, init]) => init?.signal?.aborted)
+  return { sent, said, dropped, page: page.container, leave: page.unmount }
 }
 
 export const choices = () => within(screen.getByRole('radiogroup'))

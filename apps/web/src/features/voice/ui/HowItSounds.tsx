@@ -2,7 +2,7 @@ import { useId } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import { nameOf } from '../api/voices'
-import type { Speed } from '../model/say'
+import type { Speed } from '../model/telling'
 
 const SPEEDS = ['slow', 'usual', 'quick'] as const
 

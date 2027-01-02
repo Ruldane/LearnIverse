@@ -46,6 +46,8 @@ from learniverse.modules.lessons.adapters.problems import WrittenProblems
 from learniverse.modules.lessons.adapters.questions import WrittenQuestions
 from learniverse.modules.lessons.adapters.worksheets import WrittenWorksheets
 from learniverse.modules.lessons.public import DraftReading, Worksheets
+from learniverse.modules.media.adapters.speaker import HttpSpeaker
+from learniverse.modules.media.public import Speaker
 from learniverse.modules.operations.adapters.job_events import PostgresJobEvents
 from learniverse.modules.operations.adapters.receipts import PostgresReceipts
 from learniverse.modules.operations.adapters.refusals import PostgresRefusals
@@ -87,6 +89,7 @@ from learniverse.transports.http import (
     search,
     searches,
     sources,
+    speech,
     worksheets,
     workspaces,
 )
@@ -112,6 +115,7 @@ def build(
     oidc: OidcSettings,
     renderer: Renderer,
     encoder: Encoder,
+    speaker: Speaker,
     recipient: str,
     search_by: Engine,
     transport: httpx2.AsyncBaseTransport | None = None,
@@ -158,6 +162,7 @@ def build(
     agreed = PostgresAgreedPages(begin, recipient)
     business.include_router(agreed_pages.create_router(sign_in, children, agreed, recipient))
     business.include_router(_worksheets(sign_in, begin, renderer))
+    business.include_router(speech.create_router(sign_in, speaker))
     registry = Sources(WrittenSources(), PostgresLooks(begin))
     business.include_router(sources.create_router(sign_in, registry))
     business.include_router(programs.create_router(sign_in, Programs(WrittenPassages(), registry)))
@@ -187,11 +192,13 @@ def search_engine(environment: Mapping[str, str]) -> Engine:
 def from_environment() -> FastAPI:
     renderer = HttpRenderer(os.environ["RENDERER_ORIGIN"])
     encoder = HttpEncoder(os.environ["ENCODER_ORIGIN"])
+    speaker = HttpSpeaker(os.environ["SPEAKER_ORIGIN"])
     return build(
         database_url(os.environ),
         oidc_settings(os.environ),
         renderer,
         encoder,
+        speaker,
         os.environ["AI_PROVIDER"],
         search_engine(os.environ),
     )

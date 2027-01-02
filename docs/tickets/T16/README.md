@@ -6,8 +6,8 @@ No voice and no text goes to a service outside of the computer.
 | Ticket | One observable result |
 |---|---|
 | [T16-a](T16-a.md) | In every place, a child touches "Listen" and hears what is written, with a voice of their device. What is read is marked, and nothing goes out |
-| T16-b | A child chooses a voice and a speed after hearing them, and finds the speed again |
-| T16-c | On a device without a voice for its language, the lesson is heard all the same: a container of ours speaks |
+| [T16-b](T16-b.md) | A child chooses a voice and a speed after hearing them, and finds the speed again |
+| [T16-c](T16-c.md) | On a device without a voice for its language, the lesson is heard all the same: a container of ours speaks |
 | T16-d | An adult allows the microphone for one child. It is off at first, and taking it back stops it at once, even in the middle of a lesson |
 | T16-e | A child holds a button and says their answer. They see what was understood and confirm it themselves. The sound is thrown away |
 | T16-f | The studio, third direction of the blueprint: a child rehearses a conversation, with the microphone or without it |

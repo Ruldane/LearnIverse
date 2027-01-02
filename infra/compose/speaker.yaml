@@ -1,0 +1,34 @@
+# Reads a lesson aloud where the device has no voice. compose.yaml includes this file. It keeps nothing. ADR 0070.
+# Nothing waits for it: when it is down, the page says so and the words are still there. It takes 0.3 to 0.6 GB for lessons,
+# and 0.9 GB was measured with the longest sentences in both languages.
+
+services:
+  speaker:
+    build:
+      context: ../../apps/speaker
+      target: runtime
+    image: learniverse-speaker
+    init: true
+    restart: on-failure
+    read_only: true
+    tmpfs: ["/tmp:size=50m"]
+    mem_limit: 1536m
+    pids_limit: 128
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [voice_net]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      start_period: 60s
+      start_interval: 1s
+      retries: 3
+
+networks:
+  # The speaker, and the API that asks it. No way out to the Internet.
+  voice_net:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${VOICE_SUBNET:-10.213.77.208/29}

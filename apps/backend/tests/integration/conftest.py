@@ -16,6 +16,7 @@ from tests.fakes.encoder import FakeEncoder
 from tests.fakes.engine import FakeEngine
 from tests.fakes.oidc import FakeProvider
 from tests.fakes.renderer import FakeRenderer
+from tests.fakes.speaker import FakeSpeaker
 from tests.fakes.visitor import visit
 
 SECRETS = Path("/run/secrets")
@@ -83,9 +84,21 @@ def engine() -> FakeEngine:
 
 
 @pytest.fixture
+def speaker() -> FakeSpeaker:
+    return FakeSpeaker()
+
+
+@pytest.fixture
 def browser(
-    migrated: str, provider: FakeProvider, renderer: FakeRenderer, encoder: FakeEncoder, engine: FakeEngine
+    migrated: str,
+    provider: FakeProvider,
+    renderer: FakeRenderer,
+    encoder: FakeEncoder,
+    engine: FakeEngine,
+    speaker: FakeSpeaker,
 ) -> Iterator[TestClient]:
     database = url("learniverse_app", migrated)
-    with visit(database, provider, renderer=renderer, encoder=encoder, engine=engine) as client:
+    with visit(
+        database, provider, renderer=renderer, encoder=encoder, engine=engine, speaker=speaker
+    ) as client:
         yield client

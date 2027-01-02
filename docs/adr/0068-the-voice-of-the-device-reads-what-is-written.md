@@ -30,7 +30,7 @@ A remote voice sends the text to the company of the browser, and nothing on the 
 
 ## Consequences
 
-- On a device without a local voice for the language of the page, the child sees no button. An adult can [add a voice](../runbooks/voices.md).
+- On a device without a local voice for the language of the page, the child sees no button (until [ADR 0070](0070-a-voice-of-our-own-chosen-by-measure.md)). An adult can [add a voice](../runbooks/voices.md).
 - An accepted lesson can be in another language than the page. Its words need a voice of that language, and the page says when a part was not read.
 - The names of most buttons are not read. A child who cannot read at all still needs somebody.
 - We trust the browser when it says "local". Nothing on our side can verify it.

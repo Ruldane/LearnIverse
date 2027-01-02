@@ -26,6 +26,7 @@ from tests.fakes.encoder import FakeEncoder
 from tests.fakes.engine import FakeEngine
 from tests.fakes.oidc import CLIENT_ID, CLIENT_SECRET, INTERNAL, ISSUER, PUBLIC, FakeProvider
 from tests.fakes.renderer import FakeRenderer
+from tests.fakes.speaker import FakeSpeaker
 from tests.fakes.visitor import LOGOUT, ME, sign_in
 from tests.integration.conftest import connect, url
 from tests.integration.families import Families
@@ -232,6 +233,7 @@ def address(migrated: str, provider: FakeProvider) -> Iterator[str]:
         settings,
         FakeRenderer(),
         FakeEncoder(),
+        FakeSpeaker(),
         "fixture",
         FakeEngine(),
         provider.transport,
