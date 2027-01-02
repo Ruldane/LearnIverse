@@ -67,6 +67,7 @@ All five describe the lesson with the same words:
 | `question` | `scene` (`strips` or `pizzas`), the number of equal parts of the `first` and the `second`, the `statement`, `help` and `help_asked`. Null at the end |
 | `presentation` | Null for the lesson that comes with the application. For one that a model wrote and an adult accepted: `by_ai`, `language`, `objective`, `explanations` and a solved `example`. Tell them before the first question, word for word. With `by_ai`, also say once that an AI wrote them |
 | `again_on` | Null before the end. Then the day from which doing it again shows whether it stays. Earlier is allowed: never refuse it |
+| `found` | Questions found since the start of this lesson, with help or without. Say it if it pleases the child, never what is missing |
 | `explanation` | `none`. `waiting`: after this wrong answer, ask the child how they chose, once. They may say nothing. Then what they said |
 
 With `help` at `strips`, show two strips of the same length, cut into these parts, one above the other. No field says which answer

@@ -1,0 +1,14 @@
+{
+  "where": "Où veux-tu travailler ?",
+  "worlds": {
+    "mat": "Sur le tapis",
+    "harbour": "Au port"
+  },
+  "taken": "Dans tes mains",
+  "put": "Mets un morceau sur le bateau",
+  "putThis": "Mettre sur le bateau : {piece}",
+  "takeFirst": "Prends d’abord un morceau.",
+  "onBoard": "Morceaux à bord : {found}",
+  "empty": "Le bateau est encore vide.",
+  "kept": "Si tu t’arrêtes ici, ta place est gardée. Les adultes de ta famille peuvent voir tes réponses."
+}

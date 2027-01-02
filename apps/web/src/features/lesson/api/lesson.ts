@@ -41,6 +41,8 @@ interface Place {
   presentation: Presentation | null
   /** At the end: a day of the calendar, without an hour. Null when no day is known. */
   again_on: string | null
+  /** Questions found since the start of this lesson, with help or without. */
+  found: number
 }
 
 export type Lesson = Place &
@@ -99,6 +101,7 @@ function isLesson(value: unknown): value is Lesson {
   if (!has(value, 'presentation')) return false
   if (value.presentation !== null && !isPresentation(value.presentation)) return false
   if (!has(value, 'again_on') || !(value.again_on === null || isDay(value.again_on))) return false
+  if (!has(value, 'found') || !isCount(value.found)) return false
   if (!has(value, 'state') || !has(value, 'question')) return false
   return value.state === 'asking'
     ? isQuestion(value.question)
@@ -139,6 +142,8 @@ const isPresentation = (value: unknown): value is Presentation =>
   isOneOf(['first', 'second'], value.example.longer)
 
 const isOneOf = (words: readonly string[], value: unknown) => words.some((word) => word === value)
+
+const isCount = (value: unknown) => Number.isInteger(value) && (value as number) >= 0
 
 const canBeDrawn = (parts: unknown) =>
   typeof parts === 'number' && Number.isInteger(parts) && parts >= 2 && parts <= 12

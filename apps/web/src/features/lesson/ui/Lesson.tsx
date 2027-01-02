@@ -3,12 +3,14 @@ import { useState, type ReactNode } from 'react'
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Lesson as At } from '../api/lesson'
 import { useLesson } from '../model/useLesson'
+import type { World } from '../model/world'
+import { Around } from './Around'
 import { Seeing } from './Seeing'
 import { Slip } from '../../../design/bench/Slip'
 import { Turn } from './Turn'
 
 /** For a child. The server judges: this only draws what it says. The tip is shown with the strips, never before. */
-export function Lesson({ tip }: { tip?: ReactNode }) {
+export function Lesson({ world, tip }: { world: World; tip?: ReactNode }) {
   const { locale, texts } = useI18n()
   const { lesson: words } = texts
   const { place, failed, sending, start, answer, help, explain, goOn } = useLesson(locale)
@@ -30,7 +32,11 @@ export function Lesson({ tip }: { tip?: ReactNode }) {
     )
   }
   if (step === 'seeing') {
-    return <Seeing {...place} goOn={() => goOn(place.then)} />
+    return (
+      <Around world={world} found={place.then.found}>
+        <Seeing {...place} goOn={() => goOn(place.then)} />
+      </Around>
+    )
   }
   const at = step === 'at' ? place.lesson : null
   return (
@@ -44,6 +50,7 @@ export function Lesson({ tip }: { tip?: ReactNode }) {
         // Another lesson starts from nothing: its words are read before its first question.
         <Turn
           key={at.session_id}
+          world={world}
           at={at}
           follow={touched}
           tip={tip}
@@ -54,14 +61,14 @@ export function Lesson({ tip }: { tip?: ReactNode }) {
           explain={(explanation) => explain(at, explanation)}
         />
       ) : (
-        <>
+        <Around world={world} found={at?.found ?? 0} leaving={at !== null}>
           <Slip key={at?.state} follow={touched}>
             <Outside at={at} />
           </Slip>
           <button type="button" onClick={after(start)}>
             {sending ? words.sending : at ? words.again : words.start}
           </button>
-        </>
+        </Around>
       )}
     </>
   )

@@ -2,11 +2,10 @@ import { useId, useState, type FormEvent, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Choice, Lesson, Question } from '../api/lesson'
+import { Asked } from './Asked'
 import { Piece, Words } from './Pieces'
-import { Slip } from '../../../design/bench/Slip'
-import { withNumbers } from './words'
 
-interface Props {
+export interface Props {
   lesson: Lesson & { question: Question }
   follow: boolean
   tip: ReactNode
@@ -15,14 +14,7 @@ interface Props {
   help: () => void
 }
 
-/** Why the strips are cut, for the words that come with them. */
-function reasonOf({ question, last, explanation }: Props['lesson']) {
-  if (question.help_asked) return 'asked'
-  if (explanation !== 'none' && explanation !== 'waiting') return explanation
-  return last === 'not_observed' ? last : 'incorrect'
-}
-
-/** Touching a piece only chooses it: a touch by accident is not an answer. */
+/** On the mat. Touching a piece only chooses it: a touch by accident is not an answer. */
 export function Asking({ lesson, follow, tip, sending, answer, help }: Props) {
   const { question, turn } = lesson
   const texts = useI18n().texts.lesson
@@ -48,13 +40,7 @@ export function Asking({ lesson, follow, tip, sending, answer, help }: Props) {
   )
   return (
     <form onSubmit={submit}>
-      <Slip follow={follow}>
-        {cut && <p>{withNumbers(texts.help[reasonOf(lesson)], question)}</p>}
-        <p className="statement" id={statement}>
-          {question.statement}
-        </p>
-        {cut && question.scene === 'pizzas' && <p>{texts.asStrips}</p>}
-      </Slip>
+      <Asked lesson={lesson} follow={follow} id={statement} />
       {cut && tip}
       <div
         className={cut ? 'pieces strips' : `pieces ${question.scene}`}

@@ -38,6 +38,7 @@ export const at = (
   explanation,
   presentation,
   again_on: null as string | null,
+  found: 0,
 })
 export const FIRST = at(1, null, question(3, 6))
 
@@ -68,8 +69,10 @@ export function open(replies: {
   help?: Reply[]
   explain?: Reply[]
   teachers?: Reply[]
+  address?: string
+  locale?: 'en' | 'fr'
 }) {
-  window.history.replaceState(null, '', '/learn')
+  window.history.replaceState(null, '', replies.address ?? '/learn')
   const lists: Record<string, Reply[]> = {
     '/api/v1/actions/lesson_get': replies.get ?? [says({ session: FIRST })],
     '/api/v1/actions/lesson_start': replies.start ?? [],
@@ -84,7 +87,7 @@ export function open(replies: {
     return reply ? reply() : new Response('', { status: 500 })
   })
   vi.stubGlobal('fetch', fetch)
-  const page = render(<App locale="en" />)
+  const page = render(<App locale={replies.locale ?? 'en'} />)
   const sent = (action: string) =>
     fetch.mock.calls
       .filter(([address]) => address === `/api/v1/actions/${action}`)

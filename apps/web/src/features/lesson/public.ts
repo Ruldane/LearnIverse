@@ -1,3 +1,5 @@
 export { Lesson } from './ui/Lesson'
+export { Places } from './ui/Places'
+export { keeping, worldOf } from './model/world'
 export { LessonDoor } from './ui/LessonDoor'
 export { LessonRecords } from './ui/LessonRecords'

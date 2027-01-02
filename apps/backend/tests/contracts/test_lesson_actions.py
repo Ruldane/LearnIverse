@@ -85,6 +85,25 @@ def test_a_lesson_from_its_first_question_to_its_end() -> None:
     assert lesson.start()["session_id"] != at["session_id"]
 
 
+def test_it_counts_the_questions_that_were_found_with_help_or_without() -> None:
+    lesson = Lesson()
+    at = lesson.start()
+    assert at["found"] == 0
+    counted = []
+    for answer in ("second", "first", "unsure", "second", "second"):
+        at = lesson.answer(at, answer)
+        counted.append((at["last"], at["found"]))
+    assert counted == [
+        ("incorrect", 0),
+        ("assisted_correct", 1),
+        ("not_observed", 1),
+        ("assisted_correct", 2),
+        ("independent_correct", 3),
+    ]
+    assert lesson.help(at)["found"] == 3
+    assert lesson.ask("lesson_get", locale="en")["session"]["found"] == 3
+
+
 def test_a_lesson_that_was_too_hard_says_to_see_it_again() -> None:
     lesson = Lesson()
     at = lesson.start()
@@ -135,7 +154,7 @@ def test_help_is_for_the_question_that_waits() -> None:
 
 def test_an_answer_that_was_kept_by_the_previous_release_can_be_given_again() -> None:
     said = Lesson().start()
-    del said["question"]["help_asked"], said["explanation"]
+    del said["question"]["help_asked"], said["explanation"], said["found"]
     kept = LessonState.model_validate_json(json.dumps(said))
     assert kept.question
     assert kept.question.help_asked is False
@@ -241,7 +260,8 @@ def test_an_application_is_told_to_say_who_reads() -> None:
 def test_nothing_says_which_answer_is_right() -> None:
     at = Lesson().start()
     words = {"session_id", "lesson", "turn", "state", "last", "question", "explanation", "presentation"}
-    assert set(at) == words | {"again_on"}
+    assert set(at) == words | {"again_on", "found"}
+    assert at["found"] == 0, "what is behind, never what waits"
     assert at["again_on"] is None, "only at the end"
     assert at["presentation"] is None, "the written lesson"
     assert set(at["question"]) == {"scene", "first", "second", "statement", "help", "help_asked"}

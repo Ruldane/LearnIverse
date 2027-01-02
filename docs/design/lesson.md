@@ -3,6 +3,8 @@
 Route `/learn`. Code: `apps/web/src/features/lesson/`, `apps/web/src/design/bench/`. What the server says:
 [lesson actions](../mcp/tools/lesson.md).
 
+The same lesson can be done [at the harbour](harbour.md). This page is about the mat, and about what is true in both places.
+
 ## Idea
 
 The start page is a sheet on a cutting mat. Here the sheet is put away: two strips of paper lie on the mat, and the child

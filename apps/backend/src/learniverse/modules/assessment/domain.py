@@ -44,6 +44,11 @@ class Answers:
     # About the last answer only.
     explanation: Explanation | None = None
 
+    @property
+    def found(self) -> int:
+        """Questions that were found, with help or without. Each one is found once at most."""
+        return sum(one in ("independent_correct", "assisted_correct") for one in self.observed)
+
 
 @dataclass(frozen=True)
 class GivenAnswer:

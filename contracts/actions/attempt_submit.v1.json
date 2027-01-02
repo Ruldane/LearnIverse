@@ -282,6 +282,13 @@
         "default": null,
         "description": "When the lesson has ended: from this day, doing it again shows whether it stays. Earlier is allowed. None when no day is known.",
         "title": "Again On"
+      },
+      "found": {
+        "default": 0,
+        "description": "Number of questions found since the start of this lesson, with help or without.",
+        "minimum": 0,
+        "title": "Found",
+        "type": "integer"
       }
     },
     "required": [

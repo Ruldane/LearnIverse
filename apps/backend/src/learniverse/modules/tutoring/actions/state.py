@@ -85,6 +85,12 @@ class LessonState(Contract):
         description="When the lesson has ended: from this day, doing it again shows whether it stays. "
         "Earlier is allowed. None when no day is known.",
     )
+    # A default for the answers that the previous release kept, see ADR 0017.
+    found: int = Field(
+        default=0,
+        ge=0,
+        description="Number of questions found since the start of this lesson, with help or without.",
+    )
 
 
 def _presentation(accepted: Accepted) -> Presentation:
@@ -126,4 +132,5 @@ def describe(
         question=asked,
         explanation=(answers.explanation or "waiting") if explained else "none",
         presentation=_presentation(lesson.accepted) if lesson.accepted else None,
+        found=answers.found,
     )
