@@ -14,7 +14,7 @@ from learniverse.adapters.postgres.transactions import Transactions
 from learniverse.kernel.access import Actor
 from learniverse.kernel.errors import NoActiveProfile
 from learniverse.modules.learners.adapters.chosen_views import PostgresChosenViews
-from learniverse.modules.learners.public import View
+from learniverse.modules.learners.public import View, ViewWish
 from tests.fakes.oidc import FakeProvider
 from tests.fakes.visitor import sign_in
 from tests.integration.conftest import connect, url
@@ -24,8 +24,8 @@ from tests.integration.test_worlds import back_to_the_adult
 
 type Said = tuple[int, object]
 NOBODY: Said = (409, "no_active_profile")
-USUAL = {"letters": "usual", "one_at_a_time": False}
-CALM = {"letters": "largest", "one_at_a_time": True}
+USUAL = {"letters": "usual", "one_at_a_time": False, "speed": "usual"}
+CALM = {"letters": "largest", "one_at_a_time": True, "speed": "slow"}
 
 
 def act(browser: TestClient, name: str, asked: dict[str, object], **headers: str) -> Said:
@@ -60,9 +60,23 @@ def test_a_child_finds_their_view_again_and_can_change(
     back_to_the_adult(browser, provider)
     enter(browser, family, leo)
     assert kept(browser) == (200, CALM)
-    for view in ({"letters": "large", "one_at_a_time": True}, {"letters": "large", "one_at_a_time": False}):
+    for view in (
+        {"letters": "large", "one_at_a_time": True, "speed": "slow"},
+        {"letters": "large", "one_at_a_time": False, "speed": "slow"},
+        {"letters": "large", "one_at_a_time": False, "speed": "quick"},
+    ):
         assert choose(browser, view) == (200, view)
         assert kept(browser) == (200, view)
+
+
+def test_a_page_that_does_not_know_the_speed_leaves_it_as_it_was(browser: TestClient, family: str) -> None:
+    enter(browser, family, add(browser, family, "Leo"))
+    before = {"letters": "large", "one_at_a_time": False}
+    assert choose(browser, before) == (200, {**before, "speed": None})
+    assert kept(browser) == (200, {**before, "speed": "usual"})
+    choose(browser, CALM)
+    choose(browser, before)
+    assert kept(browser) == (200, {**before, "speed": "slow"})
 
 
 def test_nobody_chooses_in_the_place_of_a_child(browser: TestClient, family: str, migrated: str) -> None:
@@ -86,6 +100,7 @@ def test_nobody_chooses_in_the_place_of_a_child(browser: TestClient, family: str
         {"letters": None, "one_at_a_time": True},
         {"letters": "large", "one_at_a_time": "he cannot read"},
         {"letters": "large"},
+        {**CALM, "speed": "0.3"},
         {"one_at_a_time": True},
         {**CALM, "profile_id": "1"},
     ],
@@ -100,8 +115,12 @@ def test_only_what_is_in_the_list_can_be_chosen(
 
 READ = text("SELECT profile_id FROM learn.chosen_views")
 WRITE = """
+    INSERT INTO learn.chosen_views (workspace_id, profile_id, letters, one_at_a_time, speed)
+    VALUES (:space, :child, 'large', true, 'slow')
+"""
+BEFORE = """
     INSERT INTO learn.chosen_views (workspace_id, profile_id, letters, one_at_a_time)
-    VALUES (:space, :child, 'large', true)
+    VALUES (:space, :child, 'large', true) RETURNING speed
 """
 MOVE = "UPDATE learn.chosen_views SET profile_id = :mia"
 ERASE = "DELETE FROM learn.chosen_views"
@@ -150,14 +169,14 @@ class TestTheDatabaseAlone:
                 assert api.execute(READ).all() == []
 
     def test_an_adult_is_never_served_in_the_name_of_a_child(self, families: Families) -> None:
-        calm = View("largest", one_at_a_time=True)
+        calm, wish = View("largest", one_at_a_time=True, speed="slow"), ViewWish("largest", True, "slow")
 
         async def both(*who: UUID, served: bool) -> None:
             engine = async_engine(url("learniverse_app", families.database))
             chosen, actor = PostgresChosenViews(Transactions(engine)), Actor(*who)
             try:
                 with nullcontext() if served else pytest.raises(NoActiveProfile):
-                    await chosen.choose(actor, calm)
+                    await chosen.choose(actor, wish)
                 with nullcontext() if served else pytest.raises(NoActiveProfile):
                     assert await chosen.of(actor) == calm
             finally:
@@ -170,6 +189,13 @@ class TestTheDatabaseAlone:
     def test_no_text_about_a_child_can_enter(self, families: Families) -> None:
         with pytest.raises(DBAPIError, match="letters_check"):
             families.admin(WRITE.replace("'large'", "'Leo sees badly'"), space=families.anas, child=self.leo)
+        with pytest.raises(DBAPIError, match="speed_check"):
+            families.admin(WRITE.replace("'slow'", "'Leo is slow'"), space=families.anas, child=self.leo)
+
+    def test_the_previous_release_still_writes(self, families: Families) -> None:
+        with families.api(families.ana, families.anas, self.leo) as leo:
+            asked = {"space": families.anas, "child": self.leo}
+            assert leo.execute(text(BEFORE), asked).scalar_one() == "usual"
 
     def test_it_goes_with_the_profile(self, families: Families) -> None:
         families.admin(WRITE, space=families.anas, child=self.leo)

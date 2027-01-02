@@ -1,10 +1,10 @@
 {
   "name": "view_choose",
   "version": 1,
-  "summary": "Change how the child of this session sees a lesson, when the child asks for it.",
+  "summary": "Change how the child of this session sees or hears a lesson, when the child asks for it.",
   "input_schema": {
     "additionalProperties": false,
-    "description": "Both choices together: the session says which child.",
+    "description": "All the choices together: the session says which child.",
     "properties": {
       "request_id": {
         "description": "A new random UUID for each new wish. The same one only to send the same request again.",
@@ -25,6 +25,23 @@
         "description": "A question is read first, then answered.",
         "title": "One At A Time",
         "type": "boolean"
+      },
+      "speed": {
+        "anyOf": [
+          {
+            "enum": [
+              "slow",
+              "usual",
+              "quick"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "How fast a lesson is read aloud. Without it, it stays as it was."
       }
     },
     "required": [
@@ -50,11 +67,27 @@
       "one_at_a_time": {
         "title": "One At A Time",
         "type": "boolean"
+      },
+      "speed": {
+        "anyOf": [
+          {
+            "enum": [
+              "slow",
+              "usual",
+              "quick"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [
       "letters",
-      "one_at_a_time"
+      "one_at_a_time",
+      "speed"
     ],
     "title": "ViewChooseResult",
     "type": "object"

@@ -16,6 +16,7 @@ export function device(...offered: ReturnType<typeof voice>[]) {
   let now: SpeechSynthesisUtterance | undefined
   let last: SpeechSynthesisUtterance | undefined
   const said: [string, string | undefined][] = []
+  const rates: (number | undefined)[] = []
   const synthesis = Object.assign(new EventTarget(), {
     speaking: false,
     pending: false,
@@ -24,6 +25,7 @@ export function device(...offered: ReturnType<typeof voice>[]) {
       now = one
       last = one
       said.push([one.text, one.voice?.name])
+      rates.push(one.rate)
     }),
     cancel: vi.fn(() => {
       const stopped = now
@@ -53,6 +55,7 @@ export function device(...offered: ReturnType<typeof voice>[]) {
   }
   return {
     said,
+    rates,
     synthesis,
     texts: () => said.map(([text]) => text),
     begins: () => tell('onstart'),

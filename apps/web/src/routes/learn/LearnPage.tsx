@@ -41,7 +41,13 @@ export function LearnPage() {
       <div className="tools">
         {seen.view && <HowToSee {...seen} view={seen.view} />}
         {/* "Checking…" is not worth a voice, and the lesson that comes next would cut it. */}
-        {world && seen.view && now.place.step !== 'checking' && <Listen page={written} />}
+        {world && seen.view && now.place.step !== 'checking' && (
+          <Listen
+            page={written}
+            speed={seen.view.speed}
+            chooseSpeed={(speed) => seen.view && seen.choose({ ...seen.view, speed })}
+          />
+        )}
       </div>
       <main ref={written}>
         <div className="lesson-head">

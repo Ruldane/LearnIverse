@@ -29,7 +29,7 @@ A client sees only the tools whose rights its token has. The dispatcher checks t
 | Say that a child is in danger (`alert_raise`) | The child touches it on our page. An application of somebody else must not speak for them. [ADR 0049](../adr/0049-an-alert-is-never-given-up-and-the-family-does-not-see-it.md) |
 | Say that something looks wrong in a lesson (`trouble_report`) | It is about what our page shows, and the child touches it there. An application of somebody else must not speak for them. [ADR 0067](../adr/0067-a-child-says-that-something-looks-wrong.md) |
 | Read or change where a child works (`world_get`, `world_choose`) | Only our page draws a place. An assistant has nothing to show there, and would move a child who did not ask. [ADR 0064](../adr/0064-the-place-of-a-child-is-theirs-alone.md) |
-| Read or change how a child sees a lesson (`view_get`, `view_choose`) | It can say how a child sees or reads. Only the page that obeys it needs it. [ADR 0066](../adr/0066-a-child-chooses-how-a-lesson-is-seen.md) |
+| Read or change how a child sees or hears a lesson (`view_get`, `view_choose`) | It can say how a child sees, reads or understands. Only the page that obeys it needs it. [ADR 0066](../adr/0066-a-child-chooses-how-a-lesson-is-seen.md) |
 | Read or mark the alerts of children | The owner only, on a page. An assistant acts for one child, never for the owner. [ADR 0050](../adr/0050-the-owner-is-named-on-the-computer.md) |
 | Read the answer key of a worksheet | An assistant acts for a child, and the key is for an adult. [ADR 0026](../adr/0026-a-file-is-kept-for-its-document.md) |
 | Follow a job (`job_get`, `job_cancel`) | Nobody can ask for a job yet. Both come with the first one. [ADR 0018](../adr/0018-the-history-of-a-job.md) |

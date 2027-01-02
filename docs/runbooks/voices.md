@@ -32,6 +32,11 @@ An empty list just after the page opens can be too early: run the line once more
 
 Each one is a download from the maker of the device.
 
+## Change the voice or the speed
+
+"Voice and speed", next to "Listen". Each button says one sentence, and the last one that is touched reads the lesson. With a single voice, the button is "Speed".
+The speed follows the child. The voice stays in this browser, for everybody who uses it: [ADR 0069](../adr/0069-a-speed-follows-the-child-a-voice-stays-on-the-device.md).
+
 ## The page says that the voice does not work
 
 | What to try | Why |

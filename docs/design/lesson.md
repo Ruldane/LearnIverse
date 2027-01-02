@@ -93,6 +93,20 @@ At the top of every place, next to how the lesson is seen. Decision: [ADR 0068](
 | One part has no voice here | The rest is read, then "One part was not read" |
 | The voice says nothing | "The voice of this device does not work here. Ask an adult to read with you." |
 
+Next to it, "Voice and speed". Decision: [ADR 0069](../adr/0069-a-speed-follows-the-child-a-voice-stays-on-the-device.md).
+
+| Structure | Verdict |
+|---|---|
+| A window of settings: a list, a slider, "Try", "Save" | Rejected: four gestures to compare two voices, and the lesson is hidden |
+| A strip of paper under the buttons, where each button speaks when it is touched | Chosen: to hear is to choose, and the lesson stays below |
+
+| State | What the child sees |
+|---|---|
+| Closed | One button. With one voice only, it says "Speed" |
+| Open | The voices with a number, six at most, then "Slowly", "As usual", "Faster". The button that opened the strip does not move |
+| A touch | One sentence with that voice and that speed. The lesson that was being read stops |
+| Not kept | "We are not sure that this is kept for next time", as for the letters |
+
 What is read: the slip, the names of the pieces, the help, the tip of the teacher, the ways to explain a choice, and "I don't know". On paper, somebody reads.
 
 ## Something looks wrong

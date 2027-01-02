@@ -40,7 +40,8 @@ this computer. Copy it without showing it:
 | `learn.briefs.version` | Refuse a change made on an old page. It holds the moment of the last writing: only later lessons can lead to a proposal | Same |
 | `learn.chosen_teachers.teacher` | Show the child the teacher that they chose. A name from a closed list | With the profile |
 | `learn.chosen_worlds.world` | Open the lesson where the child chose to work. A name from a closed list, that no adult reads | With the profile |
-| `learn.chosen_views.*` | Show the lesson as the child chose: one of three sizes of letters, one thing at a time or not. It can say how a child sees or reads, so no adult and no assistant reads it, and nothing is concluded from it | With the profile |
+| `learn.chosen_views.*` | Show the lesson as the child chose: one of three sizes of letters, one thing at a time or not, one of three speeds to listen. It can say how a child sees, reads or understands, so no adult and no assistant reads it, and nothing is concluded from it | With the profile |
+| `learniverse.voice.` and a language, in the storage of the browser and never on the server | Read a lesson with the voice that was chosen on this device. The name of a voice, without the child | When the data of the browser is erased |
 | `tutor.sessions.*` | Find a lesson again: which one, its version, start, end. Show the last five to the adults of the family | With the profile |
 | `tutor.troubles.*` | Find what looked wrong to the child: the lesson, the number of the question and its two numbers, one of four sentences. The adults of the family read it, and the child is told before the touch. No text of the child, no time | With the lesson |
 | `assessment.attempts.*` | Choose the next question: the question, the answer from a closed list, with help or not, what was observed, sent by an assistant or not, time. Show them to the adults of the family, and the child is told. No text of the child | With the profile |
@@ -102,7 +103,7 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 | `POST /api/v1/actions/teacher_choose` | For a child, in their own profile. See [the action](../mcp/tools/teacher.md) |
 | `POST /api/v1/actions/world_get`, `world_choose` with `world`, `request_id` | For a child: where they work, `mat`, `harbour`, `workshop`, or null before a choice. 409 `no_active_profile`. On the page only |
 | `POST /api/v1/actions/trouble_report` with `session_id`, `turn`, `what`, `request_id` | For a child: what looks wrong in their last lesson, `words`, `drawing`, `judged` or `other`. 409 `question_changed`, `no_active_profile`. On the page only |
-| `POST /api/v1/actions/view_get`, `view_choose` with `letters`, `one_at_a_time`, `request_id` | For a child: how they see a lesson, `usual`, `large` or `largest`, one thing at a time or not. Same refusal. On the page only |
+| `POST /api/v1/actions/view_get`, `view_choose` with `letters`, `one_at_a_time`, `speed`, `request_id` | For a child: how they see a lesson, `usual`, `large` or `largest`, one thing at a time or not, and how fast it is read aloud, `slow`, `usual` or `quick`. Without a speed, it stays as it was. Same refusal. On the page only |
 | `GET /api/v1/grades` | The grades that an adult can choose: `id`, `jurisdiction`, `language`, `name`. 401 `not_signed_in`, 403 `adult_only` |
 | `GET P/{profile_id}/programs` | What the child follows, one for each subject that has an answer. 403 `adult_only`, 404 `no_such_profile` |
 | `PUT P/{profile_id}/programs/mathematics` with `after`, `follows` | The answer, its day and its new `version`. 409 `program_changed`, 422 `no_such_grade` |

@@ -6,7 +6,7 @@ from uuid import UUID
 from learniverse.actions.catalog import Catalog
 from learniverse.bootstrap.catalog import create_catalog
 from learniverse.kernel.access import Actor
-from learniverse.modules.learners.public import Profiles, StartingPaces, View, World
+from learniverse.modules.learners.public import Profiles, StartingPaces, View, ViewWish, World
 from learniverse.modules.lessons.public import AcceptedLessons
 from learniverse.modules.safeguarding.public import Reason
 from learniverse.modules.teachers.public import ChosenTeachers
@@ -30,7 +30,7 @@ class AsUsual:
     async def of(self, actor: Actor) -> View:
         return View()
 
-    async def choose(self, actor: Actor, view: View) -> None:
+    async def choose(self, actor: Actor, wish: ViewWish) -> None:
         """It stays as usual."""
 
 

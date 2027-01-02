@@ -10,14 +10,14 @@ from learniverse.kernel.access import Actor
 from learniverse.kernel.errors import NoActiveProfile
 from learniverse.modules.learners.actions.view_choose import ViewChooseInput, view_choose
 from learniverse.modules.learners.actions.view_get import ViewGetInput, view_get
-from learniverse.modules.learners.public import View
+from learniverse.modules.learners.public import View, ViewWish
 
 
 class NoChild:
     async def of(self, actor: Actor) -> View:
         raise NoActiveProfile
 
-    async def choose(self, actor: Actor, view: View) -> None:
+    async def choose(self, actor: Actor, wish: ViewWish) -> None:
         raise NoActiveProfile
 
 

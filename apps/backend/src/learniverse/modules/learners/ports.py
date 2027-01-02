@@ -12,6 +12,7 @@ from learniverse.modules.learners.domain import (
     SavedBrief,
     Subject,
     View,
+    ViewWish,
     World,
 )
 
@@ -79,4 +80,4 @@ class ChosenViews(Protocol):
 
     async def of(self, actor: Actor) -> View: ...
 
-    async def choose(self, actor: Actor, view: View) -> None: ...
+    async def choose(self, actor: Actor, wish: ViewWish) -> None: ...

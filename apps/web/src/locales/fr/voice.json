@@ -2,6 +2,12 @@
   "title": "Écouter la leçon",
   "listen": "Écouter",
   "stop": "Arrêter",
+  "choose": "Voix et vitesse",
+  "try": "Touche un bouton pour l’entendre. Le dernier que tu touches lit ta leçon.",
+  "voice": "Voix",
+  "speed": "Vitesse",
+  "speeds": { "slow": "Lentement", "usual": "Comme d’habitude", "quick": "Plus vite" },
+  "sample": "Bonjour. Voilà comment je lis ta leçon.",
   "mute": "La voix de cet appareil ne marche pas ici. Demande à un adulte de lire avec toi.",
   "partly": "Une partie n’a pas été lue : cet appareil n’a pas de voix pour sa langue.",
   "fractions": {

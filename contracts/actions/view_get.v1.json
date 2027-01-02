@@ -1,7 +1,7 @@
 {
   "name": "view_get",
   "version": 1,
-  "summary": "Say how the child of this session chose to see a lesson.",
+  "summary": "Say how the child of this session chose to see a lesson, and to hear it.",
   "input_schema": {
     "additionalProperties": false,
     "description": "Nothing to say: the session says which child.",
@@ -26,11 +26,21 @@
         "description": "A question is read first, then answered.",
         "title": "One At A Time",
         "type": "boolean"
+      },
+      "speed": {
+        "enum": [
+          "slow",
+          "usual",
+          "quick"
+        ],
+        "type": "string",
+        "description": "How fast a lesson is read aloud."
       }
     },
     "required": [
       "letters",
-      "one_at_a_time"
+      "one_at_a_time",
+      "speed"
     ],
     "title": "ViewGetResult",
     "type": "object"

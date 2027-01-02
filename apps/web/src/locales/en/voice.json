@@ -2,6 +2,12 @@
   "title": "Listen to the lesson",
   "listen": "Listen",
   "stop": "Stop",
+  "choose": "Voice and speed",
+  "try": "Touch one to hear it. The last one that you touch reads your lesson.",
+  "voice": "Voice",
+  "speed": "Speed",
+  "speeds": { "slow": "Slowly", "usual": "As usual", "quick": "Faster" },
+  "sample": "Hello. This is how I read your lesson.",
   "mute": "The voice of this device does not work here. Ask an adult to read with you.",
   "partly": "One part was not read: this device has no voice for its language.",
   "fractions": {

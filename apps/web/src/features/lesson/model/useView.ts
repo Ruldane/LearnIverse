@@ -3,7 +3,7 @@ import { useCallback, useLayoutEffect, useState } from 'react'
 import { chooseView, readView, type View } from '../api/view'
 import { useKept } from './useKept'
 
-/** How the child sees the lesson. The size is on the whole page: every length of the drawing follows the letters. */
+/** How the child sees the lesson, and hears it. The size is on the whole page: every length of the drawing follows the letters. */
 export function useView() {
   const { kept: view, unsure, choose: keep } = useKept(readView, chooseView)
   const [moved, setMoved] = useState(false)
@@ -20,7 +20,7 @@ export function useView() {
 
   const choose = useCallback(
     (next: View) => {
-      // Larger letters change nothing in what is to be read.
+      // Larger letters, or another speed, change nothing in what is to be read.
       if (next.calm !== view?.calm) setMoved(true)
       return keep(next)
     },

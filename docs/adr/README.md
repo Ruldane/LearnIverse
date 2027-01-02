@@ -72,5 +72,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0066](0066-a-child-chooses-how-a-lesson-is-seen.md) | A child chooses how a lesson is seen, and nobody else learns it | Accepted |
 | [0067](0067-a-child-says-that-something-looks-wrong.md) | A child says that something looks wrong, and the adults of the family read it | Accepted |
 | [0068](0068-the-voice-of-the-device-reads-what-is-written.md) | The voice of the device reads what is written, and no other voice does | Accepted |
+| [0069](0069-a-speed-follows-the-child-a-voice-stays-on-the-device.md) | A speed follows the child, and a voice stays on the device | Accepted |
 
 Template: [0000-template.md](0000-template.md).
