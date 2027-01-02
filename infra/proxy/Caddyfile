@@ -24,6 +24,12 @@
 	# A sound that our own page received is played from its memory, which is what `blob:` means.
 	header @ours Content-Security-Policy "default-src 'self'; media-src blob:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
 
+	# The browser opens the microphone for the page of the lesson only, whatever a script of another page asks. ADR 0071.
+	@lesson path /learn
+	header @lesson Permissions-Policy "microphone=(self), camera=(), geolocation=()"
+	@elsewhere not path /learn
+	header @elsewhere Permissions-Policy "microphone=(), camera=(), geolocation=()"
+
 	# keepalive: the Python servers close a silent connection after five seconds. This entry has to let it go before,
 	# or the answer of a child can be sent on a connection that is being closed, and nobody sends it again.
 

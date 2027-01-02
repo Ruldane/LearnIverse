@@ -36,8 +36,10 @@ from learniverse.modules.ingest.public import Engine, WebSearch
 from learniverse.modules.learners.adapters.briefs import PostgresBriefs
 from learniverse.modules.learners.adapters.chosen_worlds import PostgresChosenWorlds
 from learniverse.modules.learners.adapters.followed_programs import PostgresFollowedPrograms
+from learniverse.modules.learners.adapters.microphones import PostgresMicrophones
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
 from learniverse.modules.learners.adapters.starting_paces import PostgresStartingPaces
+from learniverse.modules.learners.public import Profiles
 from learniverse.modules.lessons.adapters.accepted import PostgresAcceptedLessons
 from learniverse.modules.lessons.adapters.agreed_pages import PostgresAgreedPages
 from learniverse.modules.lessons.adapters.drafts import PostgresDrafts
@@ -83,6 +85,7 @@ from learniverse.transports.http import (
     lesson_drafts,
     lessons,
     me,
+    microphones,
     profiles,
     programs,
     readings,
@@ -108,6 +111,15 @@ def _worksheets(sign_in: SignIn, begin: Transactions, renderer: Renderer) -> API
     return worksheets.create_router(
         sign_in, Worksheets(WrittenWorksheets()), PostgresChosenWorlds(begin), exports
     )
+
+
+def _written_lessons(sign_in: SignIn, children: Profiles, begin: Transactions, recipient: str) -> APIRouter:
+    router = APIRouter()
+    drafts = DraftReading(PostgresDrafts(begin, recipient), WrittenFacts(), WrittenQuestions())
+    router.include_router(lesson_drafts.create_router(sign_in, children, drafts))
+    agreed = PostgresAgreedPages(begin, recipient)
+    router.include_router(agreed_pages.create_router(sign_in, children, agreed, recipient))
+    return router
 
 
 def build(
@@ -143,6 +155,7 @@ def build(
     business.include_router(me.create_router(sign_in, spaces, children))
     business.include_router(workspaces.create_router(sign_in, spaces))
     business.include_router(profiles.create_router(sign_in, children, oidc.public_url))
+    business.include_router(microphones.create_router(sign_in, PostgresMicrophones(begin)))
     business.include_router(briefs.create_router(sign_in, children, PostgresBriefs(begin)))
     business.include_router(documents.create_router(sign_in, children, PostgresShelf(begin)))
     given_addresses = imports.create_router(sign_in, children, PostgresDoors(begin), PostgresImports(begin))
@@ -157,10 +170,7 @@ def build(
     starts = Starts(PostgresStartingPaces(begin), memory, PostgresAcceptedLessons(begin))
     today = TodayForAdults(starts, PostgresBriefs(begin), memory, past)
     business.include_router(lessons.create_router(sign_in, children, records, problem_records, today))
-    drafts = DraftReading(PostgresDrafts(begin, recipient), WrittenFacts(), WrittenQuestions())
-    business.include_router(lesson_drafts.create_router(sign_in, children, drafts))
-    agreed = PostgresAgreedPages(begin, recipient)
-    business.include_router(agreed_pages.create_router(sign_in, children, agreed, recipient))
+    business.include_router(_written_lessons(sign_in, children, begin, recipient))
     business.include_router(_worksheets(sign_in, begin, renderer))
     business.include_router(speech.create_router(sign_in, speaker))
     registry = Sources(WrittenSources(), PostgresLooks(begin))

@@ -110,6 +110,34 @@ Next to it, "Voice and speed". Decision: [ADR 0069](../adr/0069-a-speed-follows-
 
 What is read: the slip, the names of the pieces, the help, the tip of the teacher, the ways to explain a choice, and "I don't know". On paper, somebody reads.
 
+## Try the microphone
+
+Next to "Voice and speed", and only when an adult opened it for this child. Decision: [ADR 0071](../adr/0071-a-yes-to-the-microphone-is-asked-again-while-it-is-open.md).
+
+| Structure, for the child | Verdict |
+|---|---|
+| A grey button that says "Ask an adult" when it is closed | Rejected: a child would ask for it at each lesson, and nothing in the lesson needs it |
+| No button while it is closed. When it is open, one button, and a strip of paper where a bar moves | Chosen: the child sees that they are heard before anybody asks them to speak |
+
+| State | What the child sees |
+|---|---|
+| Nobody allowed it, or nobody can tell | Nothing |
+| Ready | A microphone and "Try the microphone" |
+| Asking | A square and "Stop the microphone", and that the browser can ask too |
+| Open | "Say something.", then "It works: the microphone hears you." Five steps that grow fill at once and empty one at a time: a short word would be gone before an eye sees it |
+| Always with them | "Nothing is recorded, and nothing leaves this page." |
+| An adult took it back | The button goes, and "An adult closed the microphone. You can do the whole lesson without it." The keyboard goes to this sentence if it was on the button |
+| No certain yes | "We cannot check now that an adult said yes, so the microphone is closed. Try again." |
+| The browser, the device or the address refuses | One sentence for each, and the lesson goes on |
+| Thirty seconds, or the child stops | The first button again, without a word |
+
+| Structure, for the adult, on the start page | Verdict |
+|---|---|
+| A switch next to the name, in the row that opens a child | Rejected: a switch does not say what it opens, and it is beside a button that is touched each day |
+| A part of its own: what happens to the sound, then one line for each child, with a sentence and one button that says what it does | Chosen: "Can be tried. Opened by you, January 2, 2027", then "Close the microphone of Leo" |
+
+When the page does not know, it says so and shows no button. It never says "closed" for a microphone that could be open.
+
 ## Something looks wrong
 
 At the bottom of every place. Decision: [ADR 0067](../adr/0067-a-child-says-that-something-looks-wrong.md).
@@ -145,6 +173,8 @@ At the bottom of every place. Decision: [ADR 0067](../adr/0067-a-child-says-that
 
 - "Listen" reads the words of the lesson, not the names of the other buttons, and it is on the lesson page only.
 - While it reads, the page does not follow: on a phone, the marked words can be under the edge of the screen.
+- The page of the lesson learns that the microphone was opened when it is loaded again. That it was closed, it learns within about a second while the microphone is open.
+- "Listen" can speak while the microphone is open: the bar then moves for the voice of the computer.
 - Larger letters are for the lesson only. On the other pages of a child, the browser sets the size.
 - After "Go on without saying", a new visit asks how they chose once more.
 - Touching "Go on" twice too fast skips the pieces, never a question.

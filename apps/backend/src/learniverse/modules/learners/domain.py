@@ -17,6 +17,8 @@ type Minutes = Literal[10, 15, 20, 30]
 type World = Literal["mat", "harbour", "workshop"]
 type Letters = Literal["usual", "large", "largest"]
 type Speed = Literal["slow", "usual", "quick"]
+# What an adult allows with the microphone. Trying it: the sound stays in the page. See ADR 0071.
+type Allows = Literal["nothing", "trying"]
 
 # An adult does not know, or did not find it. Every other answer is the code of a grade of `curriculum`.
 WITHOUT_GRADE = ("unknown", "not_listed")
@@ -131,3 +133,18 @@ def clean_alias(text: str) -> str:
 
 
 DIRECTIONS = ("LRE", "RLE", "LRO", "RLO", "PDF", "LRI", "RLI", "FSI", "PDI")
+
+
+@dataclass(frozen=True)
+class MicrophoneChoice:
+    """Who made the last choice, for an adult: themselves, or another adult."""
+
+    by_me: bool
+    at: datetime
+
+
+@dataclass(frozen=True)
+class Microphone:
+    profile_id: UUID
+    allows: Allows
+    last: MicrophoneChoice | None

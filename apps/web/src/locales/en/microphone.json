@@ -1,0 +1,42 @@
+{
+  "adult": {
+    "title": "Microphone",
+    "detail": "Closed until you open it, for one child at a time. The child can then try the microphone on the page of the lesson, once it is loaded again. The sound stays in that page: nobody hears it, nothing is kept and nothing is sent. The browser asks too. To answer with the voice will be another question.",
+    "checking": "Checking…",
+    "unknown": "We cannot tell now for whom the microphone is open. Load the page again.",
+    "nothing": "Closed.",
+    "trying": "Can be tried.",
+    "who": {
+      "nothing": {
+        "me": "Closed by you, {day}.",
+        "other": "Closed by another adult, {day}."
+      },
+      "trying": {
+        "me": "Opened by you, {day}.",
+        "other": "Opened by another adult, {day}."
+      }
+    },
+    "open": "Let {name} try the microphone",
+    "close": "Close the microphone of {name}",
+    "refused": {
+      "closed": "This cannot be done now. Load the page again and check that you are signed in as an adult.",
+      "lost": "There was no clear answer. What is shown here was read again after it."
+    }
+  },
+  "child": {
+    "title": "Microphone",
+    "try": "Try the microphone",
+    "stop": "Stop the microphone",
+    "asking": "Your browser can ask if the microphone may open. Say yes there.",
+    "hearing": "The microphone is open. Say something.",
+    "heard": "It works: the microphone hears you.",
+    "stays": "Nothing is recorded, and nothing leaves this page.",
+    "problems": {
+      "takenBack": "An adult closed the microphone. You can do the whole lesson without it.",
+      "unsure": "We cannot check now that an adult said yes, so the microphone is closed. Try again.",
+      "refused": "Your browser keeps the microphone closed. Ask an adult to open it in the settings of the browser.",
+      "none": "No microphone works on this device. You can do the whole lesson without it.",
+      "impossible": "This browser cannot open a microphone here. You can do the whole lesson without it."
+    }
+  }
+}

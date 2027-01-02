@@ -5,8 +5,10 @@ from uuid import UUID
 
 from learniverse.kernel.access import Actor
 from learniverse.modules.learners.domain import (
+    Allows,
     Brief,
     FollowedProgram,
+    Microphone,
     Pace,
     Profile,
     SavedBrief,
@@ -81,3 +83,19 @@ class ChosenViews(Protocol):
     async def of(self, actor: Actor) -> View: ...
 
     async def choose(self, actor: Actor, wish: ViewWish) -> None: ...
+
+
+class Microphones(Protocol):
+    """The adults of a family choose, for each child. Nothing is allowed before they do."""
+
+    async def of(self, actor: Actor) -> list[Microphone]:
+        """One for each child that this adult sees. None for a child."""
+        ...
+
+    async def choose(self, actor: Actor, profile_id: UUID, allows: Allows) -> Microphone | None:
+        """None when this adult does not see this child. The same choice again changes nothing."""
+        ...
+
+    async def mine(self, actor: Actor) -> Allows:
+        """For the child who is learning. Raise `NoActiveProfile`."""
+        ...

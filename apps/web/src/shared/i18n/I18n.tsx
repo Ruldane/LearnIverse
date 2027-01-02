@@ -5,6 +5,7 @@ import alertsEn from '../../locales/en/alerts.json'
 import briefEn from '../../locales/en/brief.json'
 import harbourEn from '../../locales/en/harbour.json'
 import lessonsEn from '../../locales/en/lessons.json'
+import microphoneEn from '../../locales/en/microphone.json'
 import pagesEn from '../../locales/en/pages.json'
 import permissionEn from '../../locales/en/permission.json'
 import placesEn from '../../locales/en/places.json'
@@ -20,6 +21,7 @@ import alertsFr from '../../locales/fr/alerts.json'
 import briefFr from '../../locales/fr/brief.json'
 import harbourFr from '../../locales/fr/harbour.json'
 import lessonsFr from '../../locales/fr/lessons.json'
+import microphoneFr from '../../locales/fr/microphone.json'
 import pagesFr from '../../locales/fr/pages.json'
 import permissionFr from '../../locales/fr/permission.json'
 import placesFr from '../../locales/fr/places.json'
@@ -38,6 +40,7 @@ const EN = {
   brief: briefEn,
   harbour: harbourEn,
   lessons: lessonsEn,
+  microphone: microphoneEn,
   pages: pagesEn,
   permission: permissionEn,
   places: placesEn,
@@ -60,6 +63,7 @@ const TEXTS: Record<Locale, Texts> = {
     brief: briefFr,
     harbour: harbourFr,
     lessons: lessonsFr,
+    microphone: microphoneFr,
     pages: pagesFr,
     permission: permissionFr,
     places: placesFr,

@@ -49,8 +49,10 @@ test('nobody is open at first, and an adult opens one child', async () => {
 
   await userEvent.click(who.getByRole('button', { name: 'Open to my assistants Mia' }))
   expect(changes).toEqual([`PUT ${PROFILES}/${mia.id}/assistant`])
-  expect(await who.findByRole('status')).toHaveTextContent('Mia')
-  expect(who.getByText(`${location.origin}/mcp`)).toBeVisible()
+  const address = await who.findByText(`${location.origin}/mcp`)
+  const said = who.getAllByRole('status').map(({ textContent }) => textContent)
+  expect(said).toContainEqual(expect.stringMatching(/Mia$/))
+  expect(address).toBeVisible()
   expect(who.getByText('learniverse-assistant')).toBeVisible()
   expect(who.getByRole('button', { name: 'Stop my assistants Mia' })).toHaveFocus()
   expect(who.getByRole('button', { name: 'Open to my assistants Léo' })).toBeVisible()

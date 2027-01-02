@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
+import { WithName } from '../../../shared/i18n/WithName'
 import { erasePage, type Kept } from '../api/documents'
 import type { useFolder } from '../model/useFolder'
 import type { useImports } from '../model/useImports'
@@ -10,7 +11,6 @@ import type { At } from './FoundPages'
 import { KeptPage } from './KeptPage'
 import { OnItsWay } from './OnItsWay'
 import { SearchPages } from './SearchPages'
-import { WithName } from './words'
 
 /** What is kept for one child. Another child is another component: nothing passes between them. */
 export function Folder(props: {

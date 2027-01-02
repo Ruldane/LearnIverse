@@ -78,6 +78,7 @@ export function open(replies: {
   keepView?: Reply[]
   trouble?: Reply[]
   speech?: Reply[]
+  microphone?: Reply[]
   address?: string
   locale?: 'en' | 'fr'
 }) {
@@ -94,6 +95,7 @@ export function open(replies: {
     '/api/v1/actions/view_choose': replies.keepView ?? [],
     '/api/v1/actions/trouble_report': replies.trouble ?? [],
     '/api/v1/speech': replies.speech ?? [sound],
+    '/api/v1/microphone': replies.microphone ?? [says({ allows: 'nothing' })],
     '/api/v1/actions/teacher_list': replies.teachers ?? [chose(null)],
   }
   const fetch = vi.fn<typeof globalThis.fetch>(async (address) => {
@@ -116,7 +118,9 @@ export function open(replies: {
     fetch.mock.calls
       .filter(([address]) => address === '/api/v1/speech')
       .map(([, init]) => init?.signal?.aborted)
-  return { sent, said, dropped, page: page.container, leave: page.unmount }
+  /** How many times the page asked if an adult still says yes. */
+  const asks = () => fetch.mock.calls.filter(([address]) => address === '/api/v1/microphone').length
+  return { sent, said, dropped, asks, page: page.container, leave: page.unmount }
 }
 
 export const choices = () => within(screen.getByRole('radiogroup'))

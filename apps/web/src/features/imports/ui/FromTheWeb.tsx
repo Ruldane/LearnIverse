@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
+import { WithName } from '../../../shared/i18n/WithName'
 import type { NotDone, Opens } from '../api/web'
 import type { useDoor } from '../model/useDoor'
 import { Who } from './Who'
-import { WithName } from './words'
 
 /** An envelope on the mat: how the door of the family stands, and when it is open, where to write an address. */
 export function FromTheWeb(props: ReturnType<typeof useDoor> & { children: ReactNode }) {

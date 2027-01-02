@@ -1,13 +1,13 @@
 import { Fragment, useId, useState, type FormEvent } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
+import { WithName } from '../../../shared/i18n/WithName'
 import type { Door, NotDone } from '../api/web'
 import { INVENTED, KINDS, type Found, type Kind, type Question } from '../api/webSearch'
 import type { useDoor } from '../model/useDoor'
 import { useWebSearch } from '../model/useWebSearch'
 import { Address } from './Address'
 import { Who } from './Who'
-import { WithName } from './words'
 
 interface Bringing {
   name: string

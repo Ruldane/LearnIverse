@@ -1,13 +1,13 @@
 import { useState } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
+import { WithName } from '../../../shared/i18n/WithName'
 import { isWhole, turned, WHOLE } from '../model/cut'
 import type { Wish } from '../model/drawing'
 import { prepared } from '../model/picture'
 import { usePage } from '../model/usePage'
 import type { Make } from '../model/useSending'
 import { Cutting } from './Cutting'
-import { WithName } from './words'
 
 /** One page: seen, turned, cut, then kept for the child whose name is on the button. */
 export function OnTheMat(props: {

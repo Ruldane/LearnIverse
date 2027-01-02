@@ -10,6 +10,7 @@ import {
   useView,
   useWorld,
 } from '../../features/lesson/public'
+import { TryMicrophone } from '../../features/microphone/public'
 import { TalkLink } from '../../features/talk/public'
 import { Companion, Tip, useChosenTeacher } from '../../features/teacher/public'
 import { Listen } from '../../features/voice/public'
@@ -48,6 +49,7 @@ export function LearnPage() {
             chooseSpeed={(speed) => seen.view && seen.choose({ ...seen.view, speed })}
           />
         )}
+        <TryMicrophone />
       </div>
       <main ref={written}>
         <div className="lesson-head">

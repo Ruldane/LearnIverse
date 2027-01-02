@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
+import { WithName } from '../../../shared/i18n/WithName'
 import { folderOf } from '../api/documents'
 import { doorOf } from '../api/web'
 import { useArrivals } from '../model/useArrivals'
@@ -16,7 +17,6 @@ import { FromTheWeb, GiveAddress } from './FromTheWeb'
 import { OnTheMat } from './OnTheMat'
 import { SearchTheWeb } from './SearchTheWeb'
 import { TextOfPage, type ShownPage } from './TextOfPage'
-import { WithName } from './words'
 
 interface Child {
   id: string

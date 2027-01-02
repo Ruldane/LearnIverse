@@ -1,0 +1,42 @@
+{
+  "adult": {
+    "title": "Micro",
+    "detail": "Fermé tant que vous ne l’ouvrez pas, pour un enfant à la fois. L’enfant peut alors essayer le micro sur la page de la leçon, une fois qu’elle est rechargée. Le son reste dans cette page : personne ne l’entend, rien n’est gardé et rien n’est envoyé. Le navigateur demande aussi. Répondre avec la voix sera une autre question.",
+    "checking": "Vérification…",
+    "unknown": "Nous ne pouvons pas dire en ce moment pour qui le micro est ouvert. Rechargez la page.",
+    "nothing": "Fermé.",
+    "trying": "Peut être essayé.",
+    "who": {
+      "nothing": {
+        "me": "Fermé par vous, {day}.",
+        "other": "Fermé par un autre adulte, {day}."
+      },
+      "trying": {
+        "me": "Ouvert par vous, {day}.",
+        "other": "Ouvert par un autre adulte, {day}."
+      }
+    },
+    "open": "Laisser {name} essayer le micro",
+    "close": "Fermer le micro de {name}",
+    "refused": {
+      "closed": "Ce n’est pas possible en ce moment. Rechargez la page et vérifiez que vous avez ouvert une session d’adulte.",
+      "lost": "Il n’y a pas eu de réponse claire. Ce qui est affiché ici a été relu ensuite."
+    }
+  },
+  "child": {
+    "title": "Micro",
+    "try": "Essayer le micro",
+    "stop": "Arrêter le micro",
+    "asking": "Ton navigateur peut demander si le micro a le droit de s’ouvrir. Dis-lui oui.",
+    "hearing": "Le micro est ouvert. Dis quelque chose.",
+    "heard": "Ça marche : le micro t’entend.",
+    "stays": "Rien n’est enregistré, et rien ne sort de cette page.",
+    "problems": {
+      "takenBack": "Un adulte a fermé le micro. Tu peux faire toute la leçon sans lui.",
+      "unsure": "Nous ne pouvons pas vérifier en ce moment qu’un adulte a dit oui, alors le micro est fermé. Essaie encore.",
+      "refused": "Ton navigateur garde le micro fermé. Demande à un adulte de l’ouvrir dans les réglages du navigateur.",
+      "none": "Aucun micro ne marche sur cet appareil. Tu peux faire toute la leçon sans lui.",
+      "impossible": "Ce navigateur ne peut pas ouvrir de micro ici. Tu peux faire toute la leçon sans lui."
+    }
+  }
+}

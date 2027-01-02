@@ -41,6 +41,8 @@ this computer. Copy it without showing it:
 | `learn.chosen_teachers.teacher` | Show the child the teacher that they chose. A name from a closed list | With the profile |
 | `learn.chosen_worlds.world` | Open the lesson where the child chose to work. A name from a closed list, that no adult reads | With the profile |
 | `learn.chosen_views.*` | Show the lesson as the child chose: one of three sizes of letters, one thing at a time or not, one of three speeds to listen. It can say how a child sees, reads or understands, so no adult and no assistant reads it, and nothing is concluded from it | With the profile |
+| `learn.microphone_choices.*` | Open the microphone for one child, or close it: one of two words, who chose, when. The adults of the family read "you" or "another adult", and never a name | With the profile |
+| The sound of the microphone | Show a child that they are heard. It stays in the memory of the page, where code turns it into one of six levels. It is not recorded and not sent | A tenth of a second |
 | `learniverse.voice.` and a language, in the storage of the browser and never on the server | Read a lesson with the voice that was chosen on this device. The name of a voice, without the child | When the data of the browser is erased |
 | `tutor.sessions.*` | Find a lesson again: which one, its version, start, end. Show the last five to the adults of the family | With the profile |
 | `tutor.troubles.*` | Find what looked wrong to the child: the lesson, the number of the question and its two numbers, one of four sentences. The adults of the family read it, and the child is told before the touch. No text of the child, no time | With the lesson |
