@@ -26,7 +26,7 @@ In gray, side by side, one cannot be taken for the other: checked on pictures.
 | Strips become planks, and each one found builds the boat | Rejected: the question speaks about strips and pizzas, and a boat that is not finished looks like a failure |
 | A boat that carries what was found | Chosen: a boat with two parcels is a boat with two parcels |
 
-Third direction: [the workshop of proofs](workshop.md), where a sentence is built with two pieces. A studio to rehearse a conversation waits for speech, in T16.
+Third direction: [the workshop of proofs](workshop.md), where a sentence is built with two pieces. The third place of the blueprint is [the studio](studio.md), where nothing is judged.
 
 ## States
 

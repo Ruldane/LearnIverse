@@ -1,4 +1,5 @@
 export { Microphones } from './ui/Microphones'
-export { SayIt } from './ui/SayIt'
+export { SayAnswer } from './ui/SayAnswer'
+export { SayLine } from './ui/SayLine'
 export { TryMicrophone } from './ui/TryMicrophone'
 export { useMicrophone } from './model/useMicrophone'

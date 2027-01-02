@@ -1,20 +1,21 @@
-"""From the sound of an answer to which answer it is. It keeps nothing, calls nobody. See ADR 0072."""
+"""From a sound to which answer or which line it is. It keeps nothing, calls nobody. See ADR 0072 and 0073."""
 
 import json
 import logging
 import sys
 import time
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import BoundedSemaphore
 from typing import Any, NamedTuple, Protocol
 from urllib.parse import parse_qsl, urlsplit
 
 from listener.ear import BYTES_A_SECOND, Ear
+from listener.lines import MOST_LETTERS, PLACES, Line
 from listener.words import FEWEST_PARTS, MOST_PARTS, TONGUES, Heard
 
-# The page stops after six seconds. A little more, for what a browser adds.
-MOST_BYTES = BYTES_A_SECOND * 8
+# The page stops after six seconds for an answer, after ten for a line. A browser adds a little.
+MOST_BYTES = {"/answer": BYTES_A_SECOND * 8, "/line": BYTES_A_SECOND * 12}
 MOST_AT_ONCE = 4
 # To receive a request from the next process on the same computer.
 PATIENCE_S = 5.0
@@ -25,11 +26,26 @@ log = logging.getLogger(__name__)
 class Hears(Protocol):
     def hear(self, sound: bytes, first: int, second: int, /) -> Heard: ...
 
+    def hear_line(self, sound: bytes, lines: Sequence[str], /) -> Line: ...
 
-class Asked(NamedTuple):
+    def knows(self, line: str, /) -> bool: ...
+
+
+class Pieces(NamedTuple):
     language: str
     first: int
     second: int
+
+    def hear(self, ear: Hears, sound: bytes) -> Heard:
+        return ear.hear(sound, self.first, self.second)
+
+
+class Lines(NamedTuple):
+    language: str
+    lines: Sequence[str]
+
+    def hear(self, ear: Hears, sound: bytes) -> Line:
+        return ear.hear_line(sound, self.lines)
 
 
 class Server(ThreadingHTTPServer):
@@ -60,9 +76,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         size = self.headers.get("Content-Length", "")
-        if urlsplit(self.path).path != "/answer":
+        most = MOST_BYTES.get(urlsplit(self.path).path)
+        if most is None:
             self._send((404, {"code": "unknown"}))
-        elif not size.isdecimal() or int(size) > MOST_BYTES:
+        elif not size.isdecimal() or int(size) > most:
             self._send((413, {"code": "too_large"}))
         elif not self.server.places.acquire(blocking=False):
             self._send((503, {"code": "busy"}))
@@ -76,15 +93,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def _answer(self, sound: bytes) -> Told:
         try:
-            asked = asked_in(urlsplit(self.path).query, self.server.ears)
+            asked = asked_in(self.path, self.server.ears)
         except ValueError:
             asked = None
         if asked is None or not sound or len(sound) % 2:
             log.info("%d bytes: invalid", len(sound))
             return 422, {"code": "invalid"}
         began = time.monotonic()
-        heard = self.server.ears[asked.language].hear(sound, asked.first, asked.second)
-        # Not which answer: a log would say what a child chose.
+        heard = asked.hear(self.server.ears[asked.language], sound)
+        # Not which answer, nor which line: a log would say what a child chose.
         log.info(
             "%s, %.1f s of sound, %.2f s",
             asked.language,
@@ -117,14 +134,31 @@ class Handler(BaseHTTPRequestHandler):
         """What was asked is in the lines above, without an address."""
 
 
-def asked_in(query: str, ears: Mapping[str, Hears]) -> Asked:
-    """Exactly a language and two different pieces. Raise `ValueError`."""
-    said = parse_qsl(query, keep_blank_values=True, strict_parsing=True)
+def asked_in(address: str, ears: Mapping[str, Hears]) -> Pieces | Lines:
+    """Exactly what the address needs, and nothing more. Raise `ValueError`."""
+    asked = urlsplit(address)
+    said = parse_qsl(asked.query, keep_blank_values=True, strict_parsing=True)
+    return (_lines if asked.path == "/line" else _pieces)(said, ears)
+
+
+def _pieces(said: Sequence[tuple[str, str]], ears: Mapping[str, Hears]) -> Pieces:
+    """A language and two different pieces."""
     if sorted(name for name, _ in said) != ["first", "language", "second"]:
         raise ValueError
     given = dict(said)
-    asked = Asked(given["language"], _parts(given["first"]), _parts(given["second"]))
+    asked = Pieces(given["language"], _parts(given["first"]), _parts(given["second"]))
     if asked.language not in ears or asked.first == asked.second:
+        raise ValueError
+    return asked
+
+
+def _lines(said: Sequence[tuple[str, str]], ears: Mapping[str, Hears]) -> Lines:
+    """A language, and three lines that can be heard."""
+    if sorted(name for name, _ in said) != ["language", *["line"] * len(PLACES)]:
+        raise ValueError
+    asked = Lines(dict(said)["language"], [value for name, value in said if name == "line"])
+    ear = ears.get(asked.language)
+    if ear is None or not all(len(line) <= MOST_LETTERS and ear.knows(line) for line in asked.lines):
         raise ValueError
     return asked
 

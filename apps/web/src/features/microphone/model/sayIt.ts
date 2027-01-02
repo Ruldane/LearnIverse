@@ -1,27 +1,25 @@
-import type { Locale } from '../../../shared/i18n/locale'
-import { understand, type Pieces, type Understood } from '../api/understand'
+import type { Listening } from '../api/understand'
 import { pause, whileAllowed, type Ending } from './whileAllowed'
 
 /** `silent`: there was no sound, so nothing left the page. */
-export type Saying =
-  Ending | Understood | 'asking' | 'hearing' | 'understanding' | 'silent' | 'trouble'
+export type Moment =
+  Ending | 'asking' | 'hearing' | 'understanding' | 'nothing' | 'silent' | 'trouble'
+export type Saying<Answer extends string> = Moment | { heard: Answer }
 
-const MOST_MS = 6_000
 /** A finger leaves the button before the last letter is said. */
 const LAST_LETTER_MS = 250
 /** More than the silence of a room. A small voice is enough. */
 const A_SOUND = 1
 
-/** One answer. `done` sends what was said, `leave` throws it away. */
-export function sayIt(
-  pieces: Pieces,
-  language: Locale,
-  say: (now: Saying) => void,
+/** One thing that is said. `done` sends what was said, `leave` throws it away. */
+export function sayIt<Answer extends string>(
+  { seconds, understand }: Listening<Answer>,
+  say: (now: Saying<Answer>) => void,
   show: (level: number) => void,
 ) {
   const leaving = new AbortController()
   const { signal } = leaving
-  const tell = (now: Saying) => !signal.aborted && say(now)
+  const tell = (now: Saying<Answer>) => !signal.aborted && say(now)
   let heard = false
   let recorded: (() => Promise<Blob>) | undefined
   let over = false
@@ -43,7 +41,7 @@ export function sayIt(
       }
       heard = false
       tell('hearing')
-      window.setTimeout(() => void done(), MOST_MS)
+      window.setTimeout(() => void done(), seconds * 1_000)
     },
     end: (why) => {
       // Closed by `done`, the sound is on its way.
@@ -62,7 +60,7 @@ export function sayIt(
     close()
     if (!heard) return tell('silent')
     tell('understanding')
-    tell(await understand(sound, pieces, language, signal))
+    tell(await understand(sound, signal))
   }
   const leave = () => {
     close()

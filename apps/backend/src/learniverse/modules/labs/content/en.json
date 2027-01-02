@@ -1,0 +1,206 @@
+[
+  {
+    "id": "library",
+    "title": "Ask for a book",
+    "plays": "The puppet plays the person at the library.",
+    "goal": "You are looking for a book about volcanoes.",
+    "turns": [
+      {
+        "says": "Hello. What can I do for you?",
+        "lines": [
+          {
+            "text": "Hello, I am looking for a book about volcanoes.",
+            "note": "You say hello, then what you are looking for. The other person knows where to start.",
+            "reply": "Volcanoes! We have a few of those."
+          },
+          {
+            "text": "Where is the volcano shelf?",
+            "note": "A short question. The other person understands at once what you want.",
+            "reply": "The volcano shelf? It is near the window."
+          },
+          {
+            "text": "I need some help, please.",
+            "note": "You ask for help first. The other person still has to ask what it is for.",
+            "reply": "Of course. Is it about volcanoes, like the rest of your class?"
+          }
+        ]
+      },
+      {
+        "says": "Do you want one with many pictures, or one with many words?",
+        "lines": [
+          {
+            "text": "The one with many pictures, please.",
+            "note": "You choose, and you say it. There is nothing to guess.",
+            "reply": "Then take this big one. The pictures fill the pages."
+          },
+          {
+            "text": "I don’t know. Can you show me both?",
+            "note": "You can say that you do not know. You ask for something that helps you choose.",
+            "reply": "Look at them side by side. There is no hurry."
+          },
+          {
+            "text": "Which one is easier to read?",
+            "note": "You ask before you choose. It tells the other person what matters to you.",
+            "reply": "This one. The sentences are short."
+          }
+        ]
+      },
+      {
+        "says": "You can take it home. Do you have a question?",
+        "lines": [
+          {
+            "text": "When do I have to bring it back?",
+            "note": "You ask what you need to know before you leave.",
+            "reply": "In three weeks. The day is written inside."
+          },
+          {
+            "text": "Can I keep it longer if I am not finished?",
+            "note": "You think of what could happen, and you ask before it does.",
+            "reply": "Yes. Come and tell me, and you get two more weeks."
+          },
+          {
+            "text": "No, thank you. Goodbye!",
+            "note": "You have all you need. The conversation is over.",
+            "reply": "Goodbye. Enjoy your volcanoes!"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "class",
+    "title": "Say that you did not understand",
+    "plays": "The puppet plays a teacher.",
+    "goal": "The teacher explained an exercise, and you do not know what to do.",
+    "turns": [
+      {
+        "says": "Has everybody started? Tell me if something is not clear.",
+        "lines": [
+          {
+            "text": "I did not understand what to do.",
+            "note": "You say it simply. Now the teacher can explain again.",
+            "reply": "Thank you for telling me. You have to sort these cards."
+          },
+          {
+            "text": "Can you explain the second step again, please?",
+            "note": "You say which part is not clear. The answer can be shorter.",
+            "reply": "Of course. In the second step, you sort these cards."
+          },
+          {
+            "text": "I read it twice, and it is still not clear.",
+            "note": "You say what you already tried. The teacher can find another way.",
+            "reply": "Then I will use other words. You sort these cards."
+          }
+        ]
+      },
+      {
+        "says": "The cards that go together make one pile. Is it better now?",
+        "lines": [
+          {
+            "text": "Yes. So I put the same colours together?",
+            "note": "You say it back in your words. The teacher can see what you understood.",
+            "reply": "Colours, or shapes. You choose, and you tell me why."
+          },
+          {
+            "text": "Not yet. Can you show me with one card?",
+            "note": "You ask for an example. One example can say more than a long sentence.",
+            "reply": "Look. This red square goes here, with the other red card."
+          },
+          {
+            "text": "A little. I would like to try first.",
+            "note": "You are not sure, and you try. You can ask again later.",
+            "reply": "Go on, try. I will come back to see you."
+          }
+        ]
+      },
+      {
+        "says": "Is there something else that would help you?",
+        "lines": [
+          {
+            "text": "Can I work with somebody?",
+            "note": "You say how you would like to work. The teacher can answer yes or no.",
+            "reply": "Yes, with the person next to you. Speak quietly."
+          },
+          {
+            "text": "Can I have a little more time?",
+            "note": "You ask before the time is over. The teacher can still plan it.",
+            "reply": "Yes. Take five more minutes."
+          },
+          {
+            "text": "No, I can do it now. Thank you.",
+            "note": "You say that you can go on alone. You can still ask later.",
+            "reply": "Good. Raise your hand if you need me."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "game",
+    "title": "Ask to join a game",
+    "plays": "The puppet plays a child with a ball.",
+    "goal": "Some children are playing ball. You would like to play with them.",
+    "turns": [
+      {
+        "says": "Wait, we are in the middle of a game!",
+        "lines": [
+          {
+            "text": "Can I play with you?",
+            "note": "You ask the question. The answer can be yes or no.",
+            "reply": "Maybe. We are three against three."
+          },
+          {
+            "text": "What are you playing?",
+            "note": "You ask about their game first. It shows that it interests you.",
+            "reply": "It is a ball game. We are three against three."
+          },
+          {
+            "text": "When you finish, I would like to join.",
+            "note": "You say what you would like, and you let them finish.",
+            "reply": "All right. We are three against three, and it is nearly over."
+          }
+        ]
+      },
+      {
+        "says": "With you, one team would have four. What do we do?",
+        "lines": [
+          {
+            "text": "I can keep the score first.",
+            "note": "You offer something that you can do at once.",
+            "reply": "Good idea! We always forget the score."
+          },
+          {
+            "text": "We can take turns.",
+            "note": "You offer a rule that is the same for everybody.",
+            "reply": "That works. We change every five minutes."
+          },
+          {
+            "text": "I can find another player.",
+            "note": "With two more, both teams have the same size.",
+            "reply": "Yes! Then we are four against four."
+          }
+        ]
+      },
+      {
+        "says": "Do you know the rules?",
+        "lines": [
+          {
+            "text": "No. Can you explain them to me?",
+            "note": "You say that you do not know. It is quicker than guessing.",
+            "reply": "It is easy. You must not touch the ball with your hands."
+          },
+          {
+            "text": "I think so. Do you have a special rule?",
+            "note": "Each group can have its own rules. You ask before you begin.",
+            "reply": "Yes, one. You must not touch the ball with your hands."
+          },
+          {
+            "text": "Yes, I know them. Where do I go?",
+            "note": "You know the rules, and you ask for your place.",
+            "reply": "Over there, near the tree. Let’s go!"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -84,6 +84,42 @@ def test_a_child_does_not_wait_for_long() -> None:
         asyncio.run(asyncio.wait_for(slow.hear(SOUND, "en", 3, 6), 2))
 
 
+LINES = ("Je ne sais pas.", "Lequel est le plus facile\xa0?", "Merci.")
+
+
+def line_heard_by(answer: Answer) -> str:
+    listener = HttpListener("http://listener:8000", httpx2.MockTransport(answer))
+    return asyncio.run(listener.hear_line(SOUND, "fr", LINES))
+
+
+def test_it_sends_the_three_lines_and_nothing_about_who_speaks() -> None:
+    seen: list[httpx2.Request] = []
+
+    def answer(request: httpx2.Request) -> httpx2.Response:
+        seen.append(request)
+        return gives(b'{"heard": "third"}')(request)
+
+    assert line_heard_by(answer) == "third"
+    [request] = seen
+    assert (request.method, request.url.path) == ("POST", "/line")
+    assert request.url.params.multi_items() == [("language", "fr"), *(("line", line) for line in LINES)]
+    assert request.content == SOUND
+
+
+@pytest.mark.parametrize("heard", ["first", "second", "third", "nothing"])
+def test_the_lines_that_can_be_heard(heard: str) -> None:
+    assert line_heard_by(gives(f'{{"heard": "{heard}"}}'.encode())) == heard
+
+
+def test_an_answer_is_not_a_line_nor_a_line_an_answer() -> None:
+    with pytest.raises(Unavailable, match="not an answer"):
+        line_heard_by(gives(b'{"heard": "unsure"}'))
+    with pytest.raises(Unavailable, match="not an answer"):
+        heard_by(gives(b'{"heard": "third"}'))
+    with pytest.raises(Unavailable, match="status 422"):
+        line_heard_by(gives(b'{"heard": "first"}', 422))
+
+
 class Listening(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         self.rfile.read(int(self.headers["Content-Length"]))

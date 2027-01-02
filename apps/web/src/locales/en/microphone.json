@@ -1,8 +1,8 @@
 {
   "adult": {
     "title": "Microphone",
-    "detail": "Closed until you open it, for one child at a time. The child can then try the microphone on the page of the lesson, once it is loaded again. The sound stays in that page: nobody hears it, nothing is kept and nothing is sent. The browser asks too.",
-    "detailAnswering": "To say their answers is another yes. Each time the child does it, the sound of the answer leaves the page, six seconds at most. The computer of Learniverse looks in it for one of the answers of the question, then throws it away. Nothing goes to the Internet, nobody hears it, and no word is written. The child reads what was understood before it counts. If the child says something else, such as what worries them, nobody is warned.",
+    "detail": "Closed until you open it, for one child at a time. The child can then try the microphone on the page of the lesson and in the studio, once the page is loaded again. The sound stays in that page: nobody hears it, nothing is kept and nothing is sent. The browser asks too.",
+    "detailAnswering": "To say their answers is another yes. Each time the child does it, the sound of the answer leaves the page, six seconds at most. The computer of Learniverse looks in it for one of the answers of the question, then throws it away. Nothing goes to the Internet, nobody hears it, and no word is written. The child reads what was understood before it counts. In the studio, the same yes lets them say a line of a conversation: one of three that are written, ten seconds at most, in the same way. If the child says something else, such as what worries them, nobody is warned.",
     "checking": "Checking…",
     "unknown": "We cannot tell now for whom the microphone is open. Load the page again.",
     "nothing": "Closed.",
@@ -42,11 +42,11 @@
     "heard": "It works: the microphone hears you.",
     "stays": "Nothing is recorded, and nothing leaves this page.",
     "problems": {
-      "takenBack": "An adult closed the microphone. You can do the whole lesson without it.",
+      "takenBack": "An adult closed the microphone. You can do everything without it.",
       "unsure": "We cannot check now that an adult said yes, so the microphone is closed. Try again.",
       "refused": "Your browser keeps the microphone closed. Ask an adult to open it in the settings of the browser.",
-      "none": "No microphone works on this device. You can do the whole lesson without it.",
-      "impossible": "This browser cannot open a microphone here. You can do the whole lesson without it."
+      "none": "No microphone works on this device. You can do everything without it.",
+      "impossible": "This browser cannot open a microphone here. You can do everything without it."
     }
   },
   "say": {

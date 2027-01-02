@@ -10,6 +10,7 @@ import { LessonsDoor } from '../../features/lesson-draft/public'
 import { FamilyProfiles, LearnerProfile } from '../../features/profiles/public'
 import { ProgramsDoor } from '../../features/programs/public'
 import { ServerStatus } from '../../features/server-status/public'
+import { StudioDoor } from '../../features/studio/public'
 import { TalkLink } from '../../features/talk/public'
 import { Teacher } from '../../features/teacher/public'
 import { WorksheetDoor } from '../../features/worksheet/public'
@@ -78,7 +79,7 @@ export function StartPage() {
             )}
           </Exercise>
           <Doors reader={session === 'signedIn' ? readerOf(family.state) : 'nobody'} />
-          <Exercise number={12} question={texts.next.question}>
+          <Exercise number={13} question={texts.next.question}>
             <Blanks />
           </Exercise>
         </main>
@@ -95,16 +96,19 @@ function Doors({ reader }: { reader: ReturnType<typeof readerOf> }) {
       <Exercise number={7} question={texts.lesson.door.question}>
         <LessonDoor learner={reader === 'learner'} />
       </Exercise>
-      <Exercise number={8} question={texts.worksheet.door.question}>
+      <Exercise number={8} question={texts.studio.door.question}>
+        <StudioDoor learner={reader === 'learner'} />
+      </Exercise>
+      <Exercise number={9} question={texts.worksheet.door.question}>
         <WorksheetDoor reader={reader} />
       </Exercise>
-      <Exercise number={9} question={texts.pages.door.question}>
+      <Exercise number={10} question={texts.pages.door.question}>
         <PagesDoor reader={reader} />
       </Exercise>
-      <Exercise number={10} question={texts.programs.door.question}>
+      <Exercise number={11} question={texts.programs.door.question}>
         <ProgramsDoor reader={reader} />
       </Exercise>
-      <Exercise number={11} question={texts.lessons.door.question}>
+      <Exercise number={12} question={texts.lessons.door.question}>
         <LessonsDoor reader={reader} />
       </Exercise>
     </>

@@ -1,8 +1,8 @@
 {
   "adult": {
     "title": "Micro",
-    "detail": "Fermé tant que vous ne l’ouvrez pas, pour un enfant à la fois. L’enfant peut alors essayer le micro sur la page de la leçon, une fois qu’elle est rechargée. Le son reste dans cette page : personne ne l’entend, rien n’est gardé et rien n’est envoyé. Le navigateur demande aussi.",
-    "detailAnswering": "Dire ses réponses demande un autre oui. À chaque fois, le son de la réponse sort de la page, six secondes au plus. L’ordinateur de Learniverse y cherche une des réponses de la question, puis le jette. Rien ne va sur Internet, personne ne l’entend et aucun mot n’est écrit. L’enfant lit ce qui a été compris avant que cela compte. Si l’enfant dit autre chose, par exemple ce qui l’inquiète, personne n’est prévenu.",
+    "detail": "Fermé tant que vous ne l’ouvrez pas, pour un enfant à la fois. L’enfant peut alors essayer le micro sur la page de la leçon et dans le studio, une fois la page rechargée. Le son reste dans cette page : personne ne l’entend, rien n’est gardé et rien n’est envoyé. Le navigateur demande aussi.",
+    "detailAnswering": "Dire ses réponses demande un autre oui. À chaque fois, le son de la réponse sort de la page, six secondes au plus. L’ordinateur de Learniverse y cherche une des réponses de la question, puis le jette. Rien ne va sur Internet, personne ne l’entend et aucun mot n’est écrit. L’enfant lit ce qui a été compris avant que cela compte. Dans le studio, le même oui lui permet de dire une réplique d’une conversation : une des trois qui sont écrites, dix secondes au plus, de la même façon. Si l’enfant dit autre chose, par exemple ce qui l’inquiète, personne n’est prévenu.",
     "checking": "Vérification…",
     "unknown": "Nous ne pouvons pas dire en ce moment pour qui le micro est ouvert. Rechargez la page.",
     "nothing": "Fermé.",
@@ -42,11 +42,11 @@
     "heard": "Ça marche : le micro t’entend.",
     "stays": "Rien n’est enregistré, et rien ne sort de cette page.",
     "problems": {
-      "takenBack": "Un adulte a fermé le micro. Tu peux faire toute la leçon sans lui.",
+      "takenBack": "Un adulte a fermé le micro. Tu peux tout faire sans lui.",
       "unsure": "Nous ne pouvons pas vérifier en ce moment qu’un adulte a dit oui, alors le micro est fermé. Essaie encore.",
       "refused": "Ton navigateur garde le micro fermé. Demande à un adulte de l’ouvrir dans les réglages du navigateur.",
-      "none": "Aucun micro ne marche sur cet appareil. Tu peux faire toute la leçon sans lui.",
-      "impossible": "Ce navigateur ne peut pas ouvrir de micro ici. Tu peux faire toute la leçon sans lui."
+      "none": "Aucun micro ne marche sur cet appareil. Tu peux tout faire sans lui.",
+      "impossible": "Ce navigateur ne peut pas ouvrir de micro ici. Tu peux tout faire sans lui."
     }
   },
   "say": {

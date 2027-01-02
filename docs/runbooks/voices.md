@@ -65,6 +65,8 @@ On the start page, part "Microphone", an adult touches "Let Leo say their answer
 what was understood, and says yes or no. The container `listener` only knows the answers of the question: "one third", "the first one", "the pizza with four friends", "I don't know". Nothing goes to the
 Internet and nothing is kept ([ADR 0072](../adr/0072-what-a-child-says-becomes-one-of-four-answers.md)). Nobody is warned by what a child says there.
 
+The same yes opens the microphone in [the studio](../design/studio.md), where the child says one of the three lines that are written. Ten seconds at most.
+
 It was made with [Vosk](https://alphacephei.com/vosk/), a free program, and its small models for English and French, under the license [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
 ## The page does not understand what a child says
@@ -72,6 +74,7 @@ It was made with [Vosk](https://alphacephei.com/vosk/), a free program, and its 
 | What the page says | What to try |
 |---|---|
 | "I did not understand an answer" | The language of the page is the one that is understood. The name of a piece, or "the first one", works better than a whole sentence |
+| "I did not recognise one of the three lines" | The same. At least half of a line has to be said, in its order. To touch the line always works |
 | "I heard no sound" | "Try the microphone", at the top: the bar has to move. Then the microphone that the browser uses, in its settings |
 | "This does not work right now" | `docker compose ps listener`, on the computer of Learniverse. Then `docker compose up --detach --wait listener`. It has to say `healthy`, and needs 0.3 GB of memory |
 | "This browser cannot open a microphone here" | The address has to begin with `https://`, or the page is opened on the computer of Learniverse itself |

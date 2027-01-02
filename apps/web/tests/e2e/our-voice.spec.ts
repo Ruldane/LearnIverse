@@ -92,7 +92,8 @@ test(
     await page.getByRole('link', { name: 'Français' }).click()
     await expect(marked).toHaveCount(0)
     await button(page, 'Écouter').click()
-    await expect(marked).toHaveText(/^Deux bandes/)
+    // The first sentence of a language: its voice has to be read from the disk.
+    await expect(marked).toHaveText(/^Deux bandes/, { timeout: 20_000 })
     await button(page, 'Arrêter').click()
     await expect(marked).toHaveCount(0)
   },

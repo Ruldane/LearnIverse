@@ -10,7 +10,7 @@ import {
   useView,
   useWorld,
 } from '../../features/lesson/public'
-import { SayIt, TryMicrophone, useMicrophone } from '../../features/microphone/public'
+import { SayAnswer, TryMicrophone, useMicrophone } from '../../features/microphone/public'
 import { TalkLink } from '../../features/talk/public'
 import { Companion, Tip, useChosenTeacher } from '../../features/teacher/public'
 import { Listen } from '../../features/voice/public'
@@ -64,7 +64,7 @@ export function LearnPage() {
           view={seen.view}
           moved={moved || seen.moved}
           tip={teacher && <Tip teacher={teacher} />}
-          speak={(now) => <SayIt microphone={microphone} {...now} />}
+          speak={(now) => <SayAnswer microphone={microphone} {...now} />}
         />
       </main>
       {world && !calm && <Places world={world} unsure={unsure} choose={choose} />}

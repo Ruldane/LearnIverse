@@ -3,7 +3,7 @@
 from typing import Protocol
 
 from learniverse.kernel.language import Language
-from learniverse.modules.media.domain import Heard
+from learniverse.modules.media.domain import Heard, HeardLine
 
 
 class Speaker(Protocol):
@@ -19,4 +19,8 @@ class Listener(Protocol):
 
     async def hear(self, sound: bytes, language: Language, first: int, second: int) -> Heard:
         """Which of the two pieces was said, each by the number of parts of its whole. Raise `Unavailable`."""
+        ...
+
+    async def hear_line(self, sound: bytes, language: Language, lines: tuple[str, ...]) -> HeardLine:
+        """Which of these three lines was said. Raise `Unavailable`."""
         ...

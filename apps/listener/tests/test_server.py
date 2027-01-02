@@ -5,15 +5,17 @@ import logging
 import subprocess
 import sys
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 
 import pytest
-from listener.server import MOST_BYTES
+from listener.lines import Line
+from listener.server import MOST_BYTES as MOST
 from listener.words import Heard
 from tests.conftest import Client, serving, sound
 
+MOST_BYTES = MOST["/answer"]
 GOOD = "/answer?language=en&first=3&second=6"
 
 
@@ -29,6 +31,12 @@ class Slow:
         self.began.set()
         assert self.go.wait(20)
         return "first"
+
+    def hear_line(self, sound: bytes, lines: Sequence[str]) -> Line:
+        raise AssertionError
+
+    def knows(self, line: str) -> bool:
+        raise AssertionError
 
 
 class Broken(Slow):

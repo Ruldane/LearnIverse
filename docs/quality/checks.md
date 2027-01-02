@@ -70,9 +70,12 @@ it is told to. Less than one minute, after a first build that takes 130 MB from 
 
 ## Listener
 
-`docker compose run --rm --build listener-checks` runs the types and tests of `apps/listener`, offline, with the real models and ten sentences that our own voices said. Less than one minute, after a
-first build that takes 83 MB from huggingface.co. To add a way to say an answer: `words.py`, then a test. To change a model: [ADR 0072](../adr/0072-what-a-child-says-becomes-one-of-four-answers.md),
-then `infra/models.lock.json` and the `Dockerfile` together. No check proves that a real child is understood: nobody was recorded.
+`docker compose run --rm --build listener-checks` runs the types and tests of `apps/listener`, offline, with the real models and thirteen sentences that our own voices
+said. Less than one minute, after a first build that takes 83 MB from huggingface.co. To add a way to say an answer: `words.py`, then a test. To add a conversation to the
+studio: the same place in `en.json` and `fr.json` of `modules/labs/content/`, its name in `SceneId`, then `test_scenes.py` and the journey `studio.spec.ts`, which asks the
+real model if it knows every word of every line. A word that it does not know is refused: say it in another way. To change a model: [ADR
+0072](../adr/0072-what-a-child-says-becomes-one-of-four-answers.md), then `infra/models.lock.json` and the `Dockerfile` together. No check proves that a real child is
+understood: nobody was recorded.
 
 ## Search
 

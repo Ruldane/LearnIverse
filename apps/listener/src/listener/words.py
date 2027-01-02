@@ -89,7 +89,7 @@ def sentences_of(tongue: Tongue) -> list[str]:
     one = tongue.before_part[1]
     over = [f"{one}{tongue.over} {number}" for number in tongue.numbers]
     friends = [f"{number} {tongue.friends}" for number in tongue.numbers]
-    return [*parts, *over, *friends, *tongue.sentences, SOMETHING_ELSE]
+    return [*parts, *over, *friends, *tongue.sentences]
 
 
 def answer_in(words: str, tongue: Tongue, first: int, second: int) -> Heard:

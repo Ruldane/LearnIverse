@@ -1,36 +1,37 @@
 import { useEffect, useRef } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
-import type { Pieces, Understood } from '../api/understand'
-import type { Saying } from '../model/sayIt'
+import type { Listening } from '../api/understand'
+import type { Moment } from '../model/sayIt'
 import { useHold } from '../model/useHold'
 import type { Microphone } from '../model/useMicrophone'
 import { useSaying } from '../model/useSaying'
 import { Drawing, Level } from './Level'
 
-type Answer = Exclude<Understood, 'nothing'>
-
-interface Props {
+export interface Props<Answer extends string> {
   microphone: Microphone
-  pieces: Pieces
-  /** The name of each answer, as it is written next to its piece. */
+  listening: Listening<Answer>
+  /** What is asked, and what is told. */
+  texts: ReturnType<typeof useI18n>['texts']['microphone']['say']
+  /** Each answer, as it is written on the page. */
   names: Record<Answer, string>
-  /** An answer is on its way to the lesson. */
+  /** An answer is on its way. */
   sending: boolean
   answer: (said: Answer) => void
 }
 
-/** To say an answer in the place of touching it. What was understood is read and confirmed before it counts. */
-export function SayIt({ microphone, pieces, names, sending, answer }: Props) {
-  const { microphone: words, talk } = useI18n().texts
-  const texts = words.say
-  const { may, open, saying, level, begin, done, refuse } = useSaying(microphone, pieces)
+/** To say something in the place of touching it. What was understood is read and confirmed before it counts. */
+export function SayIt<Answer extends string>(props: Props<Answer>) {
+  const { microphone, listening, texts, names, sending, answer } = props
+  const { talk } = useI18n().texts
+  const { may, open, moment, understood, level, begin, done, refuse } = useSaying(
+    microphone,
+    listening,
+  )
   const { onPointerDown, released, onClick } = useHold(open, begin, done)
   const button = useRef<HTMLButtonElement>(null)
-  const hearing = saying === 'hearing'
-  const understood =
-    saying === 'first' || saying === 'second' || saying === 'unsure' ? saying : null
-  if (!may && saying !== 'takenBack') return null
+  const hearing = moment === 'hearing'
+  if (!may && moment !== 'takenBack') return null
   return (
     <section className="say-it" aria-label={texts.title}>
       {may && (
@@ -56,7 +57,7 @@ export function SayIt({ microphone, pieces, names, sending, answer }: Props) {
           <Level level={hearing ? level : 0} />
         </div>
       )}
-      <Told saying={saying} />
+      <Told moment={moment} texts={texts} />
       {understood && (
         <div className="understood">
           <p className="statement" role="status">
@@ -82,34 +83,32 @@ export function SayIt({ microphone, pieces, names, sending, answer }: Props) {
 }
 
 /** What happens, or why nothing did. */
-function Told({ saying }: { saying: Saying | 'again' | undefined }) {
-  const { say: texts, child } = useI18n().texts.microphone
+function Told(props: { moment: Moment | 'again' | undefined; texts: Props<string>['texts'] }) {
+  const { moment, texts } = props
+  const { child } = useI18n().texts.microphone
   const why = useRef<HTMLParagraphElement>(null)
   useEffect(() => {
     // The button that had the keyboard went away.
-    if (saying === 'takenBack' && document.activeElement === document.body) why.current?.focus()
-  }, [saying])
-  switch (saying) {
+    if (moment === 'takenBack' && document.activeElement === document.body) why.current?.focus()
+  }, [moment])
+  switch (moment) {
     case undefined:
     case 'closed':
-    case 'first':
-    case 'second':
-    case 'unsure':
       return null
     case 'asking':
       return <p role="status">{child.asking}</p>
     case 'hearing':
     case 'understanding':
     case 'again':
-      return <p role="status">{texts[saying]}</p>
+      return <p role="status">{texts[moment]}</p>
     case 'nothing':
     case 'silent':
     case 'trouble':
-      return <p role="alert">{texts[saying]}</p>
+      return <p role="alert">{texts[moment]}</p>
     default:
       return (
         <p role="alert" ref={why} tabIndex={-1}>
-          {child.problems[saying]}
+          {child.problems[moment]}
         </p>
       )
   }

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "library",
+    "title": "Demander un livre",
+    "plays": "La marionnette joue la personne de la bibliothèque.",
+    "goal": "Tu cherches un livre sur les volcans.",
+    "turns": [
+      {
+        "says": "Bonjour. Qu’est-ce que je peux faire pour toi ?",
+        "lines": [
+          {
+            "text": "Bonjour, je cherche un livre sur les volcans.",
+            "note": "Tu dis bonjour, puis ce que tu cherches. L’autre personne sait par où commencer.",
+            "reply": "Les volcans ! Nous en avons quelques-uns."
+          },
+          {
+            "text": "Où est le rayon des volcans ?",
+            "note": "Une question courte. L’autre personne comprend tout de suite ce que tu veux.",
+            "reply": "Le rayon des volcans ? Il est près de la fenêtre."
+          },
+          {
+            "text": "J’ai besoin d’aide, s’il vous plaît.",
+            "note": "Tu demandes d’abord de l’aide. L’autre personne doit encore demander pour quoi.",
+            "reply": "Bien sûr. C’est sur les volcans, comme le reste de ta classe ?"
+          }
+        ]
+      },
+      {
+        "says": "Tu en veux un avec beaucoup d’images, ou un avec beaucoup de texte ?",
+        "lines": [
+          {
+            "text": "Celui avec beaucoup d’images, s’il vous plaît.",
+            "note": "Tu choisis, et tu le dis. Il n’y a rien à deviner.",
+            "reply": "Alors prends ce grand livre. Les images remplissent les pages."
+          },
+          {
+            "text": "Je ne sais pas. Vous pouvez me montrer les deux ?",
+            "note": "Tu peux dire que tu ne sais pas. Tu demandes quelque chose qui t’aide à choisir.",
+            "reply": "Regarde-les côte à côte. Rien ne presse."
+          },
+          {
+            "text": "Lequel est le plus facile à lire ?",
+            "note": "Tu demandes avant de choisir. L’autre personne sait ce qui compte pour toi.",
+            "reply": "Celui-ci. Les phrases sont courtes."
+          }
+        ]
+      },
+      {
+        "says": "Tu peux l’emporter chez toi. As-tu une question ?",
+        "lines": [
+          {
+            "text": "Quand est-ce que je dois le rapporter ?",
+            "note": "Tu demandes ce que tu dois savoir avant de partir.",
+            "reply": "Dans trois semaines. Le jour est écrit à l’intérieur."
+          },
+          {
+            "text": "Je peux le garder plus longtemps si je n’ai pas fini ?",
+            "note": "Tu penses à ce qui peut arriver, et tu demandes avant.",
+            "reply": "Oui. Viens me le dire, et tu as deux semaines de plus."
+          },
+          {
+            "text": "Non merci. Au revoir !",
+            "note": "Tu as tout ce qu’il te faut. La conversation est finie.",
+            "reply": "Au revoir. Amuse-toi bien avec tes volcans !"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "class",
+    "title": "Dire que tu n’as pas compris",
+    "plays": "La marionnette joue une personne qui enseigne.",
+    "goal": "On vient d’expliquer un exercice, et tu ne sais pas quoi faire.",
+    "turns": [
+      {
+        "says": "Tout le monde a commencé ? Dites-moi si quelque chose n’est pas clair.",
+        "lines": [
+          {
+            "text": "Je n’ai pas compris ce qu’il faut faire.",
+            "note": "Tu le dis simplement. Maintenant, on peut te l’expliquer encore.",
+            "reply": "Merci de me le dire. Il faut trier ces cartes."
+          },
+          {
+            "text": "Vous pouvez répéter la deuxième étape, s’il vous plaît ?",
+            "note": "Tu dis quelle partie n’est pas claire. La réponse peut être plus courte.",
+            "reply": "Bien sûr. À la deuxième étape, tu tries ces cartes."
+          },
+          {
+            "text": "J’ai relu deux fois, et ce n’est toujours pas clair.",
+            "note": "Tu dis ce que tu as déjà essayé. On peut chercher une autre façon d’expliquer.",
+            "reply": "Alors je vais le dire avec d’autres mots. Tu tries ces cartes."
+          }
+        ]
+      },
+      {
+        "says": "Les cartes qui vont ensemble font un tas. C’est mieux maintenant ?",
+        "lines": [
+          {
+            "text": "Oui. Donc je mets les mêmes couleurs ensemble ?",
+            "note": "Tu le redis avec tes mots. On voit ce que tu as compris.",
+            "reply": "Les couleurs, ou les formes. Tu choisis, et tu me dis pourquoi."
+          },
+          {
+            "text": "Pas encore. Vous pouvez me montrer avec une carte ?",
+            "note": "Tu demandes un exemple. Un exemple en dit parfois plus qu’une longue phrase.",
+            "reply": "Regarde. Ce carré rouge va ici, avec l’autre carte rouge."
+          },
+          {
+            "text": "Un peu. Je voudrais essayer d’abord.",
+            "note": "Tout n’est pas clair, et tu essaies. Tu pourras demander plus tard.",
+            "reply": "Vas-y, essaie. Je reviens te voir."
+          }
+        ]
+      },
+      {
+        "says": "Est-ce qu’autre chose peut t’aider ?",
+        "lines": [
+          {
+            "text": "Je peux travailler avec quelqu’un ?",
+            "note": "Tu dis comment tu voudrais travailler. La réponse peut être oui ou non.",
+            "reply": "Oui, avec la personne à côté de toi. Parlez doucement."
+          },
+          {
+            "text": "Je peux avoir un peu plus de temps ?",
+            "note": "Tu demandes avant la fin. On peut encore s’organiser.",
+            "reply": "Oui. Prends cinq minutes de plus."
+          },
+          {
+            "text": "Non, maintenant je peux le faire. Merci.",
+            "note": "Tu dis que tu peux continuer sans aide. Tu pourras encore demander.",
+            "reply": "Bien. Lève la main si tu as besoin de moi."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "game",
+    "title": "Demander à jouer",
+    "plays": "La marionnette joue un enfant avec un ballon.",
+    "goal": "Des enfants jouent au ballon. Tu voudrais jouer avec eux.",
+    "turns": [
+      {
+        "says": "Attends, on est au milieu d’une partie !",
+        "lines": [
+          {
+            "text": "Est-ce que je peux jouer avec vous ?",
+            "note": "Tu poses la question. La réponse peut être oui ou non.",
+            "reply": "Peut-être. On est trois contre trois."
+          },
+          {
+            "text": "Vous jouez à quoi ?",
+            "note": "Tu demandes d’abord quel est leur jeu. Cela montre qu’il t’intéresse.",
+            "reply": "À un jeu de ballon. On est trois contre trois."
+          },
+          {
+            "text": "Quand vous aurez fini, je voudrais venir.",
+            "note": "Tu dis ce que tu voudrais, et tu les laisses finir.",
+            "reply": "D’accord. On est trois contre trois, et c’est presque fini."
+          }
+        ]
+      },
+      {
+        "says": "Avec toi, une équipe serait à quatre. On fait comment ?",
+        "lines": [
+          {
+            "text": "Je peux d’abord compter les points.",
+            "note": "Tu proposes quelque chose que tu peux faire tout de suite.",
+            "reply": "Bonne idée ! On oublie toujours les points."
+          },
+          {
+            "text": "On peut jouer chacun son tour.",
+            "note": "Tu proposes une règle qui est la même pour tout le monde.",
+            "reply": "Ça marche. On change toutes les cinq minutes."
+          },
+          {
+            "text": "Je peux trouver une autre personne.",
+            "note": "Avec deux de plus, les équipes ont la même taille.",
+            "reply": "Oui ! Alors on est quatre contre quatre."
+          }
+        ]
+      },
+      {
+        "says": "Tu connais les règles ?",
+        "lines": [
+          {
+            "text": "Non. Tu peux me les expliquer ?",
+            "note": "Tu dis que tu ne sais pas. C’est plus rapide que de deviner.",
+            "reply": "C’est facile. Il ne faut pas toucher le ballon avec les mains."
+          },
+          {
+            "text": "Je crois. Vous avez une règle spéciale ?",
+            "note": "Chaque groupe peut avoir ses règles. Tu demandes avant de commencer.",
+            "reply": "Oui, une. Il ne faut pas toucher le ballon avec les mains."
+          },
+          {
+            "text": "Oui, je les connais. Je me mets où ?",
+            "note": "Tu connais les règles, et tu demandes ta place.",
+            "reply": "Là-bas, près de l’arbre. On y va !"
+          }
+        ]
+      }
+    ]
+  }
+]

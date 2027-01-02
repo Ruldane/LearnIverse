@@ -34,6 +34,7 @@ from learniverse.modules.ingest.adapters.searches import PostgresSearchDesk
 from learniverse.modules.ingest.adapters.shelf import PostgresShelf
 from learniverse.modules.ingest.adapters.written_words import WrittenWords
 from learniverse.modules.ingest.public import Engine, WebSearch
+from learniverse.modules.labs.adapters.written import WrittenScenes
 from learniverse.modules.learners.adapters.briefs import PostgresBriefs
 from learniverse.modules.learners.adapters.chosen_worlds import PostgresChosenWorlds
 from learniverse.modules.learners.adapters.followed_programs import PostgresFollowedPrograms
@@ -96,6 +97,7 @@ from learniverse.transports.http import (
     sources,
     speech,
     spoken_answers,
+    studio,
     worksheets,
     workspaces,
 )
@@ -118,7 +120,10 @@ def create_app(is_ready: health.Probe) -> FastAPI:
 
 def _voices(sign_in: SignIn, microphones: PostgresMicrophones, voices: Voices) -> APIRouter:
     router = speech.create_router(sign_in, voices.speaker)
-    router.include_router(spoken_answers.create_router(sign_in, SpokenAnswers(microphones, voices.listener)))
+    scenes = WrittenScenes()
+    answers = SpokenAnswers(microphones, voices.listener)
+    router.include_router(spoken_answers.create_router(sign_in, answers, scenes))
+    router.include_router(studio.create_router(sign_in, scenes))
     return router
 
 

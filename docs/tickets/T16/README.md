@@ -10,7 +10,7 @@ No voice and no text goes to a service outside of the computer.
 | [T16-c](T16-c.md) | On a device without a voice for its language, the lesson is heard all the same: a container of ours speaks |
 | [T16-d](T16-d.md) | An adult allows the microphone for one child. It is off at first, and taking it back stops it at once, even in the middle of a lesson |
 | [T16-e](T16-e.md) | A child holds a button and says their answer. They see what was understood and confirm it themselves. The sound is thrown away |
-| T16-f | The studio, third direction of the blueprint: a child rehearses a conversation, with the microphone or without it |
+| [T16-f](T16-f.md) | The studio, third direction of the blueprint: a child rehearses a conversation, with the microphone or without it |
 
 Source: blueprint [s15](../../../references/blueprint/v1/s15.md) and [s16](../../../references/blueprint/v1/s16.md).
 

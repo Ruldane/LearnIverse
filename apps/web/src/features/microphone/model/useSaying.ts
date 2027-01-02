@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { useI18n } from '../../../shared/i18n/I18n'
-import type { Pieces } from '../api/understand'
+import type { Listening } from '../api/understand'
 import { sayIt, type Saying } from './sayIt'
 import type { Microphone } from './useMicrophone'
 
-const OPEN: readonly Saying[] = ['asking', 'hearing']
+const isOpen = (saying: unknown) => saying === 'asking' || saying === 'hearing'
 
-/** One answer that is said, for the question of the page. Another question starts from nothing. */
-export function useSaying({ allows, take, closed }: Microphone, { first, second }: Pieces) {
-  const { locale } = useI18n()
-  const [saying, setSaying] = useState<Saying | 'again'>()
+/** One thing that is said, for the question of the page. `listening` changes with the question. */
+export function useSaying<Answer extends string>(
+  { allows, take, closed }: Microphone,
+  listening: Listening<Answer>,
+) {
+  const [saying, setSaying] = useState<Saying<Answer> | 'again'>()
   const [level, setLevel] = useState(0)
   const going = useRef<ReturnType<typeof sayIt>>(undefined)
 
@@ -19,11 +20,10 @@ export function useSaying({ allows, take, closed }: Microphone, { first, second 
       take(() => {
         going.current?.leave()
         const now = sayIt(
-          { first, second },
-          locale,
+          listening,
           (said) => {
             setSaying(said)
-            if (!OPEN.includes(said)) closed(said === 'takenBack')
+            if (!isOpen(said)) closed(said === 'takenBack')
           },
           setLevel,
         )
@@ -34,11 +34,20 @@ export function useSaying({ allows, take, closed }: Microphone, { first, second 
           setSaying((before) => (before === 'understanding' ? undefined : before))
         }
       }),
-    [take, closed, first, second, locale],
+    [take, closed, listening],
   )
   const done = useCallback(() => going.current?.done(), [])
   const refuse = useCallback(() => setSaying('again'), [])
   useEffect(() => () => going.current?.leave(), [])
-  const open = !!saying && saying !== 'again' && OPEN.includes(saying)
-  return { may: allows === 'answering', open, saying, level, begin, done, refuse }
+  return {
+    may: allows === 'answering',
+    open: isOpen(saying),
+    /** What happens, until something was understood. */
+    moment: typeof saying === 'object' ? undefined : saying,
+    understood: typeof saying === 'object' ? saying.heard : undefined,
+    level,
+    begin,
+    done,
+    refuse,
+  }
 }
