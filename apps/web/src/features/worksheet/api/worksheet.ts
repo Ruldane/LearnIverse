@@ -1,5 +1,6 @@
 import { ask, has } from '../../../shared/api/ask'
 import type { Locale } from '../../../shared/i18n/locale'
+import { WORLDS, type World } from '../../../shared/world'
 
 export interface Pair {
   first: number
@@ -11,7 +12,11 @@ export interface Exercise extends Pair {
   statement: string
 }
 
+/** `chosen`: the sheet of the place where the child of the session works. */
+export type Asked = World | 'chosen'
+
 export interface Worksheet {
+  world: World
   version: number
   title: string
   goal: string
@@ -34,9 +39,11 @@ export const KEY = `${SHEET}/answers`
 const once = (signal: AbortSignal) => ({ signal, cache: 'no-store' }) as const
 
 /** Null when there is no exact answer of the API: half a worksheet is never printed. */
-export async function readWorksheet(locale: Locale, signal: AbortSignal) {
-  const body = await ask(`${SHEET}?locale=${locale}`, once(signal))
-  return isWorksheet(body) ? body : null
+export async function readWorksheet(asked: Asked, locale: Locale, signal: AbortSignal) {
+  const body = await ask(`${SHEET}?locale=${locale}&world=${asked}`, once(signal))
+  if (!isWorksheet(body)) return null
+  // The previous server has one sheet only, and does not say which one.
+  return { ...body, world: body.world ?? 'mat' } satisfies Worksheet
 }
 
 /** Another request with another right: a child never receives it. */
@@ -56,7 +63,8 @@ const isPair = (said: unknown): said is Pair =>
 
 const filled = (said: unknown): said is unknown[] => Array.isArray(said) && said.length > 0
 
-const isWorksheet = (said: unknown): said is Worksheet =>
+const isWorksheet = (said: unknown): said is Omit<Worksheet, 'world'> & { world?: World } =>
+  (!has(said, 'world') || WORLDS.some((world) => world === said.world)) &&
   written(said, 'title', 'goal', 'idea', 'activity') &&
   has(said, 'version') &&
   Number.isInteger(said.version) &&

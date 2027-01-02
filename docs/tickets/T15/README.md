@@ -8,7 +8,7 @@ progress differ. Each place works with the keyboard alone, without any sound, an
 | [T15-a](T15-a.md) | At the harbour, a child takes a piece and puts it on a boat, and the boat shows what was found. Nothing else of the lesson changes |
 | [T15-b](T15-b.md) | The child chooses where they work, and finds it again on another day and on another device |
 | [T15-c](T15-c.md) | In the workshop of proofs, a child builds a sentence with the two pieces that prove it, along a trail of clues |
-| T15-d | Each place has its own worksheet, that can be told apart when it is printed in gray |
+| [T15-d](T15-d.md) | Each place has its own worksheet, that can be told apart when it is printed in gray |
 | T15-e | In every place: larger letters, one thing at a time, and a way to say that something looks wrong |
 
 The blueprint names six experiences and three directions ([s15](../../../references/blueprint/v1/s15.md)). The harbour and the workshop of proofs are two of these directions. The third one, a

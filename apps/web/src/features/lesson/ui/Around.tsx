@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import type { World } from '../model/world'
+import type { World } from '../../../shared/world'
 import { OnBoard } from './OnBoard'
 import { Trail } from './Trail'
 

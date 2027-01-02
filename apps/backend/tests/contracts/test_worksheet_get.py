@@ -37,7 +37,7 @@ def test_gives_what_is_printed_and_the_address_of_the_page(language: Language) -
         {"number": number, "first": one.first, "second": one.second, "statement": one.statement}
         for number, one in enumerate(sheet.exercises, 1)
     ]
-    assert given["page"] == f"{PUBLIC}/print?lang={language}"
+    assert given["page"] == f"{PUBLIC}/print?lang={language}&world=mat"
 
 
 @pytest.mark.parametrize("language", ["en", "fr"])

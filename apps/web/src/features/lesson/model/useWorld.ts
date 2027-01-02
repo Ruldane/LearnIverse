@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { chooseWorld, readWorld } from '../api/world'
-import type { World } from './world'
+import type { World } from '../../../shared/world'
 
 const TIMEOUT_MS = 5_000
 const soon = () => AbortSignal.timeout(TIMEOUT_MS)

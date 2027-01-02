@@ -266,6 +266,7 @@
   },
   "worksheet": {
     "paper": "Papier",
+    "sheets": "Une feuille pour chaque lieu",
     "print": "Imprimer",
     "pdf": {
       "download": "Télécharger le PDF",

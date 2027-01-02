@@ -36,6 +36,8 @@ The worksheet that the child does on paper. Contract: `contracts/actions/workshe
 | Effect, cost, consent | Reads only, costs nothing, sends nothing outside |
 
 No solution, and no way to the answer key: [ADR 0026](../../adr/0026-a-file-is-kept-for-its-document.md).
+The words and the address are those of the sheet of the mat, even for a child who works elsewhere: the assistant does not know
+where they work, and the page has a link to the sheet of each place. See [ADR 0065](../../adr/0065-a-place-has-its-own-page-on-paper.md).
 Refusals: the same four as [`profile_get`](profile.md), with `lesson:read` for `missing_scope`.
 
 ## `lesson_start`, `lesson_get`, `hint_request`, `attempt_submit` and `explanation_submit`, version 1

@@ -113,12 +113,13 @@
   padding-inline-start: 2rem;
 }
 
-/* Two lines to write on. */
+/* Three lines to write on. The one in the middle is a background, that a printer leaves out unless it is told. */
 .lines {
   height: 4rem;
   border-block: 1px solid var(--ink-soft);
   margin-top: 1.5rem;
   background: linear-gradient(var(--ink-soft), var(--ink-soft)) center / 100% 1px no-repeat;
+  print-color-adjust: exact;
 }
 
 .bench .printed footer {

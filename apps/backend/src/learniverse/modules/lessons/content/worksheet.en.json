@@ -3,9 +3,25 @@
   "goal": "After this sheet, I can say which of two fractions such as 1/3 and 1/4 is bigger, and show why.",
   "idea": "Take two strips of the same length. Cut each one into equal parts. The more parts you make, the smaller each part is.",
   "example": "{first} parts are fewer than {second} parts, so each part is longer. 1/{first} is bigger than 1/{second}.",
-  "colour": "Colour one part of each strip. Then circle the bigger fraction.",
-  "cut": "With a pencil, cut the first strip into {first} equal parts and the second one into {second} equal parts. Colour one part of each strip. Then circle the bigger fraction.",
-  "think": "No drawing this time. Think of two strips of the same length. Circle the bigger fraction, then write how you know.",
-  "share": "Two pizzas have the same size. {first} friends share the first one equally. {second} friends share the second one equally. Circle the fraction that gives the bigger share, then write how you know.",
+  "ways": {
+    "mat": {
+      "colour": "Colour one part of each strip. Then circle the bigger fraction.",
+      "cut": "With a pencil, cut the first strip into {first} equal parts and the second one into {second} equal parts. Colour one part of each strip. Then circle the bigger fraction.",
+      "think": "No drawing this time. Think of two strips of the same length. Circle the bigger fraction, then write how you know.",
+      "share": "Two pizzas have the same size. {first} friends share the first one equally. {second} friends share the second one equally. Circle the fraction that gives the bigger share, then write how you know."
+    },
+    "harbour": {
+      "colour": "Colour one part of each strip. Then write the bigger fraction on the parcel with the same number.",
+      "cut": "With a pencil, cut the first strip into {first} equal parts and the second one into {second} equal parts. Colour one part of each strip. Then write the bigger fraction on the parcel with the same number.",
+      "think": "No drawing this time. Think of two strips of the same length. Write the bigger fraction on the parcel with the same number, then write here how you know.",
+      "share": "Two pizzas have the same size. {first} friends share the first one equally. {second} friends share the second one equally. Write the fraction that gives the bigger share on the parcel with the same number, then write here how you know."
+    },
+    "workshop": {
+      "colour": "Colour one part of each strip. Then finish the sentence with the two fractions.",
+      "cut": "With a pencil, cut the first strip into {first} equal parts and the second one into {second} equal parts. Colour one part of each strip. Then finish the sentence with the two fractions.",
+      "think": "No drawing this time. Think of two strips of the same length. Finish the sentence with the two fractions, then write your proof.",
+      "share": "Two pizzas have the same size. {first} friends share the first one equally. {second} friends share the second one equally. Finish the sentence with the two fractions, then write your proof."
+    }
+  },
   "activity": "Take a strip of paper. Fold it in two equal parts, then in two again. Open it and colour one part. Which fraction of the strip is it? Write it on that part."
 }

@@ -17,6 +17,7 @@ from learniverse.modules.learners.domain import (
     Subject,
     World,
     clean_alias,
+    known_world,
 )
 from learniverse.modules.learners.ports import Briefs, ChosenWorlds, FollowedPrograms, Profiles, StartingPaces
 
@@ -42,4 +43,5 @@ __all__ = [
     "Subject",
     "World",
     "clean_alias",
+    "known_world",
 ]

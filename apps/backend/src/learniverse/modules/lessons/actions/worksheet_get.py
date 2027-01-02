@@ -48,7 +48,8 @@ def worksheet_get(worksheets: Worksheets, printed_at: str) -> Action[WorksheetGe
                 PaperQuestion(number=number, first=one.first, second=one.second, statement=one.statement)
                 for number, one in enumerate(sheet.exercises, 1)
             ),
-            page=f"{printed_at}?lang={asked.locale}",
+            # Without a place, a child would see the sheet of theirs, in other words than these.
+            page=f"{printed_at}?lang={asked.locale}&world={sheet.world}",
         )
 
     return Action(

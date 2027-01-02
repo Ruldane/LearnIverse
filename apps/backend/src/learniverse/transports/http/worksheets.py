@@ -9,21 +9,27 @@ from learniverse.kernel.access import Actor
 from learniverse.kernel.language import Language
 from learniverse.modules.exports.public import Exports, Page, Paper
 from learniverse.modules.identity.public import SignIn
-from learniverse.modules.lessons.public import AnswerKey, Worksheet, Worksheets
+from learniverse.modules.learners.public import ChosenWorlds
+from learniverse.modules.lessons.public import AnswerKey, AskedWorld, Worksheet, Worksheets, sheet_for
 from learniverse.transports.http.access import adult, anybody
 from learniverse.transports.http.errors import NO_STORE
 
 type Name = Literal["unit_fractions"]
 
 
-def create_router(sign_in: SignIn, worksheets: Worksheets, exports: Exports) -> APIRouter:
+def create_router(
+    sign_in: SignIn, worksheets: Worksheets, chosen: ChosenWorlds, exports: Exports
+) -> APIRouter:
     router = APIRouter(prefix="/worksheets", tags=["lessons"])
 
     @router.get("/{name}")
     async def to_print(
-        name: Name, locale: Language, _: Annotated[Actor, Depends(anybody(sign_in))]
+        name: Name,
+        locale: Language,
+        actor: Annotated[Actor, Depends(anybody(sign_in))],
+        world: AskedWorld = "mat",
     ) -> Worksheet:
-        return worksheets.worksheet(locale)
+        return worksheets.worksheet(locale, await sheet_for(chosen, actor, world))
 
     @router.get("/{name}/answers")
     async def answer_key(
@@ -33,9 +39,14 @@ def create_router(sign_in: SignIn, worksheets: Worksheets, exports: Exports) -> 
 
     @router.get("/{name}/pdf")
     async def worksheet_file(
-        name: Name, locale: Language, paper: Paper, actor: Annotated[Actor, Depends(anybody(sign_in))]
+        name: Name,
+        locale: Language,
+        paper: Paper,
+        actor: Annotated[Actor, Depends(anybody(sign_in))],
+        world: AskedWorld = "mat",
     ) -> Response:
-        return await _file(exports, actor, "worksheet", locale, paper, worksheets.worksheet(locale))
+        sheet = worksheets.worksheet(locale, await sheet_for(chosen, actor, world))
+        return await _file(exports, actor, "worksheet", locale, paper, sheet)
 
     @router.get("/{name}/answers/pdf")
     async def answer_key_file(
@@ -55,6 +66,9 @@ async def _file(
     document: Worksheet | AnswerKey,
 ) -> Response:
     made = await exports.pdf(actor, page, language, paper, asdict(document))
-    name = f"learniverse-{page}-{document.version}-{language}-{paper}.pdf"
+    drawn = (
+        f"{page}-{document.world}" if isinstance(document, Worksheet) and document.world != "mat" else page
+    )
+    name = f"learniverse-{drawn}-{document.version}-{language}-{paper}.pdf"
     headers = {**NO_STORE, "Content-Disposition": f'attachment; filename="{name}"'}
     return Response(made, media_type="application/pdf", headers=headers)

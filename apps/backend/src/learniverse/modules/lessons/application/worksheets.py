@@ -2,10 +2,12 @@
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Literal
 
+from learniverse.kernel.access import Actor
 from learniverse.kernel.language import Language
 from learniverse.modules.labs.public import longer_part
-from learniverse.modules.learners.public import Pace
+from learniverse.modules.learners.public import ChosenWorlds, Pace, World, known_world
 from learniverse.modules.lessons.domain import UNIT_FRACTIONS_ON_PAPER, ActivityName, How, PaperExercise
 from learniverse.modules.lessons.ports import KeyTexts, WorksheetTexts
 
@@ -42,8 +44,9 @@ class PrintedExercise:
 
 @dataclass(frozen=True)
 class Worksheet:
-    """For anybody who learns. Its exercises are not solved."""
+    """For anybody who learns. Its exercises are not solved. `world` says how it is drawn."""
 
+    world: World
     version: int
     title: str
     goal: str
@@ -72,20 +75,26 @@ class AnswerKey:
     together: str
 
 
+type AskedWorld = World | Literal["chosen"]
+
+
+async def sheet_for(chosen: ChosenWorlds, actor: Actor, asked: AskedWorld) -> World:
+    """`chosen` is the place of the child of the session. An adult gets the mat, and learns nothing."""
+    if asked != "chosen":
+        return asked
+    return (actor.is_learner and known_world(await chosen.of(actor))) or "mat"
+
+
 class Worksheets:
     def __init__(self, texts: WorksheetTexts) -> None:
         self._texts = texts
 
-    def worksheet(self, language: Language) -> Worksheet:
+    def worksheet(self, language: Language, world: World = "mat") -> Worksheet:
         lesson, words = UNIT_FRACTIONS_ON_PAPER, self._texts.of_sheet(language)
-        ways: dict[How, str] = {
-            "colour": words.colour,
-            "cut": words.cut,
-            "think": words.think,
-            "share": words.share,
-        }
+        ways = words.ways[world]
         first, second = lesson.example
         return Worksheet(
+            world=world,
             version=lesson.version,
             title=words.title,
             goal=words.goal,

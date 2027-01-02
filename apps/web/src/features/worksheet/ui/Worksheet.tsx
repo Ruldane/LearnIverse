@@ -1,80 +1,63 @@
-import { Strip } from '../../../design/bench/Strip'
+import { useCallback } from 'react'
+
 import { Sheet } from '../../../design/paper/Sheet'
 import type { Paper } from '../../../design/paper/paper'
 import { useI18n } from '../../../shared/i18n/I18n'
-import { readWorksheet, SHEET, type Exercise, type Pair } from '../api/worksheet'
+import type { Locale } from '../../../shared/i18n/locale'
+import { WORLDS, type World } from '../../../shared/world'
+import { readWorksheet, SHEET, type Asked } from '../api/worksheet'
 import { useDocument } from '../model/useDocument'
+import { HarbourSheet } from './HarbourSheet'
+import { MatSheet } from './MatSheet'
 import { ToPaper } from './ToPaper'
 import { Waiting } from './Waiting'
+import { WorkshopSheet } from './WorkshopSheet'
+
+const SHEETS = { mat: MatSheet, harbour: HarbourSheet, workshop: WorkshopSheet }
 
 /** What a child receives: nothing on it, and nothing behind it, says which answer is right. */
-export function Worksheet({ paper }: { paper: Paper }) {
+export function Worksheet({ paper, asked }: { paper: Paper; asked: Asked }) {
   const { worksheet: texts } = useI18n().texts
-  const sheet = useDocument(readWorksheet)
+  const read = useCallback(
+    (locale: Locale, signal: AbortSignal) => readWorksheet(asked, locale, signal),
+    [asked],
+  )
+  const sheet = useDocument(read)
   if (!sheet) return <Waiting problem={sheet === null && texts.unknown} />
-  const { example } = sheet
+  const { world } = sheet
+  const Drawn = SHEETS[world]
   return (
     <Sheet
       paper={paper}
+      wide={world === 'harbour'}
       title={sheet.title}
-      tools={<ToPaper address={SHEET} paper={paper} />}
+      tools={
+        <>
+          <ToPaper address={SHEET} paper={paper} also={`&world=${world}`} />
+          <Sheets paper={paper} shown={world} />
+        </>
+      }
       foot={texts.foot.replace('{version}', String(sheet.version))}
     >
-      <p className="by-hand">
-        <span>{texts.name}</span>
-        <span>{texts.date}</span>
-      </p>
-      <p>{sheet.goal}</p>
-      <section className="solved">
-        <h2>{texts.idea}</h2>
-        <p>{sheet.idea}</p>
-        <Strips pair={example} drawn="solved" />
-        <p>{example.statement}</p>
-      </section>
-      <h2>{texts.exercises}</h2>
-      <ol aria-label={texts.exercises}>
-        {sheet.exercises.map((exercise, place) => (
-          <li key={place}>
-            <OnPaper exercise={exercise} />
-          </li>
-        ))}
-      </ol>
-      <section>
-        <h2>{texts.activity}</h2>
-        <p>{sheet.activity}</p>
-      </section>
+      <Drawn sheet={sheet} />
     </Sheet>
   )
 }
 
-function OnPaper({ exercise }: { exercise: Exercise }) {
-  const { how, statement } = exercise
+/** Plain links. Another sheet changes nothing to where the child works. */
+function Sheets({ paper, shown }: { paper: Paper; shown: World }) {
+  const { locale, texts } = useI18n()
   return (
-    <>
-      <p>{statement}</p>
-      {how === 'colour' || how === 'cut' ? (
-        <Strips pair={exercise} drawn={how === 'colour' ? 'cut' : 'whole'} />
-      ) : (
-        <>
-          <p className="to-circle">
-            <Fraction parts={exercise.first} />
-            <Fraction parts={exercise.second} />
-          </p>
-          <div className="lines" aria-hidden="true" />
-        </>
-      )}
-    </>
+    <nav className="papers" aria-label={texts.worksheet.sheets}>
+      {WORLDS.map((world) => (
+        <a
+          key={world}
+          href={`?lang=${locale}&paper=${paper}&world=${world}`}
+          aria-current={world === shown ? 'true' : undefined}
+        >
+          {texts.places.worlds[world]}
+        </a>
+      ))}
+    </nav>
   )
 }
-
-/** One under the other, from the same edge: the eye compares lengths only that way. */
-function Strips({ pair, drawn }: { pair: Pair; drawn: 'solved' | 'cut' | 'whole' }) {
-  return [pair.first, pair.second].map((parts) => (
-    <div className="labelled" key={parts}>
-      <Fraction parts={parts} />
-      {drawn === 'whole' ? <Strip /> : <Strip parts={parts} blank={drawn === 'cut'} />}
-    </div>
-  ))
-}
-
-const Fraction = ({ parts }: { parts: number }) => <strong className="fraction">1/{parts}</strong>

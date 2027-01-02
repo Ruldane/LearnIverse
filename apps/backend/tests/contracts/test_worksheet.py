@@ -2,18 +2,26 @@
 
 import json
 import re
-from dataclasses import asdict
-from itertools import pairwise
+from dataclasses import asdict, replace
+from itertools import pairwise, product
 from typing import get_args
 
 import pytest
 
 from learniverse.kernel.language import Language
 from learniverse.modules.labs.public import longer_part
+from learniverse.modules.learners.public import World
 from learniverse.modules.lessons.adapters.worksheets import WrittenWorksheets
 from learniverse.modules.lessons.public import UNIT_FRACTIONS, Worksheets
 
 LANGUAGES = get_args(Language)
+WORLDS: tuple[World, ...] = get_args(World.__value__)
+# With a pencil: a circle, a parcel, a sentence.
+GESTURES = {
+    "en": ("ircle the", "on the parcel with the same number", "inish the sentence"),
+    "fr": ("ntoure la", "sur le colis qui a le même numéro", "ermine la phrase"),
+}
+SHEET = {"world", "version", "title", "goal", "idea", "example", "exercises", "activity"}
 
 
 @pytest.fixture
@@ -21,10 +29,13 @@ def worksheets() -> Worksheets:
     return Worksheets(WrittenWorksheets())
 
 
+@pytest.mark.parametrize("world", WORLDS)
 @pytest.mark.parametrize("language", LANGUAGES)
-def test_the_worksheet_never_holds_a_solution(worksheets: Worksheets, language: Language) -> None:
-    sheet, key = worksheets.worksheet(language), worksheets.answers(language)
-    assert set(asdict(sheet)) == {"version", "title", "goal", "idea", "example", "exercises", "activity"}
+def test_the_worksheet_never_holds_a_solution(
+    worksheets: Worksheets, language: Language, world: World
+) -> None:
+    sheet, key = worksheets.worksheet(language, world), worksheets.answers(language)
+    assert set(asdict(sheet)) == SHEET
     assert all(set(asdict(one)) == {"how", "first", "second", "statement"} for one in sheet.exercises)
     printed = json.dumps(asdict(sheet), ensure_ascii=False)
     for solution in [*(one.because for one in key.answers), key.activity, key.together]:
@@ -64,9 +75,23 @@ def test_it_goes_from_what_is_drawn_to_what_is_thought(worksheets: Worksheets) -
 
 
 def test_a_text_with_numbers_says_the_numbers_of_its_exercise(worksheets: Worksheets) -> None:
-    for language in LANGUAGES:
-        for exercise in worksheets.worksheet(language).exercises:
+    for language, world in product(LANGUAGES, WORLDS):
+        for exercise in worksheets.worksheet(language, world).exercises:
             assert "{" not in exercise.statement
             if exercise.how in ("cut", "share"):
                 said = [int(number) for number in re.findall(r"\d+", exercise.statement)]
                 assert said == [exercise.first, exercise.second]
+
+
+@pytest.mark.parametrize("language", LANGUAGES)
+def test_a_place_changes_the_gesture_and_nothing_else(worksheets: Worksheets, language: Language) -> None:
+    mat, *others = (worksheets.worksheet(language, world) for world in WORLDS)
+    assert mat == worksheets.worksheet(language)
+    for other in others:
+        assert replace(other, world=mat.world, exercises=mat.exercises) == mat
+        for here, there in zip(mat.exercises, other.exercises, strict=True):
+            assert replace(there, statement=here.statement) == here
+            assert there.statement != here.statement
+    asked = [[one.statement for one in sheet.exercises] for sheet in (mat, *others)]
+    for gesture, statements in zip(GESTURES[language], asked, strict=True):
+        assert all(gesture in one for one in statements)

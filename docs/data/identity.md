@@ -105,9 +105,9 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 | `DELETE P/{profile_id}/programs/mathematics` | 204, even when there was nothing |
 | `GET /api/v1/programs/compare_unit_fractions` with `locale` | What official texts ask, by territory, for an adult: see [passages](sources.md#passages). 401 `not_signed_in`, 403 `adult_only` |
 | `GET /api/v1/sources` | The official sources, for an adult: see [sources](sources.md). 401 `not_signed_in`, 403 `adult_only` |
-| `GET /api/v1/worksheets/unit_fractions` with `locale` | The worksheet, the same for everybody, without a solution. 401 `not_signed_in` |
+| `GET /api/v1/worksheets/unit_fractions` with `locale`, and perhaps `world` | The worksheet of a place, without a solution: `mat` when nothing is said, `harbour`, `workshop`, or `chosen` for the place of the child of the session. An adult who asks `chosen` gets the mat. 401 `not_signed_in` |
 | The same address with `/answers` | The answer key. 403 `adult_only` for a child |
-| One of these two with `/pdf`, `locale` and `paper` | The file, `a4` or `letter`, with the same right. 503 `unavailable` when it cannot be made |
+| One of these two with `/pdf`, `locale` and `paper`, and `world` for the worksheet | The file, `a4` or `letter`, with the same right. 503 `unavailable` when it cannot be made |
 | `POST P/{profile_id}/enter` | For a form: back to the page as this child, or with `profile=unavailable` in the address |
 
 To leave a profile, sign in again: `GET /api/v1/auth/login` always asks for the password. Nobody can rename or delete a

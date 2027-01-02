@@ -1,7 +1,7 @@
 import { useId } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
-import { WORLDS, type World } from '../model/world'
+import { WORLDS, type World } from '../../../shared/world'
 
 interface Props {
   world: World

@@ -2,7 +2,7 @@
 
 Routes `/print` and `/print/answers`. Code: `apps/web/src/features/worksheet/`, `apps/web/src/design/paper/`.
 Decisions: [ADR 0024](../adr/0024-a-worksheet-and-its-key-are-two-answers.md), and [ADR 0025](../adr/0025-the-renderer-prints-our-own-page.md)
-for the PDF, which is this page printed by the server.
+for the PDF, which is this page printed by the server, and [ADR 0065](../adr/0065-a-place-has-its-own-page-on-paper.md) for the sheet of each place.
 
 ## Idea
 
@@ -17,6 +17,25 @@ Compared structures and the first ten seconds: see [T07-a](../tickets/T07/T07-a.
 | Look at the strips | Colour one part of each strip |
 | Cut a strip | Cut a whole strip with a pencil |
 | Say how you chose | Two lines and room to write how you know |
+
+## One sheet for each place
+
+Same exercises, same idea at the top, same answer key. What the pencil does, and where, is different.
+
+| | On the mat | At the harbour | In the workshop |
+|---|---|---|---|
+| The paper | Upright | On its side: the quay on the left, the sea on the right | Upright, with a dotted edge and a thread on the left |
+| The gesture | Circle the bigger fraction | Write it on the parcel with the same number | Finish the sentence: "The piece … is longer than the piece …." |
+| The first ten seconds | Colour a part of two strips, and circle | Colour, then cross to the boat and load a parcel | Colour, then write both fractions in two holes |
+| How far one is | The number of the exercise | The parcels that are still empty | The papers along the thread |
+| To say why | Three lines | Two lines on the quay, next to the two pieces | "My proof:", under two cards on their hooks |
+
+Rejected: the sheet of the mat with a boat or a magnifier in a corner. In gray, and from one metre away, it is the same sheet.
+
+Everything that tells one from another is a line, never a background: a printer leaves the backgrounds out unless it is told.
+
+The child gets the sheet of their place. Three links above the sheet give the others to anybody, and change nothing in the lesson. An adult gets the mat, and no
+word about where the child works.
 
 ## States
 
@@ -36,7 +55,9 @@ Compared structures and the first ten seconds: see [T07-a](../tickets/T07/T07-a.
 - An exercise is never on two pages. A title is never alone at the end of one.
 - A colour never says something alone: each strip has its fraction next to it.
 - Nothing on the worksheet, and nothing in what the browser received for it, says which side is right.
-- A change of the sheet changes four pictures of reference. Look at them before you keep them: [how](#change-the-pictures-of-reference).
+- On the three sheets, the strips of the exercises start at the same edge. At the harbour and in the workshop they are 9 mm high, and not 11, so that two pages are enough.
+- Two pages each, in the two languages. French on Letter is the tightest: about 7 mm are left in the workshop.
+- A change of the sheets changes eight pictures of reference. Look at them before you keep them: [how](#change-the-pictures-of-reference).
 - The sheet says its version and that no teacher has reviewed it.
 
 ## Change the pictures of reference

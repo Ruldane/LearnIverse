@@ -2,7 +2,7 @@
 
 import json
 from pathlib import Path
-from typing import get_args
+from typing import Any, get_args
 
 from learniverse.kernel.language import Language
 from learniverse.modules.lessons.ports import KeyTexts, SheetTexts
@@ -25,6 +25,6 @@ class WrittenWorksheets:
         return self._keys[language]
 
 
-def _read(name: str) -> dict[str, str]:
-    written: dict[str, str] = json.loads((CONTENT / name).read_text(encoding="utf-8"))
+def _read(name: str) -> dict[str, Any]:
+    written: dict[str, Any] = json.loads((CONTENT / name).read_text(encoding="utf-8"))
     return written

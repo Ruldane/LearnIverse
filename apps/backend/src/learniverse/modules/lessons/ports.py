@@ -1,5 +1,6 @@
 """What this module needs from the outside."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Protocol
 from uuid import UUID
@@ -115,10 +116,8 @@ class SheetTexts:
     goal: str
     idea: str
     example: str
-    colour: str
-    cut: str
-    think: str
-    share: str
+    # For each place, then for each way to do an exercise.
+    ways: Mapping[str, Mapping[str, str]]
     activity: str
 
 

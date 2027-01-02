@@ -5,15 +5,22 @@ import { save } from '../../../shared/files/save'
 import { useI18n } from '../../../shared/i18n/I18n'
 import { askPdf } from '../api/pdf'
 
+interface Props {
+  address: string
+  paper: Paper
+  /** What else the address of the file says. */
+  also?: string
+}
+
 /** Two ways to paper. The first one needs nothing from the server, so it never leaves. */
-export function ToPaper({ address, paper }: { address: string; paper: Paper }) {
+export function ToPaper({ address, paper, also = '' }: Props) {
   const { locale, texts } = useI18n()
   const { worksheet } = texts
   const [state, setState] = useState<'ready' | 'making' | 'failed'>('ready')
   const download = async () => {
     if (state === 'making') return
     setState('making')
-    const file = await askPdf(`${address}/pdf?locale=${locale}&paper=${paper}`)
+    const file = await askPdf(`${address}/pdf?locale=${locale}&paper=${paper}${also}`)
     if (file) save(file)
     setState(file ? 'ready' : 'failed')
   }

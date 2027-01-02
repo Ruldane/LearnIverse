@@ -67,7 +67,7 @@ This is the goal. The next section is the truth.
 | An adult reads what each child did in the lesson and in the problem, as facts, and the child is told | ✅ Works, no level and no advice |
 | The child and the adult each read what is used today. The adult reads why, the child never does | ✅ Works |
 | When lessons on several days do not agree with what the adult wrote, a change is proposed with its facts. Only the adult changes it | ✅ Works, two cases, no teacher has reviewed them |
-| One worksheet to print or download as a PDF, on A4 or Letter, and its answer key for an adult only | ✅ Works, no teacher has reviewed them |
+| One worksheet to print or download as a PDF, on A4 or Letter, drawn apart for each of the three places, and its answer key for an adult only | ✅ Works, no teacher has reviewed them |
 | An adult keeps photos and PDFs from school for one child, has their text read on this computer, and corrects it line by line | ✅ Works, no backup yet, so fictional documents only |
 | An adult finds a page of one child by its words, or perhaps by its meaning, and the text opens at the line | ✅ Works, weaker in Arabic |
 | An adult asks for a lesson, reads it with its answers, and accepts it before the child sees it | ✅ Works. Claude wrote one in a trial with an invented child. The usual start uses an invented lesson |

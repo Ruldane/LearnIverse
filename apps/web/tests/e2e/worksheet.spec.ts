@@ -1,18 +1,8 @@
 import { AxeBuilder } from '@axe-core/playwright'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
+import { A4, LETTER, pagesOf } from './paper'
 import { haveChildren, openSpace, outOfScreen, signIn, who } from './person'
-
-/** What the printer would receive: the size of each page, in points. */
-async function pagesOf(page: Page) {
-  const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1')
-  return [...pdf.matchAll(/\/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)\s*\]/g)].map((found) =>
-    found.slice(1).map((size) => Math.round(Number(size))),
-  )
-}
-
-const A4 = [595, 842]
-const LETTER = [612, 792]
 
 test('a worksheet and its key are printed apart', { tag: '@up' }, async ({ page }) => {
   test.slow()

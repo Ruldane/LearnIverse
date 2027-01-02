@@ -4,7 +4,7 @@ import { afterEach, expect, test, vi } from 'vitest'
 
 import { App } from '../../src/app/App'
 
-const SHEET = '/api/v1/worksheets/unit_fractions?locale=en'
+const SHEET = '/api/v1/worksheets/unit_fractions?locale=en&world=chosen'
 const KEY = '/api/v1/worksheets/unit_fractions/answers?locale=en'
 const sheet = {
   version: 1,

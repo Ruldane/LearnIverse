@@ -4,9 +4,11 @@ from learniverse.modules.lessons.application.drafts import BadDraft, LessonDraft
 from learniverse.modules.lessons.application.reading import DraftReading, ReadDraft
 from learniverse.modules.lessons.application.worksheets import (
     AnswerKey,
+    AskedWorld,
     Worksheet,
     Worksheets,
     first_in_maths,
+    sheet_for,
 )
 from learniverse.modules.lessons.domain import (
     MOST_AGREED,
@@ -64,6 +66,7 @@ __all__ = [
     "AnswerKey",
     "Ask",
     "Asked",
+    "AskedWorld",
     "BadDraft",
     "ChoiceName",
     "Decision",
@@ -93,4 +96,5 @@ __all__ = [
     "WrittenPath",
     "checked",
     "first_in_maths",
+    "sheet_for",
 ]

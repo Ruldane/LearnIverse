@@ -68,5 +68,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0062](0062-a-search-is-chosen-by-its-name.md) | A search is chosen by its name among our own, and nobody writes one | Accepted |
 | [0063](0063-a-place-changes-the-gesture-and-never-the-judge.md) | A place changes the gesture, and never who judges | Accepted |
 | [0064](0064-the-place-of-a-child-is-theirs-alone.md) | The place of a child is kept for them alone | Accepted |
+| [0065](0065-a-place-has-its-own-page-on-paper.md) | A place has its own page on paper, asked by the name of the place | Accepted |
 
 Template: [0000-template.md](0000-template.md).

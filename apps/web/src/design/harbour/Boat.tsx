@@ -44,7 +44,7 @@ function Parcel({ place }: { place: number }) {
 }
 
 /** A snail: it carries its house, and it is never in a hurry. */
-function Captain() {
+export function Captain() {
   return (
     <g className="captain">
       <path className="skin" d="M268 204q-4-22 26-20h34q14-2 14-22 0-14 12-14t13 15q0 40-38 41z" />

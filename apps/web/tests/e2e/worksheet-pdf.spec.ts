@@ -5,10 +5,8 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 
 import { makePdf } from '../../renderer/pdf.ts'
 import { readSite } from '../../renderer/site.ts'
+import { A4, LETTER } from './paper'
 import { haveChildren, openSpace, signIn, who } from './person'
-
-const A4 = [595, 842]
-const LETTER = [612, 792]
 
 /** The size of each page and all the words, as another program reads them. */
 async function read(data: Uint8Array) {
@@ -93,14 +91,16 @@ test('the renderer prints words and never half a sheet', { tag: '@up' }, async (
 test('nothing moved on the sheets', { tag: '@up' }, async ({ page }) => {
   await signIn(page, 'demo-parent')
   await page.emulateMedia({ media: 'print' })
-  // The width between the margins of an A4 sheet: 180 mm.
-  await page.setViewportSize({ width: 680, height: 900 })
   for (const lang of ['en', 'fr']) {
-    for (const [name, address] of [
-      ['worksheet', '/print'],
-      ['answers', '/print/answers'],
-    ]) {
-      await page.goto(`${address}?lang=${lang}&paper=a4`)
+    // The width between the margins of an A4 sheet: 180 mm, and 267 mm when it lies on its side.
+    for (const [name, address, width] of [
+      ['worksheet', '/print?world=mat', 680],
+      ['worksheet-harbour', '/print?world=harbour', 1009],
+      ['worksheet-workshop', '/print?world=workshop', 680],
+      ['answers', '/print/answers?', 680],
+    ] as const) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(`${address}&lang=${lang}&paper=a4`)
       await expect(page.locator('.printed')).toBeVisible()
       await expect(page.locator('.printed')).toHaveScreenshot(`${name}-${lang}.png`)
     }

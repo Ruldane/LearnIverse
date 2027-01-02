@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Choice, Explanation, Lesson, Question } from '../api/lesson'
-import type { World } from '../model/world'
+import type { World } from '../../../shared/world'
 import { Around } from './Around'
 import { Asking } from './Asking'
 import { Concluding } from './Concluding'

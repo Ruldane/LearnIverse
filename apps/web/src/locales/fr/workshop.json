@@ -15,5 +15,19 @@
   "conclude": "C’est ma conclusion",
   "missing": "Mets d’abord les deux morceaux dans la phrase.",
   "clues": "Indices trouvés : {found}",
-  "none": "Pas encore d’indice. Ta piste commence ici."
+  "none": "Pas encore d’indice. Ta piste commence ici.",
+  "paper": {
+    "strips": {
+      "before": "Le morceau",
+      "between": "est plus long que le morceau",
+      "after": "."
+    },
+    "shares": {
+      "before": "La part",
+      "between": "est plus grande que la part",
+      "after": "."
+    },
+    "gap": "un trou à remplir",
+    "proof": "Ma preuve :"
+  }
 }

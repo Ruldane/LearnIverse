@@ -4,5 +4,6 @@
   "putThis": "Mettre sur le bateau : {piece}",
   "takeFirst": "Prends d’abord un morceau.",
   "onBoard": "Morceaux à bord : {found}",
-  "empty": "Le bateau est encore vide."
+  "empty": "Le bateau est encore vide.",
+  "paper": "Un bateau à charger. Colis vides : {numbers}."
 }

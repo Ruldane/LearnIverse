@@ -34,6 +34,7 @@ from learniverse.modules.ingest.adapters.shelf import PostgresShelf
 from learniverse.modules.ingest.adapters.written_words import WrittenWords
 from learniverse.modules.ingest.public import Engine, WebSearch
 from learniverse.modules.learners.adapters.briefs import PostgresBriefs
+from learniverse.modules.learners.adapters.chosen_worlds import PostgresChosenWorlds
 from learniverse.modules.learners.adapters.followed_programs import PostgresFollowedPrograms
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
 from learniverse.modules.learners.adapters.starting_paces import PostgresStartingPaces
@@ -98,6 +99,13 @@ def create_app(is_ready: health.Probe) -> FastAPI:
     return app
 
 
+def _worksheets(sign_in: SignIn, begin: Transactions, renderer: Renderer) -> APIRouter:
+    exports = Exports(PostgresFiles(begin), renderer)
+    return worksheets.create_router(
+        sign_in, Worksheets(WrittenWorksheets()), PostgresChosenWorlds(begin), exports
+    )
+
+
 def build(
     database: URL,
     oidc: OidcSettings,
@@ -148,8 +156,7 @@ def build(
     business.include_router(lesson_drafts.create_router(sign_in, children, drafts))
     agreed = PostgresAgreedPages(begin, recipient)
     business.include_router(agreed_pages.create_router(sign_in, children, agreed, recipient))
-    exports = Exports(PostgresFiles(begin), renderer)
-    business.include_router(worksheets.create_router(sign_in, Worksheets(WrittenWorksheets()), exports))
+    business.include_router(_worksheets(sign_in, begin, renderer))
     registry = Sources(WrittenSources(), PostgresLooks(begin))
     business.include_router(sources.create_router(sign_in, registry))
     business.include_router(programs.create_router(sign_in, Programs(WrittenPassages(), registry)))

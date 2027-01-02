@@ -15,5 +15,19 @@
   "conclude": "This is my conclusion",
   "missing": "Put the two pieces in the sentence first.",
   "clues": "Clues found: {found}",
-  "none": "No clue yet. Your trail starts here."
+  "none": "No clue yet. Your trail starts here.",
+  "paper": {
+    "strips": {
+      "before": "The piece",
+      "between": "is longer than the piece",
+      "after": "."
+    },
+    "shares": {
+      "before": "The share",
+      "between": "is bigger than the share",
+      "after": "."
+    },
+    "gap": "a gap to fill",
+    "proof": "My proof:"
+  }
 }

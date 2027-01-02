@@ -28,7 +28,7 @@ A child who chose the harbour was on the mat again at the next visit. A family s
 
 - A choice that may be lost is said: "We are not sure that this place is kept for next time." The child goes on where they are.
 - When the place cannot be read, the lesson is on the mat without a word: both places ask the same thing, and the two buttons tell where one is.
-- A new place is a name in `modules/learners/domain.py` and in `features/lesson/model/world.ts`, without a migration.
+- A new place is a name in `modules/learners/domain.py` and in `shared/world.ts`, without a migration. Since [ADR 0065](0065-a-place-has-its-own-page-on-paper.md), it also needs a worksheet.
 - A page of this release with the previous API works: every visit starts on the mat, and a choice says that it is not sure.
 
 ## Rollback

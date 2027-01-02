@@ -1,6 +1,6 @@
 import { ask, has } from '../../../shared/api/ask'
 import { change } from '../../../shared/api/change'
-import { WORLDS, type World } from '../model/world'
+import { WORLDS, type World } from '../../../shared/world'
 
 /** The mat before a choice, and when nothing certain is known: the lesson is the same there. */
 export async function readWorld(signal: AbortSignal): Promise<World> {

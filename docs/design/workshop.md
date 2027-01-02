@@ -52,5 +52,5 @@ Those of the [lesson](lesson.md#states), and:
 
 ## Not checked
 
-A child, a real phone, a real screen reader, zoom at 200 percent, right to left. On paper: T15-d. Facsimiles, dates and a magnifier for the origin of a document wait for a
+A child, a real phone, a real screen reader, zoom at 200 percent, right to left. On paper: [the worksheet](worksheet.md). Facsimiles, dates and a magnifier for the origin of a document wait for a
 lesson of history.
