@@ -13,6 +13,7 @@ type State = Literal[
 # Not `type`: it would become a reference in the schema of a route, or hide its values from `get_args`.
 Use = Literal["fetch", "store", "index", "send_cloud", "quote", "adapt", "redistribute"]
 USES: tuple[Use, ...] = get_args(Use)
+Found = Literal["same", "changed", "gone"]
 
 ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 TERRITORY = re.compile(r"[A-Z]{2}(-[A-Z0-9]{1,3})?")
@@ -64,6 +65,36 @@ class Source:
     replaced_by: str | None
     rights: Rights
     review: Review | None
+
+
+@dataclass(frozen=True)
+class Look:
+    """The last time that the site answered. No digest: it said that the page is gone."""
+
+    on: date
+    sha256: str | None
+
+
+@dataclass(frozen=True)
+class SinceRead:
+    """What a robot found on a later day. It compares, and understands nothing of what is written."""
+
+    found: Found
+    on: date
+
+
+def to_watch(source: Source) -> bool:
+    """A digest means that somebody opened it. Who refused one program is not asked by another one."""
+    return source.sha256 is not None and source.rights.uses["fetch"] != "refused" and not source.replaced_by
+
+
+def since_read(source: Source, look: Look | None) -> SinceRead | None:
+    """None when nothing is known: nobody looked, or somebody read it again after that look."""
+    if look is None or source.read_on is None or source.sha256 is None or look.on <= source.read_on:
+        return None
+    if look.sha256 is None:
+        return SinceRead("gone", look.on)
+    return SinceRead("same" if look.sha256 == source.sha256 else "changed", look.on)
 
 
 def state(source: Source, day: date) -> State:

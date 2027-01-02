@@ -16,6 +16,8 @@ test(
     await expect(of('France').getByRole('article', { name: 'CE1' })).toContainText(
       'Asks for this, and for more.',
     )
+    // No robot went out from here, or it found the same: the sentence depends on the installation.
+    await expect(of('France').getByText('Since then')).toHaveCount(1)
     await expect(of('England').getByRole('article', { name: 'Year 3' })).toBeVisible()
     await expect(of('British Columbia, Canada').getByText(/^Close, but/)).toHaveCount(2)
     await expect(of('California, United States')).toContainText('We could not open this text')

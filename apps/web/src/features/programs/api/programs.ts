@@ -4,6 +4,7 @@ import type { Locale } from '../../../shared/i18n/locale'
 const RELATIONS = ['exact', 'broader', 'narrower', 'related'] as const
 const LABELS = ['found', 'verified', 'to_look_at_again'] as const
 const KINDS = ['program', 'guidance'] as const
+const FOUND = ['same', 'changed', 'gone'] as const
 
 export interface Source {
   title: string
@@ -23,7 +24,13 @@ export interface Passage {
   url: string
   says: string
   label: (typeof LABELS)[number]
-  source: Source & { read_on: string }
+  source: Source & { read_on: string; since_read: SinceRead | null }
+}
+
+/** What a robot found later. Null when it did not look: that is never "the same". */
+export interface SinceRead {
+  found: (typeof FOUND)[number]
+  on: string
 }
 
 export interface Territory {
@@ -49,6 +56,8 @@ const areTexts = (said: object, ...keys: string[]) =>
 
 const among = (choices: readonly unknown[], value: unknown) => choices.includes(value)
 
+const isDay = (said: unknown) => isText(said) && !Number.isNaN(Date.parse(said))
+
 /** An address becomes a link: nothing else than a page of a site. */
 const isPage = (said: unknown) => isText(said) && said.startsWith('https://')
 
@@ -73,8 +82,12 @@ const isPassage = (said: unknown): said is Passage =>
   has(said, 'source') &&
   isSource(said.source) &&
   has(said.source, 'read_on') &&
-  isText(said.source.read_on) &&
-  !Number.isNaN(Date.parse(said.source.read_on))
+  isDay(said.source.read_on) &&
+  has(said.source, 'since_read') &&
+  (said.source.since_read === null || isSinceRead(said.source.since_read))
+
+const isSinceRead = (said: unknown): said is SinceRead =>
+  has(said, 'found') && among(FOUND, said.found) && has(said, 'on') && isDay(said.on)
 
 const isSource = (said: unknown): said is Source =>
   has(said, 'url') &&

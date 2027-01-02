@@ -1,5 +1,6 @@
 """Where official texts ask for a skill, and when that may be called verified."""
 
+import asyncio
 import json
 from dataclasses import replace
 from datetime import date
@@ -8,15 +9,18 @@ from typing import Any, Final
 
 import pytest
 
+from learniverse.kernel.language import Language
 from learniverse.modules.curriculum.adapters.written import WrittenPassages
 from learniverse.modules.curriculum.domain import BadPassage
-from learniverse.modules.curriculum.public import Programs
+from learniverse.modules.curriculum.public import Programs, Territory
 from learniverse.modules.sources.adapters.written import WrittenSources
+from learniverse.modules.sources.domain import Look
 from learniverse.modules.sources.public import Sources
-from tests.fakes.registry import GUIDE, PROGRAM, REVIEW, UNREAD, FakeRegistry
+from tests.fakes.registry import GUIDE, PROGRAM, REVIEW, UNREAD, FakeLooks, FakeRegistry
 
 DAY = date(2027, 1, 1)
 SKILL: Final = "compare_unit_fractions"
+LANGUAGES: tuple[Language, ...] = ("en", "fr")
 SEEN = {"by": "B. Teacher", "on": "2026-12-20", "until": "2027-06-01"}
 
 
@@ -36,13 +40,24 @@ def passage(**changes: object) -> dict[str, Any]:
     }
 
 
-def programs(folder: Path, *passages: dict[str, Any], **registry: dict[str, Any]) -> Programs:
+def programs(
+    folder: Path,
+    *passages: dict[str, Any],
+    looks: dict[str, Look] | None = None,
+    **registry: dict[str, Any],
+) -> Programs:
     (folder / "passages.json").write_text(json.dumps(passages), encoding="utf-8")
-    return Programs(WrittenPassages(folder / "passages.json"), Sources(FakeRegistry(**registry)))
+    return Programs(
+        WrittenPassages(folder / "passages.json"), Sources(FakeRegistry(**registry), FakeLooks(looks))
+    )
+
+
+def asked(made: Programs, language: Language = "en", day: date = DAY) -> list[Territory]:
+    return asyncio.run(made.asking_for(SKILL, language, day))
 
 
 def label(made: Programs, day: date = DAY) -> str:
-    return made.asking_for(SKILL, "en", day)[0].passages[0].label
+    return asked(made, day=day)[0].passages[0].label
 
 
 @pytest.mark.parametrize(
@@ -76,7 +91,7 @@ def test_a_review_ends_while_the_process_runs(tmp_path: Path) -> None:
 
 
 def test_every_territory_is_there_even_when_nothing_was_found(tmp_path: Path) -> None:
-    first, second = programs(tmp_path).asking_for(SKILL, "en", DAY)
+    first, second = asked(programs(tmp_path))
     assert (first.jurisdiction, first.passages, first.not_read) == ("XX", [], [])
     assert (second.jurisdiction, second.passages) == ("YY", [])
     assert [source.id for source in second.not_read] == [UNREAD]
@@ -84,7 +99,7 @@ def test_every_territory_is_there_even_when_nothing_was_found(tmp_path: Path) ->
 
 def test_each_language_has_its_own_sentence(tmp_path: Path) -> None:
     made = programs(tmp_path, passage())
-    said = [made.asking_for(SKILL, language, DAY)[0].passages[0].says for language in ("en", "fr")]
+    said = [asked(made, language)[0].passages[0].says for language in LANGUAGES]
     assert said == ["Compare two pieces.", "Comparer deux morceaux."]
 
 
@@ -120,15 +135,15 @@ def test_a_passage_is_written_once(tmp_path: Path) -> None:
 
 
 def test_what_the_application_says_today() -> None:
-    made = Programs(WrittenPassages(), Sources(WrittenSources())).asking_for(SKILL, "en", DAY)
-    assert {one.jurisdiction: [(asked.grade, asked.relation) for asked in one.passages] for one in made} == {
+    made = asked(Programs(WrittenPassages(), Sources(WrittenSources(), FakeLooks())))
+    assert {one.jurisdiction: [(each.grade, each.relation) for each in one.passages] for one in made} == {
         "FR": [("CE1", "broader")],
         "GB-ENG": [("Year 3", "broader")],
         "CA-BC": [("Mathematics 3", "related"), ("Mathematics 4", "related")],
         "US-CA": [],
     }
     # Changes only when a named and qualified person has reviewed a passage and its source.
-    assert {asked.label for one in made for asked in one.passages} == {"found"}
+    assert {each.label for one in made for each in one.passages} == {"found"}
     assert [source.id for one in made for source in one.not_read] == [
         "fr-maths-cycle-2-2024",
         "us-ca-maths-3-nf-3-d",

@@ -50,12 +50,19 @@
   "label": {
     "found": "Found, but no teacher has checked it yet.",
     "verified": "Checked by a named and qualified person.",
-    "to_look_at_again": "To be checked again: the text or its check is out of date."
+    "to_look_at_again": "To be checked again: the text or its check may be out of date."
   },
   "text": "Text",
   "from": "Published by",
   "where": "Where",
   "read": "Opened on",
+  "since": {
+    "title": "Since then",
+    "never": "Not looked at again yet.",
+    "same": "On {day}, it was still the same.",
+    "changed": "On {day}, it was no longer what we read. Open it to see what it says now.",
+    "gone": "On {day}, the site said that it is no longer there."
+  },
   "kind": {
     "program": "Official program",
     "guidance": "Official guide. It explains the program and does not replace it."

@@ -36,6 +36,10 @@ from learniverse.modules.retrieval.adapters.encoder import HttpEncoder
 from learniverse.modules.retrieval.public import Encoder, understanding
 from learniverse.modules.safeguarding.adapters.alerts import PostgresAlertDesk
 from learniverse.modules.safeguarding.public import AlertSender
+from learniverse.modules.sources.adapters.lookout import HttpLookout
+from learniverse.modules.sources.adapters.looks import PostgresLookDesk
+from learniverse.modules.sources.adapters.written import WrittenSources
+from learniverse.modules.sources.public import Watch
 
 
 def create_worker(engine: AsyncEngine, extractor: Extractor) -> Worker[Effect]:
@@ -70,6 +74,11 @@ def create_alert_sender(engine: AsyncEngine, mailer: str | None) -> AlertSender:
     )
 
 
+def create_watch(engine: AsyncEngine, fetcher_origin: str) -> Watch:
+    """A loop of its own, and a slow one: nobody waits for it."""
+    return Watch(WrittenSources(), PostgresLookDesk(Transactions(engine)), HttpLookout(fetcher_origin))
+
+
 async def main() -> None:
     """Until it is told to stop. A job that is stopped in the middle is taken again after its lease."""
     stop = asyncio.Event()
@@ -86,6 +95,7 @@ async def main() -> None:
             loops.create_task(create_reader_of_meaning(engine, encoder).run(stop))
             loops.create_task(create_writer(engine, gateway, limits).run(stop))
             loops.create_task(create_alert_sender(engine, os.environ.get("MAILER_ORIGIN")).run(stop))
+            loops.create_task(create_watch(engine, os.environ["FETCHER_ORIGIN"]).run(stop))
     finally:
         await engine.dispose()
 

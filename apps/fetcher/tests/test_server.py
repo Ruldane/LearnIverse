@@ -1,5 +1,6 @@
 """The real server on a free port. It opens nothing itself, and its log says nothing of what was asked."""
 
+import hashlib
 import http.client
 import json
 import logging
@@ -33,8 +34,8 @@ class Client:
         finally:
             connection.close()
 
-    def code(self, address: str | bytes) -> tuple[int, str]:
-        status, said = self.ask(address)
+    def code(self, address: str | bytes, path: str = "/open") -> tuple[int, str]:
+        status, said = self.ask(address, path=path)
         return status, json.loads(said)["code"]
 
 
@@ -79,11 +80,22 @@ def test_a_page_comes_back_after_one_line(caplog: pytest.LogCaptureFixture) -> N
         assert word not in caplog.text
 
 
+def test_a_look_gives_a_digest_and_never_the_page() -> None:
+    with serving() as client:
+        status, said = client.ask("https://school.example/", path="/look")
+        assert (status, json.loads(said)) == (200, {"sha256": hashlib.sha256(b"Hello").hexdigest()})
+        assert client.code("https://school.example/gone", "/look") == (422, "not_found")
+        # Its rules keep robots away from there. Who was sent by a person may go.
+        assert client.code("https://school.example/people", "/look") == (422, "not_for_robots")
+        assert client.ask("https://school.example/people")[0] == 200
+
+
 def test_a_closed_door_starts_nothing(tmp_path: Path) -> None:
     mark = tmp_path / "started"
     program = (sys.executable, "-c", f"open({str(mark)!r}, 'w')")
     with serving(way_out=False, program=program) as client:
         assert client.code("https://school.example/") == (403, "closed")
+        assert client.code("https://school.example/", "/look") == (403, "closed")
         assert client.ask(b"", "GET", "/health")[0] == 200
     assert not mark.exists()
 
@@ -134,8 +146,10 @@ def test_the_program_receives_no_setting(monkeypatch: pytest.MonkeyPatch) -> Non
     assert names <= {"PATH", "PYTHONPATH", "LANG", "LC_CTYPE", "HOME", "TMPDIR"}
 
 
-@pytest.mark.parametrize(("method", "path"), [("POST", "/other"), ("GET", "/open"), ("PUT", "/open")])
-def test_it_does_one_thing(method: str, path: str) -> None:
+@pytest.mark.parametrize(
+    ("method", "path"), [("POST", "/other"), ("GET", "/open"), ("GET", "/look"), ("PUT", "/open")]
+)
+def test_it_does_two_things(method: str, path: str) -> None:
     with serving() as client:
         assert client.ask(b"", method, path)[0] in (404, 501)
 
@@ -151,6 +165,8 @@ def test_it_can_be_tried_by_hand(capsys: pytest.CaptureFixture[str]) -> None:
     with serving() as client:
         assert trial("https://school.example/", client.port) == 0
         assert capsys.readouterr().out == "opened: https://school.example/, text/plain, 5 bytes\n"
+        assert trial("https://school.example/", client.port, "/look") == 0
+        assert capsys.readouterr().out == f"seen: {hashlib.sha256(b'Hello').hexdigest()}\n"
         assert trial("https://inside.example/", client.port) == 1
         assert capsys.readouterr().out == "not opened: not_public\n"
     with serving(way_out=False) as client:

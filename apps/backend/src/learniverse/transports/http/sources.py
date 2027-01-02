@@ -14,6 +14,6 @@ def create_router(sign_in: SignIn, sources: Sources) -> APIRouter:
 
     @router.get("")
     async def today() -> list[SourceOnADay]:
-        return sources.on(datetime.now(UTC).date())
+        return await sources.on(datetime.now(UTC).date())
 
     return router

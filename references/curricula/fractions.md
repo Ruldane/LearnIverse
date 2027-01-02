@@ -1,6 +1,7 @@
 # Comparing two unit fractions, in four territories
 
 Read on 2027-01-01 by an agent, for the lesson that compares 1/3 and 1/6. Owner: curriculum-researcher. Review again before 2027-09-01.
+The passage for England was opened again on 2027-01-02, and its digest was written in the registry. The guide for France had not changed on that day.
 No qualified person has read this page yet (risk R4 of [risks](../../docs/architecture/risks.md)).
 The data is in the registry, `apps/backend/src/learniverse/modules/sources/content/registry.json`. This page says what the data cannot.
 

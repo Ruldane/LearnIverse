@@ -9,8 +9,9 @@ import pytest
 import trustme
 
 from fetcher.address import Refused
+from fetcher.asking import MOST, MOST_MOVES
 from fetcher.network import MOST_TRIED, is_public
-from fetcher.visit import ANSWER, MOST, MOST_MOVES, visit
+from fetcher.visit import ANSWER, visit
 from tests.site import OTHER, PUBLIC, Site, moves, says
 
 HOME = "https://school.example/"

@@ -15,6 +15,6 @@ def create_router(sign_in: SignIn, programs: Programs) -> APIRouter:
 
     @router.get("/{skill}")
     async def today(skill: Skill, locale: Language) -> list[Territory]:
-        return programs.asking_for(skill, locale, datetime.now(UTC).date())
+        return await programs.asking_for(skill, locale, datetime.now(UTC).date())
 
     return router

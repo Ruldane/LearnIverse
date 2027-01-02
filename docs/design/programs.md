@@ -25,12 +25,20 @@ them as a table of equal grades.
 | A passage | One card. A dashed edge when the text is only close. The sentence says it too |
 | A text that nobody could open | "We could not open this text, so we say nothing about it", and its link |
 | A territory that was read and is silent | "The texts that we read there do not speak about it." |
+| Nobody looked since it was read | "Not looked at again yet." Never "unchanged" |
+| A later look: the same, changed, gone | One sentence with its day, under the day of the reading. Changed or gone: the card also says "To be checked again" |
 | Signed out, or a child | One sentence, and no request for the texts |
 | Server down, unexpected answer | "These texts cannot be shown. Load this page again in a moment." Half an answer is never shown |
 | The program of a child: nothing, being changed, written | A sentence under the choice, with the day when it was written |
 | Not saved, or changed elsewhere | The choice stays, or the other answer is shown. The sentence says which |
 | A grade for which we noted nothing | It is about our notes. Never "the program does not ask for it" |
 | The children or the answer cannot be read | No question, or "Cannot tell.", and the texts stay |
+
+## Where the later look is said
+
+Two places were compared. A band at the top of the page lists what moved: it is seen first, and it speaks of texts that the adult has not met yet. A
+line on the card, under the day of the reading, is found by the person who is reading that text, and the sentence above it already asks for a new
+check. The line was kept.
 
 ## Rules to keep
 

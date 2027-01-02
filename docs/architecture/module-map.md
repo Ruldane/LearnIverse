@@ -9,7 +9,7 @@ Only the owner writes to its tables. Others use `public.py`, a typed port or an 
 | learners | Profile, languages, preferences, grants, learning briefs | Minimal projection for one session | T02, T04 |
 | teachers | Written teachers, who each child chose, later persona, allowed tools, libraries | Frozen configuration resolved by the server | T04 |
 | curriculum | Jurisdictions, programs, expected skills | Dated alignment with its justification | T09 |
-| sources | Registry, rights, versions, review | Set of admissible versions | T09 |
+| sources | Registry, rights, versions, review, watch | Set of admissible versions, last look at each one | T09, T14 |
 | ingest | Documents of a child, the text read in them, the pictures of their pages, and its corrections | Reference to validated content | T08 |
 | retrieval | The words and the meaning of each page that was read, and the search in them. Later one ranking for both | Pages and lines of one child, for an adult | T10 |
 | tutoring | Sessions, runs, orchestration, messages | Path state and events | T05, T06 |

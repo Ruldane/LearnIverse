@@ -10,7 +10,7 @@ where it comes from.
 | [T14-c](T14-c.md) | The page where the adult opens the door, gives an address and reads where a document comes from | An invented site |
 | [T14-c2](T14-c2.md) | A web page becomes a document too: its text is read, and not its menus | An invented site |
 | [T14-d](T14-d.md) | The same address is asked again: nothing changed, or another version is proposed next to the one that is kept | An invented site |
-| T14-e | The official sources of the registry are asked from time to time, politely. One that changed or went away is shown to an adult | An invented site, then once by hand |
+| [T14-e](T14-e.md) | The official sources of the registry are asked from time to time, politely. One that changed or went away is shown to an adult | An invented site, then once by hand |
 | T14-f | A search goes out with words of our lists only, never those of a child or of a page. What comes back is a candidate, not a proof | An invented engine |
 
 A real search engine has a price: the owner chooses one, or none, before it is connected. T14-f ends without it.

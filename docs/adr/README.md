@@ -64,5 +64,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0058](0058-the-door-of-a-family-is-closed-until-an-adult-opens-it.md) | The door of a family is closed until an adult opens it, and a document says where it comes from | Accepted |
 | [0059](0059-only-the-words-of-a-web-page-are-kept.md) | Only the words of a web page are kept, and the process that opens it takes them out | Accepted |
 | [0060](0060-another-version-lies-beside-the-one-that-is-kept.md) | When a page changed, the other version lies beside the one that is kept | Accepted |
+| [0061](0061-a-robot-looks-at-the-official-sources-and-keeps-a-digest.md) | A robot looks at the official sources again, asks first if it is welcome, and keeps a digest | Accepted |
 
 Template: [0000-template.md](0000-template.md).

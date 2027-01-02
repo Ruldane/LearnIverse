@@ -48,6 +48,7 @@ from learniverse.modules.retrieval.adapters.encoder import HttpEncoder
 from learniverse.modules.retrieval.adapters.search import PostgresSearch
 from learniverse.modules.retrieval.public import Encoder, Finder
 from learniverse.modules.safeguarding.adapters.alerts import PostgresAlertBook
+from learniverse.modules.sources.adapters.looks import PostgresLooks
 from learniverse.modules.sources.adapters.written import WrittenSources
 from learniverse.modules.sources.public import Sources
 from learniverse.modules.tutoring.adapters.past_sessions import PostgresPastSessions
@@ -143,7 +144,7 @@ def build(
     business.include_router(agreed_pages.create_router(sign_in, children, agreed, recipient))
     exports = Exports(PostgresFiles(begin), renderer)
     business.include_router(worksheets.create_router(sign_in, Worksheets(WrittenWorksheets()), exports))
-    registry = Sources(WrittenSources())
+    registry = Sources(WrittenSources(), PostgresLooks(begin))
     business.include_router(sources.create_router(sign_in, registry))
     business.include_router(programs.create_router(sign_in, Programs(WrittenPassages(), registry)))
     grades, followed = Grades(WrittenGrades(), registry), PostgresFollowedPrograms(begin)

@@ -68,7 +68,7 @@ The closed service keeps no way out: its network has none. To remove the other o
 
 ## What is asked of the service, and what comes back
 
-`POST /open`, with the address as the body. One at a time.
+`POST /open`, for an address that a person gave, with the address as the body. One at a time.
 
 | Status | What comes back |
 |---|---|
@@ -90,6 +90,12 @@ The closed service keeps no way out: its network has none. To remove the other o
 | `too_slow` | More than 60 seconds, or a silence of 10 | Later |
 | `no_text` | A web page without words. Often a program builds them in the browser | No. Print the page to a PDF and send it |
 | `unreachable` | Anything else: no answer, cut in the middle, an error of the site | Later |
+
+| `not_for_robots` | For `/look` only: the rules of the site keep robots away from this page | No. A person can go |
+
+`POST /look` is the same visit by a robot that no person sent. It reads `robots.txt` first and obeys it, then gives `{"sha256": "..."}`, the digest of
+the file or of the words, and never the text. There, a name that nobody knows is `unreachable`: only the site says `not_found`. Who asks: [the
+watch](sources.md#the-watch).
 
 What comes back is what a stranger wrote. Who asks checks it like a file that somebody sent, and never follows what it says.
 

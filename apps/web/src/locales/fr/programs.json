@@ -50,12 +50,19 @@
   "label": {
     "found": "Trouvé, mais aucun enseignant ne l’a encore vérifié.",
     "verified": "Vérifié par une personne nommée et qualifiée.",
-    "to_look_at_again": "À vérifier de nouveau : le texte ou sa vérification n’est plus à jour."
+    "to_look_at_again": "À vérifier de nouveau : le texte ou sa vérification n’est peut-être plus à jour."
   },
   "text": "Texte",
   "from": "Publié par",
   "where": "Où",
   "read": "Ouvert le",
+  "since": {
+    "title": "Depuis",
+    "never": "Pas encore regardé de nouveau.",
+    "same": "Le {day}, il n’avait pas changé.",
+    "changed": "Le {day}, ce n’était plus ce que nous avons lu. Ouvrez-le pour voir ce qu’il dit maintenant.",
+    "gone": "Le {day}, le site a répondu que ce texte n’est plus là."
+  },
   "kind": {
     "program": "Programme officiel",
     "guidance": "Guide officiel. Il explique le programme et ne le remplace pas."

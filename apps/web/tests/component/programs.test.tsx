@@ -13,6 +13,7 @@ const source = (over: object = {}) => ({
   kind: 'guidance',
   languages: ['fr'],
   read_on: '2027-01-01',
+  since_read: null,
   ...over,
 })
 const passage = (over: object = {}) => ({

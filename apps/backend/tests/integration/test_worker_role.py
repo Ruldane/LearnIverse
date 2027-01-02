@@ -91,6 +91,8 @@ def test_it_has_its_own_functions_and_the_api_has_none_of_them(migrated: str) ->
         "content.write_reading",
         "search.open_pages",
         "search.write_meaning",
+        "sources.next_look",
+        "sources.keep_look",
     }
     assert "ops.ask_job" in of_the_api
     assert its & of_the_api == set()

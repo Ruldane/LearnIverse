@@ -36,6 +36,7 @@ const france = {
         kind: 'guidance',
         languages: ['fr'],
         read_on: '2027-01-01',
+        since_read: null,
       },
     },
   ],

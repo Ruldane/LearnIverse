@@ -83,8 +83,8 @@
     "published_on": "2013-09-11",
     "applies_from": "2016-09-01",
     "applies_until": null,
-    "read_on": "2027-01-01",
-    "sha256": null,
+    "read_on": "2027-01-02",
+    "sha256": "1055ee0805139206a3e9416ee899e28299cc875779ea31bbb6a07d6c3ce02a83",
     "depends_on": [],
     "replaced_by": null,
     "rights": {

@@ -57,6 +57,8 @@ function Card({ id, passage }: { id: string; passage: Passage }) {
   const { programs } = texts
   const { grade, language, relation, section, page, says, label, source } = passage
   const title = useId()
+  const later = source.since_read
+  const since = programs.since[later?.found ?? 'never']
   const day = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' })
   return (
     <article id={id} tabIndex={-1} className={`grade-card ${relation}`} aria-labelledby={title}>
@@ -82,6 +84,8 @@ function Card({ id, passage }: { id: string; passage: Passage }) {
         <dd>{source.authority}</dd>
         <dt>{programs.read}</dt>
         <dd>{day.format(new Date(source.read_on))}</dd>
+        <dt>{programs.since.title}</dt>
+        <dd>{later ? since.replace('{day}', day.format(new Date(later.on))) : since}</dd>
       </dl>
     </article>
   )

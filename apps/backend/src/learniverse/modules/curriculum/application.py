@@ -58,8 +58,8 @@ class Programs:
         if len(places) < len(self._passages):
             raise BadPassage("a passage is written twice")
 
-    def asking_for(self, skill: Skill, language: Language, day: date) -> list[Territory]:
-        sources = {source.id: source for source in self._sources.on(day)}
+    async def asking_for(self, skill: Skill, language: Language, day: date) -> list[Territory]:
+        sources = {source.id: source for source in await self._sources.on(day)}
         found = [_asked(one, language, sources, day) for one in self._passages if one.skill == skill]
         return [
             Territory(
@@ -93,8 +93,9 @@ def _asked(one: Passage, language: Language, sources: dict[str, SourceOnADay], d
 def _label(one: Passage, texts: list[SourceOnADay], day: date) -> Label:
     """`texts` are the source and what it depends on: a guide proves nothing without its program."""
     states = {text.state for text in texts}
+    moved = any(text.since_read and text.since_read.found != "same" for text in texts)
     ended = one.review is not None and one.review.until < day
-    if ended or states & {"out_of_date", "not_in_force_yet", "to_review_again"}:
+    if ended or moved or states & {"out_of_date", "not_in_force_yet", "to_review_again"}:
         return "to_look_at_again"
     return "verified" if one.review and states == {"reviewed"} else "found"
 

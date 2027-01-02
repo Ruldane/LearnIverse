@@ -5,7 +5,14 @@ from collections.abc import Sequence
 from sqlalchemy import Connection, text
 
 # Read before anybody is known, without any personal data, or out of reach of the application.
-NOT_IN_A_WORKSPACE = ["ops.alembic_version", "iam.users", "iam.sessions", "ops.refusals", "iam.owner"]
+NOT_IN_A_WORKSPACE = [
+    "ops.alembic_version",
+    "iam.users",
+    "iam.sessions",
+    "ops.refusals",
+    "iam.owner",
+    "sources.looks",
+]
 # Who belongs where, and the child that an adult opened to assistants. Their rules are their own.
 # Jobs and their events: a worker finds them before it knows whose they are, through functions only.
 # Files hold a document written by us, the same for everybody. A kept key is hidden from a child.

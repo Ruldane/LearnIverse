@@ -3,7 +3,7 @@
 from datetime import date
 from typing import Any
 
-from learniverse.modules.sources.domain import USES, Review, Rights, Source
+from learniverse.modules.sources.domain import USES, Look, Review, Rights, Source
 
 PROGRAM, GUIDE, UNREAD = "xx-program", "xx-guide", "yy-program"
 REVIEW = Review("A. Teacher, school inspector", date(2026, 12, 20), date(2027, 6, 1))
@@ -30,6 +30,16 @@ def source(id: str, **changes: Any) -> Source:
         "review": REVIEW,
     }
     return Source(**{**fields, **changes})
+
+
+class FakeLooks:
+    """Nobody looked again, unless the test says so."""
+
+    def __init__(self, looks: dict[str, Look] | None = None) -> None:
+        self._looks = looks or {}
+
+    async def all(self) -> dict[str, Look]:
+        return self._looks
 
 
 class FakeRegistry:

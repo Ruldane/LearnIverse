@@ -4,86 +4,41 @@ import json
 import re
 import resource
 import sys
-from contextlib import closing
 from email.message import Message
 from http.client import HTTPException, HTTPResponse
 from pathlib import Path
 from typing import get_args
-from urllib.parse import urljoin
 
 from fetcher.address import Address, Code, Refused, read_address
 from fetcher.article import article
-from fetcher.network import REAL, Ways, open_way
+from fetcher.asking import MOST, ask
+from fetcher.network import REAL, Ways
+from fetcher.robots import check_rules, without_doubt
 
 ANSWER = "answer"
-MOST = {
-    "text/html": 3_000_000,
-    "application/pdf": 50_000_000,
-    "image/jpeg": 15_000_000,
-    "image/png": 15_000_000,
-}
-MOST_MOVES = 5
+AS_ROBOT = "--as-robot"
 PIECE = 1 << 16
-MOVED = (301, 302, 303, 307, 308)
-SAID: dict[int, Code] = {
-    404: "not_found",
-    410: "not_found",
-    401: "refused_by_site",
-    402: "refused_by_site",
-    403: "refused_by_site",
-    429: "refused_by_site",
-    451: "refused_by_site",
-}
-# No cookie, no referrer, no language, no word about who asks.
-ASKED = {"User-Agent": "Learniverse", "Accept": ", ".join(MOST), "Connection": "close"}
 CHARSET = re.compile(r"[a-z0-9][a-z0-9._:-]{0,39}")
 # How the process ends says why it failed. Every other end is a page that broke it.
 ENDS: dict[int, Code] = {10 + place: code for place, code in enumerate(get_args(Code))}
 
 
-def visit(text: str, folder: Path, ways: Ways) -> None:
+def visit(text: str, folder: Path, ways: Ways, *, as_robot: bool = False) -> None:
+    """A robot is a visit that no person asked for: it obeys the rules that the site writes for it."""
     address = read_address(text)
+    if as_robot:
+        ways = without_doubt(ways)
     try:
-        for _ in range(MOST_MOVES + 1):
-            moved = _ask(address, folder, ways)
-            if moved is None:
-                return
-            address = moved
+        ask(
+            address,
+            ways,
+            lambda found, answer: _keep(found, answer, folder),
+            lambda next_one: check_rules(next_one, ways) if as_robot else None,
+        )
     except TimeoutError:
         raise Refused("too_slow") from None
     except (HTTPException, OSError, ValueError):
         raise Refused("unreachable") from None
-    raise Refused("too_many_moves")
-
-
-def _ask(address: Address, folder: Path, ways: Ways) -> Address | None:
-    # The answer is closed too: when the site says that it closes, the connection forgets it.
-    with closing(open_way(address, ways)) as connection:
-        connection.request("GET", address.target, headers=ASKED | {"Host": address.host})
-        with connection.getresponse() as answer:
-            if answer.status in MOVED:
-                return _next(address, answer.getheader("Location"))
-            if answer.status != 200:
-                raise Refused(SAID.get(answer.status, "unreachable"))
-            _keep(address, answer, folder)
-    return None
-
-
-def _next(address: Address, where: str | None) -> Address:
-    if not where:
-        raise Refused("unreachable")
-    moved = read_address(urljoin(address.text, _letters(where)))
-    if (address.scheme, moved.scheme) == ("https", "http"):
-        raise Refused("not_secure")
-    return moved
-
-
-def _letters(header: str) -> str:
-    """Python reads a header as if each byte were a letter. Most sites write accents in UTF-8."""
-    try:
-        return header.encode("latin-1").decode("utf-8")
-    except UnicodeError:
-        return header
 
 
 def _keep(address: Address, answer: HTTPResponse, folder: Path) -> None:
@@ -139,7 +94,8 @@ def _accept_limits() -> None:
 def main(ways: Ways = REAL) -> None:
     _accept_limits()
     try:
-        visit(sys.stdin.buffer.read().decode("utf-8", "strict"), Path.cwd(), ways)
+        address = sys.stdin.buffer.read().decode("utf-8", "strict")
+        visit(address, Path.cwd(), ways, as_robot=AS_ROBOT in sys.argv)
     except UnicodeDecodeError:
         sys.exit(next(end for end, code in ENDS.items() if code == "not_an_address"))
     except Refused as refusal:

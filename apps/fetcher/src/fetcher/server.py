@@ -1,5 +1,6 @@
 """Receives one address, gives back what is there. It opens nothing itself: each one has its own process."""
 
+import hashlib
 import json
 import logging
 import os
@@ -15,7 +16,7 @@ from tempfile import TemporaryDirectory
 from threading import Lock
 from typing import Any
 
-from fetcher.visit import ANSWER, ENDS
+from fetcher.visit import ANSWER, AS_ROBOT, ENDS
 
 # In letters an address is shorter. In bytes, a letter takes four at most.
 MOST_BYTES = 8000
@@ -55,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         size = self.headers.get("Content-Length", "")
-        if self.path != "/open":
+        if self.path not in ("/open", "/look"):
             self._say(404, "unknown")
         elif not self.server.way_out:
             self._say(403, "closed")
@@ -63,35 +64,37 @@ class Handler(BaseHTTPRequestHandler):
             self._say(422, "not_an_address")
         else:
             # Before a place is taken: who sends slowly keeps nobody waiting.
-            self._open(self.rfile.read(int(size)))
+            self._open(self.rfile.read(int(size)), as_robot=self.path == "/look")
 
-    def _open(self, address: bytes) -> None:
+    def _open(self, address: bytes, *, as_robot: bool) -> None:
         if not self.server.place.acquire(blocking=False):
             return self._say(503, "busy")
         try:
-            status, said = self._visit(address)
+            status, said = self._visit(address, as_robot)
         finally:
             self.server.place.release()
         # After the place is free: who has an answer may ask again at once.
         self._send(status, said)
 
-    def _visit(self, address: bytes) -> tuple[int, bytes]:
+    def _visit(self, address: bytes, as_robot: bool) -> tuple[int, bytes]:
         began = time.monotonic()
         code = "opened"
         with TemporaryDirectory(ignore_cleanup_errors=True) as name:
             answer = Path(name) / ANSWER
-            end = self._run(address, Path(name))
+            end = self._run(address, Path(name), [AS_ROBOT] if as_robot else [])
             if end == 0 and answer.is_file():
                 said = answer.read_bytes()
             else:
                 code = "too_slow" if end is None else ENDS.get(end, "unreachable")
                 said = b""
         log.info("%d bytes, %.1f s: %s", len(said), time.monotonic() - began, code)
-        return (200, said) if code == "opened" else (422, _said(code))
+        if code != "opened":
+            return 422, _said(code)
+        return 200, _digest(said) if as_robot else said
 
-    def _run(self, address: bytes, folder: Path) -> int | None:
+    def _run(self, address: bytes, folder: Path, how: Sequence[str]) -> int | None:
         """How it ended. None when it was stopped."""
-        visitor = _start(self.server.program, folder)
+        visitor = _start([*self.server.program, *how], folder)
         try:
             visitor.communicate(address, timeout=self.server.deadline_s)
             return visitor.returncode
@@ -117,6 +120,12 @@ class Handler(BaseHTTPRequestHandler):
 
 def _said(code: str) -> bytes:
     return json.dumps({"code": code}).encode()
+
+
+def _digest(said: bytes) -> bytes:
+    """Of the file, or of the words of a web page. What a robot saw goes no further than this process."""
+    _, _, content = said.partition(b"\n")
+    return json.dumps({"sha256": hashlib.sha256(content).hexdigest()}).encode()
 
 
 def _start(program: Sequence[str], folder: Path) -> subprocess.Popen[bytes]:

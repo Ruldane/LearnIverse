@@ -1,7 +1,6 @@
 """The grades that an adult can choose, each in the words of a text that was opened."""
 
 import json
-from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -13,7 +12,7 @@ from learniverse.modules.curriculum.public import Grades
 from learniverse.modules.learners.public import WITHOUT_GRADE
 from learniverse.modules.sources.adapters.written import WrittenSources
 from learniverse.modules.sources.public import Sources
-from tests.fakes.registry import PROGRAM, UNREAD, FakeRegistry
+from tests.fakes.registry import PROGRAM, UNREAD, FakeLooks, FakeRegistry
 
 
 def grade(**changes: object) -> dict[str, Any]:
@@ -22,7 +21,7 @@ def grade(**changes: object) -> dict[str, Any]:
 
 def grades(folder: Path, *written: dict[str, Any]) -> Grades:
     (folder / "grades.json").write_text(json.dumps(written), encoding="utf-8")
-    return Grades(WrittenGrades(folder / "grades.json"), Sources(FakeRegistry()))
+    return Grades(WrittenGrades(folder / "grades.json"), Sources(FakeRegistry(), FakeLooks()))
 
 
 def test_a_grade_is_shown_with_its_territory(tmp_path: Path) -> None:
@@ -64,7 +63,7 @@ def test_two_grades_are_never_mixed(tmp_path: Path, same: dict[str, object]) -> 
 
 
 class TestTheRealList:
-    sources = Sources(WrittenSources())
+    sources = Sources(WrittenSources(), FakeLooks())
     made = Grades(WrittenGrades(), sources)
 
     def test_it_holds_what_three_territories_name_and_nothing_of_the_one_that_nobody_opened(self) -> None:
@@ -78,7 +77,7 @@ class TestTheRealList:
         }
 
     def test_each_passage_is_about_a_grade_that_can_be_chosen(self) -> None:
-        places = {source.id: source.jurisdiction for source in self.sources.on(date(2027, 1, 1))}
+        places = {source.id: source.jurisdiction for source in self.sources.all()}
         known = {(one.jurisdiction, one.name) for one in self.made.all()}
         assert {(places[one.source], one.grade) for one in WrittenPassages().all()} <= known
 
