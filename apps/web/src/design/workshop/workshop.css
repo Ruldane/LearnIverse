@@ -16,6 +16,11 @@
   max-width: none;
 }
 
+/* The room is measured in letters: with larger ones, one column comes sooner. */
+.workshop > main {
+  container-type: inline-size;
+}
+
 /* Only objects hang here: a word is never read through the holes. */
 .board {
   display: grid;
@@ -200,7 +205,7 @@
 }
 
 /* The trail goes down along the wall, and the finds hang next to it. */
-@media (width >= 60rem) {
+@container (width >= 54rem) {
   .board {
     grid-template-columns: 9rem minmax(0, 1fr);
     column-gap: 3rem;

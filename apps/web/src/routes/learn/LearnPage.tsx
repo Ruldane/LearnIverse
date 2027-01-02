@@ -1,4 +1,4 @@
-import { Lesson, Places, useWorld } from '../../features/lesson/public'
+import { HowToSee, Lesson, Places, useView, useWorld } from '../../features/lesson/public'
 import { TalkLink } from '../../features/talk/public'
 import { Companion, Tip, useChosenTeacher } from '../../features/teacher/public'
 import { useI18n } from '../../shared/i18n/I18n'
@@ -12,23 +12,32 @@ export function LearnPage() {
   const { lesson } = texts
   const teacher = useChosenTeacher(locale)
   const { world, moved, unsure, choose } = useWorld()
+  const seen = useView()
+  const calm = seen.view?.calm
   return (
-    <div className={world ? SPACE[world] : 'bench'}>
+    <div className={`${world ? SPACE[world] : 'bench'}${calm ? ' calm' : ''}`}>
       <header>
         <a className="leave" href={`/?lang=${locale}`}>
           {lesson.back}
         </a>
+        {/* Whatever a child puts away, somebody to talk to is never far. */}
         <TalkLink />
-        <LanguageLinks />
+        {!calm && <LanguageLinks />}
       </header>
+      {seen.view && <HowToSee {...seen} view={seen.view} />}
       <main>
         <div className="lesson-head">
           <h1>{lesson.title}</h1>
           {teacher && <Companion teacher={teacher} />}
         </div>
-        <Lesson world={world} moved={moved} tip={teacher && <Tip teacher={teacher} />} />
+        <Lesson
+          world={world}
+          view={seen.view}
+          moved={moved || seen.moved}
+          tip={teacher && <Tip teacher={teacher} />}
+        />
       </main>
-      {world && <Places world={world} unsure={unsure} choose={choose} />}
+      {world && !calm && <Places world={world} unsure={unsure} choose={choose} />}
       <footer>{lesson.trouble}</footer>
     </div>
   )

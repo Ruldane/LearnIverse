@@ -57,6 +57,24 @@ question uses its two numbers together. The words say their own language to a sc
 When an AI wrote them, one more sentence says it, and that it can be wrong. It is under the words, in the same slip, and short: the bottom of each page already
 says to show an adult what looks false. The server tells it with `by_ai`, never the name of a model. For the invented provider, nothing is said: no AI wrote.
 
+## How to see
+
+At the top of every place, three letters A that grow, then "One thing at a time". Decision: [ADR 0066](../adr/0066-a-child-chooses-how-a-lesson-is-seen.md).
+
+| Structure | Verdict |
+|---|---|
+| The same page with less colour and fewer words | Rejected: the child still does everything at once |
+| Steps: read, then act, each with its number and one button | Chosen: what the child does first changes, and the place stays theirs |
+
+| With one thing at a time | What the child sees |
+|---|---|
+| Accepted words | The goal, each explanation, then the example, one after the other: "Step 1 of 4" |
+| A question, step 1 of 2 | The question, the help that came for it and the tip, then "Go on" |
+| A question, step 2 of 2 | The same question, the pieces of the place, and the button of the place |
+| "Something else" | What is not an answer: "I don't know" where it is not a piece, "Help me first", "Read the explanation again". Closed until it is touched |
+| Put away | Where to work, the languages, the number of the answer |
+| Never put away | The way out, "Talk to someone", what to do when something looks wrong, what adults can read |
+
 ## Rules to keep
 
 - Before a difficulty, no strip and no pizza of a question is cut: the drawing would be the answer.
@@ -72,6 +90,7 @@ says to show an adult what looks false. The server tells it with `by_ai`, never 
 
 ## Known limits
 
+- Larger letters are for the lesson only. On the other pages of a child, the browser sets the size.
 - After "Go on without saying", a new visit asks how they chose once more.
 - Touching "Go on" twice too fast skips the pieces, never a question.
 - The help is a drawing. Its text gives the number of parts, not which piece is longer.

@@ -10,7 +10,7 @@ import { Piece, Words } from './Pieces'
 import { Trail } from './Trail'
 
 /** In the workshop. The answer is a whole sentence, so that the child reads what they say before they say it. */
-export function Concluding({ lesson, follow, tip, sending, answer, help }: Props) {
+export function Concluding({ lesson, follow, tip, sending, answer, help, calm, more }: Props) {
   const { question, found } = lesson
   const { lesson: texts, workshop } = useI18n().texts
   const { gaps, said, started, move, turnAround } = useSentence()
@@ -30,7 +30,7 @@ export function Concluding({ lesson, follow, tip, sending, answer, help }: Props
       <div className="board">
         <Trail found={found} />
         <div className="finds">
-          <Asked lesson={lesson} follow={follow} id={statement} />
+          <Asked lesson={lesson} follow={follow} id={statement} step={calm ? 2 : undefined} />
           {cut && tip}
           <div className="exhibits" role="group" aria-labelledby={statement}>
             {(['first', 'second'] as const).map((side) => (
@@ -63,7 +63,7 @@ export function Concluding({ lesson, follow, tip, sending, answer, help }: Props
         )}
         <button type="submit">{sending ? texts.sending : workshop.conclude}</button>
       </div>
-      <Otherwise cut={cut} unsure={() => answer('unsure')} help={help} />
+      <Otherwise cut={cut} unsure={() => answer('unsure')} help={help} calm={calm} more={more} />
     </form>
   )
 }

@@ -7,12 +7,15 @@ from learniverse.modules.assessment.adapters.given_answers import PostgresGivenA
 from learniverse.modules.assessment.adapters.problem_answers import PostgresProblemAnswers
 from learniverse.modules.assessment.public import Attempts, ProblemAnswers
 from learniverse.modules.learners.actions.profile_get import profile_get
+from learniverse.modules.learners.actions.view_choose import view_choose
+from learniverse.modules.learners.actions.view_get import view_get
 from learniverse.modules.learners.actions.world_choose import world_choose
 from learniverse.modules.learners.actions.world_get import world_get
+from learniverse.modules.learners.adapters.chosen_views import PostgresChosenViews
 from learniverse.modules.learners.adapters.chosen_worlds import PostgresChosenWorlds
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
 from learniverse.modules.learners.adapters.starting_paces import PostgresStartingPaces
-from learniverse.modules.learners.public import ChosenWorlds, Profiles, StartingPaces
+from learniverse.modules.learners.public import ChosenViews, ChosenWorlds, Profiles, StartingPaces
 from learniverse.modules.lessons.actions.first_activity_get import first_activity_get
 from learniverse.modules.lessons.actions.worksheet_get import worksheet_get
 from learniverse.modules.lessons.adapters.accepted import PostgresAcceptedLessons
@@ -49,6 +52,7 @@ def postgres_catalog(begin: Transactions, public_url: str) -> Catalog:
         PostgresStartingPaces(begin),
         PostgresChosenTeachers(begin),
         PostgresChosenWorlds(begin),
+        PostgresChosenViews(begin),
         PostgresSessions(begin),
         PostgresAttempts(begin),
         PostgresProblemAnswers(begin),
@@ -65,6 +69,7 @@ def create_catalog(
     paces: StartingPaces,
     chosen: ChosenTeachers,
     worlds: ChosenWorlds,
+    views: ChosenViews,
     sessions: Sessions,
     attempts: Attempts,
     problem_answers: ProblemAnswers,
@@ -85,6 +90,8 @@ def create_catalog(
             teacher_choose(chosen),
             world_get(worlds),
             world_choose(worlds),
+            view_get(views),
+            view_choose(views),
             alert_raise(alerts),
             lesson_get(sessions, attempts, accepted, questions, memory),
             lesson_start(sessions, attempts, accepted, questions, starts),

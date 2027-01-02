@@ -19,6 +19,8 @@ SESSION_SCOPES = frozenset(
         "profile:read",
         "teacher:read",
         "teacher:write",
+        "view:read",
+        "view:write",
         "world:read",
         "world:write",
     }

@@ -11,6 +11,7 @@ from learniverse.modules.learners.domain import (
     Profile,
     SavedBrief,
     Subject,
+    View,
     World,
 )
 
@@ -71,3 +72,11 @@ class ChosenWorlds(Protocol):
         ...
 
     async def choose(self, actor: Actor, world: World) -> None: ...
+
+
+class ChosenViews(Protocol):
+    """For the child who is learning. Both raise `NoActiveProfile`."""
+
+    async def of(self, actor: Actor) -> View: ...
+
+    async def choose(self, actor: Actor, view: View) -> None: ...

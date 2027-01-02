@@ -1,0 +1,13 @@
+{
+  "title": "How do you want to see the lesson?",
+  "letters": {
+    "usual": "Usual letters",
+    "large": "Large letters",
+    "largest": "Very large letters"
+  },
+  "calm": "One thing at a time",
+  "step": "Step {step} of {steps}",
+  "goOn": "Go on",
+  "other": "Something else",
+  "unsure": "We are not sure that this is kept for next time. It works here all the same."
+}

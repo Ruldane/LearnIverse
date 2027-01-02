@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Lesson as At } from '../api/lesson'
+import type { View } from '../api/view'
 import { useLesson } from '../model/useLesson'
 import type { World } from '../../../shared/world'
 import { Around } from './Around'
@@ -12,13 +13,15 @@ import { Turn } from './Turn'
 interface Props {
   /** Undefined until the server said it: the lesson waits, because a place would change under the child. */
   world: World | undefined
+  /** How it is seen, and undefined for the same reason. */
+  view: View | undefined
   /** The child changed it: what follows is read. */
   moved: boolean
   tip?: ReactNode
 }
 
 /** For a child. The server judges: this only draws what it says. The tip is shown with the strips, never before. */
-export function Lesson({ world, moved, tip }: Props) {
+export function Lesson({ world, view, moved, tip }: Props) {
   const { locale, texts } = useI18n()
   const { lesson: words } = texts
   const { place, failed, sending, start, answer, help, explain, goOn } = useLesson(locale)
@@ -30,7 +33,7 @@ export function Lesson({ world, moved, tip }: Props) {
     void gesture()
   }
   const { step } = place
-  if (!world || step === 'checking' || step === 'unknown') {
+  if (!world || !view || step === 'checking' || step === 'unknown') {
     const said = step === 'unknown' ? step : 'checking'
     return (
       <Slip key={said} follow={touched}>
@@ -61,6 +64,7 @@ export function Lesson({ world, moved, tip }: Props) {
         <Turn
           key={at.session_id}
           world={world}
+          calm={view.calm}
           at={at}
           follow={follow}
           tip={tip}

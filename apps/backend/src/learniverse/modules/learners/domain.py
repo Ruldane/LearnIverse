@@ -15,6 +15,7 @@ type FirstHelp = Literal["question", "example", "picture"]
 type Minutes = Literal[10, 15, 20, 30]
 # The places where the same lesson is done. What differs is drawn by the page.
 type World = Literal["mat", "harbour", "workshop"]
+type Letters = Literal["usual", "large", "largest"]
 
 # An adult does not know, or did not find it. Every other answer is the code of a grade of `curriculum`.
 WITHOUT_GRADE = ("unknown", "not_listed")
@@ -91,6 +92,14 @@ class FollowedProgram:
     follows: str
     said_on: date
     version: UUID
+
+
+@dataclass(frozen=True)
+class View:
+    """How a child sees a lesson. Before a choice, it is as usual."""
+
+    letters: Letters = "usual"
+    one_at_a_time: bool = False
 
 
 def known_world(name: str | None) -> World | None:

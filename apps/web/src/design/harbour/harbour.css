@@ -18,6 +18,11 @@
   max-width: none;
 }
 
+/* The room is measured in letters: with larger ones, one column comes sooner. */
+.harbour > main {
+  container-type: inline-size;
+}
+
 /* The stone of the harbour goes on under the lesson, until the bottom of the screen. */
 .harbour > .places,
 .harbour > footer {
@@ -227,7 +232,7 @@
 }
 
 /* Side by side: the land on one side, the water on the other until the edge of the screen. */
-@media (width >= 60rem) {
+@container (width >= 54rem) {
   .dock {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     column-gap: 3rem;

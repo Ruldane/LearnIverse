@@ -10,7 +10,7 @@ import { Otherwise } from './Otherwise'
 import { Piece, Words } from './Pieces'
 
 /** At the harbour. A piece is taken, then put on the boat: with one touch only, nothing is answered. */
-export function Loading({ lesson, follow, tip, sending, answer, help }: Props) {
+export function Loading({ lesson, follow, tip, sending, answer, help, calm, more }: Props) {
   const { question, found } = lesson
   const { lesson: texts, harbour } = useI18n().texts
   const [taken, setTaken] = useState<Side>()
@@ -30,7 +30,7 @@ export function Loading({ lesson, follow, tip, sending, answer, help }: Props) {
   return (
     <form className="dock" onSubmit={put}>
       <div className="land">
-        <Asked lesson={lesson} follow={follow} id={statement} />
+        <Asked lesson={lesson} follow={follow} id={statement} step={calm ? 2 : undefined} />
         {cut && tip}
         <div className="quay" role="group" aria-labelledby={statement}>
           {(['first', 'second'] as const).map((side) => (
@@ -69,7 +69,7 @@ export function Loading({ lesson, follow, tip, sending, answer, help }: Props) {
               : harbour.put}
         </strong>
       </button>
-      <Otherwise cut={cut} unsure={() => answer('unsure')} help={help} />
+      <Otherwise cut={cut} unsure={() => answer('unsure')} help={help} calm={calm} more={more} />
     </form>
   )
 }

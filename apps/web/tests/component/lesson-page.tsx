@@ -71,6 +71,8 @@ export function open(replies: {
   teachers?: Reply[]
   world?: Reply[]
   choose?: Reply[]
+  view?: Reply[]
+  keepView?: Reply[]
   address?: string
   locale?: 'en' | 'fr'
 }) {
@@ -83,6 +85,8 @@ export function open(replies: {
     '/api/v1/actions/explanation_submit': replies.explain ?? [],
     '/api/v1/actions/world_get': replies.world ?? [says({ world: null })],
     '/api/v1/actions/world_choose': replies.choose ?? [says({ world: 'mat' })],
+    '/api/v1/actions/view_get': replies.view ?? [says({ letters: 'usual', one_at_a_time: false })],
+    '/api/v1/actions/view_choose': replies.keepView ?? [],
     '/api/v1/actions/teacher_list': replies.teachers ?? [chose(null)],
   }
   const fetch = vi.fn<typeof globalThis.fetch>(async (address) => {
@@ -96,7 +100,7 @@ export function open(replies: {
     fetch.mock.calls
       .filter(([address]) => address === `/api/v1/actions/${action}`)
       .map(([, init]) => JSON.parse(init?.body as string) as Record<string, unknown>)
-  return { sent, page: page.container }
+  return { sent, page: page.container, leave: page.unmount }
 }
 
 export const choices = () => within(screen.getByRole('radiogroup'))

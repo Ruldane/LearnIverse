@@ -1,0 +1,92 @@
+/* The size of the letters is the size of the page: every length that follows them grows too. */
+html[data-letters='large'] {
+  font-size: 125%;
+}
+
+html[data-letters='largest'] {
+  font-size: 150%;
+}
+
+/* The same buttons in the same order, in every place. */
+.how-to-see {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block: 0.25rem 0.5rem;
+  gap: 0.25rem 0.5rem;
+}
+
+.bench .how-to-see button {
+  min-width: 3rem;
+  margin-top: 0;
+  font-weight: 400;
+}
+
+/* Larger letters move the buttons under the mouse: what is pointed at must not look chosen. */
+.bench .how-to-see [aria-pressed='false']:hover {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  color: var(--ink);
+}
+
+.bench .how-to-see [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.how-to-see .letters {
+  display: grid;
+  height: 3.25rem;
+  align-items: center;
+  padding: 0 0.5rem;
+  line-height: 1;
+}
+
+.how-to-see .large span {
+  font-size: 1.5em;
+}
+
+.how-to-see .largest span {
+  font-size: 2em;
+}
+
+.how-to-see p {
+  width: 100%;
+  margin: 0.25rem 0 0;
+}
+
+/* One thing at a time. */
+.slip .step {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.besides {
+  margin-top: 1.25rem;
+}
+
+.besides summary {
+  display: flex;
+  width: fit-content;
+  min-height: 3rem;
+  align-items: center;
+  padding-inline: 0.25rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.besides summary::before {
+  margin-inline-end: 0.5rem;
+  content: '+';
+  font-weight: 700;
+}
+
+.besides[open] summary::before {
+  content: '−';
+}
+
+/* Nothing moves next to what is to be read. */
+.calm .afloat {
+  animation: none;
+}

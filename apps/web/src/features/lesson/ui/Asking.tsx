@@ -3,6 +3,8 @@ import { useId, useState, type FormEvent, type ReactNode } from 'react'
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Choice, Lesson, Question } from '../api/lesson'
 import { Asked } from './Asked'
+import { Besides } from './Besides'
+import { HelpFirst } from './HelpFirst'
 import { Piece, Words } from './Pieces'
 
 export interface Props {
@@ -12,10 +14,14 @@ export interface Props {
   sending: boolean
   answer: (choice: Choice) => void
   help: () => void
+  /** One thing at a time. */
+  calm: boolean
+  /** What is behind "Something else" then, with the help. */
+  more: ReactNode
 }
 
 /** On the mat. Touching a piece only chooses it: a touch by accident is not an answer. */
-export function Asking({ lesson, follow, tip, sending, answer, help }: Props) {
+export function Asking({ lesson, follow, tip, sending, answer, help, calm, more }: Props) {
   const { question, turn } = lesson
   const texts = useI18n().texts.lesson
   const [chosen, setChosen] = useState<Choice>()
@@ -40,7 +46,7 @@ export function Asking({ lesson, follow, tip, sending, answer, help }: Props) {
   )
   return (
     <form onSubmit={submit}>
-      <Asked lesson={lesson} follow={follow} id={statement} />
+      <Asked lesson={lesson} follow={follow} id={statement} step={calm ? 2 : undefined} />
       {cut && tip}
       <div
         className={cut ? 'pieces strips' : `pieces ${question.scene}`}
@@ -65,15 +71,11 @@ export function Asking({ lesson, follow, tip, sending, answer, help }: Props) {
         </p>
       )}
       <button type="submit">{sending ? texts.sending : texts.confirm}</button>
-      {!cut && (
-        <div className="help-first">
-          <button type="button" onClick={help}>
-            {texts.helpFirst}
-          </button>
-          <span>{texts.helpFirstDetail}</span>
-        </div>
-      )}
-      <p>{texts.turn.replace('{turn}', String(turn))}</p>
+      <Besides calm={calm}>
+        {!cut && <HelpFirst help={help} />}
+        {more}
+      </Besides>
+      {!calm && <p>{texts.turn.replace('{turn}', String(turn))}</p>}
     </form>
   )
 }

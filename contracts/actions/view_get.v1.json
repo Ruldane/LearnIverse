@@ -1,0 +1,47 @@
+{
+  "name": "view_get",
+  "version": 1,
+  "summary": "Say how the child of this session chose to see a lesson.",
+  "input_schema": {
+    "additionalProperties": false,
+    "description": "Nothing to say: the session says which child.",
+    "properties": {},
+    "title": "ViewGetInput",
+    "type": "object"
+  },
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "As usual before a choice.",
+    "properties": {
+      "letters": {
+        "enum": [
+          "usual",
+          "large",
+          "largest"
+        ],
+        "type": "string",
+        "description": "The size of everything that is written."
+      },
+      "one_at_a_time": {
+        "description": "A question is read first, then answered.",
+        "title": "One At A Time",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "letters",
+      "one_at_a_time"
+    ],
+    "title": "ViewGetResult",
+    "type": "object"
+  },
+  "required_scopes": [
+    "view:read"
+  ],
+  "risk": "read",
+  "consent_purposes": [],
+  "cost_class": "free",
+  "supports_async": false,
+  "audit_kind": "none",
+  "agent_callable": false
+}

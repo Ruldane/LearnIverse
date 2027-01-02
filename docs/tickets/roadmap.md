@@ -20,7 +20,7 @@ Progress is in [status.md](../status.md), not here.
 | T12 | T06, T07, T10, T11 | Context compiler, validated generation. Cut in [ten tickets](T12/README.md) |
 | T13 | T12 | Skill memory, brief revisions, differentiation. Cut in [six tickets](T13/README.md) |
 | T14 | T10, T11 | Web research, URL import, source watch. Cut in [seven tickets](T14/README.md) |
-| T15 | T12 | Distinct learning universes. Cut in [five tickets](T15/README.md) |
+| T15 | T12 | Distinct learning universes. Cut in [six tickets](T15/README.md) |
 | T16 | T13, T15 | Speech input and output |
 | T17 | T12, T13, T14 | Deep Agent with budgets, delegation and checkpoints |
 | T18 | T07, T13 | Family space |

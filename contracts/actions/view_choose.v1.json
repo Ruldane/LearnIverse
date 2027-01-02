@@ -1,0 +1,71 @@
+{
+  "name": "view_choose",
+  "version": 1,
+  "summary": "Change how the child of this session sees a lesson, when the child asks for it.",
+  "input_schema": {
+    "additionalProperties": false,
+    "description": "Both choices together: the session says which child.",
+    "properties": {
+      "request_id": {
+        "description": "A new random UUID for each new wish. The same one only to send the same request again.",
+        "format": "uuid",
+        "title": "Request Id",
+        "type": "string"
+      },
+      "letters": {
+        "enum": [
+          "usual",
+          "large",
+          "largest"
+        ],
+        "type": "string",
+        "description": "The size of everything that is written."
+      },
+      "one_at_a_time": {
+        "description": "A question is read first, then answered.",
+        "title": "One At A Time",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "request_id",
+      "letters",
+      "one_at_a_time"
+    ],
+    "title": "ViewChooseInput",
+    "type": "object"
+  },
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "What this request chose. A later request can have chosen another one.",
+    "properties": {
+      "letters": {
+        "enum": [
+          "usual",
+          "large",
+          "largest"
+        ],
+        "type": "string"
+      },
+      "one_at_a_time": {
+        "title": "One At A Time",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "letters",
+      "one_at_a_time"
+    ],
+    "title": "ViewChooseResult",
+    "type": "object"
+  },
+  "required_scopes": [
+    "view:write"
+  ],
+  "risk": "write",
+  "consent_purposes": [],
+  "cost_class": "free",
+  "supports_async": false,
+  "audit_kind": "none",
+  "agent_callable": false
+}
