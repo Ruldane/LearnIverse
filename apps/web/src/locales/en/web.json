@@ -1,0 +1,59 @@
+{
+  "title": "From the web",
+  "checking": "Checking…",
+  "unknown": "We cannot tell now if the door to the web is open. Load the page again.",
+  "closed": "The door to the web is closed. No address leaves.",
+  "closedDetail": "Once it is open, an adult of the family can give the address of a PDF or of a picture, and the page comes to the folder of one child. It opens nothing else: no search, and nothing for a child.",
+  "open": "Open the door",
+  "opened": "The door to the web is open.",
+  "close": "Close the door",
+  "who": {
+    "opened": {
+      "me": "Opened by you, {day}.",
+      "other": "Opened by another adult, {day}."
+    },
+    "closed": {
+      "me": "Closed by you, {day}.",
+      "other": "Closed by another adult, {day}."
+    }
+  },
+  "address": "Address of a PDF or of a picture",
+  "hint": "The site learns this address, the Internet address of your home, and that Learniverse asks. Check that no name is written in the address.",
+  "bring": "Bring it for {name}",
+  "asked": "It is on its way to the folder of {name}.",
+  "refused": {
+    "not_an_address": "This is not an address that can be opened. It starts with https:// and holds no password.",
+    "web_closed": "The door was closed meanwhile, so nothing left.",
+    "too_many_today": "The family gave 50 addresses in one day. Try again tomorrow.",
+    "closed": "This cannot be done now. Load the page again and check that you are signed in as an adult.",
+    "lost": "There was no clear answer. What is shown here was read again after it."
+  },
+  "way": {
+    "title": "On its way",
+    "queued": "It waits for its turn.",
+    "running": "It is coming.",
+    "came": "A page came from the web.",
+    "again": "Try again",
+    "forget": "Take it off the list",
+    "unknown": "We cannot tell now which pages come from the web. Load the page again.",
+    "failures": {
+      "not_an_address": "This address cannot be opened.",
+      "not_public": "This address leads inside a private network, so it was not opened.",
+      "not_found": "There is nothing at this address. Check how it is written.",
+      "not_secure": "The site could not prove who it is, so nothing was taken from it.",
+      "refused_by_site": "This site refuses programs. Open it yourself, save the file, then put it on the mat.",
+      "too_many_moves": "The site sends from one address to another without an end.",
+      "not_a_page": "This is not a PDF or a picture that can be kept here.",
+      "web_page": "This is a web page. Only a PDF or a picture can come for now.",
+      "too_large": "This file is too large. A PDF can be 50 MB, a picture 15 MB.",
+      "unreadable": "This file is damaged, so it was not kept.",
+      "no_room": "The family has no room left: 300 MB and 200 documents at most. Erase a page, then try again.",
+      "silent": "The site did not answer in time.",
+      "web_not_set_up": "This installation of Learniverse has no way to the web. Only the person who installed it can open one.",
+      "web_closed": "The door of your family was closed meanwhile. Nothing was kept.",
+      "broken": "It did not work here. The address is not the reason."
+    }
+  },
+  "from": "From the web, {day}:",
+  "movedTo": "The site sent us on to:"
+}

@@ -6,6 +6,7 @@ import type { Locale } from '../../../shared/i18n/locale'
 import { readPage, type Kept } from '../api/documents'
 import { useKeptPicture } from '../model/useKeptPicture'
 import type { ShownPage } from '../model/useSearch'
+import { ComesFrom, type Completed } from './Address'
 import { FoundPages, type At } from './FoundPages'
 import { Picture } from './Picture'
 
@@ -17,6 +18,8 @@ export function KeptPage(props: {
   page: Kept
   /** When somebody searched: its pages that were found. */
   found: readonly ShownPage[] | undefined
+  /** The addresses that gave it. Undefined when nobody knows. */
+  imports: readonly Completed[] | undefined
   /** Its text lies on the mat. */
   open: boolean
   read: (at?: At) => void
@@ -24,7 +27,7 @@ export function KeptPage(props: {
 }) {
   const { locale, texts } = useI18n()
   const { folder: words } = texts.pages
-  const { folder, page, found, open, read, erase } = props
+  const { folder, page, found, imports, open, read, erase } = props
   const [asked, setAsked] = useState<Asked>('nothing')
   const [sure, setSure] = useState(false)
   const id = useId()
@@ -53,6 +56,7 @@ export function KeptPage(props: {
         <strong>{words.kinds[page.kind]}</strong>, {day.format(new Date(page.added_at))},{' '}
         {weight(page.size, locale)}
       </p>
+      {imports && <ComesFrom imports={imports} />}
       {found && <FoundPages found={found} of={id} open={read} />}
       {sure ? (
         <Sure yes={erase} no={() => setSure(false)} />

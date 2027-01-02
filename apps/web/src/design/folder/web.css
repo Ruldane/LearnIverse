@@ -1,0 +1,60 @@
+/* An envelope that comes from far away: the stripes of airmail around white paper. They stay visible without colours. */
+.envelope {
+  margin-top: 2rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 0.625rem solid;
+  border-image: repeating-linear-gradient(
+      -45deg,
+      var(--red) 0 0.75rem,
+      var(--paper) 0.75rem 1.5rem,
+      var(--pen) 1.5rem 2.25rem,
+      var(--paper) 2.25rem 3rem
+    )
+    10;
+  background: var(--paper);
+  box-shadow: 0 1px 3px rgb(35 48 107 / 40%);
+}
+
+.envelope > * + *,
+.envelope form > * + * {
+  margin-top: 0.75rem;
+}
+
+.envelope > p + button {
+  margin-top: 1rem;
+}
+
+.envelope p {
+  max-width: 42rem;
+}
+
+.envelope form {
+  padding-block: 0.25rem 0.75rem;
+}
+
+.envelope form label {
+  display: block;
+  font-weight: 700;
+}
+
+/* A sheet that is not there yet: only its edge. */
+.folder .on-its-way {
+  margin-block: 0.75rem 1.25rem;
+}
+
+.folder .on-its-way li,
+.folder .on-its-way li:nth-child(even) {
+  margin: 0;
+  border: 2px dashed var(--ink-soft);
+  background: none;
+  box-shadow: none;
+}
+
+.address,
+.from {
+  overflow-wrap: anywhere;
+}
+
+.from {
+  margin-top: 0.25rem;
+}

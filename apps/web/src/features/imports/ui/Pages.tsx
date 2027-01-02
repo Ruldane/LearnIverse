@@ -2,13 +2,17 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
 import { folderOf } from '../api/documents'
+import { doorOf } from '../api/web'
 import { useArrivals } from '../model/useArrivals'
+import { useDoor } from '../model/useDoor'
 import { useDrafts } from '../model/useDrafts'
 import { useFolder } from '../model/useFolder'
+import { useImports } from '../model/useImports'
 import { useSending, type Make, type Said } from '../model/useSending'
 import { EmptyMat } from './EmptyMat'
 import { Folder } from './Folder'
 import type { At } from './FoundPages'
+import { FromTheWeb, GiveAddress } from './FromTheWeb'
 import { OnTheMat } from './OnTheMat'
 import { TextOfPage, type ShownPage } from './TextOfPage'
 import { WithName } from './words'
@@ -31,6 +35,7 @@ export function Pages(props: {
   const folder = folderOf(workspaceId, child.id)
   const known = useFolder(folder)
   const sending = useSending(folder, known)
+  const web = useImports(folder, known)
   const { pile, arrive, next } = usePile()
   const { say } = sending
   const drafts = useDrafts()
@@ -74,6 +79,7 @@ export function Pages(props: {
         arrive={arrive}
         keep={(make) => void keep(make)}
         aside={aside}
+        envelope={<Envelope {...{ workspaceId, folder, name: child.alias, ask: web.ask }} />}
       />
       <div className="folders">
         <Tabs learners={learners} chosen={child.id} choose={choose} still={sending.busy} />
@@ -82,11 +88,33 @@ export function Pages(props: {
           folder={folder}
           name={child.alias}
           known={known}
+          web={web}
           open={open?.id}
           read={(id, at) => (at || id !== open?.id) && readAt(id, at)}
         />
       </div>
     </div>
+  )
+}
+
+/** The third way to bring a page: an address, when the door of the family is open. */
+function Envelope(props: {
+  workspaceId: string
+  folder: string
+  name: string
+  ask: ReturnType<typeof useImports>['ask']
+}) {
+  const { workspaceId, ask, ...child } = props
+  const door = useDoor(doorOf(workspaceId))
+  const give = async (address: string) => {
+    const answer = await ask(address)
+    if (answer === 'web_closed') await door.look('web_closed')
+    return answer
+  }
+  return (
+    <FromTheWeb {...door}>
+      <GiveAddress {...child} ask={give} />
+    </FromTheWeb>
   )
 }
 
@@ -114,9 +142,10 @@ function Mat(props: {
   keep: (make: Make) => void
   stop: () => void
   aside: () => void
+  envelope: ReactNode
 }) {
   const { pages } = useI18n().texts
-  const { hidden, name, pile, arrive, busy, said, say, keep, stop, aside } = props
+  const { hidden, name, pile, arrive, busy, said, say, keep, stop, aside, envelope } = props
   const place = useRef<HTMLElement>(null)
   const page = pile[0]
   // What had the keyboard leaves with the page before.
@@ -141,6 +170,8 @@ function Mat(props: {
       ) : (
         <EmptyMat arrive={arrive} />
       )}
+      {/* Hidden, not gone: what was written there stays. */}
+      <div hidden={Boolean(page)}>{envelope}</div>
       {pile.length > 1 && <p>{pages.waiting.replace('{count}', String(pile.length - 1))}</p>}
     </section>
   )

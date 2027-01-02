@@ -1,0 +1,59 @@
+{
+  "title": "Depuis le web",
+  "checking": "Vérification…",
+  "unknown": "Impossible de savoir maintenant si la porte vers le web est ouverte. Rechargez la page.",
+  "closed": "La porte vers le web est fermée. Aucune adresse ne part.",
+  "closedDetail": "Une fois la porte ouverte, un adulte de la famille peut donner l’adresse d’un PDF ou d’une image, et la page arrive dans la pochette d’un enfant. Rien d’autre ne s’ouvre : aucune recherche, et rien pour un enfant.",
+  "open": "Ouvrir la porte",
+  "opened": "La porte vers le web est ouverte.",
+  "close": "Fermer la porte",
+  "who": {
+    "opened": {
+      "me": "Ouverte par vous, {day}.",
+      "other": "Ouverte par un autre adulte, {day}."
+    },
+    "closed": {
+      "me": "Fermée par vous, {day}.",
+      "other": "Fermée par un autre adulte, {day}."
+    }
+  },
+  "address": "Adresse d’un PDF ou d’une image",
+  "hint": "Le site apprend cette adresse, l’adresse Internet de votre maison, et que Learniverse demande. Vérifiez qu’aucun nom n’est écrit dans l’adresse.",
+  "bring": "Faire venir pour {name}",
+  "asked": "C’est en route vers la pochette de {name}.",
+  "refused": {
+    "not_an_address": "Cette adresse ne peut pas être ouverte. Elle commence par https:// et ne contient pas de mot de passe.",
+    "web_closed": "La porte a été fermée entre-temps, rien n’est donc parti.",
+    "too_many_today": "La famille a donné 50 adresses en un jour. Réessayez demain.",
+    "closed": "C’est impossible maintenant. Rechargez la page et vérifiez que vous êtes connecté en tant qu’adulte.",
+    "lost": "Il n’y a pas eu de réponse claire. Ce qui est montré ici a été relu après."
+  },
+  "way": {
+    "title": "En route",
+    "queued": "Elle attend son tour.",
+    "running": "Elle arrive.",
+    "came": "Une page est arrivée du web.",
+    "again": "Réessayer",
+    "forget": "Retirer de la liste",
+    "unknown": "Impossible de savoir maintenant quelles pages viennent du web. Rechargez la page.",
+    "failures": {
+      "not_an_address": "Cette adresse ne peut pas être ouverte.",
+      "not_public": "Cette adresse mène dans un réseau privé, elle n’a donc pas été ouverte.",
+      "not_found": "Il n’y a rien à cette adresse. Vérifiez comment elle est écrite.",
+      "not_secure": "Le site n’a pas pu prouver qui il est, rien n’a donc été pris chez lui.",
+      "refused_by_site": "Ce site refuse les programmes. Ouvrez-le vous-même, enregistrez le fichier, puis posez-le sur le tapis.",
+      "too_many_moves": "Le site renvoie d’une adresse à l’autre sans fin.",
+      "not_a_page": "Ce n’est pas un PDF ou une image qui peut être gardé ici.",
+      "web_page": "C’est une page web. Seuls un PDF ou une image peuvent venir pour l’instant.",
+      "too_large": "Ce fichier est trop lourd. Un PDF peut faire 50 Mo, une image 15 Mo.",
+      "unreadable": "Ce fichier est abîmé, il n’a donc pas été gardé.",
+      "no_room": "La famille n’a plus de place : 300 Mo et 200 documents au plus. Effacez une page, puis réessayez.",
+      "silent": "Le site n’a pas répondu à temps.",
+      "web_not_set_up": "Cette installation de Learniverse n’a pas de chemin vers le web. Seule la personne qui l’a installée peut en ouvrir un.",
+      "web_closed": "La porte de votre famille a été fermée entre-temps. Rien n’a été gardé.",
+      "broken": "Cela n’a pas marché ici. L’adresse n’y est pour rien."
+    }
+  },
+  "from": "Vient du web, {day} :",
+  "movedTo": "Le site nous a envoyés vers :"
+}

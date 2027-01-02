@@ -2,7 +2,7 @@
 
 An adult gives the address of a PDF or of a picture, and it becomes a document of one child. Two doors must be open: the one of the family, and the one
 of the installation. Both are closed at first. Decisions: [ADR 0057](../adr/0057-an-address-is-opened-by-a-process-with-nothing-to-lose.md) for the service that opens
-an address, [ADR 0058](../adr/0058-the-door-of-a-family-is-closed-until-an-adult-opens-it.md) for the family. The page comes with T14-c.
+an address, [ADR 0058](../adr/0058-the-door-of-a-family-is-closed-until-an-adult-opens-it.md) for the family. The page: [from the web](../design/pages-from-school.md#from-the-web).
 
 ## For a family
 

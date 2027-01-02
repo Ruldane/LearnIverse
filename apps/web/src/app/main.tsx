@@ -17,6 +17,7 @@ import '../design/alerts/alerts.css'
 import '../design/folder/mat.css'
 import '../design/folder/folder.css'
 import '../design/folder/text.css'
+import '../design/folder/web.css'
 import { chooseLocale } from '../shared/i18n/locale'
 import { App } from './App'
 

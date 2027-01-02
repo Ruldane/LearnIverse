@@ -8,6 +8,7 @@ import pagesEn from '../../locales/en/pages.json'
 import permissionEn from '../../locales/en/permission.json'
 import programsEn from '../../locales/en/programs.json'
 import talkEn from '../../locales/en/talk.json'
+import webEn from '../../locales/en/web.json'
 import fr from '../../locales/fr.json'
 import alertsFr from '../../locales/fr/alerts.json'
 import briefFr from '../../locales/fr/brief.json'
@@ -16,6 +17,7 @@ import pagesFr from '../../locales/fr/pages.json'
 import permissionFr from '../../locales/fr/permission.json'
 import programsFr from '../../locales/fr/programs.json'
 import talkFr from '../../locales/fr/talk.json'
+import webFr from '../../locales/fr/web.json'
 import type { Locale } from './locale'
 
 const EN = {
@@ -27,6 +29,7 @@ const EN = {
   permission: permissionEn,
   programs: programsEn,
   talk: talkEn,
+  web: webEn,
 }
 
 type Texts = typeof EN
@@ -42,6 +45,7 @@ const TEXTS: Record<Locale, Texts> = {
     permission: permissionFr,
     programs: programsFr,
     talk: talkFr,
+    web: webFr,
   },
 }
 

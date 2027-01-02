@@ -17,7 +17,7 @@ page at a time. Compared structures and the first ten seconds: see [T08-b](../ti
 | Pull an edge, touch the page, or use the arrows | The nearest edge moves. Each edge is a native slider with a name |
 | Keep it for Leo | The page is prepared, then sent. The child cannot be changed meanwhile, and "Stop" stays |
 | See, Download, Erase | In the folder. Erasing asks once more, and the keyboard waits on "No" |
-
+| Give an address | When the door of the family is open. The page comes to the folder of the chosen child: see [from the web](#from-the-web) |
 | Text | The text of the page is asked for once, then takes the place of the mat. A page that waits there stays |
 
 "Take a photo" is shown on a device that is touched with a finger.
@@ -59,6 +59,35 @@ every screen. Compared structures: see [T08-d](../tickets/T08/T08-d.md).
 | Nothing certain | That the text cannot be shown now. Never an empty text |
 | No line on the page | That nothing was read, and the two usual reasons |
 | A line without an answer | What was written stays, with "Try again" |
+
+## From the web
+
+An airmail envelope under the mat, with its stripes. Code: `ui/FromTheWeb.tsx`, `ui/OnItsWay.tsx`, `ui/Address.tsx`, `design/folder/web.css`.
+What the server does: [open an address](../data/addresses.md).
+
+Two structures were compared. A page of settings with a switch, and somewhere else a field, puts what the switch allows out of sight, and gives a place where
+a switch is opened "to see". On the mat, an address is a third way to bring a page: the door, what it allows, what the site learns and the field are in one
+place. The second one was chosen. The door is for the family and the page for one child, so the door never says a nickname and the button always does.
+
+| Moment | What the person sees |
+|---|---|
+| Asked for | "Checking…" and no button |
+| Nothing certain | That we cannot tell. Never "closed" nor "open", no button, no field |
+| Closed | That no address leaves, who closed it and when if somebody did, what opening allows, and one button. No field |
+| Open | Who opened it, "you" or "another adult", and when. What the site learns, before the field. "Bring it for Leo", and "Close the door" |
+| Given | That it is on its way to the folder of this child. The field is empty and has the keyboard |
+| Not taken | Why: not an address, 50 in a day, not allowed, no clear answer. What was written stays |
+| Closed meanwhile by another adult | That nothing left, who closed it, and the field goes |
+| On its way | In the folder, an empty sheet with a dashed edge: the address, "It waits" or "It is coming". The person can leave and come back |
+| It came | "A page came from the web.", and the document in the place of the empty sheet |
+| It did not come | One reason for each code of the server. "Try again" only when the same address can give something else. "Take it off the list" always |
+| Kept | On the document: "From the web", the day, the address. Under it, the other address when the site sent us on |
+| Addresses out of reach | That we cannot tell which pages come from the web. A document never looks as if a person had sent it |
+
+- An address is never a link, and the name of the site is in bold: a stranger may have written the rest.
+- Another child: what was written stays in the field, and what was said about the first child goes.
+- While a page is on the mat, the envelope waits out of sight, with what was written in it.
+- The usual installation has a second door, which stays closed. The page learns it from the answer to an address, and says who can open it.
 
 ## Let a page leave
 
@@ -129,5 +158,5 @@ The folder that gets thinner keeps one place for each document. The second one w
 
 ## Not checked
 
-A real telephone and its camera, the format HEIC, Firefox, Safari, a real screen reader, an adult who has never seen the page.
+An address of the real web through this page. A real telephone and its camera, the format HEIC, Firefox, Safari, a real screen reader, an adult who has never seen the page.
 A line that the program did not see cannot be added, and lines cannot change places. Known limits: no percentage while sending, and changing the language loses the pages that wait.

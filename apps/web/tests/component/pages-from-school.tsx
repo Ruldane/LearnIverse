@@ -10,6 +10,7 @@ const leo = { id: '019b0000-0000-7000-8000-00000000000a', alias: 'Léo' }
 const mia = { id: '019b0000-0000-7000-8000-00000000000b', alias: 'Mia' }
 export const LEO = `${PROFILES}/${leo.id}/documents`
 export const MIA = `${PROFILES}/${mia.id}/documents`
+export const WEB = `/api/v1/workspaces/${SPACE}/web`
 export const PERMISSIONS = `${PROFILES}/${leo.id}/lesson-pages`
 export const OF_MIA = `${PROFILES}/${mia.id}/lesson-pages`
 
@@ -38,6 +39,9 @@ const START: Record<string, Reply> = {
   [`GET ${PROFILES}`]: () => Response.json([leo, mia]),
   [`GET ${LEO}`]: () => Response.json([]),
   [`GET ${MIA}`]: () => Response.json([]),
+  [`GET ${WEB}`]: () => Response.json({ opens: 'closed', changes: [] }),
+  [`GET ${LEO}/imports`]: () => Response.json([]),
+  [`GET ${MIA}/imports`]: () => Response.json([]),
   [`GET ${PERMISSIONS}`]: () => Response.json({ recipient: 'fixture', pages: [] }),
 }
 
@@ -53,7 +57,12 @@ export function open(replies: Record<string, Reply> = {}, locale: 'en' | 'fr' = 
   vi.stubGlobal('fetch', fetch)
   history.replaceState(null, '', `/library/import?lang=${locale}`)
   render(<App locale={locale} />)
-  const sent = (what: string) => asked.filter((one) => one.what.startsWith(what))
+  // The addresses of the web are read beside the folder. A test that looks at them names them.
+  const sent = (what: string) =>
+    asked.filter(
+      (one) =>
+        one.what.startsWith(what) && one.what.includes('/imports') === what.includes('/imports'),
+    )
   return { sent, replies: all }
 }
 

@@ -97,7 +97,7 @@ test('the name on the button is the child who receives it', async () => {
   expect(folder('Mia').getAllByRole('listitem')).toHaveLength(1)
   await userEvent.click(screen.getByRole('radio', { name: 'Léo' }))
   expect(await folder().findByText('Nothing yet.')).toBeVisible()
-  expect(mat().getByRole('status', { hidden: true })).not.toHaveTextContent(/kept for/)
+  expect(mat().queryByText(/kept for/)).toBeNull()
 })
 
 test('while a page is prepared, the child stays the same, and nothing leaves after "Stop"', async () => {
