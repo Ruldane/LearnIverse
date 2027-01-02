@@ -1,0 +1,19 @@
+{
+  "strips": {
+    "before": "The piece",
+    "between": "is longer than the piece",
+    "after": "."
+  },
+  "pizzas": {
+    "before": "A share is bigger with",
+    "between": "than with",
+    "after": "."
+  },
+  "gap": "?",
+  "placed": "In your sentence",
+  "turn": "Turn the sentence around",
+  "conclude": "This is my conclusion",
+  "missing": "Put the two pieces in the sentence first.",
+  "clues": "Clues found: {found}",
+  "none": "No clue yet. Your trail starts here."
+}

@@ -11,17 +11,17 @@ interface Props {
 
 /** The server keeps the place in the lesson, so changing world loses nothing. */
 export function Places({ world, unsure, choose }: Props) {
-  const { harbour } = useI18n().texts
+  const { places } = useI18n().texts
   const id = useId()
   return (
     <nav className="places" aria-labelledby={id}>
-      <span id={id}>{harbour.where}</span>
+      <span id={id}>{places.where}</span>
       {WORLDS.map((one) => (
         <button key={one} type="button" aria-pressed={one === world} onClick={() => choose(one)}>
-          {harbour.worlds[one]}
+          {places.worlds[one]}
         </button>
       ))}
-      {unsure && <p role="alert">{harbour.unsure}</p>}
+      {unsure && <p role="alert">{places.unsure}</p>}
     </nav>
   )
 }

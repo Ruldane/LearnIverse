@@ -7,9 +7,11 @@ import harbourEn from '../../locales/en/harbour.json'
 import lessonsEn from '../../locales/en/lessons.json'
 import pagesEn from '../../locales/en/pages.json'
 import permissionEn from '../../locales/en/permission.json'
+import placesEn from '../../locales/en/places.json'
 import programsEn from '../../locales/en/programs.json'
 import talkEn from '../../locales/en/talk.json'
 import webEn from '../../locales/en/web.json'
+import workshopEn from '../../locales/en/workshop.json'
 import fr from '../../locales/fr.json'
 import alertsFr from '../../locales/fr/alerts.json'
 import briefFr from '../../locales/fr/brief.json'
@@ -17,9 +19,11 @@ import harbourFr from '../../locales/fr/harbour.json'
 import lessonsFr from '../../locales/fr/lessons.json'
 import pagesFr from '../../locales/fr/pages.json'
 import permissionFr from '../../locales/fr/permission.json'
+import placesFr from '../../locales/fr/places.json'
 import programsFr from '../../locales/fr/programs.json'
 import talkFr from '../../locales/fr/talk.json'
 import webFr from '../../locales/fr/web.json'
+import workshopFr from '../../locales/fr/workshop.json'
 import type { Locale } from './locale'
 
 const EN = {
@@ -30,9 +34,11 @@ const EN = {
   lessons: lessonsEn,
   pages: pagesEn,
   permission: permissionEn,
+  places: placesEn,
   programs: programsEn,
   talk: talkEn,
   web: webEn,
+  workshop: workshopEn,
 }
 
 type Texts = typeof EN
@@ -47,9 +53,11 @@ const TEXTS: Record<Locale, Texts> = {
     lessons: lessonsFr,
     pages: pagesFr,
     permission: permissionFr,
+    places: placesFr,
     programs: programsFr,
     talk: talkFr,
     web: webFr,
+    workshop: workshopFr,
   },
 }
 

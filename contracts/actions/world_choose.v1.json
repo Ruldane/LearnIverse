@@ -15,7 +15,8 @@
       "world": {
         "enum": [
           "mat",
-          "harbour"
+          "harbour",
+          "workshop"
         ],
         "type": "string",
         "description": "Where the same lesson is done. It changes what is drawn."
@@ -35,7 +36,8 @@
       "world": {
         "enum": [
           "mat",
-          "harbour"
+          "harbour",
+          "workshop"
         ],
         "type": "string"
       }

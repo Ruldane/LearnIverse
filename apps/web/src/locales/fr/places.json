@@ -1,0 +1,10 @@
+{
+  "where": "Où veux-tu travailler ?",
+  "worlds": {
+    "mat": "Sur le tapis",
+    "harbour": "Au port",
+    "workshop": "À l’atelier"
+  },
+  "unsure": "On ne sait pas si ce lieu est gardé pour la prochaine fois. Tu peux quand même travailler ici.",
+  "kept": "Si tu t’arrêtes ici, ta place est gardée. Les adultes de ta famille peuvent voir tes réponses."
+}

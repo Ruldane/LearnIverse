@@ -1,28 +1,15 @@
-import { AxeBuilder } from '@axe-core/playwright'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 
 import { again, answer, goOn, startAgain } from './lesson'
-import { haveChildren, openSpace, outOfScreen, signIn, who } from './person'
+import { fits, longer as longerOf, onTheMat, places } from './places'
+import { haveChildren, openSpace, signIn, who } from './person'
 
 const cargo = (page: Page) => page.locator('.cargo')
+const longer = (page: Page) => longerOf(cargo(page))
 const boat = (page: Page) => page.getByRole('button', { name: /on the boat/ })
 const parcels = (page: Page) => page.locator('.parcel')
-const places = (page: Page) => page.getByRole('navigation', { name: 'Where do you want to work?' })
 
-/** A former run may have left the child at the harbour. */
-const onTheMat = (page: Page) => places(page).getByRole('button', { name: 'On the mat' }).click()
-
-/** Less people or less parts: a longer piece. The numbers are read on the page, as a child does. */
-async function longer(page: Page) {
-  await expect(cargo(page)).toHaveCount(2)
-  const parts = (await cargo(page).allInnerTexts()).map((text) =>
-    Number(/1\/(\d+)|(\d+) friends/.exec(text)?.slice(1).find(Boolean)),
-  )
-  const [first = 0, second = 0] = parts
-  return cargo(page).nth(first < second ? 0 : 1)
-}
-
-async function pullToTheBoat(page: Page, piece: Awaited<ReturnType<typeof longer>>, lands = true) {
+async function pullToTheBoat(page: Page, piece: Locator, lands = true) {
   await piece.scrollIntoViewIfNeeded()
   const from = await piece.boundingBox()
   const to = await boat(page).boundingBox()
@@ -32,17 +19,6 @@ async function pullToTheBoat(page: Page, piece: Awaited<ReturnType<typeof longer
   const target = lands ? [to.x + to.width / 2, to.y + 60] : [from.x + 40, from.y - 30]
   await page.mouse.move(target[0] ?? 0, target[1] ?? 0, { steps: 8 })
   await page.mouse.up()
-}
-
-async function fits(page: Page) {
-  for (const width of [320, 360, 768, 1440]) {
-    await page.setViewportSize({ width, height: 900 })
-    expect(await outOfScreen(page)).toEqual([])
-    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
-    for (const target of await page.locator('main button, .places button').all()) {
-      expect((await target.boundingBox())?.height).toBeGreaterThanOrEqual(48)
-    }
-  }
 }
 
 test(

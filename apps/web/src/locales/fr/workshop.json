@@ -1,0 +1,19 @@
+{
+  "strips": {
+    "before": "Le morceau",
+    "between": "est plus long que le morceau",
+    "after": "."
+  },
+  "pizzas": {
+    "before": "Une part est plus grande avec",
+    "between": "qu’avec",
+    "after": "."
+  },
+  "gap": "?",
+  "placed": "Dans ta phrase",
+  "turn": "Retourner la phrase",
+  "conclude": "C’est ma conclusion",
+  "missing": "Mets d’abord les deux morceaux dans la phrase.",
+  "clues": "Indices trouvés : {found}",
+  "none": "Pas encore d’indice. Ta piste commence ici."
+}

@@ -60,8 +60,9 @@ def test_a_child_finds_their_place_again_and_can_change(
     back_to_the_adult(browser, provider)
     enter(browser, family, leo)
     assert kept(browser) == (200, "harbour")
-    assert choose(browser, "mat") == (200, "mat")
-    assert kept(browser) == (200, "mat")
+    for world in ("mat", "workshop"):
+        assert choose(browser, world) == (200, world)
+        assert kept(browser) == (200, world)
 
 
 def test_the_same_request_sent_again_does_not_bring_an_old_place_back(

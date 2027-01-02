@@ -6,6 +6,7 @@ import { useCarry } from '../model/useCarry'
 import { Asked } from './Asked'
 import type { Props } from './Asking'
 import { OnBoard } from './OnBoard'
+import { Otherwise } from './Otherwise'
 import { Piece, Words } from './Pieces'
 
 /** At the harbour. A piece is taken, then put on the boat: with one touch only, nothing is answered. */
@@ -68,28 +69,7 @@ export function Loading({ lesson, follow, tip, sending, answer, help }: Props) {
               : harbour.put}
         </strong>
       </button>
-      <Ashore cut={cut} unsure={() => answer('unsure')} help={help} />
+      <Otherwise cut={cut} unsure={() => answer('unsure')} help={help} />
     </form>
-  )
-}
-
-/** What is not a piece: it stays on the land. */
-function Ashore({ cut, unsure, help }: { cut: boolean; unsure: () => void; help: () => void }) {
-  const { lesson: texts, harbour } = useI18n().texts
-  return (
-    <div className="ashore">
-      <button type="button" onClick={unsure}>
-        {texts.unsure}
-      </button>
-      {!cut && (
-        <div className="help-first">
-          <button type="button" onClick={help}>
-            {texts.helpFirst}
-          </button>
-          <span>{texts.helpFirstDetail}</span>
-        </div>
-      )}
-      <p>{harbour.kept}</p>
-    </div>
   )
 }

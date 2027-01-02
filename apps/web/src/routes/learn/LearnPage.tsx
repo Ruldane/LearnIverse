@@ -4,7 +4,7 @@ import { Companion, Tip, useChosenTeacher } from '../../features/teacher/public'
 import { useI18n } from '../../shared/i18n/I18n'
 import { LanguageLinks } from '../../shared/i18n/LanguageLinks'
 
-const SPACE = { mat: 'desk bench', harbour: 'bench harbour' }
+const SPACE = { mat: 'desk bench', harbour: 'bench harbour', workshop: 'bench workshop' }
 
 /** One thing to do at a time, where the child chose to work. Before it is known, no place is drawn. */
 export function LearnPage() {

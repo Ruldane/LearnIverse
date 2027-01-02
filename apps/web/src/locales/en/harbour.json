@@ -1,15 +1,8 @@
 {
-  "where": "Where do you want to work?",
-  "worlds": {
-    "mat": "On the mat",
-    "harbour": "At the harbour"
-  },
-  "unsure": "We are not sure that this place is kept for next time. You can work here all the same.",
   "taken": "In your hands",
   "put": "Put a piece on the boat",
   "putThis": "Put on the boat: {piece}",
   "takeFirst": "Take a piece first.",
   "onBoard": "Pieces on board: {found}",
-  "empty": "The boat is still empty.",
-  "kept": "If you stop here, your place is kept. The adults of your family can see your answers."
+  "empty": "The boat is still empty."
 }

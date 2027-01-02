@@ -157,6 +157,32 @@
   outline-offset: -6px;
 }
 
+.boat-drawing {
+  width: min(100%, 34rem);
+}
+
+.sea .on-board,
+.sea .sign {
+  padding: 0.5rem 1rem;
+  background: var(--paper);
+}
+
+.sea .sign {
+  margin-top: 0.75rem;
+  border: 3px solid var(--ink);
+  border-radius: 0.5rem;
+  font-size: 1.1875rem;
+}
+
+.bench button.sea:hover .sign {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.bench button.sea:focus-visible {
+  outline-offset: -6px;
+}
+
 .ashore {
   padding-block: 1rem 1.5rem;
 }
@@ -198,31 +224,6 @@
 .boat-drawing .wave {
   stroke: var(--water-line);
   stroke-width: 8;
-}
-
-.places {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-top: 2rem;
-  gap: 0.25rem 0.5rem;
-}
-
-.bench .places button {
-  margin-top: 0;
-  font-weight: 400;
-}
-
-/* Where the child is: full and bold, so that it is seen without any colour. */
-.bench .places [aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 700;
-}
-
-.places p {
-  width: 100%;
-  margin: 0.5rem 0 0;
 }
 
 /* Side by side: the land on one side, the water on the other until the edge of the screen. */

@@ -14,7 +14,7 @@ type Pace = Literal["rebuild", "steady", "accelerate"]
 type FirstHelp = Literal["question", "example", "picture"]
 type Minutes = Literal[10, 15, 20, 30]
 # The places where the same lesson is done. What differs is drawn by the page.
-type World = Literal["mat", "harbour"]
+type World = Literal["mat", "harbour", "workshop"]
 
 # An adult does not know, or did not find it. Every other answer is the code of a grade of `curriculum`.
 WITHOUT_GRADE = ("unknown", "not_listed")

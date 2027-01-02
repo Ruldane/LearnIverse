@@ -35,7 +35,7 @@ Open the row that matches your question. Do not read the whole table of contents
 | What does a child find when something is wrong in their life? | [design/talk.md](design/talk.md) |
 | Where does the owner read that a child asks for help? | [design/alerts.md](design/alerts.md) |
 | How does the lesson page behave? | [design/lesson.md](design/lesson.md) |
-| Where else can the lesson be done, and what may a new place change? | [design/harbour.md](design/harbour.md) |
+| Where else can the lesson be done, and what may a new place change? | [design/harbour.md](design/harbour.md), [design/workshop.md](design/workshop.md) |
 | How does an adult put a page from school in a folder? | [design/pages-from-school.md](design/pages-from-school.md) |
 | How does an adult see what schools ask for, and say what a child follows? | [design/programs.md](design/programs.md) |
 | How does an adult ask for a lesson, read it and decide? | [design/lessons.md](design/lessons.md) |

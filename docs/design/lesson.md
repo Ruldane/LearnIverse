@@ -3,7 +3,7 @@
 Route `/learn`. Code: `apps/web/src/features/lesson/`, `apps/web/src/design/bench/`. What the server says:
 [lesson actions](../mcp/tools/lesson.md).
 
-The same lesson can be done [at the harbour](harbour.md). This page is about the mat, and about what is true in both places.
+The same lesson can be done [at the harbour](harbour.md) and [in the workshop](workshop.md). This page is about the mat, and about what is true in every place.
 
 ## Idea
 

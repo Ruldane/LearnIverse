@@ -1,0 +1,219 @@
+/* A wall with holes for the tools: what was found hangs on it, and what one concludes is written on the table. */
+.workshop {
+  --wall: #ece8f7;
+  --hole: #b7aed6;
+  --wood: #f3cf9f;
+  --wood-line: #d9a968;
+  --edge: clamp(0.75rem, 4vw, 3rem);
+
+  overflow-x: clip;
+  min-height: 100vh;
+  padding-inline: var(--edge);
+  background: var(--wall);
+}
+
+.workshop > * {
+  max-width: none;
+}
+
+/* Only objects hang here: a word is never read through the holes. */
+.board {
+  display: grid;
+  margin-inline: calc(-1 * var(--edge));
+  padding: 1.5rem var(--edge) 2rem;
+  border-top: 2px solid var(--hole);
+  background: radial-gradient(circle, var(--hole) 0 3px, transparent 3.5px) 0 0 / 2rem 2rem;
+  gap: 1.25rem;
+}
+
+.board .seen {
+  padding: 0.75rem;
+  background: var(--paper);
+}
+
+/* The thread goes from one paper to the next, in a line on a phone. */
+.trail {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  align-items: center;
+  background: linear-gradient(var(--red) 0 0) 0 1.375rem / 100% 3px repeat-x;
+  gap: 0 0.5rem;
+}
+
+.trail svg {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.clue {
+  width: 2.25rem;
+  height: 3rem;
+}
+
+.clue:nth-child(odd) {
+  rotate: -6deg;
+}
+
+.clue:nth-child(even) {
+  rotate: 5deg;
+}
+
+.trail .thread-end {
+  width: 3rem;
+  height: 3rem;
+}
+
+.thread-end .glass {
+  fill: var(--paper);
+}
+
+.trail .knot {
+  stroke: var(--red);
+}
+
+.trail-side p {
+  width: fit-content;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem 0.75rem;
+  background: var(--paper);
+}
+
+.exhibits {
+  display: grid;
+  margin-top: 2rem;
+  gap: 1.75rem;
+}
+
+/* A card that hangs from a hook. */
+.bench .exhibit {
+  position: relative;
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 1rem 0.75rem 0.75rem;
+  border: 2px solid var(--ink-soft);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 400;
+  gap: 0.25rem 0.75rem;
+  line-height: 1.3;
+  text-align: start;
+}
+
+.exhibit::before {
+  position: absolute;
+  top: -0.875rem;
+  left: 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid var(--ink);
+  border-radius: 50% 50% 0 50%;
+  background: var(--red);
+  content: '';
+}
+
+.exhibit .cut-into {
+  grid-column: auto;
+}
+
+.exhibit em {
+  justify-self: start;
+  padding-inline: 0.5rem;
+  background: var(--red);
+  color: var(--paper);
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.bench .exhibit[aria-pressed='true'] {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 3px var(--red);
+}
+
+/* Two round things fit side by side. Strips stay one above the other: the eye compares lengths. */
+.exhibits:has(.pizza) {
+  grid-template-columns: 1fr 1fr;
+}
+
+.exhibit .pizza {
+  max-width: 9rem;
+}
+
+/* The table: until both edges of the screen, with one sheet of lined paper on it. */
+.claim {
+  margin-inline: calc(-1 * var(--edge));
+  padding: 1.25rem var(--edge) 1.5rem;
+  border-block: 0.5rem solid var(--wood-line);
+  background: var(--wood);
+}
+
+.sentence {
+  max-width: none;
+  margin: 0;
+  padding: 1.25rem clamp(1rem, 3vw, 2rem);
+  background:
+    linear-gradient(90deg, transparent 0.5rem, var(--red) 0.5rem calc(0.5rem + 2px), transparent 0),
+    repeating-linear-gradient(transparent 0 3.25rem, var(--rule) 3.25rem calc(3.25rem + 1px)),
+    var(--paper);
+  font-size: clamp(1.1875rem, 2.4vw, 1.5rem);
+  line-height: 2.2;
+}
+
+/* A hole in the sentence, as wide as what goes in it. */
+.gap {
+  display: inline-block;
+  min-width: min(12rem, 100% - 1rem);
+  max-width: calc(100% - 1rem);
+  padding-inline: 0.5rem;
+  border: 2px dashed var(--ink);
+  background: var(--paper);
+  line-height: 1.7;
+  text-align: center;
+  white-space: normal;
+}
+
+/* The full stop stays with the last word. */
+.to-the-end {
+  white-space: nowrap;
+}
+
+.gap.full {
+  border-style: solid;
+  border-color: var(--red);
+  font-weight: 700;
+}
+
+.claim .problem {
+  margin-block: 0.75rem 0;
+}
+
+.bench .claim button {
+  margin: 1rem 0.5rem 0 0;
+}
+
+.bench .claim .turn {
+  border-style: dashed;
+}
+
+/* The trail goes down along the wall, and the finds hang next to it. */
+@media (width >= 60rem) {
+  .board {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+
+  .trail {
+    margin-inline: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    background: linear-gradient(var(--red) 0 0) 50% 0 / 3px 100% no-repeat;
+  }
+
+  .trail-side p {
+    text-align: center;
+  }
+}

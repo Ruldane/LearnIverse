@@ -1,15 +1,8 @@
 {
-  "where": "Où veux-tu travailler ?",
-  "worlds": {
-    "mat": "Sur le tapis",
-    "harbour": "Au port"
-  },
-  "unsure": "On ne sait pas si ce lieu est gardé pour la prochaine fois. Tu peux quand même travailler ici.",
   "taken": "Dans tes mains",
   "put": "Mets un morceau sur le bateau",
   "putThis": "Mettre sur le bateau : {piece}",
   "takeFirst": "Prends d’abord un morceau.",
   "onBoard": "Morceaux à bord : {found}",
-  "empty": "Le bateau est encore vide.",
-  "kept": "Si tu t’arrêtes ici, ta place est gardée. Les adultes de ta famille peuvent voir tes réponses."
+  "empty": "Le bateau est encore vide."
 }

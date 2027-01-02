@@ -98,7 +98,7 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 | `GET P/{profile_id}/today` | The `problem`, the start of the next `lesson`, `because`: what decided, `pace`: what counts today of what is written, `waiting`, and `proposal`: null, or another `pace` with its facts and what it would give. Reading it changes nothing. Same refusals. See [ADR 0055](../adr/0055-what-is-used-today-is-read-by-both.md) and [ADR 0056](../adr/0056-a-change-is-proposed-and-an-adult-decides.md) |
 | `P/{profile_id}/documents` | See [documents](documents.md) |
 | `POST /api/v1/actions/teacher_choose` | For a child, in their own profile. See [the action](../mcp/tools/teacher.md) |
-| `POST /api/v1/actions/world_get`, `world_choose` with `world`, `request_id` | For a child: where they work, `mat`, `harbour`, or null before a choice. 409 `no_active_profile`. On the page only |
+| `POST /api/v1/actions/world_get`, `world_choose` with `world`, `request_id` | For a child: where they work, `mat`, `harbour`, `workshop`, or null before a choice. 409 `no_active_profile`. On the page only |
 | `GET /api/v1/grades` | The grades that an adult can choose: `id`, `jurisdiction`, `language`, `name`. 401 `not_signed_in`, 403 `adult_only` |
 | `GET P/{profile_id}/programs` | What the child follows, one for each subject that has an answer. 403 `adult_only`, 404 `no_such_profile` |
 | `PUT P/{profile_id}/programs/mathematics` with `after`, `follows` | The answer, its day and its new `version`. 409 `program_changed`, 422 `no_such_grade` |

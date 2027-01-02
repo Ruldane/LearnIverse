@@ -5,6 +5,7 @@ import type { Choice, Explanation, Lesson, Question } from '../api/lesson'
 import type { World } from '../model/world'
 import { Around } from './Around'
 import { Asking } from './Asking'
+import { Concluding } from './Concluding'
 import { Explaining } from './Explaining'
 import { Loading } from './Loading'
 import { Opening } from './Opening'
@@ -21,6 +22,9 @@ interface Props {
   help: () => unknown
   explain: (explanation: Explanation) => unknown
 }
+
+/** The gesture of each place. All of them answer the same thing. */
+const ANSWERING = { mat: Asking, harbour: Loading, workshop: Concluding }
 
 /** One question: the words of the lesson before the first one, then the answer, and what the child says about it. */
 export function Turn({ world, at, follow, tip, sending, after, answer, help, explain }: Props) {
@@ -55,7 +59,7 @@ export function Turn({ world, at, follow, tip, sending, after, answer, help, exp
       </Around>
     )
   }
-  const Answering = world === 'harbour' ? Loading : Asking
+  const Answering = ANSWERING[world]
   return (
     <>
       <Answering

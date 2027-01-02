@@ -71,7 +71,7 @@ export function Lesson({ world, moved, tip }: Props) {
           explain={(explanation) => explain(at, explanation)}
         />
       ) : (
-        <Around world={world} found={at?.found ?? 0} leaving={at !== null}>
+        <Around world={world} found={at?.found ?? 0} over={at !== null}>
           <Slip key={at?.state} follow={follow}>
             <Outside at={at} />
           </Slip>

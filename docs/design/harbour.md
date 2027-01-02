@@ -1,7 +1,7 @@
 # The harbour
 
 `/learn`, when the child chose it. Code: `apps/web/src/features/lesson/ui/Loading.tsx`, `model/useCarry.ts`, `apps/web/src/design/harbour/`.
-Decisions: [ADR 0063](../adr/0063-a-place-changes-the-gesture-and-never-the-judge.md) and [ADR 0064](../adr/0064-the-place-of-a-child-is-theirs-alone.md). The other place, and what is true in both: [lesson page](lesson.md).
+Decisions: [ADR 0063](../adr/0063-a-place-changes-the-gesture-and-never-the-judge.md) and [ADR 0064](../adr/0064-the-place-of-a-child-is-theirs-alone.md). The other places: [the workshop](workshop.md), and the mat, with what is true in all of them: [lesson page](lesson.md).
 
 ## Idea
 
@@ -26,7 +26,7 @@ In gray, side by side, one cannot be taken for the other: checked on pictures.
 | Strips become planks, and each one found builds the boat | Rejected: the question speaks about strips and pizzas, and a boat that is not finished looks like a failure |
 | A boat that carries what was found | Chosen: a boat with two parcels is a boat with two parcels |
 
-Third direction, for T15-c: a workshop where a sentence is built with two proofs. A studio to rehearse a conversation waits for speech, in T16.
+Third direction: [the workshop of proofs](workshop.md), where a sentence is built with two pieces. A studio to rehearse a conversation waits for speech, in T16.
 
 ## States
 
@@ -47,7 +47,7 @@ Those of the [lesson](lesson.md#states), and:
 - The keyboard order is the order of the page: the two pieces, the boat, then the two other buttons.
 - The boat moves a little. For a person who asked for less movement, it does not. There is no sound.
 - The captain says nothing. The teacher that the child chose gives the tip, as on the mat.
-- Under the lesson, two buttons say where one can work. The full one is where the child is. The place changes at once, and the keyboard goes to the question.
+- Under the lesson, one button for each place says where one can work. The full one is where the child is. The place changes at once, and the keyboard goes to the question.
 - Before the place is known, the page says "Checking…" on plain paper. It never shows a place that would change under the child.
 
 ## Not checked
