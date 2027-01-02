@@ -38,6 +38,12 @@ What follows `#` is never sent, so it is not kept. An address with a password is
 | `unavailable` | The service did not answer three times |
 | `worker_lost`, `broken`, `access_ended`, `import_gone` | See [the jobs](database.md#read-the-jobs) |
 
+### The same address again
+
+Once it is done, the same address is another question. The same file gives the same document, with two imports: `opened_at` of the newest is the day of the last look.
+Another file gives another document, and the first one stays. What ties them is the `address`, and the newest import with a document is the version of today.
+Why: [ADR 0060](../adr/0060-another-version-lies-beside-the-one-that-is-kept.md).
+
 ## For the installation: open the door, and close it
 
 It is closed in the usual installation: nothing leaves, whatever the address. To open it, for this process only:

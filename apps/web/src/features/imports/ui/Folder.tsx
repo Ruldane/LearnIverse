@@ -5,6 +5,7 @@ import { erasePage, type Kept } from '../api/documents'
 import type { useFolder } from '../model/useFolder'
 import type { useImports } from '../model/useImports'
 import { useSearch } from '../model/useSearch'
+import { besideEachOther, sourcesOf, stillKept } from '../model/versions'
 import type { At } from './FoundPages'
 import { KeptPage } from './KeptPage'
 import { OnItsWay } from './OnItsWay'
@@ -27,7 +28,11 @@ export function Folder(props: {
   const { pages, again, change } = known
   const [said, setSaid] = useState<'erased' | 'notErased'>()
   const search = useSearch(folder, known)
-  const shown = search.shown ?? pages?.map((page) => ({ page, found: undefined }))
+  const imports = pages && web.imports ? stillKept(web.imports, pages) : undefined
+  const sources = imports && sourcesOf(imports)
+  // What was found is in the order of the search.
+  const inOrder = pages && besideEachOther(pages, sources ?? new Map())
+  const shown = search.shown ?? inOrder?.map((page) => ({ page, found: undefined }))
   const place = useRef<HTMLElement>(null)
   const erase = async (page: Kept) => {
     const erased = await erasePage(folder, page)
@@ -42,7 +47,7 @@ export function Folder(props: {
         <WithName text={texts.title} name={name} />
       </h2>
       <p role="status">{said && texts[said]}</p>
-      <OnItsWay {...web} left={() => place.current?.focus()} />
+      <OnItsWay {...web} imports={imports ?? web.imports} left={() => place.current?.focus()} />
       {pages && pages.length > 0 && <SearchPages {...search} />}
       {pages?.length ? (
         <ul>
@@ -52,9 +57,9 @@ export function Folder(props: {
               folder={folder}
               page={page}
               found={found}
-              imports={web.imports?.flatMap((one) =>
-                one.state === 'completed' && one.document_id === page.id ? [one] : [],
-              )}
+              sources={sources?.get(page.id)}
+              pages={pages}
+              look={web.askAgain}
               open={page.id === open}
               read={(at) => read(page.id, at)}
               erase={() => erase(page)}

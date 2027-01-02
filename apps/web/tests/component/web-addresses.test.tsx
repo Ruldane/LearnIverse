@@ -202,12 +202,16 @@ test('a document says each address that it comes from, and none is a link', asyn
   const moved = 'https://files.example/2027/paper.pdf'
   open({
     [`GET ${LEO}`]: gives([kept('a'), kept('b')]),
-    [`GET ${LEO}/imports`]: gives([came('2', 'a', { opened_address: moved }), came('1', 'a')]),
+    [`GET ${LEO}/imports`]: gives([
+      came('2', 'a', { address: 'https://other.example/a', opened_address: moved }),
+      came('1', 'a'),
+    ]),
   })
   const [first, second] = await folderItems()
   const from = within(first as HTMLElement).getAllByText(/^From the web/)
   expect(from).toHaveLength(2)
-  expect(from[0]).toHaveTextContent(`${ADDRESS}`)
+  expect(from[0]).toHaveTextContent('https://other.example/a')
+  expect(from[1]).toHaveTextContent(ADDRESS)
   expect(from[0]).toHaveTextContent('January 2, 2027')
   expect(within(first as HTMLElement).getAllByText(/^The site sent us on to/)).toHaveLength(1)
   expect(first).toHaveTextContent(`The site sent us on to: ${moved}`)
@@ -270,6 +274,7 @@ test.each<[string, Reply]>([
   ['a state is unknown', gives([given('1', { state: 'lost' })])],
   ['it is done without a document', gives([given('1', { state: 'completed' })])],
   ['no site answered', gives([came('1', 'a', { opened_address: null })])],
+  ['nobody knows when it answered', gives([came('1', 'a', { opened_at: null })])],
   ['its document has no name', gives([came('1', 'a', { document_id: 7 })])],
   ['it failed without a reason', gives([given('1', { state: 'failed' })])],
   ['a day is not one', gives([given('1', { asked_at: 'soon' })])],

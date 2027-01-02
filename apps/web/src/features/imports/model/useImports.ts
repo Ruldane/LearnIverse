@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { askImport, forgetImport, readImports, type Import, type NotDone } from '../api/web'
 import type { useFolder } from './useFolder'
+import { failedAt, newsOf, type News } from './versions'
 
 const FIRST_WAIT_MS = 1_000
 const LONGEST_WAIT_MS = 5_000
@@ -14,7 +15,7 @@ const waits = ({ state }: Import) => state === 'queued' || state === 'running'
  */
 export function useImports(folder: string, { pages, again }: ReturnType<typeof useFolder>) {
   const [known, setKnown] = useState<{ of: string; imports: Import[] | null }>()
-  const [came, setCame] = useState<string>()
+  const [came, setCame] = useState<{ of: string; news: News }>()
   const [round, setRound] = useState(0)
   /** What waited in the last answer, to tell what came since. */
   const waited = useRef<{ of: string; ids: string[] }>({ of: folder, ids: [] })
@@ -25,8 +26,8 @@ export function useImports(folder: string, { pages, again }: ReturnType<typeof u
       // What was known stays when nothing better comes.
       if (!found)
         return setKnown((now) => (now?.of === folder ? now : { of: folder, imports: null }))
-      if (found.some(({ id, state }) => state === 'completed' && before.includes(id)))
-        setCame(folder)
+      const news = newsOf(found, before)
+      if (news) setCame({ of: folder, news })
       waited.current = { of: folder, ids: found.filter(waits).map(({ id }) => id) }
       setKnown({ of: folder, imports: found })
     },
@@ -83,5 +84,12 @@ export function useImports(folder: string, { pages, again }: ReturnType<typeof u
     return done
   }
 
-  return { imports, came: came === folder, ask, forget }
+  /** From a kept page. What this address failed to give before would lie beside the new answer. */
+  const askAgain = async (address: string) => {
+    const answer = await ask(address)
+    if (answer === 'asked') await Promise.all(failedAt(imports ?? [], address).map(forget))
+    return answer
+  }
+
+  return { imports, came: came?.of === folder ? came.news : undefined, ask, askAgain, forget }
 }

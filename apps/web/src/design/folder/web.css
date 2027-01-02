@@ -58,3 +58,23 @@
 .from {
   margin-top: 0.25rem;
 }
+
+/* A line that came has a full edge, a line that went a broken one: the difference stays without colours. */
+.folder .changes > * {
+  margin-top: 0.75rem;
+}
+
+.folder .changes li,
+.folder .changes li:nth-child(even) {
+  margin: 0.25rem 0 0;
+  padding: 0.25rem 0.75rem;
+  border-left: 0.25rem solid var(--pen);
+  background: none;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.folder .changes .went li,
+.folder .changes .went li:nth-child(even) {
+  border-left: 0.25rem dashed var(--red);
+}

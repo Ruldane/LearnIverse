@@ -83,9 +83,16 @@ place. The second one was chosen. The door is for the family and the page for on
 | It came | "A page came from the web.", and the document in the place of the empty sheet |
 | It did not come | One reason for each code of the server. "Try again" only when the same address can give something else. "Take it off the list" always |
 | Kept | On the document: "From the web", the day, the address. Under it, the other address when the site sent us on |
+| Asked again, the same | "Looked at again", the day, and that the page is still like this. No second document |
+| Asked again, changed | The newer version, then the older one right after it. The newer says that nothing was erased. The older says when another one came, and has no button to ask |
+| What changed | Only for two web pages, when asked: "New lines" with a full edge, "Lines that went away" with a broken one, 15 of each at most. Otherwise, to open both |
+| Asked again, gone | The reason in the list on its way, and that what was kept is still there |
 | Addresses out of reach | That we cannot tell which pages come from the web. A document never looks as if a person had sent it |
 
+- "See if it has changed" keeps the keyboard. What the site answers is said at the top of the folder, and why it was not asked, beside the button.
 - The words of a web page are a document without "See": there is nothing to look at. "Download" gives a text, never a page that a browser runs.
+- Two structures were compared for a page that changed. A list of changes to decide, above the folder, asks for a decision that nobody has to take, and hides the two pages from
+  each other. Two sheets that lie together show both, and the usual "Erase" is enough. The second one was chosen. In a search, the order of the search wins.
 - An address is never a link, and the name of the site is in bold: a stranger may have written the rest.
 - Another child: what was written stays in the field, and what was said about the first child goes.
 - While a page is on the mat, the envelope waits out of sight, with what was written in it.

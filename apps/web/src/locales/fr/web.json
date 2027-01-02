@@ -33,6 +33,9 @@
     "queued": "Elle attend son tour.",
     "running": "Elle arrive.",
     "came": "Une page est arrivée du web.",
+    "same": "La page n’a pas changé.",
+    "other": "La page a changé. L’autre version est à côté de celle que vous avez gardée.",
+    "kept": "Ce que vous en avez gardé est toujours ici.",
     "again": "Réessayer",
     "forget": "Retirer de la liste",
     "unknown": "Impossible de savoir maintenant quelles pages viennent du web. Rechargez la page.",
@@ -56,5 +59,20 @@
     }
   },
   "from": "Vient du web, {day} :",
-  "movedTo": "Le site nous a envoyés vers :"
+  "movedTo": "Le site nous a envoyés vers :",
+  "versions": {
+    "look": "Voir si elle a changé",
+    "asking": "Le site est interrogé à nouveau.",
+    "still": "Regardée à nouveau, {day} : la page est toujours comme ici.",
+    "newer": "Une autre version d’une page que vous avez gardée. Rien n’a été effacé : gardez les deux, ou effacez celle dont vous ne voulez pas.",
+    "older": "La page a changé depuis. Une autre version est arrivée, {day}.",
+    "compare": "Ce qui a changé",
+    "comparing": "Comparaison…",
+    "came": "Lignes nouvelles",
+    "went": "Lignes disparues",
+    "more": "Et {count} de plus.",
+    "moved": "Les mêmes lignes, dans un autre ordre.",
+    "openBoth": "Ouvrez les deux pour les comparer.",
+    "lost": "Impossible de savoir maintenant ce qui a changé. Fermez puis rouvrez, ou lisez les deux."
+  }
 }

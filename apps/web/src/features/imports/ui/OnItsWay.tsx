@@ -3,6 +3,7 @@ import { useId, useState } from 'react'
 import { useI18n } from '../../../shared/i18n/I18n'
 import type { Import, NotDone } from '../api/web'
 import type { useImports } from '../model/useImports'
+import { gaveBefore } from '../model/versions'
 import { Address } from './Address'
 
 type Reason = keyof ReturnType<typeof useI18n>['texts']['web']['way']['failures']
@@ -57,13 +58,19 @@ export function OnItsWay(props: ReturnType<typeof useImports> & { left: () => vo
     <>
       <div role="status">
         {said && <p className="problem">{refused[said]}</p>}
-        {came && <p>{way.came}</p>}
+        {came && <p>{way[came]}</p>}
       </div>
       {imports === null && <p className="problem">{way.unknown}</p>}
       {waiting.length > 0 && (
         <ul className="on-its-way" aria-label={way.title}>
           {waiting.map((one) => (
-            <Waiting key={one.id} one={one} again={() => again(one)} forget={() => gone(one.id)} />
+            <Waiting
+              key={one.id}
+              one={one}
+              kept={gaveBefore(imports ?? [], one.address).length > 0}
+              again={() => again(one)}
+              forget={() => gone(one.id)}
+            />
           ))}
         </ul>
       )}
@@ -71,9 +78,15 @@ export function OnItsWay(props: ReturnType<typeof useImports> & { left: () => vo
   )
 }
 
-function Waiting(props: { one: Import; again: () => Promise<void>; forget: () => Promise<void> }) {
+function Waiting(props: {
+  one: Import
+  /** Something of this address is in the folder. */
+  kept: boolean
+  again: () => Promise<void>
+  forget: () => Promise<void>
+}) {
   const { way } = useI18n().texts.web
-  const { one, again, forget } = props
+  const { one, kept, again, forget } = props
   const [busy, setBusy] = useState(false)
   const id = useId()
   const reason = one.state === 'failed' ? (REASONS[one.failure] ?? 'broken') : undefined
@@ -97,6 +110,7 @@ function Waiting(props: { one: Import; again: () => Promise<void>; forget: () =>
         <Address of={one.address} />
       </p>
       <p>{reason ? way.failures[reason] : one.state === 'running' ? way.running : way.queued}</p>
+      {reason && kept && <p>{way.kept}</p>}
       <p className="actions">
         {reason && WORTH_IT.includes(reason) && button('again', again)}
         {button('forget', forget)}

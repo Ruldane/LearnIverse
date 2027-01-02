@@ -9,7 +9,7 @@ export interface Door {
   last: { by_me: boolean; at: string } | undefined
 }
 
-/** An address that an adult gave, and the document that came. `opened_address` is who answered. */
+/** An address that an adult gave, and the document that came. `opened_address` is who answered, and when. */
 export type Import = {
   id: string
   address: string
@@ -17,7 +17,7 @@ export type Import = {
 } & (
   | { state: 'queued' | 'running' }
   | { state: 'failed'; failure: string }
-  | { state: 'completed'; document_id: string; opened_address: string }
+  | { state: 'completed'; document_id: string; opened_address: string; opened_at: string }
 )
 
 /** Why nothing was done. `lost` means that nobody knows. */
@@ -126,4 +126,6 @@ const isImport = (said: unknown): said is Import =>
       has(said, 'document_id') &&
       typeof said.document_id === 'string' &&
       has(said, 'opened_address') &&
-      typeof said.opened_address === 'string'))
+      typeof said.opened_address === 'string' &&
+      has(said, 'opened_at') &&
+      isDay(said.opened_at)))

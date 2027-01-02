@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, type ComponentProps } from 'react'
 
 import { save } from '../../../shared/files/save'
 import { useI18n } from '../../../shared/i18n/I18n'
@@ -6,7 +6,8 @@ import type { Locale } from '../../../shared/i18n/locale'
 import { readPage, type Kept } from '../api/documents'
 import { useKeptPicture } from '../model/useKeptPicture'
 import type { ShownPage } from '../model/useSearch'
-import { ComesFrom, type Completed } from './Address'
+import type { Source } from '../model/versions'
+import { ComesFrom } from './ComesFrom'
 import { FoundPages, type At } from './FoundPages'
 import { Picture } from './Picture'
 
@@ -18,8 +19,11 @@ export function KeptPage(props: {
   page: Kept
   /** When somebody searched: its pages that were found. */
   found: readonly ShownPage[] | undefined
-  /** The addresses that gave it. Undefined when nobody knows. */
-  imports: readonly Completed[] | undefined
+  /** The addresses that gave it. Undefined without one, and when nobody knows. */
+  sources: readonly Source[] | undefined
+  /** Every document of the child, and how to ask an address again. */
+  pages: readonly Kept[]
+  look: ComponentProps<typeof ComesFrom>['look']
   /** Its text lies on the mat. */
   open: boolean
   read: (at?: At) => void
@@ -27,7 +31,7 @@ export function KeptPage(props: {
 }) {
   const { locale, texts } = useI18n()
   const { folder: words } = texts.pages
-  const { folder, page, found, imports, open, read, erase } = props
+  const { folder, page, found, sources, pages, look, open, read, erase } = props
   const [asked, setAsked] = useState<Asked>('nothing')
   const [sure, setSure] = useState(false)
   const id = useId()
@@ -56,7 +60,7 @@ export function KeptPage(props: {
         <strong>{words.kinds[page.kind]}</strong>, {day.format(new Date(page.added_at))},{' '}
         {weight(page.size, locale)}
       </p>
-      {imports && <ComesFrom imports={imports} />}
+      {sources && <ComesFrom {...{ folder, page, pages, sources, look }} />}
       {found && <FoundPages found={found} of={id} open={read} />}
       {sure ? (
         <Sure yes={erase} no={() => setSure(false)} />
