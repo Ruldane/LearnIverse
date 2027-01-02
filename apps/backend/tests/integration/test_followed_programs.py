@@ -1,5 +1,6 @@
 """Which school program a child follows: said by an adult of the family, and read by nobody else."""
 
+import re
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -141,6 +142,7 @@ def test_a_child_who_is_not_in_this_family_does_not_exist(browser: TestClient, p
             assert refusal(answer) == (404, "no_such_profile")
 
 
+IDENTIFIER = re.compile(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
 SEEN = "SELECT profile_id FROM learn.followed_programs"
 WRITE = """
     INSERT INTO learn.followed_programs (workspace_id, profile_id, subject, follows)
@@ -220,5 +222,15 @@ def test_nothing_about_the_program_leaves_with_an_answer_about_the_child(
     seen: list[Any] = [browser.get("/api/v1/me").text]
     asked = browser.post("/api/v1/actions/profile_get", json={}, headers=SAME_ORIGIN)
     assert asked.status_code == 200
-    # An identifier is made at random, and can hold these three letters.
-    assert "ce1" not in "".join([*seen, asked.text]).lower().replace(child, "")
+    assert "ce1" not in written_by_us("".join([*seen, asked.text]).lower())
+
+
+def written_by_us(answer: str) -> str:
+    """An identifier is made at random, and can hold the three letters of a grade. Every one goes."""
+    return IDENTIFIER.sub("", answer)
+
+
+def test_an_identifier_is_not_read_as_a_grade() -> None:
+    # The first one is the identifier that stopped a run on GitHub.
+    said = '{"id":"01a2d541-ce1a-7b24-af28-a0eea7e45ceb","follows":"fr-ce1"}'
+    assert written_by_us(said) == '{"id":"","follows":"fr-ce1"}'
