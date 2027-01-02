@@ -12,7 +12,15 @@ from learniverse.modules.ingest.domain.addresses import (
     WebClosed,
     given_address,
 )
-from learniverse.modules.ingest.domain.documents import LARGEST, Document, Examined, Kind, NoRoom, examine
+from learniverse.modules.ingest.domain.documents import (
+    LARGEST,
+    SENT,
+    Document,
+    Examined,
+    Kind,
+    NoRoom,
+    examine,
+)
 from learniverse.modules.ingest.domain.readings import (
     MOST_LETTERS,
     MOST_LINES,
@@ -36,6 +44,7 @@ __all__ = [
     "MOST_LETTERS",
     "MOST_LINES",
     "MOST_PAGES",
+    "SENT",
     "CannotOpen",
     "CannotRead",
     "Correction",

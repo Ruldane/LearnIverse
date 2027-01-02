@@ -48,7 +48,8 @@
     "kinds": {
       "image/jpeg": "Photo",
       "image/png": "Picture",
-      "application/pdf": "PDF"
+      "application/pdf": "PDF",
+      "text/plain": "Words of a web page"
     },
     "see": "See",
     "hide": "Hide",
@@ -92,13 +93,14 @@
     "under": "Under each strip of the page is what was read.",
     "how": "Correct what is wrong: a line is kept when you leave it. Empty a line that is not part of the text. A mistake can look right, so read every line.",
     "noPicture": "There is no picture of this page. Download the document to compare.",
+    "fromTheWeb": "These are the words of a web page, without its pictures and its menus. “[…]” stands for a fraction or a formula that could not be read: look at it on the site.",
     "nothing": "Nothing was read on this page. Is the photo clear, and the right way up?",
     "unknown": "The text cannot be shown now. Nothing was lost.",
     "broken": "Reading this page did not work.",
     "again": "Try again",
     "failures": {
       "locked": "This PDF has a password. Keep it again without one.",
-      "too_many_pages": "This PDF has more than 150 pages. Keep a shorter part of it.",
+      "too_many_pages": "This document has more than 150 pages. Keep a shorter part of it.",
       "too_slow": "This document takes too long to read. Keep a shorter part of it.",
       "unreadable": "This file cannot be opened. Take a photo of the page instead.",
       "document_gone": "This page is no longer there. Load the page again."

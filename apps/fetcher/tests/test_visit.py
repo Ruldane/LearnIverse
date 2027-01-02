@@ -29,23 +29,35 @@ def refusal(site: Site, folder: Path, address: str = HOME) -> str:
 
 
 @pytest.mark.parametrize(
-    ("sent", "kind", "charset"),
+    ("sent", "kind"),
     [
-        ("text/html; charset=ISO-8859-1", "text/html", "iso-8859-1"),
-        ('Text/HTML;Charset="utf-8"', "text/html", "utf-8"),
-        ("text/html", "text/html", None),
-        ("application/pdf", "application/pdf", None),
-        ("image/jpeg", "image/jpeg", None),
-        ("image/png", "image/png", None),
+        ("application/pdf", "application/pdf"),
+        ("Application/PDF; a=b", "application/pdf"),
+        ("image/jpeg", "image/jpeg"),
+        ("image/png", "image/png"),
     ],
 )
-def test_a_page_comes_back_as_it_is(
-    site: Site, tmp_path: Path, sent: str, kind: str, charset: str | None
-) -> None:
+def test_a_file_comes_back_as_it_is(site: Site, tmp_path: Path, sent: str, kind: str) -> None:
     content = b"\x00\n{}\n" * 50_000
     site.pages["/"] = says(content, sent)
-    assert bring(site, tmp_path) == ({"address": HOME, "kind": kind, "charset": charset}, content)
+    assert bring(site, tmp_path) == ({"address": HOME, "kind": kind}, content)
     assert site.connected == [(PUBLIC, 443)]
+
+
+@pytest.mark.parametrize(
+    "sent", ["text/html; charset=ISO-8859-1", 'Text/HTML;Charset="windows-1252"', "text/html"]
+)
+def test_of_a_web_page_only_the_words_come_back(site: Site, tmp_path: Path, sent: str) -> None:
+    page = "<title>Été</title><script>secret()</script><p>Trois parts.</p>".encode("cp1252")
+    site.pages["/"] = says(page, sent)
+    said, content = bring(site, tmp_path)
+    assert said == {"address": HOME, "kind": "text/plain"}
+    assert content.decode() == "Été\nTrois parts."
+
+
+def test_a_web_page_without_words_says_so(site: Site, tmp_path: Path) -> None:
+    site.pages["/"] = says(b"<div id=root></div><script>run()</script>")
+    assert refusal(site, tmp_path) == "no_text"
 
 
 def test_the_site_learns_nothing_about_who_asks(site: Site, tmp_path: Path) -> None:
@@ -192,6 +204,7 @@ def test_too_large_is_said_before_the_end(
     monkeypatch.setitem(MOST, "text/html", 1000)
     site.pages["/"] = says(b"a" * 1000)
     assert len(bring(site, tmp_path)[1]) == 1000
+    assert bring(site, tmp_path)[0]["kind"] == "text/plain"
     site.pages["/"] = says(b"a" * 1001)
     assert refusal(site, tmp_path) == "too_large"
 

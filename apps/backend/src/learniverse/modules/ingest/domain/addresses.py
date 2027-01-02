@@ -10,7 +10,7 @@ from learniverse.modules.ingest.domain.readings import State
 
 # What the family lets leave: nothing, or the addresses that an adult gives.
 Opens = Literal["closed", "given"]
-# The words of the fetcher, then ours: a page that is not a file, and an installation without a way out.
+# The words of the fetcher, then ours: an installation without a way out.
 Unopened = Literal[
     "not_an_address",
     "not_public",
@@ -22,7 +22,7 @@ Unopened = Literal[
     "too_large",
     "too_slow",
     "unreachable",
-    "web_page",
+    "no_text",
     "web_not_set_up",
 ]
 LONGEST_ADDRESS = 2000
@@ -61,7 +61,7 @@ class Import:
 
 @dataclass(frozen=True)
 class Fetched:
-    """What a site sent, as it came. `address` is the one that answered, after every move."""
+    """What a site sent, and only the words of a web page. `address` is who answered, after every move."""
 
     address: str
     kind: str

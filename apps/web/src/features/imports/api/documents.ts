@@ -1,11 +1,15 @@
 import { ask, has } from '../../../shared/api/ask'
 
-export const KINDS = ['image/jpeg', 'image/png', 'application/pdf'] as const
+const KINDS = ['image/jpeg', 'image/png', 'application/pdf'] as const
+/** What a person can send. */
 export type Kind = (typeof KINDS)[number]
+/** The words of a web page come from an address only. */
+const KEPT = [...KINDS, 'text/plain'] as const
+export type KeptKind = (typeof KEPT)[number]
 
 export interface Kept {
   id: string
-  kind: Kind
+  kind: KeptKind
   /** In bytes. */
   size: number
   added_at: string
@@ -30,10 +34,11 @@ const REFUSALS: Record<string, Refusal> = {
 const READING_MS = 5_000
 /** The server stops a file after five minutes. */
 const SENDING_MS = 310_000
-const ENDINGS: Record<Kind, string> = {
+const ENDINGS: Record<KeptKind, string> = {
   'image/jpeg': 'jpg',
   'image/png': 'png',
   'application/pdf': 'pdf',
+  'text/plain': 'txt',
 }
 
 export const folderOf = (workspaceId: string, profileId: string) =>
@@ -90,14 +95,14 @@ export async function readDrawn(
 }
 
 /** The whole file, or the code of the refusal. Null when nobody knows. */
-async function readFile(address: string, kind: Kind, leaving?: AbortSignal) {
+async function readFile(address: string, kind: KeptKind, leaving?: AbortSignal) {
   try {
     const response = await fetch(address, {
       signal: within(SENDING_MS, leaving),
       cache: 'no-store',
     })
-    if (response.ok)
-      return response.headers.get('content-type') === kind ? await response.blob() : null
+    const [type] = (response.headers.get('content-type') ?? '').split(';')
+    if (response.ok) return type === kind ? await response.blob() : null
     const said: unknown = await response.json()
     return has(said, 'code') ? String(said.code) : null
   } catch {
@@ -122,7 +127,7 @@ const isKept = (said: unknown): said is Kept =>
   has(said, 'id') &&
   typeof said.id === 'string' &&
   has(said, 'kind') &&
-  (KINDS as readonly unknown[]).includes(said.kind) &&
+  (KEPT as readonly unknown[]).includes(said.kind) &&
   has(said, 'size') &&
   typeof said.size === 'number' &&
   has(said, 'added_at') &&

@@ -17,7 +17,7 @@ from learniverse.modules.ingest.public import CannotOpen, Fetched
 
 type Answer = Callable[[httpx2.Request], httpx2.Response]
 GIVEN = "https://school.example/paper.pdf"
-FIRST = json.dumps({"address": GIVEN, "kind": "application/pdf", "charset": None}).encode() + b"\n"
+FIRST = json.dumps({"address": GIVEN, "kind": "application/pdf"}).encode() + b"\n"
 
 
 def ask(answer: Answer, **limits: float) -> Fetched:
@@ -28,7 +28,7 @@ def ask(answer: Answer, **limits: float) -> Fetched:
 
 
 def says(content: bytes = b"%PDF-", status: int = 200, **first: object) -> Answer:
-    line = {"address": GIVEN, "kind": "application/pdf", "charset": None} | first
+    line = {"address": GIVEN, "kind": "application/pdf"} | first
     return lambda _: httpx2.Response(status, content=json.dumps(line).encode() + b"\n" + content)
 
 
@@ -62,7 +62,7 @@ def test_it_sends_the_address_and_nothing_about_the_child() -> None:
     "said",
     [
         "not_an_address", "not_public", "not_found", "not_secure", "refused_by_site", "too_many_moves",
-        "unknown_type", "too_large", "too_slow", "unreachable",
+        "unknown_type", "too_large", "too_slow", "unreachable", "no_text",
     ],
 )  # fmt: skip
 def test_each_refusal_is_passed_on(said: str) -> None:
@@ -73,9 +73,9 @@ def test_a_door_that_the_installation_keeps_closed_has_its_own_name() -> None:
     assert code(refuses(403, {"code": "closed"})) == "web_not_set_up"
 
 
-def test_a_web_page_comes_as_it_is() -> None:
-    """Who asked decides what to do with it."""
-    assert ask(says(b"<p>", kind="text/html", charset="utf-8")) == Fetched(GIVEN, "text/html", b"<p>")
+def test_the_words_of_a_web_page_come_back_and_never_the_page() -> None:
+    assert ask(says(b"Un\nDeux", kind="text/plain")) == Fetched(GIVEN, "text/plain", b"Un\nDeux")
+    assert code(says(b"<p>", kind="text/html")) == "unreachable"
 
 
 @pytest.mark.parametrize(

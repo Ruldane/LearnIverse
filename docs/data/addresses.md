@@ -1,8 +1,8 @@
 # Open an address
 
-An adult gives the address of a PDF or of a picture, and it becomes a document of one child. Two doors must be open: the one of the family, and the one
+An adult gives the address of a web page, a PDF or a picture, and it becomes a document of one child. Two doors must be open: the one of the family, and the one
 of the installation. Both are closed at first. Decisions: [ADR 0057](../adr/0057-an-address-is-opened-by-a-process-with-nothing-to-lose.md) for the service that opens
-an address, [ADR 0058](../adr/0058-the-door-of-a-family-is-closed-until-an-adult-opens-it.md) for the family. The page: [from the web](../design/pages-from-school.md#from-the-web).
+an address, [ADR 0059](../adr/0059-only-the-words-of-a-web-page-are-kept.md) for web pages, [ADR 0058](../adr/0058-the-door-of-a-family-is-closed-until-an-adult-opens-it.md) for the family. The page: [from the web](../design/pages-from-school.md#from-the-web).
 
 ## For a family
 
@@ -33,7 +33,7 @@ What follows `#` is never sent, so it is not kept. An address with a password is
 |---|---|
 | `web_closed` | The door of the family was closed meanwhile. Before the address left, or the file was thrown away |
 | `web_not_set_up` | The door of the installation is closed |
-| `web_page` | It is a web page. Only files are kept for now |
+| `web_page` | Only on addresses given before 2027-01-02, when web pages were refused. It can be given again |
 | `not_that_type`, `unreadable`, `too_many_points`, `no_room` | As for [a file that is sent](documents.md#what-is-refused) |
 | `unavailable` | The service did not answer three times |
 | `worker_lost`, `broken`, `access_ended`, `import_gone` | See [the jobs](database.md#read-the-jobs) |
@@ -46,7 +46,7 @@ It is closed in the usual installation: nothing leaves, whatever the address. To
 docker compose -f compose.yaml -f infra/compose/research.yaml up -d --build --wait fetcher
 ```
 
-Try it. Expected: `opened: https://example.com/, text/html,` and a size.
+Try it. Expected: `opened: https://example.com/, text/plain,` and a size.
 
 ```powershell
 docker compose exec fetcher python -m fetcher.trial https://example.com/
@@ -66,7 +66,7 @@ The closed service keeps no way out: its network has none. To remove the other o
 
 | Status | What comes back |
 |---|---|
-| 200 | One line of JSON, then the file as it was sent. The line has `address`, after every move, `kind` and `charset`, which is `null` when the site said nothing |
+| 200 | One line of JSON, with `address`, after every move, and `kind`. Then the file as it was sent, or [the words](#the-words-of-a-web-page) of a web page as `text/plain` |
 | 403 | `closed`: nothing was read, looked up or asked |
 | 422 | One of the codes below |
 | 503 | `busy`: another address is open |
@@ -82,9 +82,25 @@ The closed service keeps no way out: its network has none. To remove the other o
 | `unknown_type` | Neither a web page, nor a PDF, a JPEG or a PNG. Or compressed, which we did not ask for | No |
 | `too_large` | More than 3 MB for a page, 15 MB for a picture, 50 MB for a PDF | No |
 | `too_slow` | More than 60 seconds, or a silence of 10 | Later |
+| `no_text` | A web page without words. Often a program builds them in the browser | No. Print the page to a PDF and send it |
 | `unreachable` | Anything else: no answer, cut in the middle, an error of the site | Later |
 
 What comes back is what a stranger wrote. Who asks checks it like a file that somebody sent, and never follows what it says.
+
+## The words of a web page
+
+The title, then one heading, paragraph, line of a list or row of a table on each line. The HTML itself is erased with the folder of the service.
+
+| Taken | Left out |
+|---|---|
+| The part that the page calls main, or its article. Without one, the whole page | Menus, headers, feet, forms, buttons, programs, comments, boxes beside the article |
+| Links inside a sentence, as words | Lists of links with their heading, the addresses of links |
+| Cells of a row, with a bar between them | Pictures, except a formula that is a picture and is described |
+| Fractions as `3/4`, `1 1/2`, powers as `x²` or `2^(x)` | What the page hides, signs that nobody sees, marks of footnotes |
+
+- A formula that is not understood gives the words of its author, or `[…]`. Two numbers that only a style puts apart are `1 […] 2`, because they can be a fraction.
+- The letters are those that the file shows, then those that the site says, then the page. Nothing said: UTF-8, then Windows.
+- What can be wrong: a menu that does not say what it is, an article in a strange place, a formula written for a program (`\frac`). Read the lines before using them.
 
 ## What leaves, and what is kept
 
@@ -94,6 +110,6 @@ What comes back is what a stranger wrote. Who asks checks it like a file that so
 | The site | The path that was given, the name `Learniverse`, the types that we read, and the Internet address of this house |
 | The log | A size, a duration and a code. Never the address |
 | The disk of the service | Nothing. The folder is in memory and erased after each address |
-| Our database | The file, the address that was given, the one that answered and when. For the adults of the family only, and erased with the document |
+| Our database | The file, or the words of a web page, the address that was given, the one that answered and when. For the adults of the family only, and erased with the document |
 
 The address itself can say something about a person. The adult types it, and nothing adds a word to it.

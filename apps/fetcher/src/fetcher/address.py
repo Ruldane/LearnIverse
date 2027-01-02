@@ -16,6 +16,7 @@ Code = Literal[
     "too_large",
     "too_slow",
     "unreachable",
+    "no_text",
 ]
 PORTS = {"http": 80, "https": 443}
 LONGEST = 2000

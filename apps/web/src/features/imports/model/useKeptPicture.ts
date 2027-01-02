@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { readDrawn, readPage, type Kept } from '../api/documents'
 import { opened } from './picture'
 
-/** Undefined while it comes, null when it cannot be opened now, 'none' when the server has no picture of it. */
+/** Undefined while it comes, null when it cannot be opened now, 'none' when it is certain that there is none. */
 export type Seen = ImageBitmap | 'none' | null | undefined
 
 /** The picture of a kept photo, or of one page of the text that was read in a PDF. */
@@ -18,6 +18,7 @@ export function useKeptPicture(
     const leaving = new AbortController()
     let found: ImageBitmap | null = null
     const show = async () => {
+      if (page.kind === 'text/plain') return 'none'
       const file =
         page.kind === 'application/pdf' && reading !== undefined && at !== undefined
           ? await readDrawn(folder, page, reading, at, leaving.signal)

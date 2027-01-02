@@ -10,6 +10,7 @@ from learniverse.kernel.access import Actor
 from learniverse.modules.identity.public import SignIn
 from learniverse.modules.ingest.public import (
     LARGEST,
+    SENT,
     Document,
     Kind,
     NoRoom,
@@ -24,7 +25,12 @@ from learniverse.transports.http.profiles import PLACE, of_the_family
 from learniverse.transports.http.reception import Reception
 
 OF_A_CHILD = f"{PLACE}/{{profile_id}}/documents"
-ENDINGS: Mapping[Kind, str] = {"image/jpeg": "jpg", "image/png": "png", "application/pdf": "pdf"}
+ENDINGS: Mapping[Kind, str] = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "application/pdf": "pdf",
+    "text/plain": "txt",
+}
 STATUS: Mapping[Reason, int] = {"not_that_type": 415, "unreadable": 422, "too_many_points": 413}
 
 
@@ -72,7 +78,7 @@ def create_router(sign_in: SignIn, profiles: Profiles, shelf: Shelf) -> APIRoute
 
 def _kind(request: Request) -> Kind:
     said = request.headers.get("content-type", "").partition(";")[0].strip().lower()
-    for kind in LARGEST:
+    for kind in SENT:
         if said == kind:
             return kind
     raise ApiError(415, "unknown_type")

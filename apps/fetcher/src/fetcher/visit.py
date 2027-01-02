@@ -12,6 +12,7 @@ from typing import get_args
 from urllib.parse import urljoin
 
 from fetcher.address import Address, Code, Refused, read_address
+from fetcher.article import article
 from fetcher.network import REAL, Ways, open_way
 
 ANSWER = "answer"
@@ -95,8 +96,7 @@ def _keep(address: Address, answer: HTTPResponse, folder: Path) -> None:
         raise Refused("too_large")
     size = 0
     with (folder / ANSWER).open("wb") as kept:
-        said = {"address": address.text, "kind": kind, "charset": charset}
-        kept.write(json.dumps(said).encode() + b"\n")
+        kept.write(_first(address, kind))
         while piece := answer.read(PIECE):
             size += len(piece)
             if size > most:
@@ -104,6 +104,18 @@ def _keep(address: Address, answer: HTTPResponse, folder: Path) -> None:
             kept.write(piece)
     if answer.length:
         raise Refused("unreachable")
+    if kind == "text/html":
+        _only_words(address, folder / ANSWER, charset)
+
+
+def _only_words(address: Address, answer: Path, charset: str | None) -> None:
+    """The page itself goes no further than this process. See ADR 0059."""
+    _, _, page = answer.read_bytes().partition(b"\n")
+    answer.write_bytes(_first(address, "text/plain") + article(page, charset).encode())
+
+
+def _first(address: Address, kind: str) -> bytes:
+    return json.dumps({"address": address.text, "kind": kind}).encode() + b"\n"
 
 
 def _type(said: str) -> tuple[str, str | None]:

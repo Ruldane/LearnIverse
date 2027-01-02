@@ -62,7 +62,7 @@ export function KeptPage(props: {
         <Sure yes={erase} no={() => setSure(false)} />
       ) : (
         <p className="actions">
-          {page.kind !== 'application/pdf' &&
+          {page.kind.startsWith('image/') &&
             (asked === 'see'
               ? button('hide', () => setAsked('nothing'))
               : button('see', () => setAsked('see')))}

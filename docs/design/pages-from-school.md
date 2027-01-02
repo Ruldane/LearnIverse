@@ -48,6 +48,7 @@ every screen. Compared structures: see [T08-d](../tickets/T08/T08-d.md).
 - A strip has paper around it, so that no fraction is cut. When it is longer than the screen, it is folded, and each fold repeats a little
   of the one before.
 - "Hard to read" is said under a score of 60. Above it nothing is promised: the page says that a mistake can look right.
+- The words of a web page have no strip. Above them, the page says that pictures and menus did not come, and what `[…]` means.
 - A corrected line is blue like a pen, and says "Corrected."
 - A PDF is shown in strips too, from a picture that the server made of each page. The pictures come one page at a time, and turning the page
   never leaves the strips of another one. Without a picture, the text stays and the page says to download the document.
@@ -84,6 +85,7 @@ place. The second one was chosen. The door is for the family and the page for on
 | Kept | On the document: "From the web", the day, the address. Under it, the other address when the site sent us on |
 | Addresses out of reach | That we cannot tell which pages come from the web. A document never looks as if a person had sent it |
 
+- The words of a web page are a document without "See": there is nothing to look at. "Download" gives a text, never a page that a browser runs.
 - An address is never a link, and the name of the site is in bold: a stranger may have written the rest.
 - Another child: what was written stays in the field, and what was said about the first child goes.
 - While a page is on the mat, the envelope waits out of sight, with what was written in it.

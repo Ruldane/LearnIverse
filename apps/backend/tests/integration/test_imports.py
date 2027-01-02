@@ -12,6 +12,7 @@ from httpx2 import Response
 from learniverse.adapters.postgres.connection import async_engine
 from learniverse.entrypoints.worker import create_opener
 from learniverse.modules.ingest.public import Fetched, Unopened
+from tests.fakes.extractor import FakeExtractor
 from tests.fakes.fetcher import FakeFetcher
 from tests.fakes.oidc import FakeProvider
 from tests.fakes.pictures import HOME, PDF, exif, jpeg
@@ -20,7 +21,9 @@ from tests.integration.conftest import url
 from tests.integration.test_briefs import refusal
 from tests.integration.test_documents import send
 from tests.integration.test_profiles import SAME_ORIGIN, add, open_family
-from tests.integration.test_readings import admin
+from tests.integration.test_readings import admin, ask
+from tests.integration.test_readings import work as read
+from tests.integration.test_search import found
 
 GIVEN = "https://school.example/paper.pdf"
 NOW = "UPDATE ops.jobs SET due_at = now()"
@@ -120,6 +123,48 @@ def test_a_photo_loses_what_a_photo_that_is_sent_loses(
     assert HOME not in browser.get(f"{leo}/{document['id']}/content").content
 
 
+def test_the_words_of_a_web_page_are_a_document_like_the_others(
+    browser: TestClient, migrated: str, web: str, leo: str, fetcher: FakeFetcher
+) -> None:
+    words = "Le gâteau\nLéa le coupe en quatre.\nIl en reste 3/4."
+    turn(browser, web, "given")
+    give(browser, leo)
+    fetcher.brings = Fetched("https://school.example/cake", "text/plain", words.encode())
+    assert work(migrated, fetcher)
+    [document] = browser.get(leo).json()
+    assert (document["kind"], document["size"], document["width"]) == (
+        "text/plain",
+        len(words.encode()),
+        None,
+    )
+    kept = browser.get(f"{leo}/{document['id']}/content")
+    assert kept.content.decode() == words
+    assert kept.headers["content-type"] == "text/plain; charset=utf-8"
+    assert kept.headers["content-disposition"] == (f'attachment; filename="learniverse-{document["id"]}.txt"')
+    reading = f"{leo}/{document['id']}/reading"
+    extractor = FakeExtractor()
+    ask(browser, reading)
+    assert read(migrated, extractor)
+    assert extractor.received == [], "nothing is opened: these are words already"
+    told = browser.get(reading).json()
+    assert [[line["text"] for line in page] for page in told["pages"]] == [words.split("\n")]
+    assert found(browser, leo, "quatre") == [(document["id"], 0)]
+
+
+def test_a_book_in_one_web_page_says_that_it_is_too_long(
+    browser: TestClient, migrated: str, web: str, leo: str, fetcher: FakeFetcher
+) -> None:
+    turn(browser, web, "given")
+    give(browser, leo)
+    fetcher.brings = Fetched(GIVEN, "text/plain", b"word " * 99_999 + b"end")
+    assert work(migrated, fetcher)
+    reading = f"{leo}/{browser.get(leo).json()[0]['id']}/reading"
+    ask(browser, reading)
+    assert read(migrated, FakeExtractor())
+    told = browser.get(reading).json()
+    assert (told["state"], told["failure"]) == ("failed", "too_many_pages")
+
+
 def test_a_file_that_is_there_already_is_not_kept_twice(
     browser: TestClient, migrated: str, web: str, leo: str, fetcher: FakeFetcher
 ) -> None:
@@ -153,7 +198,7 @@ def test_closed_while_the_page_comes_nothing_is_kept(
     assert browser.get(leo).json() == []
 
 
-@pytest.mark.parametrize("code", ["not_public", "refused_by_site", "web_not_set_up"])
+@pytest.mark.parametrize("code", ["not_public", "refused_by_site", "no_text", "web_not_set_up"])
 def test_a_refusal_is_told_and_another_question_is_possible(
     browser: TestClient, migrated: str, web: str, leo: str, fetcher: FakeFetcher, code: Unopened
 ) -> None:
@@ -176,10 +221,11 @@ def test_a_refusal_is_told_and_another_question_is_possible(
         ("application/pdf", b"<html>", "not_that_type"),
         ("application/pdf", PDF[:-9], "unreadable"),
         ("image/jpeg", jpeg(40, 30, after=bytes(15_000_000)), "too_large"),
-        ("text/html", b"<html>", "web_page"),
-        ("text/plain", PDF, "unknown_type"),
+        ("text/html", b"<html>", "unknown_type"),
+        ("text/plain", PDF, "not_that_type"),
+        ("text/plain", b"a" * 1_000_001, "too_large"),
     ],
-    ids=["lies", "cut", "photo", "page", "text"],
+    ids=["lies", "cut", "photo", "page", "text", "long"],
 )
 def test_what_comes_is_examined_like_a_file_that_is_sent(
     browser: TestClient,

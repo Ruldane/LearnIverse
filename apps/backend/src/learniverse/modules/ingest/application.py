@@ -9,6 +9,7 @@ from learniverse.modules.ingest.domain.addresses import CannotOpen, Fetched
 from learniverse.modules.ingest.domain.documents import LARGEST, Document, Examined, Kind, examine
 from learniverse.modules.ingest.domain.readings import CannotRead
 from learniverse.modules.ingest.domain.refusals import Refused
+from learniverse.modules.ingest.domain.sheets import laid_out
 from learniverse.modules.ingest.ports import Desk, Extractor, Fetcher, ImportDesk, Shelf
 from learniverse.modules.operations.public import Job, JobRefused
 
@@ -29,7 +30,12 @@ def reading[Effect](desk: Desk[Effect], extractor: Extractor) -> Callable[[Job],
         if document is None:
             raise gone
         try:
-            opened = await extractor.read(*document)
+            kind, content = document
+            if kind == "text/plain":
+                # Words already: there is no file to open, and nobody waits behind a book.
+                opened = await asyncio.to_thread(laid_out, content)
+            else:
+                opened = await extractor.read(kind, content)
         except CannotRead as refusal:
             raise JobRefused(refusal.code) from None
         return desk.writing(job.id, opened, gone)
@@ -64,4 +70,4 @@ def _examined(fetched: Fetched) -> Examined:
             if len(fetched.content) > most:
                 raise CannotOpen("too_large")
             return examine(kind, fetched.content)
-    raise CannotOpen("web_page" if fetched.kind == "text/html" else "unknown_type")
+    raise CannotOpen("unknown_type")

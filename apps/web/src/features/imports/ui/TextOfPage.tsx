@@ -136,7 +136,9 @@ function Sheet(props: Shown & { at: number; found: number | undefined }) {
   const text = wordsOf(reading, at)
   return (
     <>
-      {picture === 'none' && <p>{words.noPicture}</p>}
+      {picture === 'none' && (
+        <p>{page.kind === 'text/plain' ? words.fromTheWeb : words.noPicture}</p>
+      )}
       {picture === null && <p className="problem">{kept.notOpened}</p>}
       {lines.length ? (
         <>

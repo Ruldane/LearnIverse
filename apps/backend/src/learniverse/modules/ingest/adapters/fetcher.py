@@ -23,8 +23,8 @@ class Came:
     """The first line of an answer. The file comes after."""
 
     address: str
-    kind: Literal["text/html", "application/pdf", "image/jpeg", "image/png"]
-    charset: str | None
+    # The fetcher keeps a web page for itself, and gives its words. See ADR 0059.
+    kind: Literal["text/plain", "application/pdf", "image/jpeg", "image/png"]
 
 
 @dataclass(frozen=True)

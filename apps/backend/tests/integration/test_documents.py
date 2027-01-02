@@ -86,13 +86,14 @@ def test_the_same_file_sent_twice_is_one_document_for_each_child(
     [
         (png(), "image/jpeg", (415, "not_that_type")),
         (b"<html>", "text/html", (415, "unknown_type")),
+        (b"My words", "text/plain", (415, "unknown_type")),
         (b"RIFF....WEBP", "image/webp", (415, "unknown_type")),
         (jpeg()[:-2], "image/jpeg", (422, "unreadable")),
         (jpeg(9000, 9000), "image/jpeg", (413, "too_many_points")),
         (jpeg(40, 30, after=bytes(15 * MB)), "image/jpeg", (413, "too_large")),
         (big_pdf(50 * MB + 1), "application/pdf", (413, "too_large")),
     ],
-    ids=["lies", "html", "webp", "cut", "points", "photo", "pdf"],
+    ids=["lies", "html", "text", "webp", "cut", "points", "photo", "pdf"],
 )
 def test_what_is_refused_leaves_nothing(
     browser: TestClient, leo: str, content: bytes, kind: str, expected: tuple[int, str]
@@ -235,10 +236,14 @@ class TestTheDatabaseAlone:
             {"kind": "text/html"},
             {"kind": "image/jpeg"},
             {"content": b"<html>"},
+            {"kind": "text/plain", "content": b""},
+            {"kind": "text/plain", "content": b"a\x00"},
+            {"kind": "text/plain", "content": b"\xff"},
+            {"kind": "text/plain", "content": b"a" * (MB + 1)},
             {"digest": "holiday.jpg"},
             {"content": big_pdf(50 * MB + 1)},
         ],
-        ids=["type", "other type", "html", "name", "large"],
+        ids=["type", "other type", "html", "empty", "zero", "letters", "long", "name", "large"],
     )
     def test_what_the_table_refuses(self, families: Families, wrong: dict[str, object]) -> None:
         leo = self.child(families, families.anas)

@@ -62,5 +62,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0056](0056-a-change-is-proposed-and-an-adult-decides.md) | A change is proposed from facts, and an adult decides | Accepted |
 | [0057](0057-an-address-is-opened-by-a-process-with-nothing-to-lose.md) | An address of the web is opened by a process with nothing to lose, and the door is closed twice | Accepted |
 | [0058](0058-the-door-of-a-family-is-closed-until-an-adult-opens-it.md) | The door of a family is closed until an adult opens it, and a document says where it comes from | Accepted |
+| [0059](0059-only-the-words-of-a-web-page-are-kept.md) | Only the words of a web page are kept, and the process that opens it takes them out | Accepted |
 
 Template: [0000-template.md](0000-template.md).

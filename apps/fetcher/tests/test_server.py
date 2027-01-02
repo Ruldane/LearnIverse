@@ -64,11 +64,10 @@ def test_a_page_comes_back_after_one_line(caplog: pytest.LogCaptureFixture) -> N
     with serving() as client:
         status, said = client.ask("https://school.example/")
         first, _, content = said.partition(b"\n")
-        assert (status, content) == (200, b"<p>Hello</p>")
+        assert (status, content) == (200, b"Hello")
         assert json.loads(first) == {
             "address": "https://school.example/",
-            "kind": "text/html",
-            "charset": None,
+            "kind": "text/plain",
         }
         assert client.code("https://school.example/gone") == (422, "not_found")
         assert client.code("https://inside.example/private") == (422, "not_public")
@@ -151,7 +150,7 @@ def test_somebody_who_sends_slowly_does_not_keep_the_place() -> None:
 def test_it_can_be_tried_by_hand(capsys: pytest.CaptureFixture[str]) -> None:
     with serving() as client:
         assert trial("https://school.example/", client.port) == 0
-        assert capsys.readouterr().out == "opened: https://school.example/, text/html, 12 bytes\n"
+        assert capsys.readouterr().out == "opened: https://school.example/, text/plain, 5 bytes\n"
         assert trial("https://inside.example/", client.port) == 1
         assert capsys.readouterr().out == "not opened: not_public\n"
     with serving(way_out=False) as client:

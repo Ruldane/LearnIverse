@@ -4,7 +4,8 @@ Photos and PDFs that an adult sends for one child. Why it is built this way: [AD
 The page that sends them, and what the browser changes before: [pages from school](../design/pages-from-school.md).
 Fictional documents only until risk R13 of [risks](../architecture/risks.md) is closed.
 
-A document can also come from [an address](addresses.md) that an adult gives.
+A document can also come from [an address](addresses.md) that an adult gives. The words of a web page come only from there: their type is `text/plain`,
+and nobody can send one.
 
 `D` is `/api/v1/workspaces/{workspace_id}/profiles/{profile_id}/documents`.
 
@@ -44,6 +45,9 @@ A PDF keeps everything that is inside it, also the name of its author. Only the 
 
 ## Read the text
 
+The words of a web page are not opened by the extractor. The worker lays them on sheets of 1,450 bytes, one paragraph on each line, without a
+picture. The rest is the same. Why: [ADR 0059](../adr/0059-only-the-words-of-a-web-page-are-kept.md).
+
 An adult asks for each document. The `worker` takes the job, the `extractor` opens the file in a process that has no secret, no database
 and no way out, and the worker writes the text. Why: [ADR 0028](../adr/0028-a-document-is-opened-by-a-process-with-nothing-to-lose.md).
 
@@ -69,7 +73,7 @@ A page can have no line. A place goes from 0 to 1 on the page as it is shown. `h
 | `failure` | Meaning | Ask again? |
 |---|---|---|
 | `locked` | The PDF has a password | Send it without one |
-| `too_many_pages` | More than 150 | Cut it |
+| `too_many_pages` | More than 150, or 150 sheets for a web page | Cut it |
 | `too_slow` | A page took two minutes of work, or the document 15 minutes | Cut it |
 | `unreadable` | Nothing can open it, or the answer was not lines on a page | Send a photo |
 | `unavailable` | The extractor did not answer three times | Yes |
@@ -85,7 +89,7 @@ A browser does not open a PDF here. The extractor draws each page when it reads 
 [ADR 0029](../adr/0029-a-picture-of-each-page-is-kept-with-its-text.md).
 
 - `page` counts from 0. 2000 points at most on the longest side, in colour. The worker checks it like a photo that somebody sends.
-- `no_picture` for a photo (the document is the picture), for a page that could not be drawn, for the pages that come after 50 MB of
+- `no_picture` for a photo (the document is the picture), for the words of a web page, for a page that could not be drawn, for the pages that come after 50 MB of
   pictures, and for a PDF that was read before migration 0021. The text is there all the same.
 - The pictures do not count in the 300 MB of a family. They go with the document.
 

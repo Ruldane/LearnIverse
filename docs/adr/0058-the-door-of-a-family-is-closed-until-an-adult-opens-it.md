@@ -33,7 +33,7 @@ And to remember the choice: a column that changes, with a journal beside it, or 
 
 ## Consequences
 
-- A web page comes back but is not kept yet: `web_page`. T14-c2 reads its text.
+- Of a web page, only the words are kept since [ADR 0059](0059-only-the-words-of-a-web-page-are-kept.md). It was refused before.
 - An address can say something about a person. It is as private as a document: for the adults of the family, and never in a log. The site and the service
   that looks up names learn it, and nothing can take that back.
 - Public does not mean free to use. The document is for this family, like a book that they photograph. It never joins the registry of sources, and nothing is

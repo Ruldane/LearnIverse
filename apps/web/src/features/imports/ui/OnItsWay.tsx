@@ -18,6 +18,7 @@ const REASONS: Record<string, Reason> = {
   unknown_type: 'not_a_page',
   not_that_type: 'not_a_page',
   web_page: 'web_page',
+  no_text: 'no_text',
   too_large: 'too_large',
   too_many_points: 'too_large',
   unreadable: 'unreadable',
@@ -27,8 +28,15 @@ const REASONS: Record<string, Reason> = {
   web_not_set_up: 'web_not_set_up',
   web_closed: 'web_closed',
 }
-/** For the others, the same address would give the same answer. */
-const WORTH_IT: readonly Reason[] = ['no_room', 'silent', 'web_not_set_up', 'web_closed', 'broken']
+/** For the others, the same address would give the same answer. `web_page` is from before ADR 0059. */
+const WORTH_IT: readonly Reason[] = [
+  'no_room',
+  'silent',
+  'web_page',
+  'web_not_set_up',
+  'web_closed',
+  'broken',
+]
 
 /** In the folder, before the kept pages: the addresses that wait, and those that gave nothing. */
 export function OnItsWay(props: ReturnType<typeof useImports> & { left: () => void }) {
