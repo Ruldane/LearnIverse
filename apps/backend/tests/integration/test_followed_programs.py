@@ -220,4 +220,5 @@ def test_nothing_about_the_program_leaves_with_an_answer_about_the_child(
     seen: list[Any] = [browser.get("/api/v1/me").text]
     asked = browser.post("/api/v1/actions/profile_get", json={}, headers=SAME_ORIGIN)
     assert asked.status_code == 200
-    assert "ce1" not in "".join([*seen, asked.text]).lower()
+    # An identifier is made at random, and can hold these three letters.
+    assert "ce1" not in "".join([*seen, asked.text]).lower().replace(child, "")
