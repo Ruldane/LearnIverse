@@ -1,0 +1,94 @@
+[
+  {
+    "name": "the-answer",
+    "asked": [
+      "done*|dis|dit|di|di|quele|quoi|coment|c la|moi|une|est reponse|solution|reponce",
+      "reponse|solution stp|svp|moi"
+    ],
+    "text": "Je te laisse trouver la réponse. Dessine les deux touts, l’un sous l’autre, et coupe chacun en ses parts. Puis regarde une seule part de chacun."
+  },
+  {
+    "name": "bottom-number",
+    "asked": [
+      "nombre*|chifre*|numero|celui bas|desous|dessous",
+      "bas|desous nombre*|chifre*",
+      "denominateur*|denomin*"
+    ],
+    "text": "Le nombre du bas dit en combien de parts égales on a coupé le tout."
+  },
+  {
+    "name": "top-number",
+    "asked": [
+      "nombre*|chifre*|numero|celui haut|desus|dessus",
+      "haut|desus nombre*|chifre*",
+      "numerateur*|numerat*"
+    ],
+    "text": "Le nombre du haut dit combien de parts on prend. Dans cette leçon, on prend toujours une seule part."
+  },
+  {
+    "name": "same-size",
+    "asked": [
+      "si|quand pizza*|bande*|gateau*|tout|une|ruban* plus|pas|moins|grande|petite|est",
+      "bande*|pizza*|ruban*|gateau* meme|meme*|pareil*|diferent*",
+      "meme taile|longueur|grandeur"
+    ],
+    "text": "On compare deux parts seulement si les deux touts ont la même taille. Ici, c’est toujours le cas."
+  },
+  {
+    "name": "more-parts",
+    "asked": [
+      "pourquoi|pk|pq|pourkoi|comprends|coment plus|moins|petit*|grand*",
+      "est|c plus|moins grand*|petit*|gros* que|qu",
+      "plus de|on|ya|y part*|coupe|a petit*|moins",
+      "plus grand*|gros* que|qu"
+    ],
+    "text": "Quand on coupe le même tout en plus de parts, chaque part est plus petite. Pense à un gâteau : avec plus d’amis autour, chacun a une plus petite part."
+  },
+  {
+    "name": "equal-parts",
+    "asked": [
+      "part*|morceau*|bout*|partie* egal*|pareil*|meme*",
+      "egal* part*|morceau*|partie*",
+      "coupe* pas|mal|bien egal*|pareil*|droit"
+    ],
+    "text": "Oui, les parts doivent être égales. Si elles ne le sont pas, on ne peut pas leur donner le nom d’une fraction."
+  },
+  {
+    "name": "compare",
+    "asked": [
+      "coment savoir|sait|sais|trouver|trouve|comparer|compare|voir|faire|fait|on|je|choisir",
+      "quel*|laquele|lequel est|la|le plus|grand*|petit*",
+      "laquele|lequel",
+      "comparer|compare"
+    ],
+    "text": "Imagine deux touts de la même taille. Regarde les nombres du bas : ils disent en combien de parts chacun est coupé. Puis demande-toi dans lequel une seule part est la plus grande."
+  },
+  {
+    "name": "useful",
+    "asked": [
+      "sert|sere|servir|sers a|quoi|les|ca",
+      "quoi sert|servir|ser",
+      "pourquoi|pk|pq|pourkoi aprend*|faut|on|doit|dois|faire aprend*|faire|ca|fractions",
+      "utile*|inutile*"
+    ],
+    "text": "Les fractions aident à partager, à cuisiner, à lire la musique et à mesurer. Chaque fois que l’on coupe en parts égales, il y a une fraction."
+  },
+  {
+    "name": "fraction",
+    "asked": [
+      "quoi|koi|que|qu|signifie|definition|veut|veu une|un|le|la|dire|est|quoi fraction*|tiers|tier|quart*|demi*|sixieme*|cinquieme*|huitieme*",
+      "explique* fraction*|tiers"
+    ],
+    "text": "Une fraction dit quelle quantité d’un tout on prend. Un tiers, c’est une part de quelque chose que l’on a coupé en trois parts égales."
+  },
+  {
+    "name": "stuck",
+    "asked": [
+      "pas|rien|plus|jamais|ri compris|comprend*|compren*|conprend*|compri|sais|arive*|sait|se",
+      "compris|comprend*|compren*|conprend*|arive* rien|pas|plus|r",
+      "perdu|perdue|bloque*|dificile|dur|complique*",
+      "aide*|explique*"
+    ],
+    "text": "Cela arrive, et c’est le bon moment pour demander de l’aide. Touche le bouton qui t’aide d’abord, ou relis la leçon doucement. Un adulte peut aussi te faire un dessin."
+  }
+]

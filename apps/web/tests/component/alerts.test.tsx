@@ -182,3 +182,11 @@ test('in French', async () => {
   expect(region).toHaveTextContent('1 janvier 2027')
   expect(within(region).getByRole('button', { name: /^Marquer comme lue/ })).toBeVisible()
 })
+
+test('a danger that was written has no word of the child, and can be wrong', async () => {
+  open({ alerts: [{ ...waiting, reason: 'written' }] })
+  const [only] = within(await toRead()).getAllByRole('listitem')
+  expect(only).toHaveTextContent('The child wrote something that looks like a danger.')
+  expect(only).toHaveTextContent('does not keep the words, and it can be wrong')
+  expect(only?.querySelector('blockquote')).toBeNull()
+})

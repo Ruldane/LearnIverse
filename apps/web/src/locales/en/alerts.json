@@ -20,5 +20,6 @@
   "mark": "Mark as read",
   "colon": ": ",
   "lost": "This was not saved. The alert is still to read. Try again.",
-  "note": "Alerts from children to read: {count}"
+  "note": "Alerts from children to read: {count}",
+  "written": "The child wrote something that looks like a danger. Learniverse does not keep the words, and it can be wrong."
 }

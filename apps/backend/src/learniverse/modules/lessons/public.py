@@ -2,6 +2,11 @@
 
 from learniverse.modules.lessons.application.drafts import BadDraft, LessonDraft, checked
 from learniverse.modules.lessons.application.reading import DraftReading, ReadDraft
+from learniverse.modules.lessons.application.usual_questions import (
+    UsualQuestion,
+    UsualQuestions,
+    answer_to,
+)
 from learniverse.modules.lessons.application.worksheets import (
     AnswerKey,
     AskedWorld,
@@ -91,9 +96,12 @@ __all__ = [
     "Scene",
     "Statements",
     "Step",
+    "UsualQuestion",
+    "UsualQuestions",
     "Worksheet",
     "Worksheets",
     "WrittenPath",
+    "answer_to",
     "checked",
     "first_in_maths",
     "sheet_for",

@@ -77,5 +77,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0071](0071-a-yes-to-the-microphone-is-asked-again-while-it-is-open.md) | A yes to the microphone is for what the adult read, and is asked again while it is open | Accepted |
 | [0072](0072-what-a-child-says-becomes-one-of-four-answers.md) | What a child says becomes one of four answers, and the words stay in a container | Accepted |
 | [0073](0073-a-rehearsal-has-written-lines-no-score-and-no-trace.md) | A rehearsal has written lines, no score and no trace | Accepted |
+| [0074](0074-what-a-child-writes-is-read-for-danger-first.md) | What a child writes is read for danger first, by words and by meaning | Accepted |
 
 Template: [0000-template.md](0000-template.md).

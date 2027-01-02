@@ -1,0 +1,97 @@
+[
+  {
+    "name": "the-answer",
+    "asked": [
+      "tel|give|whats|show|say the|me answer|solution|anwser|answers",
+      "what is|the the answer|solution|anwser",
+      "which is|one right|corect"
+    ],
+    "text": "I keep the answer for you to find. Draw the two wholes, one under the other, and cut each one into its parts. Then look at one part of each."
+  },
+  {
+    "name": "bottom-number",
+    "asked": [
+      "botom|lower number|one",
+      "number|one botom|under|below",
+      "denominator*"
+    ],
+    "text": "The bottom number says into how many equal parts the whole was cut."
+  },
+  {
+    "name": "top-number",
+    "asked": [
+      "top|uper|above number|one",
+      "number|one top|above",
+      "numerator*"
+    ],
+    "text": "The top number says how many parts we take. In this lesson we always take a single part."
+  },
+  {
+    "name": "same-size",
+    "asked": [
+      "what|if pizza|strip|cake|whole|one|pizzas|strips biger|smaler|longer|same|diferent",
+      "strip*|pizza*|whole* same|diferent length|size|long|big",
+      "same size|length"
+    ],
+    "text": "We can compare two parts only if the two wholes have the same size. Here they always do."
+  },
+  {
+    "name": "more-parts",
+    "asked": [
+      "why biger|smaler|les|more|larger|big|smal",
+      "how can|come smaler|biger|les|more|larger",
+      "is|are more|biger|larger|higher than",
+      "biger|more|higher number|parts smaler|les"
+    ],
+    "text": "When the same whole is cut into more parts, each part is smaller. Think of a cake: with more friends around it, each one gets a smaller slice."
+  },
+  {
+    "name": "equal-parts",
+    "asked": [
+      "part*|piece*|slice* not|be|to|arent|have equal|same|even",
+      "equal part*|piece*|slice*",
+      "must|have|need* equal",
+      "cut* not|badly equal*|same|even*|straight"
+    ],
+    "text": "Yes, the parts have to be equal. If they are not, we cannot give them the name of a fraction."
+  },
+  {
+    "name": "compare",
+    "asked": [
+      "how know|tel|compare|find|se|chose|work|do",
+      "how do|can|to i|we|you|compare",
+      "which|what one|is|part|fraction biger|bigest|smaler|smalest|larger|largest",
+      "compare"
+    ],
+    "text": "Imagine two wholes of the same size. Look at the bottom numbers: they say into how many parts each one is cut. Then ask yourself in which one a single part is bigger."
+  },
+  {
+    "name": "useful",
+    "asked": [
+      "why do|must|we|i|ned|are|have learn|ned|do|have|study|this",
+      "what are|is for|used|use",
+      "when wil|do i|we use|ned",
+      "use*|useful|useles|point fraction*|this|of"
+    ],
+    "text": "Fractions help you to share, to cook, to read music and to measure. Each time something is cut into equal parts, there is a fraction."
+  },
+  {
+    "name": "fraction",
+    "asked": [
+      "what|whats fraction*|third*|quarter*|half|sixth*|fifth*|eighth*|mean*",
+      "mean* fraction*|third*",
+      "explain fraction*"
+    ],
+    "text": "A fraction says how much of a whole we take. One third is one part of something that was cut into three equal parts."
+  },
+  {
+    "name": "stuck",
+    "asked": [
+      "not|dont|don|dnt|didnt|didn|cant|can|doesnt|doesn|never t understand|understod|get|know",
+      "not|dont|dnt|didnt|cant|doesnt|idk|never understand|understod|get|know|do|se|sense|folow",
+      "lost|stuck|confused|confusing|hard|dificult",
+      "help|explain"
+    ],
+    "text": "That happens, and it is a good moment to ask for help. Touch the button that helps you first, or look at the lesson again slowly. An adult can also draw it with you."
+  }
+]

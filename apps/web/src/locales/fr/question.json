@@ -1,0 +1,16 @@
+{
+  "title": "Poser une question",
+  "label": "Que veux-tu savoir sur cette leçon ?",
+  "kept": "Cette page connaît seulement les questions habituelles de la leçon. Elle ne garde pas ce que tu écris. Si tu écris que quelqu’un te fait du mal, ou que tu es en danger, elle prévient la personne responsable de Learniverse que tu as besoin d’aide. Elle ne dit pas ce que tu as écrit, et ne le montre pas à ta famille.",
+  "send": "Envoyer ma question",
+  "sending": "Un instant…",
+  "nothing": "Écris d’abord ta question.",
+  "no_answer": "Cette page ne connaît pas cette question. Demande à un adulte, ou écris-la autrement.",
+  "not_a_child": "Seul un enfant qui a ouvert sa feuille peut poser une question ici.",
+  "lost": "Ce n’est pas parti. Ta question est toujours là : tu peux la renvoyer.",
+  "sad": "Quelque chose ne va pas, ou tu te sens mal ? Tu peux en parler.",
+  "danger": "Merci de l’avoir écrit. Ce n’est pas ta faute, et des personnes peuvent t’aider maintenant.",
+  "told": "La personne responsable de Learniverse est prévenue que tu as besoin d’aide. Elle ne le verra peut-être pas tout de suite, alors n’attends pas : appelle un de ces numéros, ou parle à un adulte de confiance.",
+  "notTold": "Nous n’avons pas pu prévenir la personne responsable de Learniverse. N’attends pas : appelle un de ces numéros, ou parle à un adulte de confiance.",
+  "hide": "Cacher ceci"
+}

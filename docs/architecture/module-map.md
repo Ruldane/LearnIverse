@@ -20,7 +20,7 @@ Only the owner writes to its tables. Others use `public.py`, a typed port or an 
 | exports | Printing and downloads | A file made once and kept for a day, through a port to the renderer | T07 |
 | classrooms | Groups, review, assignment | Frozen copy per recipient | T19 |
 | operations | Refused calls, quotas, jobs, audit, cost | Available budget, trace identifiers | T03, T05 |
-| safeguarding | The alerts of children who are in danger, until the owner was told | Nothing. An alert is read by the owner only | T12 |
+| safeguarding | The alerts of children who are in danger, until the owner was told, and the two readers of what a child writes | "Danger", "sad" or nothing, about one sentence. An alert is read by the owner only | T12, T17 |
 | marketplace | Public catalog and licenses | Publication manifest without private data | T24 |
 
 Shared code outside modules: `kernel` (ids, clock, errors, auth context, events), `actions` (catalog,

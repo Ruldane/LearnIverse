@@ -3,6 +3,7 @@
 from learniverse.modules.tutoring.application.lessons import SkillMemory, Starts
 from learniverse.modules.tutoring.application.problems import Problems
 from learniverse.modules.tutoring.application.proposals import Reasons, reasons_to_change
+from learniverse.modules.tutoring.application.questions import MOST_LETTERS, Answered, InDanger, Questions
 from learniverse.modules.tutoring.application.records import (
     LessonRecord,
     LessonRecords,
@@ -22,7 +23,10 @@ from learniverse.modules.tutoring.ports import (
 )
 
 __all__ = [
+    "MOST_LETTERS",
+    "Answered",
     "EndedSession",
+    "InDanger",
     "LessonRecord",
     "LessonRecords",
     "PastSession",
@@ -31,6 +35,7 @@ __all__ = [
     "ProblemRecord",
     "ProblemRecords",
     "Problems",
+    "Questions",
     "Reasons",
     "Session",
     "Sessions",

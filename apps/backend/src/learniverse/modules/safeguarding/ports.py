@@ -4,11 +4,11 @@ from typing import Protocol
 from uuid import UUID
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.safeguarding.domain import Alert, RaisedAlert, Reason
+from learniverse.modules.safeguarding.domain import Alert, Cause, RaisedAlert
 
 
 class Alerts(Protocol):
-    async def keep(self, actor: Actor, reason: Reason) -> None:
+    async def keep(self, actor: Actor, reason: Cause) -> None:
         """Raise `NoActiveProfile` when this is not the session of a child."""
         ...
 

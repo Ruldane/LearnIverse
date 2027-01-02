@@ -20,5 +20,6 @@
   "mark": "Marquer comme lue",
   "colon": " : ",
   "lost": "Ce n’est pas enregistré. L’alerte est toujours à lire. Réessayez.",
-  "note": "Alertes d’enfants à lire : {count}"
+  "note": "Alertes d’enfants à lire : {count}",
+  "written": "L’enfant a écrit quelque chose qui ressemble à un danger. Learniverse ne garde pas les mots, et peut se tromper."
 }

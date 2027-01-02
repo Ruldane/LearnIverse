@@ -216,3 +216,28 @@ At the bottom of every place. Decision: [ADR 0067](../adr/0067-a-child-says-that
 ## Not checked
 
 A child, a teacher, a real screen reader, a real phone, zoom at 200 percent, right to left. The lesson page is not made to be printed: the [worksheet](worksheet.md) is.
+
+## A question of the child
+
+Under the lesson, next to "Something looks wrong". Code: `apps/web/src/features/question/`, `apps/web/src/design/bench/question.css`.
+Why: [ADR 0074](../adr/0074-what-a-child-writes-is-read-for-danger-first.md).
+
+| Structure | Verdict |
+|---|---|
+| A conversation with bubbles, that stays on the page | Rejected: it looks like somebody who listens, and shows to the next person what was written |
+| One note at a time, that is empty again after its answer | Chosen: a question, an answer, and back to the strips |
+
+| State | What the child sees |
+|---|---|
+| Closed | "Ask a question" |
+| Open | What happens to their words, before the field. 200 letters at most, and the browser does not send them to a corrector |
+| Nothing written | "Write your question first.", and the field |
+| Leaving | "One moment…". A second touch does nothing |
+| A usual question | Its written answer, and an empty field |
+| Another one | "This page does not know that one." |
+| Sad | The same, and the way to "Talk to someone" |
+| Danger | The note goes away with the words. It is not their fault, if the person in charge was told or not, and the numbers. "Hide this" closes all of it |
+| No clear answer | The question stays, it can leave again, and the way to talk is next to it |
+| An adult | Only a child can ask here |
+
+On paper there is no note: an adult is there.

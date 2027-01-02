@@ -18,7 +18,11 @@ export function AlertSlip({
   return (
     <li className="slip">
       <h3>{who}</h3>
-      <blockquote>{talk.reasons[alert.reason]}</blockquote>
+      {alert.reason === 'written' ? (
+        <p>{words.written}</p>
+      ) : (
+        <blockquote>{talk.reasons[alert.reason]}</blockquote>
+      )}
       <dl>
         <dt>{words.when}</dt>
         <dd>

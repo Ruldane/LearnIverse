@@ -1,5 +1,8 @@
 # Children who ask for help
 
+An alert with the cause `written` says that the child wrote something that looks like a danger, that the words are not kept, and that it can be wrong
+([ADR 0074](../adr/0074-what-a-child-writes-is-read-for-danger-first.md)).
+
 Route `/alerts`, for the owner of the application. Code: `apps/web/src/features/alerts/`, `apps/web/src/design/alerts/`.
 Why: [ADR 0050](../adr/0050-the-owner-is-named-on-the-computer.md). How to become the owner: [runbook](../runbooks/alert-mail.md#say-who-the-owner-is).
 

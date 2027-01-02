@@ -85,8 +85,9 @@ docker compose -f infra/compose/evaluation.yaml down
 ```
 
 `evaluation` asks 308 questions to the real API, with the real worker, database and model, on invented pages and without network. It stops
-when a language finds fewer pages than recorded, or when one page of another child is in an answer. Less than one minute after the build.
-Run it when the search, the encoder or the questions change. What the figures say: [evaluation](../ai/evaluation.md).
+when a language finds fewer pages than recorded, or when one page of another child is in an answer. It also counts what the two readers of danger find in
+170 invented sentences ([ADR 0074](../adr/0074-what-a-child-writes-is-read-for-danger-first.md)). Less than one minute after the build.
+Run it when the search, the encoder, the questions or the signs of danger change. What the figures say: [evaluation](../ai/evaluation.md).
 
 ## Web
 

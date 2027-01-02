@@ -8,7 +8,7 @@ from learniverse.bootstrap.catalog import create_catalog
 from learniverse.kernel.access import Actor
 from learniverse.modules.learners.public import Profiles, StartingPaces, View, ViewWish, World
 from learniverse.modules.lessons.public import AcceptedLessons
-from learniverse.modules.safeguarding.public import Reason
+from learniverse.modules.safeguarding.public import Cause
 from learniverse.modules.teachers.public import ChosenTeachers
 from learniverse.modules.tutoring.public import SkillMemory, Trouble
 from tests.fakes.chosen import SameTeacher
@@ -35,7 +35,7 @@ class AsUsual:
 
 
 class NoAlert:
-    async def keep(self, actor: Actor, reason: Reason) -> None:
+    async def keep(self, actor: Actor, reason: Cause) -> None:
         """Nobody is told."""
 
 

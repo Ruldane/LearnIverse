@@ -1,6 +1,6 @@
 import { ask, has } from '../../../shared/api/ask'
 
-const REASONS = ['hurt', 'very_bad', 'something_else'] as const
+const REASONS = ['hurt', 'very_bad', 'something_else', 'written'] as const
 export type Reason = (typeof REASONS)[number]
 
 /** Null once the child, or the account of the adult, was erased. */

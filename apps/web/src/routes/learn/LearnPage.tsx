@@ -11,6 +11,7 @@ import {
   useWorld,
 } from '../../features/lesson/public'
 import { SayAnswer, TryMicrophone, useMicrophone } from '../../features/microphone/public'
+import { AskQuestion } from '../../features/question/public'
 import { TalkLink } from '../../features/talk/public'
 import { Companion, Tip, useChosenTeacher } from '../../features/teacher/public'
 import { Listen } from '../../features/voice/public'
@@ -69,6 +70,7 @@ export function LearnPage() {
       </main>
       {world && !calm && <Places world={world} unsure={unsure} choose={choose} />}
       <footer>
+        <AskQuestion />
         <Trouble at={askedAt(now.place)} talk={<TalkLink />} />
       </footer>
     </div>

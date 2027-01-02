@@ -1,0 +1,16 @@
+{
+  "title": "Ask a question",
+  "label": "What do you want to know about this lesson?",
+  "kept": "This page knows the usual questions of the lesson only. It does not keep what you write. If you write that someone hurts you, or that you are in danger, it tells the person in charge of Learniverse that you need help. It does not say what you wrote, and it does not show it to your family.",
+  "send": "Send my question",
+  "sending": "One moment…",
+  "nothing": "Write your question first.",
+  "no_answer": "This page does not know that one. Ask an adult, or write it in another way.",
+  "not_a_child": "Only a child who opened their sheet can ask here.",
+  "lost": "It did not go through. Your question is still here: you can send it again.",
+  "sad": "Is something wrong, or do you feel bad? You can talk about it.",
+  "danger": "Thank you for writing it. It is not your fault, and people can help you now.",
+  "told": "The person in charge of Learniverse is told that you need help. This person may not see it right away, so do not wait: call one of these numbers, or talk to an adult you trust.",
+  "notTold": "We could not tell the person in charge of Learniverse. Do not wait: call one of these numbers, or talk to an adult you trust.",
+  "hide": "Hide this"
+}

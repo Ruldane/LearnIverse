@@ -7,7 +7,7 @@ from sqlalchemy import text
 from learniverse.kernel.access import Actor
 from learniverse.kernel.errors import NoActiveProfile
 from learniverse.modules.safeguarding.adapters.transactions import Begin
-from learniverse.modules.safeguarding.domain import Alert, RaisedAlert, Reason
+from learniverse.modules.safeguarding.domain import Alert, Cause, RaisedAlert
 
 # No row for an adult, or for a profile that is out of reach.
 RAISE = text("SELECT ops.raise_alert(:reason) FROM learn.profiles WHERE id = iam.acting_profile()")
@@ -22,7 +22,7 @@ class PostgresAlerts:
     def __init__(self, begin: Begin) -> None:
         self._begin = begin
 
-    async def keep(self, actor: Actor, reason: Reason) -> None:
+    async def keep(self, actor: Actor, reason: Cause) -> None:
         async with self._begin(actor) as connection:
             if (await connection.execute(RAISE, {"reason": reason})).one_or_none() is None:
                 raise NoActiveProfile

@@ -1,0 +1,77 @@
+/* A note under the lesson. The help numbers keep the look of the page where a child talks to somebody. */
+.question {
+  margin-bottom: 1rem;
+}
+
+.bench .question button {
+  margin-top: 0;
+  font-weight: 400;
+}
+
+.question .slip,
+.in-danger {
+  margin-top: 1rem;
+}
+
+.question label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.question textarea {
+  display: block;
+  width: 100%;
+  max-width: 42rem;
+  padding: 0.75rem;
+  border: 2px solid var(--ink-soft);
+  margin-block: 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.question [role='status'] p {
+  margin-top: 1rem;
+}
+
+.question .answer {
+  max-width: 42rem;
+  font-weight: 700;
+}
+
+.in-danger > * + * {
+  margin-top: 1rem;
+}
+
+.in-danger > p {
+  max-width: 42rem;
+}
+
+.bench .in-danger button {
+  margin-top: 1rem;
+}
+
+.in-danger h3 {
+  margin-block: 0.75rem 0.25rem;
+}
+
+.in-danger ul {
+  display: grid;
+  padding: 0;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.in-danger summary {
+  padding-block: 0.75rem;
+  cursor: pointer;
+}
+
+/* On paper, an adult is there, and the words of a child must not stay on a sheet. */
+@media print {
+  .question {
+    display: none;
+  }
+}

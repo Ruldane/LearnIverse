@@ -35,6 +35,7 @@ services:
     secrets: [postgres_admin_password, postgres_owner_password, postgres_app_password, postgres_worker_password, postgres_identity_password]
     volumes: !override
       - ../../apps/encoder/evaluation/school:/school:ro
+      - ../../apps/encoder/evaluation/danger:/danger:ro
     depends_on:
       encoder:
         condition: service_healthy

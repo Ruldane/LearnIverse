@@ -48,6 +48,7 @@ from learniverse.modules.lessons.adapters.drafts import PostgresDrafts
 from learniverse.modules.lessons.adapters.facts import WrittenFacts
 from learniverse.modules.lessons.adapters.problems import WrittenProblems
 from learniverse.modules.lessons.adapters.questions import WrittenQuestions
+from learniverse.modules.lessons.adapters.usual_questions import WrittenUsualQuestions
 from learniverse.modules.lessons.adapters.worksheets import WrittenWorksheets
 from learniverse.modules.lessons.public import DraftReading, Worksheets
 from learniverse.modules.media.adapters.listener import HttpListener
@@ -59,7 +60,9 @@ from learniverse.modules.operations.adapters.refusals import PostgresRefusals
 from learniverse.modules.retrieval.adapters.encoder import HttpEncoder
 from learniverse.modules.retrieval.adapters.search import PostgresSearch
 from learniverse.modules.retrieval.public import Encoder, Finder
-from learniverse.modules.safeguarding.adapters.alerts import PostgresAlertBook
+from learniverse.modules.safeguarding.adapters.alerts import PostgresAlertBook, PostgresAlerts
+from learniverse.modules.safeguarding.adapters.written import WrittenSigns, written_sense
+from learniverse.modules.safeguarding.public import Guard
 from learniverse.modules.sources.adapters.looks import PostgresLooks
 from learniverse.modules.sources.adapters.written import WrittenSources
 from learniverse.modules.sources.public import Sources
@@ -68,6 +71,7 @@ from learniverse.modules.tutoring.adapters.troubles import PostgresTroubles
 from learniverse.modules.tutoring.public import (
     LessonRecords,
     ProblemRecords,
+    Questions,
     SkillMemory,
     Starts,
     TodayForAdults,
@@ -91,6 +95,7 @@ from learniverse.transports.http import (
     microphones,
     profiles,
     programs,
+    questions,
     readings,
     search,
     searches,
@@ -141,6 +146,11 @@ def _written_lessons(sign_in: SignIn, children: Profiles, begin: Transactions, r
     agreed = PostgresAgreedPages(begin, recipient)
     router.include_router(agreed_pages.create_router(sign_in, children, agreed, recipient))
     return router
+
+
+def _questions(sign_in: SignIn, begin: Transactions, encoder: Encoder) -> APIRouter:
+    guard = Guard(WrittenSigns().all(), encoder, written_sense())
+    return questions.create_router(sign_in, Questions(guard, PostgresAlerts(begin), WrittenUsualQuestions()))
 
 
 def build(
@@ -207,6 +217,7 @@ def build(
         postgres_catalog(begin, oidc.public_url), PostgresRefusals(begin), PostgresReceipts(begin)
     )
     business.include_router(actions.create_router(sign_in, dispatcher))
+    business.include_router(_questions(sign_in, begin, encoder))
     business.include_router(alerts.create_router(sign_in, PostgresAlertBook(begin)))
     business.include_router(jobs.create_router(sign_in, PostgresJobEvents(begin)))
     app.include_router(business)

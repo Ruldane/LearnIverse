@@ -82,6 +82,7 @@ export function open(replies: {
   speech?: Reply[]
   microphone?: Reply[]
   spoken?: Reply[]
+  question?: Reply[]
   address?: string
   locale?: 'en' | 'fr'
 }) {
@@ -99,6 +100,7 @@ export function open(replies: {
     '/api/v1/actions/trouble_report': replies.trouble ?? [],
     '/api/v1/speech': replies.speech ?? [sound],
     [SPOKEN]: replies.spoken ?? [],
+    '/api/v1/question': replies.question ?? [],
     '/api/v1/microphone': replies.microphone ?? [says({ allows: 'nothing' })],
     '/api/v1/actions/teacher_list': replies.teachers ?? [chose(null)],
   }
@@ -113,6 +115,11 @@ export function open(replies: {
     fetch.mock.calls
       .filter(([address]) => address === `/api/v1/actions/${action}`)
       .map(([, init]) => JSON.parse(init?.body as string) as Record<string, unknown>)
+  /** The questions that the child wrote. */
+  const asked = () =>
+    fetch.mock.calls
+      .filter(([address]) => address === '/api/v1/question')
+      .map(([, init]) => JSON.parse(init?.body as string) as unknown)
   /** What our own voice was asked to say, and the way to know if nobody waits for it any more. */
   const said = () =>
     fetch.mock.calls
@@ -133,7 +140,7 @@ export function open(replies: {
         sound: init?.body as ArrayBuffer,
         dropped: () => init?.signal?.aborted,
       }))
-  return { sent, said, dropped, asks, spoke, page: page.container, leave: page.unmount }
+  return { sent, asked, said, dropped, asks, spoke, page: page.container, leave: page.unmount }
 }
 
 export const choices = () => within(screen.getByRole('radiogroup'))

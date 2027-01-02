@@ -50,7 +50,7 @@ To change the owner, do the same with the other account. It replaces the first o
 
 ## Who is it?
 
-`/alerts` shows the nickname of the child, the sentence that they touched, and the account of the adult as an identifier. This command finds the name
+`/alerts` shows the nickname of the child, the sentence that they touched, or that they wrote something that looks like a danger, and the account of the adult as an identifier. This command finds the name
 of this adult in the sign-in service, and changes nothing. Put the identifier of the page in place of `ACCOUNT`:
 
 ```powershell
