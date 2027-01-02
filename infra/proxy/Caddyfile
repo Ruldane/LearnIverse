@@ -23,12 +23,16 @@
 	@ours not path /identity/*
 	header @ours Content-Security-Policy "default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
 
+	# keepalive: the Python servers close a silent connection after five seconds. This entry has to let it go before,
+	# or the answer of a child can be sent on a connection that is being closed, and nobody sends it again.
+
 	# The probe has no version. Only this path is rewritten, business routes keep /api/v1.
 	handle /api/health/live {
 		rewrite /health/live
 		reverse_proxy api:8000 {
 			transport http {
 				dial_timeout 2s
+				keepalive 3s
 			}
 		}
 	}
@@ -37,6 +41,7 @@
 		reverse_proxy api:8000 {
 			transport http {
 				dial_timeout 2s
+				keepalive 3s
 			}
 		}
 	}
@@ -47,6 +52,7 @@
 		reverse_proxy mcp:8000 {
 			transport http {
 				dial_timeout 2s
+				keepalive 3s
 			}
 		}
 	}

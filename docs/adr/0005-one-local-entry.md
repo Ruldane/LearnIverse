@@ -30,6 +30,8 @@ dependency-cruiser. The last one states directions and cycles directly and reads
 ## Consequences
 
 - When the API container is stopped, the proxy answers 502 after its two second limit.
+- The entry lets a silent connection to a Python server go after three seconds, before the server closes it at five. Without that, an
+  answer could be lost on a connection that was closing: seen on GitHub on 2027-01-02, then here one time in 480.
 - A declared range can collide with a VPN or an office network. The setting exists for that.
 - Rollback: remove `edge`, `web`, the networks and `apps/web/`.
 
