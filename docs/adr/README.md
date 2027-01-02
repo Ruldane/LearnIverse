@@ -65,5 +65,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0059](0059-only-the-words-of-a-web-page-are-kept.md) | Only the words of a web page are kept, and the process that opens it takes them out | Accepted |
 | [0060](0060-another-version-lies-beside-the-one-that-is-kept.md) | When a page changed, the other version lies beside the one that is kept | Accepted |
 | [0061](0061-a-robot-looks-at-the-official-sources-and-keeps-a-digest.md) | A robot looks at the official sources again, asks first if it is welcome, and keeps a digest | Accepted |
+| [0062](0062-a-search-is-chosen-by-its-name.md) | A search is chosen by its name among our own, and nobody writes one | Accepted |
 
 Template: [0000-template.md](0000-template.md).

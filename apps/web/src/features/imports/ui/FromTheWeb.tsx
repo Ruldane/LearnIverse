@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
-import type { Door, NotDone } from '../api/web'
+import type { NotDone, Opens } from '../api/web'
 import type { useDoor } from '../model/useDoor'
+import { Who } from './Who'
 import { WithName } from './words'
 
 /** An envelope on the mat: how the door of the family stands, and when it is open, where to write an address. */
@@ -15,9 +16,7 @@ export function FromTheWeb(props: ReturnType<typeof useDoor> & { children: React
   useEffect(() => {
     // What had the keyboard went away. Nothing takes it when the page has just come.
     if (before.current && door && document.activeElement === document.body)
-      place.current
-        ?.querySelector<HTMLElement>(door.opens === 'given' ? 'input' : 'button')
-        ?.focus()
+      place.current?.querySelector<HTMLElement>(next(before.current, door.opens))?.focus()
     before.current = door?.opens
   }, [door])
   return (
@@ -28,7 +27,8 @@ export function FromTheWeb(props: ReturnType<typeof useDoor> & { children: React
       {door?.opens === 'closed' && (
         <>
           <p>
-            <strong>{web.closed}</strong> <Who door={door} />
+            <strong>{web.closed}</strong>{' '}
+            {door.last && <Who words={web.who.closed} change={door.last} />}
           </p>
           <p>{web.closedDetail}</p>
           <button type="button" disabled={busy} onClick={() => void choose('given')}>
@@ -36,10 +36,11 @@ export function FromTheWeb(props: ReturnType<typeof useDoor> & { children: React
           </button>
         </>
       )}
-      {door?.opens === 'given' && (
+      {door && door.opens !== 'closed' && (
         <>
           <p>
-            <strong>{web.opened}</strong> <Who door={door} />
+            <strong>{web.opened}</strong>{' '}
+            {door.last && <Who words={web.who.opened} change={door.last} />}
           </p>
           {children}
           <button type="button" disabled={busy} onClick={() => void choose('closed')}>
@@ -51,13 +52,11 @@ export function FromTheWeb(props: ReturnType<typeof useDoor> & { children: React
   )
 }
 
-/** Never a name: "you", or another adult of the family. */
-function Who({ door: { opens, last } }: { door: Door }) {
-  const { locale, texts } = useI18n()
-  if (!last) return null
-  const day = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeStyle: 'short' })
-  const words = texts.web.who[opens === 'given' ? 'opened' : 'closed'][last.by_me ? 'me' : 'other']
-  return words.replace('{day}', day.format(new Date(last.at)))
+/** What takes the keyboard when the door turned from one state to another. */
+function next(before: Opens, now: Opens) {
+  if (now === 'closed') return 'button'
+  if (before === 'closed') return 'input'
+  return now === 'searched' ? '.web-search' : '.web-search button'
 }
 
 /** One address for one child. What is written stays until the server took it. */

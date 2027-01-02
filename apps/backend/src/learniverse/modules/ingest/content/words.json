@@ -1,0 +1,10 @@
+{
+  "skills": {
+    "compare_unit_fractions": { "en": "compare unit fractions", "fr": "comparer des fractions unitaires" }
+  },
+  "kinds": {
+    "explanation": { "en": "explanation", "fr": "explication" },
+    "exercises": { "en": "exercises", "fr": "exercices" },
+    "game": { "en": "game", "fr": "jeu" }
+  }
+}

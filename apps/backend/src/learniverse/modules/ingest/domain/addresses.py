@@ -8,8 +8,8 @@ from uuid import UUID
 
 from learniverse.modules.ingest.domain.readings import State
 
-# What the family lets leave: nothing, or the addresses that an adult gives.
-Opens = Literal["closed", "given"]
+# What the family lets leave: nothing, the addresses that an adult gives, or these and searches too.
+Opens = Literal["closed", "given", "searched"]
 # The words of the fetcher, then ours: an installation without a way out.
 Unopened = Literal[
     "not_an_address",
@@ -81,7 +81,7 @@ class WebClosed(Exception):
 
 
 class TooManyToday(Exception):
-    """The family gave as many addresses as it can in a day."""
+    """The family gave as many addresses, or asked for as many searches, as it can in a day."""
 
 
 def given_address(typed: str) -> str:

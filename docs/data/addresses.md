@@ -10,8 +10,8 @@ an address, [ADR 0059](../adr/0059-only-the-words-of-a-web-page-are-kept.md) for
 
 | Request | Answer |
 |---|---|
-| `GET W/web` | `opens`, which is `closed` or `given`, and the last 20 `changes`, the newest first: `opens`, `by_me`, `at` |
-| `PUT W/web` with `{"opens": "given"}` | The same. The same choice again is not a change |
+| `GET W/web` | `opens`, which is `closed`, `given` or `searched`, and the last 20 `changes`, the newest first: `opens`, `by_me`, `at` |
+| `PUT W/web` with `{"opens": "given"}` | The same. The same choice again is not a change. `searched` also lets [searches](web-search.md) leave |
 | `POST D/imports` with `{"address": "https://…"}` | 202 and the import. The same one while it waits. A new one after a failure, or once it is done |
 | `GET D/imports` | The addresses given for this child, the newest first |
 | `DELETE D/imports/{id}` | 204. Nothing happens once it has a document: it goes with it |

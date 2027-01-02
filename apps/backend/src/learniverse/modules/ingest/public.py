@@ -1,6 +1,6 @@
 """What other parts of the application may use."""
 
-from learniverse.modules.ingest.application import importing, reading, receive
+from learniverse.modules.ingest.application import WebSearch, importing, reading, receive
 from learniverse.modules.ingest.domain.addresses import (
     CannotOpen,
     Door,
@@ -37,7 +37,15 @@ from learniverse.modules.ingest.domain.readings import (
     one_line,
 )
 from learniverse.modules.ingest.domain.refusals import Reason, Refused
-from learniverse.modules.ingest.ports import Doors, Extractor, Fetcher, Imports, Readings, Shelf
+from learniverse.modules.ingest.domain.searches import (
+    Candidate,
+    Found,
+    NoSuchQuestion,
+    NoSuchSpace,
+    Question,
+    SearchClosed,
+)
+from learniverse.modules.ingest.ports import Doors, Engine, Extractor, Fetcher, Imports, Readings, Shelf
 
 __all__ = [
     "LARGEST",
@@ -45,16 +53,19 @@ __all__ = [
     "MOST_LINES",
     "MOST_PAGES",
     "SENT",
+    "Candidate",
     "CannotOpen",
     "CannotRead",
     "Correction",
     "Document",
     "Door",
     "Doors",
+    "Engine",
     "Examined",
     "Extractor",
     "Fetched",
     "Fetcher",
+    "Found",
     "Import",
     "Imports",
     "Kind",
@@ -62,18 +73,23 @@ __all__ = [
     "LineChanged",
     "NoRoom",
     "NoSuchLine",
+    "NoSuchQuestion",
+    "NoSuchSpace",
     "Opened",
     "Opens",
     "Place",
+    "Question",
     "Reading",
     "Readings",
     "Reason",
     "Refused",
+    "SearchClosed",
     "Shelf",
     "TooManyToday",
     "Unopened",
     "Unreadable",
     "WebClosed",
+    "WebSearch",
     "examine",
     "given_address",
     "importing",

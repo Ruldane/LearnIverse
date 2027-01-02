@@ -98,6 +98,28 @@ place. The second one was chosen. The door is for the family and the page for on
 - While a page is on the mat, the envelope waits out of sight, with what was written in it.
 - The usual installation has a second door, which stays closed. The page learns it from the answer to an address, and says who can open it.
 
+### Search for a page
+
+A fold in the same envelope, under the field of the address, once the door is open. Code: `ui/SearchTheWeb.tsx`. What the server does: [search](../data/web-search.md).
+
+Two structures were compared. A page of its own, with a bar at the top and results below, looks like any search engine: the person wants to write in it, and
+loses sight of the door and of the child. In the envelope, it is a second way to get an address, after the first one. The second one was chosen.
+
+| Moment | What the person sees |
+|---|---|
+| Not allowed | "No search leaves", who stopped it and when if somebody did, that nobody writes the search, and one button |
+| Allowed | Three kinds of page, the classes by country, the exact words, and what the engine learns. "Any" class at first, in the language of the page |
+| Which searches are possible is not known | That we cannot tell. No search, and "Stop searches" stays |
+| Found | How many, for which words, and that nobody has opened them. Slips with a broken edge: a title, the address, an extract, and "Bring it for Leo" |
+| Brought | That it is on its way, on the slip. The rest is as for any address |
+| Nothing found, 20 in a day, no clear answer | One sentence each. A failure is never "nothing found" |
+| Stopped meanwhile by another adult | That nothing left, who stopped it, and the form goes |
+| Invented engine | That it is invented before, and that these pages do not exist after |
+
+- No field, on purpose. The class of the child is not filled in: the adult says it.
+- "Allow" and "Stop" are two buttons. One that changed its word under the finger would undo the first press with the second.
+- After "Allow searches", the keyboard is on the whole fold: what it holds is still being asked for.
+
 ## Let a page leave
 
 A permission slip under the text, cut along dashes like the ones that a school asks a parent to sign. Code: `features/page-permission`, `design/permission/`.

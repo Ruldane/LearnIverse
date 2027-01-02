@@ -3,7 +3,7 @@
   "checking": "Checking…",
   "unknown": "We cannot tell now if the door to the web is open. Load the page again.",
   "closed": "The door to the web is closed. No address leaves.",
-  "closedDetail": "Once it is open, an adult of the family can give the address of a page, a PDF or a picture, and it comes to the folder of one child. Of a web page, only the words come. It opens nothing else: no search, and nothing for a child.",
+  "closedDetail": "Once it is open, an adult of the family can give the address of a page, a PDF or a picture, and it comes to the folder of one child. Of a web page, only the words come. A search is another choice, and nothing opens for a child.",
   "open": "Open the door",
   "opened": "The door to the web is open.",
   "close": "Close the door",
@@ -24,9 +24,56 @@
   "refused": {
     "not_an_address": "This is not an address that can be opened. It starts with https:// and holds no password.",
     "web_closed": "The door was closed meanwhile, so nothing left.",
+    "search_closed": "Searches were stopped meanwhile, so nothing left.",
     "too_many_today": "The family gave 50 addresses in one day. Try again tomorrow.",
     "closed": "This cannot be done now. Load the page again and check that you are signed in as an adult.",
     "lost": "There was no clear answer. What is shown here was read again after it."
+  },
+  "search": {
+    "title": "Search for a page",
+    "closed": "No search leaves.",
+    "closedDetail": "You can also let the family search for a page. Nobody writes the search: you choose what you look for, and only words of ours leave. No name, no word of a child and no line of a page can be in it.",
+    "allow": "Allow searches",
+    "allowed": "Searches can leave.",
+    "stop": "Stop searches",
+    "who": {
+      "allowed": {
+        "me": "Allowed by you, {day}.",
+        "other": "Allowed by another adult, {day}."
+      },
+      "stopped": {
+        "me": "Stopped by you, {day}.",
+        "other": "Stopped by another adult, {day}."
+      }
+    },
+    "unknown": "We cannot tell now which searches are possible. Load the page again.",
+    "kind": "To compare fractions, look for",
+    "kinds": {
+      "explanation": "An explanation",
+      "exercises": "Exercises",
+      "game": "A game"
+    },
+    "class": "For which class",
+    "any": {
+      "en": "Any, in English",
+      "fr": "Any, in French"
+    },
+    "words": "The exact words of the search: “{words}”",
+    "invented": "This search engine is invented, to show how a search goes. Nothing leaves this installation.",
+    "learns": "{engine} learns these words and the Internet address of this installation, and nothing about your family.",
+    "go": "Search the web",
+    "busy": "Searching…",
+    "one": "1 page found for “{words}”.",
+    "many": "{count} pages found for “{words}”.",
+    "none": "The engine found no page for “{words}”.",
+    "toCheck": "Nobody has opened them. Read the name of the site before you bring one.",
+    "notReal": "Nobody has opened them. These pages do not exist.",
+    "list": "Pages to check",
+    "refused": {
+      "too_many_today": "The family asked for 20 searches in one day. Try again tomorrow.",
+      "closed": "This cannot be done now. Load the page again and check that you are signed in as an adult.",
+      "lost": "There was no clear answer. This search may count in the 20 of the day."
+    }
   },
   "way": {
     "title": "On its way",

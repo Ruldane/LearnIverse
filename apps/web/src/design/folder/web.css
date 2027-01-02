@@ -37,6 +37,69 @@
   font-weight: 700;
 }
 
+/* A second choice in the same envelope: a fold in the paper. */
+.web-search {
+  margin-block: 1.5rem;
+  padding-block: 1.25rem;
+  border-block: 1px dashed var(--ink-soft);
+}
+
+.envelope .web-search > * + *,
+.web-search fieldset > * + * {
+  margin-top: 0.75rem;
+}
+
+.web-search fieldset {
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+}
+
+.web-search fieldset legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.web-search fieldset label {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  margin: 0;
+  gap: 0.5rem;
+  font-weight: 400;
+}
+
+.web-search select {
+  max-width: 100%;
+  min-height: 3rem;
+  font: inherit;
+}
+
+.web-search .words {
+  overflow-wrap: anywhere;
+}
+
+/* Slips to check: a broken edge, like everything that is not in the folder yet. */
+.candidates {
+  padding: 0;
+  list-style: none;
+}
+
+.candidates li {
+  padding: 0.75rem 1rem;
+  border: 2px dashed var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.candidates li + li,
+.envelope .candidates li > * + * {
+  margin-top: 0.75rem;
+}
+
+.candidates li > p:first-child {
+  font-weight: 700;
+}
+
 /* A sheet that is not there yet: only its edge. */
 .folder .on-its-way {
   margin-block: 0.75rem 1.25rem;

@@ -3,7 +3,7 @@
   "checking": "Vérification…",
   "unknown": "Impossible de savoir maintenant si la porte vers le web est ouverte. Rechargez la page.",
   "closed": "La porte vers le web est fermée. Aucune adresse ne part.",
-  "closedDetail": "Une fois la porte ouverte, un adulte de la famille peut donner l’adresse d’une page, d’un PDF ou d’une image, qui arrive dans la pochette d’un enfant. D’une page web, seuls les mots viennent. Rien d’autre ne s’ouvre : aucune recherche, et rien pour un enfant.",
+  "closedDetail": "Une fois la porte ouverte, un adulte de la famille peut donner l’adresse d’une page, d’un PDF ou d’une image, qui arrive dans la pochette d’un enfant. D’une page web, seuls les mots viennent. La recherche est un autre choix, et rien ne s’ouvre pour un enfant.",
   "open": "Ouvrir la porte",
   "opened": "La porte vers le web est ouverte.",
   "close": "Fermer la porte",
@@ -24,9 +24,56 @@
   "refused": {
     "not_an_address": "Cette adresse ne peut pas être ouverte. Elle commence par https:// et ne contient pas de mot de passe.",
     "web_closed": "La porte a été fermée entre-temps, rien n’est donc parti.",
+    "search_closed": "Les recherches ont été arrêtées entre-temps, rien n’est donc parti.",
     "too_many_today": "La famille a donné 50 adresses en un jour. Réessayez demain.",
     "closed": "C’est impossible maintenant. Rechargez la page et vérifiez que vous êtes connecté en tant qu’adulte.",
     "lost": "Il n’y a pas eu de réponse claire. Ce qui est montré ici a été relu après."
+  },
+  "search": {
+    "title": "Chercher une page",
+    "closed": "Aucune recherche ne part.",
+    "closedDetail": "Vous pouvez aussi permettre à la famille de chercher une page. Personne n’écrit la recherche : vous choisissez ce que vous cherchez, et seuls des mots de Learniverse partent. Aucun nom, aucun mot d’un enfant et aucune ligne d’une page ne peut s’y trouver.",
+    "allow": "Permettre les recherches",
+    "allowed": "Les recherches peuvent partir.",
+    "stop": "Arrêter les recherches",
+    "who": {
+      "allowed": {
+        "me": "Permises par vous, {day}.",
+        "other": "Permises par un autre adulte, {day}."
+      },
+      "stopped": {
+        "me": "Arrêtées par vous, {day}.",
+        "other": "Arrêtées par un autre adulte, {day}."
+      }
+    },
+    "unknown": "Impossible de savoir maintenant quelles recherches sont possibles. Rechargez la page.",
+    "kind": "Pour comparer des fractions, chercher",
+    "kinds": {
+      "explanation": "Une explication",
+      "exercises": "Des exercices",
+      "game": "Un jeu"
+    },
+    "class": "Pour quelle classe",
+    "any": {
+      "en": "Toutes, en anglais",
+      "fr": "Toutes, en français"
+    },
+    "words": "Les mots exacts de la recherche : « {words} »",
+    "invented": "Ce moteur de recherche est inventé, pour montrer comment se passe une recherche. Rien ne sort de cette installation.",
+    "learns": "{engine} apprend ces mots et l’adresse Internet de cette installation, et rien sur votre famille.",
+    "go": "Chercher sur le web",
+    "busy": "Recherche…",
+    "one": "1 page trouvée pour « {words} ».",
+    "many": "{count} pages trouvées pour « {words} ».",
+    "none": "Le moteur n’a trouvé aucune page pour « {words} ».",
+    "toCheck": "Personne ne les a ouvertes. Lisez le nom du site avant d’en faire venir une.",
+    "notReal": "Personne ne les a ouvertes. Ces pages n’existent pas.",
+    "list": "Pages à vérifier",
+    "refused": {
+      "too_many_today": "La famille a demandé 20 recherches en un jour. Réessayez demain.",
+      "closed": "C’est impossible maintenant. Rechargez la page et vérifiez que vous êtes connecté en tant qu’adulte.",
+      "lost": "Il n’y a pas eu de réponse claire. Cette recherche compte peut-être dans les 20 du jour."
+    }
   },
   "way": {
     "title": "En route",

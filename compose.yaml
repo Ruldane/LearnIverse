@@ -114,6 +114,8 @@ services:
       ENCODER_ORIGIN: http://encoder:8000
       # The name that an adult reads before they agree to send a page. The same as in gateway.yaml, or nothing leaves.
       AI_PROVIDER: fixture
+      # The invented search engine: nothing leaves. A real one is a decision of the owner. See docs/data/web-search.md.
+      SEARCH_ENGINE: fixture
     secrets: [postgres_app_password, identity_client_secret]
     depends_on:
       migrate:

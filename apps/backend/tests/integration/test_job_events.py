@@ -23,6 +23,7 @@ from learniverse.kernel.access import Actor
 from learniverse.modules.operations.adapters.job_events import PostgresJobEvents
 from learniverse.modules.operations.public import JobEvent, JobNews
 from tests.fakes.encoder import FakeEncoder
+from tests.fakes.engine import FakeEngine
 from tests.fakes.oidc import CLIENT_ID, CLIENT_SECRET, INTERNAL, ISSUER, PUBLIC, FakeProvider
 from tests.fakes.renderer import FakeRenderer
 from tests.fakes.visitor import LOGOUT, ME, sign_in
@@ -232,6 +233,7 @@ def address(migrated: str, provider: FakeProvider) -> Iterator[str]:
         FakeRenderer(),
         FakeEncoder(),
         "fixture",
+        FakeEngine(),
         provider.transport,
     )
     server = uvicorn.Server(uvicorn.Config(app, port=0, log_level="warning", timeout_graceful_shutdown=1))

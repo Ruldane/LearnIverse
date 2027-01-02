@@ -1,12 +1,20 @@
 import { ask, has, isDay } from '../../../shared/api/ask'
 
 /** What the family lets leave to the web. */
-export type Opens = 'closed' | 'given'
+export type Opens = 'closed' | 'given' | 'searched'
 
-/** How the door stands, and who changed it last. Without it, nobody ever chose. */
+export interface Change {
+  by_me: boolean
+  at: string
+}
+
+/** How the door stands. Who chose is missing when nobody did, or when it is older than what the server tells. */
 export interface Door {
   opens: Opens
-  last: { by_me: boolean; at: string } | undefined
+  /** Who opened or closed the door. */
+  last: Change | undefined
+  /** Who allowed searches, or stopped them since the door is open. */
+  searches: Change | undefined
 }
 
 /** An address that an adult gave, and the document that came. `opened_address` is who answered, and when. */
@@ -21,11 +29,13 @@ export type Import = {
 )
 
 /** Why nothing was done. `lost` means that nobody knows. */
-export type NotDone = 'not_an_address' | 'web_closed' | 'too_many_today' | 'closed' | 'lost'
+export type NotDone =
+  'not_an_address' | 'web_closed' | 'search_closed' | 'too_many_today' | 'closed' | 'lost'
 
 const REASONS: Record<string, NotDone> = {
   invalid_request: 'not_an_address',
   web_closed: 'web_closed',
+  search_closed: 'search_closed',
   too_many_today: 'too_many_today',
   not_signed_in: 'closed',
   adult_only: 'closed',
@@ -33,6 +43,8 @@ const REASONS: Record<string, NotDone> = {
   no_such_profile: 'closed',
 }
 const LIMIT_MS = 5_000
+/** As many as the server tells. What came before is not known. */
+const MOST_CHANGES = 20
 
 export const doorOf = (workspaceId: string) => `/api/v1/workspaces/${workspaceId}/web`
 
@@ -69,17 +81,18 @@ export async function forgetImport(folder: string, id: string): Promise<boolean>
   }
 }
 
-async function send(
+export async function send(
   address: string,
   method: string,
   wish: object,
+  limit = LIMIT_MS,
 ): Promise<{ body: unknown } | NotDone> {
   try {
     const response = await fetch(address, {
       method,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(wish),
-      signal: within(),
+      signal: within(undefined, limit),
     })
     const body: unknown = await response.json()
     if (response.ok) return { body }
@@ -89,12 +102,13 @@ async function send(
   }
 }
 
-const within = (leaving?: AbortSignal) =>
-  AbortSignal.any([AbortSignal.timeout(LIMIT_MS), ...(leaving ? [leaving] : [])])
+export const within = (leaving?: AbortSignal, limit = LIMIT_MS) =>
+  AbortSignal.any([AbortSignal.timeout(limit), ...(leaving ? [leaving] : [])])
 
-const isOpens = (said: unknown): said is Opens => said === 'closed' || said === 'given'
+const isOpens = (said: unknown): said is Opens =>
+  said === 'closed' || said === 'given' || said === 'searched'
 
-const isChange = (said: unknown): said is { opens: Opens; by_me: boolean; at: string } =>
+const isChange = (said: unknown): said is Change & { opens: Opens } =>
   has(said, 'opens') &&
   isOpens(said.opens) &&
   has(said, 'by_me') &&
@@ -106,9 +120,24 @@ const isChange = (said: unknown): said is { opens: Opens; by_me: boolean; at: st
 function asDoor(said: unknown): Door | null {
   if (!has(said, 'opens') || !isOpens(said.opens)) return null
   if (!has(said, 'changes') || !Array.isArray(said.changes)) return null
-  const last: unknown = said.changes[0]
-  if (last === undefined) return said.opens === 'closed' ? { opens: 'closed', last } : null
-  return isChange(last) && last.opens === said.opens ? { opens: said.opens, last } : null
+  const { opens } = said
+  const changes: unknown[] = said.changes
+  if (!changes.every(isChange) || (changes[0]?.opens ?? 'closed') !== opens) return null
+  /** How many of the newest changes left this as it is now. The oldest of them is who chose it. */
+  const since = (same: (one: Opens) => boolean) => {
+    const other = changes.findIndex((one) => same(one.opens) !== same(opens))
+    return other < 0 ? changes.length : other
+  }
+  const turned = since((one) => one === 'closed')
+  const searched = since((one) => one === 'searched')
+  const known = turned < MOST_CHANGES
+  // A door that was opened and never let a search leave: nobody stopped one.
+  const chosen = opens === 'searched' || (opens === 'given' && searched < turned)
+  return {
+    opens,
+    last: known ? changes[turned - 1] : undefined,
+    searches: chosen && searched < MOST_CHANGES ? changes[searched - 1] : undefined,
+  }
 }
 
 const isImport = (said: unknown): said is Import =>

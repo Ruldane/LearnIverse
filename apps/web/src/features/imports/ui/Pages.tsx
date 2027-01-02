@@ -14,6 +14,7 @@ import { Folder } from './Folder'
 import type { At } from './FoundPages'
 import { FromTheWeb, GiveAddress } from './FromTheWeb'
 import { OnTheMat } from './OnTheMat'
+import { SearchTheWeb } from './SearchTheWeb'
 import { TextOfPage, type ShownPage } from './TextOfPage'
 import { WithName } from './words'
 
@@ -105,15 +106,17 @@ function Envelope(props: {
   ask: ReturnType<typeof useImports>['ask']
 }) {
   const { workspaceId, ask, ...child } = props
-  const door = useDoor(doorOf(workspaceId))
-  const give = async (address: string) => {
-    const answer = await ask(address)
-    if (answer === 'web_closed') await door.look('web_closed')
+  const address = doorOf(workspaceId)
+  const { door, said, busy, choose, look } = useDoor(address)
+  const give = async (given: string) => {
+    const answer = await ask(given)
+    if (answer === 'web_closed') await look('web_closed')
     return answer
   }
   return (
-    <FromTheWeb {...door}>
+    <FromTheWeb {...{ door, said, busy, choose, look }}>
       <GiveAddress {...child} ask={give} />
+      {door && <SearchTheWeb {...{ door, address, busy, choose, look }} {...child} ask={give} />}
     </FromTheWeb>
   )
 }

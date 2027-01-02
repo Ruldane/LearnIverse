@@ -5,9 +5,11 @@ from typing import Protocol
 from uuid import UUID
 
 from learniverse.kernel.access import Actor
+from learniverse.kernel.language import Language
 from learniverse.modules.ingest.domain.addresses import Door, Fetched, Import, Opens
 from learniverse.modules.ingest.domain.documents import Document, Examined, Kind
 from learniverse.modules.ingest.domain.readings import Correction, Opened, Place, Reading
+from learniverse.modules.ingest.domain.searches import Candidate, OurWords
 
 
 class Shelf(Protocol):
@@ -84,6 +86,25 @@ class Imports(Protocol):
 class Fetcher(Protocol):
     async def open(self, address: str, /) -> Fetched:
         """Raise `CannotOpen`."""
+        ...
+
+
+class SearchWords(Protocol):
+    def all(self) -> OurWords: ...
+
+
+class SearchDesk(Protocol):
+    async def count(self, actor: Actor, /) -> None:
+        """One more leaves. Raise `NoSuchSpace`, `SearchClosed` or `TooManyToday`, and then none does."""
+        ...
+
+
+class Engine(Protocol):
+    @property
+    def name(self) -> str: ...
+
+    async def find(self, words: str, language: Language, /) -> list[Candidate]:
+        """Once, and as the engine says it. None is only for an engine that found nothing."""
         ...
 
 

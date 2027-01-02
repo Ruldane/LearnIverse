@@ -1,7 +1,7 @@
 """HTTP process of the application."""
 
 import os
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Mapping
 from contextlib import asynccontextmanager
 
 import httpx2
@@ -27,8 +27,12 @@ from learniverse.modules.identity.adapters.repository import PostgresSessions
 from learniverse.modules.identity.adapters.workspaces import PostgresWorkspaces
 from learniverse.modules.identity.public import SignIn
 from learniverse.modules.ingest.adapters.imports import PostgresDoors, PostgresImports
+from learniverse.modules.ingest.adapters.invented_engine import InventedEngine
 from learniverse.modules.ingest.adapters.readings import PostgresReadings
+from learniverse.modules.ingest.adapters.searches import PostgresSearchDesk
 from learniverse.modules.ingest.adapters.shelf import PostgresShelf
+from learniverse.modules.ingest.adapters.written_words import WrittenWords
+from learniverse.modules.ingest.public import Engine, WebSearch
 from learniverse.modules.learners.adapters.briefs import PostgresBriefs
 from learniverse.modules.learners.adapters.followed_programs import PostgresFollowedPrograms
 from learniverse.modules.learners.adapters.profiles import PostgresProfiles
@@ -79,6 +83,7 @@ from learniverse.transports.http import (
     programs,
     readings,
     search,
+    searches,
     sources,
     worksheets,
     workspaces,
@@ -99,6 +104,7 @@ def build(
     renderer: Renderer,
     encoder: Encoder,
     recipient: str,
+    search_by: Engine,
     transport: httpx2.AsyncBaseTransport | None = None,
 ) -> FastAPI:
     """Starts even when everything that it calls is down, and recovers alone.
@@ -148,6 +154,8 @@ def build(
     business.include_router(sources.create_router(sign_in, registry))
     business.include_router(programs.create_router(sign_in, Programs(WrittenPassages(), registry)))
     grades, followed = Grades(WrittenGrades(), registry), PostgresFollowedPrograms(begin)
+    web_search = WebSearch(WrittenWords(), grades, PostgresSearchDesk(begin), search_by)
+    business.include_router(searches.create_router(sign_in, web_search))
     business.include_router(followed_programs.create_router(sign_in, children, grades, followed))
     business.include_router(assistant.create_router(sign_in, children, PostgresAssistants(begin)))
     dispatcher = Dispatcher(
@@ -160,9 +168,22 @@ def build(
     return app
 
 
+def search_engine(environment: Mapping[str, str]) -> Engine:
+    """A name that is not known stops the process: a real one is the decision of the owner, see ADR 0062."""
+    name = environment.get("SEARCH_ENGINE", "")
+    if name != "fixture":
+        raise SystemExit(f"SEARCH_ENGINE is {name!r}, see docs/data/web-search.md.")
+    return InventedEngine()
+
+
 def from_environment() -> FastAPI:
     renderer = HttpRenderer(os.environ["RENDERER_ORIGIN"])
     encoder = HttpEncoder(os.environ["ENCODER_ORIGIN"])
     return build(
-        database_url(os.environ), oidc_settings(os.environ), renderer, encoder, os.environ["AI_PROVIDER"]
+        database_url(os.environ),
+        oidc_settings(os.environ),
+        renderer,
+        encoder,
+        os.environ["AI_PROVIDER"],
+        search_engine(os.environ),
     )

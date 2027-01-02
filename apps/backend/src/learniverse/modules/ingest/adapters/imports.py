@@ -24,12 +24,14 @@ ONE_AT_A_TIME = text("""
 """)
 HERE = text("SELECT iam.allowed_workspace() IS NOT NULL AND iam.acting_profile() IS NULL")
 CHOOSE = text("""
-    INSERT INTO content.web_choices (workspace_id, opens)
-    SELECT space, :opens FROM iam.allowed_workspace() AS space WHERE content.web_opens(space) <> :opens
+    INSERT INTO content.web_choices (workspace_id, opens, searches)
+    SELECT space, CASE :opens WHEN 'searched' THEN 'given' ELSE :opens END, :opens = 'searched'
+    FROM iam.allowed_workspace() AS space WHERE content.web_opens(space) <> :opens
 """)
 # Who changes their mind a hundred times reads the last twenty.
 CHANGES = text("""
-    SELECT opens, chosen_by IS NOT DISTINCT FROM iam.actor() AS by_me, chosen_at AS at
+    SELECT CASE WHEN searches THEN 'searched' ELSE opens END AS opens,
+           chosen_by IS NOT DISTINCT FROM iam.actor() AS by_me, chosen_at AS at
     FROM content.web_choices ORDER BY id DESC LIMIT 20
 """)
 OPENS = text("SELECT content.web_opens(iam.allowed_workspace())")

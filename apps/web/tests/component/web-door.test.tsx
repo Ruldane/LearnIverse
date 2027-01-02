@@ -21,7 +21,7 @@ test('a family that never chose is closed: no field, and what opening allows', a
   open()
   const web = await label()
   expect(await web.findByText('The door to the web is closed. No address leaves.')).toBeVisible()
-  expect(web.getByText(/no search, and nothing for a child/)).toBeVisible()
+  expect(web.getByText(/A search is another choice/)).toBeVisible()
   expect(web.queryByText(/^Closed by/)).toBeNull()
   expect(screen.queryByLabelText(/^Address/)).toBeNull()
   expect(web.getAllByRole('button')).toHaveLength(1)
@@ -66,7 +66,7 @@ test('a button pressed twice asks once', async () => {
 test.each<[string, Reply]>([
   ['the server is down', () => new Response('', { status: 502 })],
   ['the network is cut', () => Promise.reject(new TypeError('net'))],
-  ['the state is unknown', gives({ opens: 'searched', changes: [] })],
+  ['the state is unknown', gives({ opens: 'everything', changes: [] })],
   ['the past is missing', gives({ opens: 'closed' })],
   [
     'a day is not one',
