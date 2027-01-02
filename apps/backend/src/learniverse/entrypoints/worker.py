@@ -19,8 +19,11 @@ from learniverse.bootstrap.secret_files import secret
 from learniverse.bootstrap.spending import spending_limits
 from learniverse.modules.ingest.adapters.desk import PostgresDesk as Documents
 from learniverse.modules.ingest.adapters.extractor import HttpExtractor
+from learniverse.modules.ingest.adapters.fetcher import HttpFetcher
+from learniverse.modules.ingest.adapters.import_desk import KIND as ADDRESS
+from learniverse.modules.ingest.adapters.import_desk import PostgresImportDesk
 from learniverse.modules.ingest.adapters.readings import KIND
-from learniverse.modules.ingest.public import Extractor, reading
+from learniverse.modules.ingest.public import Extractor, Fetcher, importing, reading
 from learniverse.modules.lessons.adapters.draft_desk import KIND as LESSON
 from learniverse.modules.lessons.adapters.draft_desk import PostgresDraftDesk
 from learniverse.modules.lessons.adapters.facts import WrittenFacts
@@ -38,6 +41,12 @@ from learniverse.modules.safeguarding.public import AlertSender
 def create_worker(engine: AsyncEngine, extractor: Extractor) -> Worker[Effect]:
     begin = Transactions(engine)
     return Worker(PostgresJobs(begin), {KIND: reading(Documents(begin), extractor)})
+
+
+def create_opener(engine: AsyncEngine, fetcher: Fetcher) -> Worker[Effect]:
+    """A loop of its own: a site that answers after a minute holds no page that an adult sent."""
+    begin = Transactions(engine)
+    return Worker(PostgresJobs(begin), {ADDRESS: importing(PostgresImportDesk(begin), fetcher)})
 
 
 def create_reader_of_meaning(engine: AsyncEngine, encoder: Encoder) -> Worker[Effect]:
@@ -72,6 +81,7 @@ async def main() -> None:
     try:
         async with asyncio.TaskGroup() as loops:
             loops.create_task(create_worker(engine, HttpExtractor(os.environ["EXTRACTOR_ORIGIN"])).run(stop))
+            loops.create_task(create_opener(engine, HttpFetcher(os.environ["FETCHER_ORIGIN"])).run(stop))
             encoder = HttpEncoder(os.environ["ENCODER_ORIGIN"])
             loops.create_task(create_reader_of_meaning(engine, encoder).run(stop))
             loops.create_task(create_writer(engine, gateway, limits).run(stop))

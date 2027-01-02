@@ -80,6 +80,8 @@ def test_an_address_is_written_in_one_way(text: str, read: str) -> None:
         "https://school.example/a\x00b",
         "https://school.ex\u00adample\u202e/",
         "https://school.example/" + "a" * 2000,
+        # Short as it is typed, too long once it is written for the site.
+        "https://school.example/" + "\u00e9" * 700,
     ],
 )
 def test_anything_else_is_not_an_address(text: str) -> None:

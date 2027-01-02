@@ -24,6 +24,7 @@ A client sees only the tools whose rights its token has. The dispatcher checks t
 | Obtain a shell, a file system path or a database query | Not an educational action |
 | Call development agents or repository tools | Different team, different trust boundary |
 | Read or write what an adult says about how a child learns | It can sound like a label, and it leaves this computer with an application. [ADR 0013](../adr/0013-a-brief-is-closed-choices.md) |
+| Open the door of a family to the web, or give an address | The choice of an adult, for the whole family. [ADR 0058](../adr/0058-the-door-of-a-family-is-closed-until-an-adult-opens-it.md) |
 | Send, read or erase the documents of a child | They can show a solution or a remark of a teacher, and only adults read them. [ADR 0027](../adr/0027-documents-in-the-database.md) |
 | Say that a child is in danger (`alert_raise`) | The child touches it on our page. An application of somebody else must not speak for them. [ADR 0049](../adr/0049-an-alert-is-never-given-up-and-the-family-does-not-see-it.md) |
 | Read or mark the alerts of children | The owner only, on a page. An assistant acts for one child, never for the owner. [ADR 0050](../adr/0050-the-owner-is-named-on-the-computer.md) |

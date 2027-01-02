@@ -25,6 +25,22 @@ def test_the_usual_fetcher_is_closed_and_has_nothing_to_lose() -> None:
     assert USUAL in _read("compose.yaml")["include"]
 
 
+def test_only_the_worker_shares_its_network() -> None:
+    """It reads the door of the family first. Nobody else can ask for an address."""
+    files = [ROOT / "compose.yaml", *(ROOT / "infra/compose").glob("*.yaml")]
+    named = [
+        path.relative_to(ROOT).as_posix() for path in files if "web_net" in path.read_text(encoding="utf-8")
+    ]
+    assert sorted(named) == ["compose.yaml", USUAL]
+    near = {
+        name
+        for path in named
+        for name, service in _read(path)["services"].items()
+        if "web_net" in service.get("networks", [])
+    }
+    assert near == {"fetcher", "worker"}
+
+
 def test_the_second_file_opens_one_process_and_nothing_else() -> None:
     told = _read(OPEN)
     assert told["services"] == {"fetcher": {"environment": {"WAY_OUT": "open"}, "networks": ["web_out"]}}

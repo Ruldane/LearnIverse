@@ -65,4 +65,7 @@ def read_address(text: str) -> Address:
     target = quote(parts.path or "/", safe=KEPT)
     if parts.query:
         target += "?" + quote(parts.query, safe=KEPT)
-    return Address(parts.scheme, host, target)
+    address = Address(parts.scheme, host, target)
+    if len(address.text) > LONGEST:
+        raise Refused("not_an_address")
+    return address

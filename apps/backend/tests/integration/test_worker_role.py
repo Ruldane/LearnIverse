@@ -82,6 +82,8 @@ def test_it_has_its_own_functions_and_the_api_has_none_of_them(migrated: str) ->
         "ops.next_alert",
         "ops.alert_left",
         "content.open_document",
+        "content.open_import",
+        "content.keep_import",
         "content.open_draft",
         "content.write_draft",
         "content.keep_draft",

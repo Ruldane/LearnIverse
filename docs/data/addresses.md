@@ -1,9 +1,44 @@
 # Open an address
 
-The service `fetcher` opens one public address and gives back what is there. Since T14-a. Nobody asks it yet: an adult will in T14-b.
-Decision: [ADR 0057](../adr/0057-an-address-is-opened-by-a-process-with-nothing-to-lose.md).
+An adult gives the address of a PDF or of a picture, and it becomes a document of one child. Two doors must be open: the one of the family, and the one
+of the installation. Both are closed at first. Decisions: [ADR 0057](../adr/0057-an-address-is-opened-by-a-process-with-nothing-to-lose.md) for the service that opens
+an address, [ADR 0058](../adr/0058-the-door-of-a-family-is-closed-until-an-adult-opens-it.md) for the family. The page comes with T14-c.
 
-## Open the door, and close it
+## For a family
+
+`W` is `/api/v1/workspaces/{workspace_id}`, `D` is `W/profiles/{profile_id}/documents`.
+
+| Request | Answer |
+|---|---|
+| `GET W/web` | `opens`, which is `closed` or `given`, and the last 20 `changes`, the newest first: `opens`, `by_me`, `at` |
+| `PUT W/web` with `{"opens": "given"}` | The same. The same choice again is not a change |
+| `POST D/imports` with `{"address": "https://…"}` | 202 and the import. The same one while it waits. A new one after a failure, or once it is done |
+| `GET D/imports` | The addresses given for this child, the newest first |
+| `DELETE D/imports/{id}` | 204. Nothing happens once it has a document: it goes with it |
+
+All of them: 401 `not_signed_in`, 403 `adult_only`. 404 `no_such_space` or `no_such_profile`.
+To give an address: 409 `web_closed` when the door of the family is closed, 409 `too_many_today` after 50 in a day, 422 `invalid_request` for what is not an address.
+What follows `#` is never sent, so it is not kept. An address with a password is refused, so it is not kept either.
+
+```json
+{
+  "id": "…", "address": "https://school.example/paper.pdf", "asked_at": "…", "state": "completed", "failure": null,
+  "document_id": "…", "opened_address": "https://school.example/new/paper.pdf", "opened_at": "…"
+}
+```
+
+`state` is `queued`, `running`, `completed` or `failed`. `failure` is one of the [codes below](#what-is-asked-of-the-service-and-what-comes-back), or:
+
+| `failure` | Meaning |
+|---|---|
+| `web_closed` | The door of the family was closed meanwhile. Before the address left, or the file was thrown away |
+| `web_not_set_up` | The door of the installation is closed |
+| `web_page` | It is a web page. Only files are kept for now |
+| `not_that_type`, `unreadable`, `too_many_points`, `no_room` | As for [a file that is sent](documents.md#what-is-refused) |
+| `unavailable` | The service did not answer three times |
+| `worker_lost`, `broken`, `access_ended`, `import_gone` | See [the jobs](database.md#read-the-jobs) |
+
+## For the installation: open the door, and close it
 
 It is closed in the usual installation: nothing leaves, whatever the address. To open it, for this process only:
 
@@ -25,7 +60,7 @@ docker compose up -d --wait fetcher
 
 The closed service keeps no way out: its network has none. To remove the other one, which stays empty: `docker network rm learniverse_web_out`.
 
-## What is asked and what comes back
+## What is asked of the service, and what comes back
 
 `POST /open`, with the address as the body. One at a time.
 
@@ -58,6 +93,7 @@ What comes back is what a stranger wrote. Who asks checks it like a file that so
 | The service that looks up names | The name of the site |
 | The site | The path that was given, the name `Learniverse`, the types that we read, and the Internet address of this house |
 | The log | A size, a duration and a code. Never the address |
-| Our disk | Nothing. The folder is in memory and erased after each address |
+| The disk of the service | Nothing. The folder is in memory and erased after each address |
+| Our database | The file, the address that was given, the one that answered and when. For the adults of the family only, and erased with the document |
 
-The path can itself say something about a person. T14-b shows the whole address to the adult before it leaves.
+The address itself can say something about a person. The adult types it, and nothing adds a word to it.

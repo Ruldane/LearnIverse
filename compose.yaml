@@ -159,13 +159,14 @@ services:
     <<: *backend
     init: true
     restart: on-failure
-    networks: [data_net, read_net, meaning_net, gateway_net]
+    networks: [data_net, read_net, meaning_net, gateway_net, web_net]
     environment:
       <<: *database-client
       DATABASE_USER: learniverse_worker
       DATABASE_PASSWORD_FILE: /run/secrets/postgres_worker_password
       EXTRACTOR_ORIGIN: http://extractor:8000
       ENCODER_ORIGIN: http://encoder:8000
+      FETCHER_ORIGIN: http://fetcher:8000
       GATEWAY_ORIGIN: http://gateway:8000
       GATEWAY_TOKEN_FILE: /run/secrets/gateway_token
       AI_CENTS_A_DAY_FOR_A_FAMILY: ${AI_CENTS_A_DAY_FOR_A_FAMILY:-30}

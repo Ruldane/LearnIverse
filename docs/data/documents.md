@@ -4,6 +4,8 @@ Photos and PDFs that an adult sends for one child. Why it is built this way: [AD
 The page that sends them, and what the browser changes before: [pages from school](../design/pages-from-school.md).
 Fictional documents only until risk R13 of [risks](../architecture/risks.md) is closed.
 
+A document can also come from [an address](addresses.md) that an adult gives.
+
 `D` is `/api/v1/workspaces/{workspace_id}/profiles/{profile_id}/documents`.
 
 | Request | Answer |

@@ -1,9 +1,11 @@
 """What this module needs from outside. Every method can raise `Unavailable`."""
 
+from collections.abc import Callable
 from typing import Protocol
 from uuid import UUID
 
 from learniverse.kernel.access import Actor
+from learniverse.modules.ingest.domain.addresses import Door, Fetched, Import, Opens
 from learniverse.modules.ingest.domain.documents import Document, Examined, Kind
 from learniverse.modules.ingest.domain.readings import Correction, Opened, Place, Reading
 
@@ -48,6 +50,54 @@ class Readings(Protocol):
 
         The same words sent again give the same answer. Raise `LineChanged` or `NoSuchLine`.
         """
+        ...
+
+
+class Doors(Protocol):
+    """What the adults of a family let leave to the web."""
+
+    async def of(self, actor: Actor, /) -> Door | None:
+        """None for somebody who is not an adult of this space."""
+        ...
+
+    async def choose(self, actor: Actor, opens: Opens, /) -> Door | None:
+        """The same choice again is not a change."""
+        ...
+
+
+class Imports(Protocol):
+    """For an adult and one of the children they see, like the shelf."""
+
+    async def ask(self, actor: Actor, profile_id: UUID, address: str, /) -> Import:
+        """The one that still waits for this address, or a new one. Raise `WebClosed` or `TooManyToday`."""
+        ...
+
+    async def of(self, actor: Actor, profile_id: UUID, /) -> list[Import]:
+        """The newest first."""
+        ...
+
+    async def forget(self, actor: Actor, profile_id: UUID, import_id: UUID, /) -> None:
+        """Nothing happens when it has a document: it goes with it."""
+        ...
+
+
+class Fetcher(Protocol):
+    async def open(self, address: str, /) -> Fetched:
+        """Raise `CannotOpen`."""
+        ...
+
+
+class ImportDesk[Effect](Protocol):
+    """Where a worker finds the address of the job that it holds, and leaves what came."""
+
+    async def open(self, actor: Actor, job_id: UUID, attempt: int, /) -> tuple[str, Opens] | None:
+        """The address, and how the door stands now. None when it was forgotten, or the job is not held."""
+        ...
+
+    def keeping(
+        self, job_id: UUID, address: str, examined: Examined, refused: Callable[[str], Exception], /
+    ) -> Effect:
+        """It raises `refused` with a code when the door was closed meanwhile, or there is no room."""
         ...
 
 

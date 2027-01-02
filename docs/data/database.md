@@ -47,6 +47,8 @@ the receipts, [ADR 0018](../adr/0018-the-history-of-a-job.md) for the history of
 | `content.readings` | ingest | `api`, for the adults of the family only. It adds an empty one, `worker` writes the text once. See [documents](documents.md#read-the-text) | With the document |
 | `content.reading_pictures` | ingest | `api`, for the adults of the family only. `worker` writes them once, before the text. See [documents](documents.md#the-picture-of-a-page) | With the document |
 | `content.corrections` | ingest | `api`, for the adults of the family only. One for each line, replaced by the next one. See [documents](documents.md#correct-a-line) | With the document |
+| `content.web_choices` | ingest | `api`, for the adults of the family only. Added, never changed: the last one is how the door to the web stands. See [addresses](addresses.md) | With the family |
+| `content.imports` | ingest | `api`, for the adults of the family only. It adds an address, `worker` writes once which document came. See [addresses](addresses.md) | With its document or the profile. Without a document, when an adult forgets it |
 | `content.lesson_drafts` | lessons | `api`, for the adults of the family. It adds an empty one with the choices of the adult, `worker` writes the lesson once, and `api` changes the decision only. `api` and `mcp` show a child the accepted one, for reading. See [lessons that a model writes](../ai/lesson-drafts.md#keep-a-draft) | With the profile |
 | `content.page_agreements` | lessons | `api`, for the adults of the family only. It adds a yes and dates its end, and changes nothing else. `worker` receives the text through its job. See [pages in a lesson](../ai/pages-in-a-lesson.md) | With the document or the profile |
 | `search.pages` | retrieval | `api`, for the adults of the family only. Two triggers write it, in the transaction that writes a text or a correction. See [documents](documents.md#find-a-page) | With the document |
@@ -124,7 +126,7 @@ docker compose exec postgres psql --dbname learniverse --command "SELECT kind, s
 
 `access_ended`: the person was removed. `unavailable`: something did not answer three times. `worker_lost`: the worker stopped
 three times on this job. `broken`: a defect, the log of the worker has the same identifier. `document_gone`: erased before its text
-was written. The other codes are with what asked for the job: [a text](documents.md#read-the-text) or
+was written. The other codes are with what asked for the job: [a text](documents.md#read-the-text), [an address](addresses.md#for-a-family) or
 [a lesson](../ai/lesson-drafts.md#keep-a-draft).
 
 A module that asks for a job calls `ops.ask_job(kind, target)` in the transaction that writes what the job is about. The target
