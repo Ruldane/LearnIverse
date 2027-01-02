@@ -77,6 +77,12 @@ def test_a_contract_keeps_the_words_written_beside_a_shared_part() -> None:
     assert "teacher_list" in choose.contract()["input_schema"]["properties"]["teacher"]["description"]
 
 
+def test_what_stays_off_the_tools_of_an_assistant_is_a_closed_list() -> None:
+    """A reason is written in docs/mcp/scope.md for each one."""
+    hidden = {action.name for action in fake_catalog() if not action.agent_callable}
+    assert hidden == {"alert_raise", "world_choose", "world_get"}
+
+
 def test_every_contract_is_the_recorded_one() -> None:
     """A change that others can keep using: record it. Any other: raise the version, keep the old file."""
     written = {f"{action.name}.v{action.version}.json": action.contract() for action in fake_catalog()}

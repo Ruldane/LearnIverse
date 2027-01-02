@@ -1,25 +1,27 @@
 import { useId } from 'react'
 
 import { useI18n } from '../../../shared/i18n/I18n'
-import { WORLDS, keeping, type World } from '../model/world'
+import { WORLDS, type World } from '../model/world'
 
-/** Plain links: the server keeps the place in the lesson, so changing world loses nothing. */
-export function Places({ world }: { world: World }) {
-  const { locale, texts } = useI18n()
-  const { harbour } = texts
+interface Props {
+  world: World
+  unsure: boolean
+  choose: (world: World) => unknown
+}
+
+/** The server keeps the place in the lesson, so changing world loses nothing. */
+export function Places({ world, unsure, choose }: Props) {
+  const { harbour } = useI18n().texts
   const id = useId()
   return (
     <nav className="places" aria-labelledby={id}>
       <span id={id}>{harbour.where}</span>
       {WORLDS.map((one) => (
-        <a
-          key={one}
-          href={`/learn?lang=${locale}${keeping(one)}`}
-          aria-current={one === world ? 'true' : undefined}
-        >
+        <button key={one} type="button" aria-pressed={one === world} onClick={() => choose(one)}>
           {harbour.worlds[one]}
-        </a>
+        </button>
       ))}
+      {unsure && <p role="alert">{harbour.unsure}</p>}
     </nav>
   )
 }

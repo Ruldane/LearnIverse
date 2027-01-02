@@ -1,7 +1,7 @@
 # 0063: A place changes the gesture, and never who judges
 
 - Date: 2027-01-02
-- State: Accepted
+- State: Accepted. [ADR 0064](0064-the-place-of-a-child-is-theirs-alone.md) keeps the place on the server, in the place of the address
 - Ticket: [T15-a](../tickets/T15/T15-a.md)
 
 ## Context

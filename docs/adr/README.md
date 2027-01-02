@@ -67,5 +67,6 @@ One decision per file. A published record is not rewritten: a new one supersedes
 | [0061](0061-a-robot-looks-at-the-official-sources-and-keeps-a-digest.md) | A robot looks at the official sources again, asks first if it is welcome, and keeps a digest | Accepted |
 | [0062](0062-a-search-is-chosen-by-its-name.md) | A search is chosen by its name among our own, and nobody writes one | Accepted |
 | [0063](0063-a-place-changes-the-gesture-and-never-the-judge.md) | A place changes the gesture, and never who judges | Accepted |
+| [0064](0064-the-place-of-a-child-is-theirs-alone.md) | The place of a child is kept for them alone | Accepted |
 
 Template: [0000-template.md](0000-template.md).

@@ -9,6 +9,9 @@ const boat = (page: Page) => page.getByRole('button', { name: /on the boat/ })
 const parcels = (page: Page) => page.locator('.parcel')
 const places = (page: Page) => page.getByRole('navigation', { name: 'Where do you want to work?' })
 
+/** A former run may have left the child at the harbour. */
+const onTheMat = (page: Page) => places(page).getByRole('button', { name: 'On the mat' }).click()
+
 /** Less people or less parts: a longer piece. The numbers are read on the page, as a child does. */
 async function longer(page: Page) {
   await expect(cargo(page)).toHaveCount(2)
@@ -36,7 +39,7 @@ async function fits(page: Page) {
     await page.setViewportSize({ width, height: 900 })
     expect(await outOfScreen(page)).toEqual([])
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
-    for (const target of await page.locator('main button, .places a').all()) {
+    for (const target of await page.locator('main button, .places button').all()) {
       expect((await target.boundingBox())?.height).toBeGreaterThanOrEqual(48)
     }
   }
@@ -56,10 +59,11 @@ test(
     await haveChildren(page, 'Sam')
     await who(page).getByRole('button', { name: 'Open Sam', exact: true }).click()
     await page.getByRole('link', { name: 'Open the lesson' }).click()
+    await onTheMat(page)
     await startAgain(page)
     const asked = await page.locator('.statement').innerText()
 
-    await places(page).getByRole('link', { name: 'At the harbour' }).click()
+    await places(page).getByRole('button', { name: 'At the harbour' }).click()
     await expect(page.locator('.statement')).toHaveText(asked)
     await expect(page.getByText('The boat is still empty.')).toBeVisible()
     await expect(page.locator('.taken')).toHaveCount(0)
@@ -86,10 +90,10 @@ test(
     await goOn(page).click()
 
     // Back on the mat, then here again: nothing is lost.
-    await places(page).getByRole('link', { name: 'On the mat' }).click()
+    await places(page).getByRole('button', { name: 'On the mat' }).click()
     await expect(answer(page)).toBeVisible()
     await expect(parcels(page)).toHaveCount(0)
-    await places(page).getByRole('link', { name: 'At the harbour' }).click()
+    await places(page).getByRole('button', { name: 'At the harbour' }).click()
     await expect(parcels(page)).toHaveCount(2)
     await page.getByRole('link', { name: 'Français' }).click()
     await expect(page.getByText('Morceaux à bord : 2')).toBeVisible()
@@ -121,6 +125,47 @@ test(
   },
 )
 
+test(
+  'a child finds their place again on another device, and nobody else does',
+  { tag: '@up' },
+  async ({ page, browser }) => {
+    const device = async (one: Page, child: string) => {
+      await signIn(one, 'demo-parent')
+      await openSpace(one)
+      await haveChildren(one, 'Ravi', 'Uma')
+      await who(one)
+        .getByRole('button', { name: `Open ${child}`, exact: true })
+        .click()
+      await one.getByRole('link', { name: 'Open the lesson' }).click()
+    }
+    const at = (one: Page, name: string) =>
+      expect(places(one).getByRole('button', { name })).toHaveAttribute('aria-pressed', 'true')
+    await device(page, 'Ravi')
+    await onTheMat(page)
+    await at(page, 'On the mat')
+    const kept = page.waitForResponse(
+      (one) =>
+        one.url().endsWith('world_choose') && !!one.request().postData()?.includes('harbour'),
+    )
+    await places(page).getByRole('button', { name: 'At the harbour' }).click()
+    await expect(page.locator('.harbour')).toBeVisible()
+    await expect(page.locator('.slip')).toBeFocused()
+    expect((await kept).ok()).toBe(true)
+    await page.getByRole('link', { name: 'Back to my sheet' }).click()
+    await page.getByRole('link', { name: 'Open the lesson' }).click()
+    await at(page, 'At the harbour')
+
+    const [second, third] = await Promise.all(
+      ['Ravi', 'Uma'].map(async () => (await browser.newContext()).newPage()),
+    )
+    if (!second || !third) throw new Error('no device')
+    await device(second, 'Ravi')
+    await at(second, 'At the harbour')
+    await device(third, 'Uma')
+    await at(third, 'On the mat')
+  },
+)
+
 // Another child: the journeys run together, and a child has one lesson.
 test.describe('on a phone', () => {
   test.use({ hasTouch: true, viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' })
@@ -134,8 +179,9 @@ test.describe('on a phone', () => {
       await haveChildren(page, 'Zoe')
       await who(page).getByRole('button', { name: 'Open Zoe', exact: true }).click()
       await page.goto('/learn?lang=en')
+      await onTheMat(page)
       await startAgain(page)
-      await page.goto('/learn?lang=en&world=harbour')
+      await places(page).getByRole('button', { name: 'At the harbour' }).tap()
       const piece = await longer(page)
       await piece.tap()
       await expect(piece).toHaveAttribute('aria-pressed', 'true')

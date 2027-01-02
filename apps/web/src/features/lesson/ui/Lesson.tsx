@@ -9,23 +9,33 @@ import { Seeing } from './Seeing'
 import { Slip } from '../../../design/bench/Slip'
 import { Turn } from './Turn'
 
+interface Props {
+  /** Undefined until the server said it: the lesson waits, because a place would change under the child. */
+  world: World | undefined
+  /** The child changed it: what follows is read. */
+  moved: boolean
+  tip?: ReactNode
+}
+
 /** For a child. The server judges: this only draws what it says. The tip is shown with the strips, never before. */
-export function Lesson({ world, tip }: { world: World; tip?: ReactNode }) {
+export function Lesson({ world, moved, tip }: Props) {
   const { locale, texts } = useI18n()
   const { lesson: words } = texts
   const { place, failed, sending, start, answer, help, explain, goOn } = useLesson(locale)
   // On arrival the page is read from its top. After a gesture, what follows it is read.
   const [touched, setTouched] = useState(false)
+  const follow = touched || moved
   const after = (gesture: () => unknown) => () => {
     setTouched(true)
     void gesture()
   }
   const { step } = place
-  if (step === 'checking' || step === 'unknown') {
+  if (!world || step === 'checking' || step === 'unknown') {
+    const said = step === 'unknown' ? step : 'checking'
     return (
-      <Slip key={step} follow={touched}>
+      <Slip key={said} follow={touched}>
         <p className="statement" role="status">
-          {words[step]}
+          {words[said]}
         </p>
         {step === 'unknown' && <p>{words.unknownDetail}</p>}
       </Slip>
@@ -52,7 +62,7 @@ export function Lesson({ world, tip }: { world: World; tip?: ReactNode }) {
           key={at.session_id}
           world={world}
           at={at}
-          follow={touched}
+          follow={follow}
           tip={tip}
           sending={sending}
           after={after}
@@ -62,7 +72,7 @@ export function Lesson({ world, tip }: { world: World; tip?: ReactNode }) {
         />
       ) : (
         <Around world={world} found={at?.found ?? 0} leaving={at !== null}>
-          <Slip key={at?.state} follow={touched}>
+          <Slip key={at?.state} follow={follow}>
             <Outside at={at} />
           </Slip>
           <button type="button" onClick={after(start)}>

@@ -1,0 +1,58 @@
+{
+  "name": "world_choose",
+  "version": 1,
+  "summary": "Change where the child of this session works, when the child asks for it.",
+  "input_schema": {
+    "additionalProperties": false,
+    "description": "The place only: the session says which child.",
+    "properties": {
+      "request_id": {
+        "description": "A new random UUID for each new wish. The same one only to send the same request again.",
+        "format": "uuid",
+        "title": "Request Id",
+        "type": "string"
+      },
+      "world": {
+        "enum": [
+          "mat",
+          "harbour"
+        ],
+        "type": "string",
+        "description": "Where the same lesson is done. It changes what is drawn."
+      }
+    },
+    "required": [
+      "request_id",
+      "world"
+    ],
+    "title": "WorldChooseInput",
+    "type": "object"
+  },
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "What this request chose. A later request can have chosen another one.",
+    "properties": {
+      "world": {
+        "enum": [
+          "mat",
+          "harbour"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "world"
+    ],
+    "title": "WorldChooseResult",
+    "type": "object"
+  },
+  "required_scopes": [
+    "world:write"
+  ],
+  "risk": "write",
+  "consent_purposes": [],
+  "cost_class": "free",
+  "supports_async": false,
+  "audit_kind": "none",
+  "agent_callable": false
+}

@@ -3,7 +3,7 @@
 from learniverse.actions.catalog import Catalog
 from learniverse.bootstrap.catalog import create_catalog
 from learniverse.kernel.access import Actor
-from learniverse.modules.learners.public import Profiles, StartingPaces
+from learniverse.modules.learners.public import Profiles, StartingPaces, World
 from learniverse.modules.lessons.public import AcceptedLessons
 from learniverse.modules.safeguarding.public import Reason
 from learniverse.modules.teachers.public import ChosenTeachers
@@ -13,6 +13,14 @@ from tests.fakes.lesson import NoDraft, OneAttemptList, OneProblemList, OneSessi
 from tests.fakes.oidc import PUBLIC
 from tests.fakes.profiles import EveryProfile
 from tests.fakes.starts import SameStart
+
+
+class AtTheHarbour:
+    async def of(self, actor: Actor) -> str | None:
+        return "harbour"
+
+    async def choose(self, actor: Actor, world: World) -> None:
+        """It stays there."""
 
 
 class NoAlert:
@@ -31,6 +39,7 @@ def fake_catalog(
         profiles or EveryProfile(),
         paces or SameStart(),
         chosen or SameTeacher(),
+        AtTheHarbour(),
         sessions,
         attempts,
         OneProblemList(),

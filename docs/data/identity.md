@@ -39,6 +39,7 @@ this computer. Copy it without showing it:
 | `learn.former_briefs.*` | Put back what was replaced: three answers from the same lists, and when. Not who wrote them | Five at most. When an adult erases the answers, or with the profile |
 | `learn.briefs.version` | Refuse a change made on an old page. It holds the moment of the last writing: only later lessons can lead to a proposal | Same |
 | `learn.chosen_teachers.teacher` | Show the child the teacher that they chose. A name from a closed list | With the profile |
+| `learn.chosen_worlds.world` | Open the lesson where the child chose to work. A name from a closed list, that no adult reads | With the profile |
 | `tutor.sessions.*` | Find a lesson again: which one, its version, start, end. Show the last five to the adults of the family | With the profile |
 | `assessment.attempts.*` | Choose the next question: the question, the answer from a closed list, with help or not, what was observed, sent by an assistant or not, time. Show them to the adults of the family, and the child is told. No text of the child | With the profile |
 | `assessment.explanations.*` | Answer what the child says about a wrong answer, one of four words, and show it to the adults of the family as their word. The child is told | With the profile |
@@ -97,6 +98,7 @@ Why it is built this way: [ADR 0009](../adr/0009-one-session-one-child.md). `P` 
 | `GET P/{profile_id}/today` | The `problem`, the start of the next `lesson`, `because`: what decided, `pace`: what counts today of what is written, `waiting`, and `proposal`: null, or another `pace` with its facts and what it would give. Reading it changes nothing. Same refusals. See [ADR 0055](../adr/0055-what-is-used-today-is-read-by-both.md) and [ADR 0056](../adr/0056-a-change-is-proposed-and-an-adult-decides.md) |
 | `P/{profile_id}/documents` | See [documents](documents.md) |
 | `POST /api/v1/actions/teacher_choose` | For a child, in their own profile. See [the action](../mcp/tools/teacher.md) |
+| `POST /api/v1/actions/world_get`, `world_choose` with `world`, `request_id` | For a child: where they work, `mat`, `harbour`, or null before a choice. 409 `no_active_profile`. On the page only |
 | `GET /api/v1/grades` | The grades that an adult can choose: `id`, `jurisdiction`, `language`, `name`. 401 `not_signed_in`, 403 `adult_only` |
 | `GET P/{profile_id}/programs` | What the child follows, one for each subject that has an answer. 403 `adult_only`, 404 `no_such_profile` |
 | `PUT P/{profile_id}/programs/mathematics` with `after`, `follows` | The answer, its day and its new `version`. 409 `program_changed`, 422 `no_such_grade` |

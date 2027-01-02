@@ -3,7 +3,7 @@
 import unicodedata
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
-from typing import Literal
+from typing import Literal, get_args
 from uuid import UUID
 
 ALIAS_LENGTH = 30
@@ -13,6 +13,8 @@ type Subject = Literal["mathematics", "reading", "foreign_language", "science"]
 type Pace = Literal["rebuild", "steady", "accelerate"]
 type FirstHelp = Literal["question", "example", "picture"]
 type Minutes = Literal[10, 15, 20, 30]
+# The places where the same lesson is done. What differs is drawn by the page.
+type World = Literal["mat", "harbour"]
 
 # An adult does not know, or did not find it. Every other answer is the code of a grade of `curriculum`.
 WITHOUT_GRADE = ("unknown", "not_listed")
@@ -89,6 +91,11 @@ class FollowedProgram:
     follows: str
     said_on: date
     version: UUID
+
+
+def known_world(name: str | None) -> World | None:
+    """A place that was removed from the list counts as no choice."""
+    return next((world for world in get_args(World.__value__) if world == name), None)
 
 
 def clean_alias(text: str) -> str:

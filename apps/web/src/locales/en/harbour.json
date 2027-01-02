@@ -4,6 +4,7 @@
     "mat": "On the mat",
     "harbour": "At the harbour"
   },
+  "unsure": "We are not sure that this place is kept for next time. You can work here all the same.",
   "taken": "In your hands",
   "put": "Put a piece on the boat",
   "putThis": "Put on the boat: {piece}",

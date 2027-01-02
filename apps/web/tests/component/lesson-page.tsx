@@ -69,6 +69,8 @@ export function open(replies: {
   help?: Reply[]
   explain?: Reply[]
   teachers?: Reply[]
+  world?: Reply[]
+  choose?: Reply[]
   address?: string
   locale?: 'en' | 'fr'
 }) {
@@ -79,6 +81,8 @@ export function open(replies: {
     '/api/v1/actions/attempt_submit': replies.submit ?? [],
     '/api/v1/actions/hint_request': replies.help ?? [],
     '/api/v1/actions/explanation_submit': replies.explain ?? [],
+    '/api/v1/actions/world_get': replies.world ?? [says({ world: null })],
+    '/api/v1/actions/world_choose': replies.choose ?? [says({ world: 'mat' })],
     '/api/v1/actions/teacher_list': replies.teachers ?? [chose(null)],
   }
   const fetch = vi.fn<typeof globalThis.fetch>(async (address) => {

@@ -1,32 +1,34 @@
-import { Lesson, Places, keeping, worldOf } from '../../features/lesson/public'
+import { Lesson, Places, useWorld } from '../../features/lesson/public'
 import { TalkLink } from '../../features/talk/public'
 import { Companion, Tip, useChosenTeacher } from '../../features/teacher/public'
 import { useI18n } from '../../shared/i18n/I18n'
 import { LanguageLinks } from '../../shared/i18n/LanguageLinks'
 
-/** One thing to do at a time, in the place that the address names. The place in the lesson is kept by the server. */
+const SPACE = { mat: 'desk bench', harbour: 'bench harbour' }
+
+/** One thing to do at a time, where the child chose to work. Before it is known, no place is drawn. */
 export function LearnPage() {
   const { locale, texts } = useI18n()
   const { lesson } = texts
   const teacher = useChosenTeacher(locale)
-  const world = worldOf(location.search)
+  const { world, moved, unsure, choose } = useWorld()
   return (
-    <div className={world === 'harbour' ? 'bench harbour' : 'desk bench'}>
+    <div className={world ? SPACE[world] : 'bench'}>
       <header>
         <a className="leave" href={`/?lang=${locale}`}>
           {lesson.back}
         </a>
         <TalkLink />
-        <LanguageLinks also={keeping(world)} />
+        <LanguageLinks />
       </header>
       <main>
         <div className="lesson-head">
           <h1>{lesson.title}</h1>
           {teacher && <Companion teacher={teacher} />}
         </div>
-        <Lesson world={world} tip={teacher && <Tip teacher={teacher} />} />
+        <Lesson world={world} moved={moved} tip={teacher && <Tip teacher={teacher} />} />
       </main>
-      <Places world={world} />
+      {world && <Places world={world} unsure={unsure} choose={choose} />}
       <footer>{lesson.trouble}</footer>
     </div>
   )

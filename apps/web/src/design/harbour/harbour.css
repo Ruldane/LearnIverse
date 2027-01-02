@@ -208,17 +208,21 @@
   gap: 0.25rem 0.5rem;
 }
 
-.places a {
-  display: grid;
-  min-height: 3rem;
-  align-items: center;
-  padding-inline: 0.75rem;
-  color: var(--ink);
+.bench .places button {
+  margin-top: 0;
+  font-weight: 400;
 }
 
-.places [aria-current] {
+/* Where the child is: full and bold, so that it is seen without any colour. */
+.bench .places [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
   font-weight: 700;
-  text-decoration: none;
+}
+
+.places p {
+  width: 100%;
+  margin: 0.5rem 0 0;
 }
 
 /* Side by side: the land on one side, the water on the other until the edge of the screen. */

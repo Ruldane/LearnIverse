@@ -4,8 +4,8 @@ import { expect, test, vi } from 'vitest'
 
 import { FIRST, at, chose, confirm, cuts, open, pick, question, says } from './lesson-page'
 
-const HARBOUR = '/learn?world=harbour'
-const visit = (replies: Parameters<typeof open>[0] = {}) => open({ ...replies, address: HARBOUR })
+const visit = (replies: Parameters<typeof open>[0] = {}) =>
+  open({ world: [says({ world: 'harbour' })], ...replies })
 const RIGHT = says({ ...at(2, 'independent_correct', question(8, 4)), found: 1 })
 
 const quay = () => screen.findByRole('group', { name: 'Compare 1/3 and 1/6.' })
@@ -226,42 +226,12 @@ test('before a first lesson, the boat waits and is empty', async () => {
   expect(screen.getByRole('button', { name: 'Start' })).toBeVisible()
 })
 
-test('the child goes from one place to the other, and the language stays', async () => {
-  visit()
-  const places = await screen.findByRole('navigation', { name: 'Where do you want to work?' })
-  const link = (name: string) => within(places).getByRole('link', { name })
-  expect(link('At the harbour')).toHaveAttribute('aria-current', 'true')
-  expect(link('On the mat')).not.toHaveAttribute('aria-current')
-  expect(link('On the mat')).toHaveAttribute('href', '/learn?lang=en')
-  expect(link('At the harbour')).toHaveAttribute('href', '/learn?lang=en&world=harbour')
-  expect(screen.getByRole('link', { name: 'Français' })).toHaveAttribute(
-    'href',
-    '?lang=fr&world=harbour',
-  )
-})
-
-test.each(['/learn', '/learn?world=moon', '/learn?world='])('%s is the mat', async (address) => {
-  const { page } = open({ address })
-  expect(await screen.findByRole('radiogroup')).toBeVisible()
-  expect(page.querySelector('.boat-drawing')).toBeNull()
-  expect(screen.getByRole('link', { name: 'On the mat' })).toHaveAttribute('aria-current', 'true')
-  expect(screen.getByRole('link', { name: 'Français' })).toHaveAttribute('href', '?lang=fr')
-})
-
 test('no boat comes to the mat between two questions', async () => {
   const { page } = open({ submit: [RIGHT] })
   await pick(/first strip/)
   await confirm()
   expect(await screen.findByText('Yes, that’s it.')).toBeVisible()
   expect(page.querySelector('.boat-drawing')).toBeNull()
-})
-
-test('the places keep the language of the page', async () => {
-  visit({ locale: 'fr' })
-  expect(await screen.findByRole('link', { name: 'Sur le tapis' })).toHaveAttribute(
-    'href',
-    '/learn?lang=fr',
-  )
 })
 
 test.each([undefined, -1, 2.5, '3'])('a count that is not one (%s) is no answer', async (found) => {

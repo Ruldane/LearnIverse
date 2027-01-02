@@ -1,0 +1,47 @@
+{
+  "name": "world_get",
+  "version": 1,
+  "summary": "Say where the child of this session chose to work.",
+  "input_schema": {
+    "additionalProperties": false,
+    "description": "Nothing to say: the session says which child.",
+    "properties": {},
+    "title": "WorldGetInput",
+    "type": "object"
+  },
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "The place where the lesson opens.",
+    "properties": {
+      "world": {
+        "anyOf": [
+          {
+            "enum": [
+              "mat",
+              "harbour"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "None before a choice."
+      }
+    },
+    "required": [
+      "world"
+    ],
+    "title": "WorldGetResult",
+    "type": "object"
+  },
+  "required_scopes": [
+    "world:read"
+  ],
+  "risk": "read",
+  "consent_purposes": [],
+  "cost_class": "free",
+  "supports_async": false,
+  "audit_kind": "none",
+  "agent_callable": false
+}

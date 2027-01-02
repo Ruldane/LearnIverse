@@ -4,7 +4,15 @@ from typing import Protocol
 from uuid import UUID
 
 from learniverse.kernel.access import Actor
-from learniverse.modules.learners.domain import Brief, FollowedProgram, Pace, Profile, SavedBrief, Subject
+from learniverse.modules.learners.domain import (
+    Brief,
+    FollowedProgram,
+    Pace,
+    Profile,
+    SavedBrief,
+    Subject,
+    World,
+)
 
 
 class Profiles(Protocol):
@@ -53,3 +61,13 @@ class StartingPaces(Protocol):
     async def of(self, actor: Actor, subject: Subject) -> Pace | None:
         """None when no adult said anything. Raise `NoActiveProfile`."""
         ...
+
+
+class ChosenWorlds(Protocol):
+    """For the child who is learning. Both raise `NoActiveProfile`."""
+
+    async def of(self, actor: Actor) -> str | None:
+        """None before a choice. It can be a place that no longer exists."""
+        ...
+
+    async def choose(self, actor: Actor, world: World) -> None: ...

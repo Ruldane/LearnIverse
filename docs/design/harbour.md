@@ -1,7 +1,7 @@
 # The harbour
 
-`/learn?world=harbour`. Code: `apps/web/src/features/lesson/ui/Loading.tsx`, `model/useCarry.ts`, `apps/web/src/design/harbour/`.
-Decision: [ADR 0063](../adr/0063-a-place-changes-the-gesture-and-never-the-judge.md). The other place, and what is true in both: [lesson page](lesson.md).
+`/learn`, when the child chose it. Code: `apps/web/src/features/lesson/ui/Loading.tsx`, `model/useCarry.ts`, `apps/web/src/design/harbour/`.
+Decisions: [ADR 0063](../adr/0063-a-place-changes-the-gesture-and-never-the-judge.md) and [ADR 0064](../adr/0064-the-place-of-a-child-is-theirs-alone.md). The other place, and what is true in both: [lesson page](lesson.md).
 
 ## Idea
 
@@ -47,7 +47,8 @@ Those of the [lesson](lesson.md#states), and:
 - The keyboard order is the order of the page: the two pieces, the boat, then the two other buttons.
 - The boat moves a little. For a person who asked for less movement, it does not. There is no sound.
 - The captain says nothing. The teacher that the child chose gives the tip, as on the mat.
-- Under the lesson, two links say where one can work. Both lead to the same question.
+- Under the lesson, two buttons say where one can work. The full one is where the child is. The place changes at once, and the keyboard goes to the question.
+- Before the place is known, the page says "Checking…" on plain paper. It never shows a place that would change under the child.
 
 ## Not checked
 

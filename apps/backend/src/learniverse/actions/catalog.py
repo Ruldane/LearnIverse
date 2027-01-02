@@ -11,7 +11,14 @@ from pydantic import BaseModel, ConfigDict, Field
 from learniverse.kernel.access import Actor
 
 type Scope = Literal[
-    "alert:raise", "lesson:read", "practice:use", "profile:read", "teacher:read", "teacher:write"
+    "alert:raise",
+    "lesson:read",
+    "practice:use",
+    "profile:read",
+    "teacher:read",
+    "teacher:write",
+    "world:read",
+    "world:write",
 ]
 
 # The narrowest rule of the channels: MCP clients and model providers both accept it.

@@ -15,9 +15,10 @@ from learniverse.modules.learners.domain import (
     ProgramChanged,
     SavedBrief,
     Subject,
+    World,
     clean_alias,
 )
-from learniverse.modules.learners.ports import Briefs, FollowedPrograms, Profiles, StartingPaces
+from learniverse.modules.learners.ports import Briefs, ChosenWorlds, FollowedPrograms, Profiles, StartingPaces
 
 __all__ = [
     "WITHOUT_GRADE",
@@ -25,6 +26,7 @@ __all__ = [
     "Brief",
     "BriefChanged",
     "Briefs",
+    "ChosenWorlds",
     "FirstHelp",
     "FollowedProgram",
     "FollowedPrograms",
@@ -38,5 +40,6 @@ __all__ = [
     "SavedBrief",
     "StartingPaces",
     "Subject",
+    "World",
     "clean_alias",
 ]
